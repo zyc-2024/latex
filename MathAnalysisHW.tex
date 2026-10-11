@@ -1,0 +1,678 @@
+\documentclass{article}
+\usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsmath,pgfornament,shapepar,hyperref,amsthm}
+\usepgfplotslibrary{polar,colormaps,colorbrewer}
+\pgfplotsset{compat=1.16}
+\newsavebox{\bbox}
+\usetikzlibrary{calc,decorations.markings,positioning,intersections,arrows,shapes.geometric,through,decorations.pathmorphing,arrows.meta,quotes,mindmap,shapes.symbols,shapes.arrows,automata,angles,3d,trees,shadows,automata,arrows,shapes.callouts,patterns,scopes,math}
+
+
+\title{数学分析·习题}
+\date{}
+\author{zyc}
+
+
+\begin{document}
+	\maketitle
+	
+	\section{函数}
+	\subsection{函数的概念}
+	\begin{enumerate}
+		\item $h=490-5t^2$ ($0\le t\le 7\sqrt{2}, 0\le h\le 490$)
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $x\in R$
+			\item $x\ne 1,x\ne -1; f(0)=-1, f(2)=\dfrac{5}{3}$
+			\item $x\in (-1,1); f(0)=1, f(a)=\dfrac{1}{\sqrt{1-a^2}}, f(\dfrac{1}{b})=\dfrac{b}{\sqrt{b^2-1}}$
+			\item $x\in [1,2]; y|_{x=2}=2, y|_{x=x_0}=2\sqrt{x_0-1}+\sqrt{x_0^2-4}$
+			\item $x\in (-\infty,-\sqrt{3}]\cup[0,\sqrt{3}]; g(-2)=g(1)=\sqrt{2}$
+		\end{enumerate}
+		\item $S=x\cdot \sqrt{4r^2-x^2} (0<x<r)$
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item \begin{tikzpicture}
+				\draw[-Stealth](-1.25,0)--(0,0)node[below left]{$O$}--(1.25,0)node[below]{$x$};
+				\draw[-Stealth](0,-1.25)--(0,1.25)node[left]{$y$};
+				\draw(0,0.5)--(1.2,0.5)(0,-0.5)--(-1.2,-0.5);
+				\filldraw[fill=white](0,0.5)circle(1.5pt)(0,-0.5)circle(1.5pt);
+				\node[left]at(0,0.5){$1$};\node[right]at(0,-0.5){$-1$};
+				\fill(0,0)circle(1.2pt);\node at(-1,0.6){$ $};
+			\end{tikzpicture}
+			\item 
+			\begin{proof}
+			$|x|=\left\{
+			\begin{matrix}
+				-x, x<0 \\
+				0, x=0 \\
+				x, x>0\\
+			\end{matrix}\right.\\
+			x\mathrm{sgn}(x)=\left\{
+			\begin{matrix}
+				-x, x<0 \\
+				0, x=0 \\
+				x, x>0\\
+			\end{matrix}\right.\\$
+			易知二者相等. 
+			\end{proof}
+		\end{enumerate}
+		
+		\item $f(0.9)=1,f(0.99)=1,f(1)=2,f(-0.9)=0,f(-\pi)=-3$
+		\item $f(-2)=-1,f(-1)=0,f(0)=1,f(\dfrac{1}{2})=\sqrt{2},f(\pi)=2^\pi$
+		\item $f(0)=1,f(-x)=\dfrac{1+x}{1-x},f(x+1)=-\dfrac{x}{x+2},f(\dfrac{1}{x})=\dfrac{x-1}{x+1},\dfrac{1}{f(x)}=\dfrac{1+x}{1-x},f[f(x)]=x$
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\begin{matrix}
+				\varphi[\varphi(x)]=x^4\\
+				\psi[\varphi(x)]=2^{x^2}\\
+				\varphi[\psi(x)]=4^x\\
+				\psi[\psi(x)]=2^{2^x}\\
+			\end{matrix}
+			$
+			\item $\begin{matrix}
+				\varphi[\varphi(x)]=\left\{
+				\begin{matrix}
+					0, x\le 0 \\
+					x, x>0\\
+				\end{matrix}\right.\\
+				\psi[\varphi(x)]=\left\{
+				\begin{matrix}
+					0, x\le 0 \\
+					-x^2, x>0\\
+				\end{matrix}\right.\\
+				\varphi[\psi(x)]=0\\
+				\psi[\psi(x)]=0\\
+			\end{matrix}
+			$
+		\end{enumerate}
+	\end{enumerate}
+	
+	\subsection{基本初等函数及其图形}
+	\subsubsection{幂函数}
+	\begin{enumerate}
+		\item \begin{tikzpicture}[samples=100]
+			\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[domain=-1.4:1.4]plot(\x,{(\x)^4})node[right]{$y=x^4$};
+		\end{tikzpicture}
+		\item \begin{tikzpicture}[samples=100]
+			\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[domain=-1.6:1.6]plot({(\x)^3},\x)node[below]{$y=\sqrt[3]x$};
+		\end{tikzpicture}
+		\item \begin{tikzpicture}[samples=100]
+			\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[domain=0.26:2.2]plot({(\x)^2},{1/(\x)})node[above]{$y=\dfrac{1}{\sqrt{x}}$};
+		\end{tikzpicture}
+		\item 奇函数满足条件$f(-x)=-f(x)$，图像关于$(0,0)$对称\\
+		偶函数满足条件$f(x)=f(-x)$，图像关于$y$轴对称.
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 偶函数
+			\item 奇函数
+			\item 偶函数
+			\item 奇函数
+			\item 都不是
+			\item 偶函数
+		\end{enumerate}
+		\item 是偶函数.
+		\begin{proof}
+			设$f(x)$、$g(x)$为奇函数，$h(x)=f(x)\cdot g(x)$.\\
+			$
+			\begin{aligned}
+				h(-x)&=f(-x)\cdot g(-x)\\
+				&=(-f(x))\cdot(-g(x))\\
+				&=f(x)\cdot g(x)\\
+				&=h(x)\\
+			\end{aligned}
+			$\\
+		\end{proof}
+		\item 
+		\begin{proof}
+			设$g(x)=f(x)+f(-x)$，$h(x)=f(x)-f(-x)$.\\
+			$
+			\begin{aligned}
+				g(-x)&=f(-x)+f(-(-x))\\
+				&=f(-x)+f(x)\\
+				&=g(x)\\
+				h(-x)&=f(-x)-f(-(-x))\\
+				&=f(-x)-f(x)\\
+				&=-h(x)\\
+			\end{aligned}
+			$\\
+			故$g(x)$是偶函数，$h(x)$是奇函数.
+		\end{proof}
+	\end{enumerate}
+	\subsubsection{指数函数}
+	\subsubsection{对数函数}
+	\begin{enumerate}
+		\item 
+		\begin{tikzpicture}[samples=100]
+			\draw[-Stealth](-4,0)--(0,0)node[below left]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[thick,domain=-3.7:2.5]plot(\x,{1.6^(\x)})node[right]{$y=a^x$};
+			\draw[domain=-3.7:2.5]plot(\x,-{1.6^(\x)})node[right]{$y=-a^x$};
+			\draw[domain=-3.7:2.5]plot(\x,{1.6^(\x)+2})node[right]{$y=a^x+2$};
+			\draw[domain=-3.7:2.5]plot(\x,{0.5*1.6^(\x)})node[right]{$y=\dfrac{1}{2}a^x$};
+		\end{tikzpicture}
+		\item 
+		\begin{tikzpicture}[samples=100]
+			\draw[-Stealth](-3,0)--(0,0)node[below left]{$O$}--(3,0)node[below]{$x$};
+			\draw[-Stealth](0,-3)--(0,3)node[left]{$y$};
+			\draw[thick,domain=-3.2:2.4]plot({1.7^(\x)},\x)node[below right]{$y=log_a(x)$};
+			\draw[domain=-3.2:2.7]plot({-1+1.7^(\x)},\x)node[above left]{$y=log_a(x+1)$};
+		\end{tikzpicture}
+		\item $y=f(x) \Leftrightarrow  x=f^{-1}(y)$,通常情况下是定义域与值域互换.
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $x=\dfrac{\sqrt[3]{y}}{2}\ (-\infty<y<+\infty, -\infty<x<+\infty)$
+			\item $x=\dfrac{y+1}{3}\ (-\infty<y<+\infty, -\infty<x<+\infty)$
+			\item $x=\dfrac{\lg y-5}{2}\ (0<y, -\infty<x<+\infty)$
+			\item $x=\dfrac{4^y}{16}+1\ (-\infty<y<+\infty, -\infty<x<+\infty)$
+		\end{enumerate}
+		\item $ $\\
+		$
+		\begin{aligned}
+			y&=\dfrac{1-x}{1+x}\\
+			\dfrac{1-y}{1+y}&=\dfrac{1-\dfrac{1-x}{1+x}}{1+\dfrac{1-x}{1+x}}\\
+			&=\dfrac{(1+x)-(1-x)}{(1+x)+(1-x)}\\
+			&=\dfrac{2x}{2}\\
+			&=x\\
+		\end{aligned}
+		$\\
+			故函数$y=\dfrac{1-x}{1+x}$的反函数就是它本身.
+		\item $t=\sqrt{\dfrac{2s}{g}}(0\le t, 0\le s)$
+	\end{enumerate}
+	\subsubsection{三角函数}
+	\subsubsection{反三角函数}
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{tikzpicture}[samples=100,scale=1.4]
+				\draw[-Stealth](-3.2,0)--(0,0)node[below right]{$O$}--(3.2,0)node[below]{$x$};
+				\draw[-Stealth](0,-2)--(0,2)node[left]{$y$};
+				\draw[thick,domain=-pi:pi]plot(\x,{sin(\x r)})node[above right]{$y=\sin(x)$};
+				\draw[domain=-pi:pi]plot(\x,{sin(\x r+60)})node[above right]{$y=\sin(x+\dfrac{\pi}{3})$};
+			\end{tikzpicture}
+			\item 
+			\begin{tikzpicture}[samples=100,scale=1.4]
+			\draw[-Stealth](-3.2,0)--(0,0)node[below right]{$O$}--(3.2,0)node[below]{$x$};
+			\draw[-Stealth](0,-2)--(0,2)node[left]{$y$};
+			\draw[thick,domain=-pi:pi]plot(\x,{sin(\x r)})node[above right]{$y=\sin(x)$};
+			\draw[domain=-pi:pi]plot(\x,{sin(\x r-30)})node[above right]{$y=\sin(x-\dfrac{\pi}{6})$};
+			\end{tikzpicture}
+			\item 
+			\begin{tikzpicture}[samples=100,scale=1.4]
+			\draw[-Stealth](-3.2,0)--(0,0)node[below right]{$O$}--(3.2,0)node[below]{$x$};
+			\draw[-Stealth](0,-2)--(0,2)node[left]{$y$};
+			\draw[thick,domain=-pi:pi]plot(\x,{sin(\x r)})node[above right]{$y=\sin(x)$};
+			\draw[domain=-pi:pi]plot(\x,{\x+sin(\x r)})node[above right]{$y=x+\sin(x)$};
+			\end{tikzpicture}
+			\item 
+			\begin{tikzpicture}[samples=100,scale=1.4]
+			\draw[-Stealth](-3.2,0)--(0,0)node[below right]{$O$}--(3.5,0)node[above]{$x$};
+			\draw[-Stealth](0,-3.3)--(0,3.3)node[left]{$y$};
+			\draw[thick,domain=-pi:pi]plot(\x,{sin(\x r)});
+			\node at(2.9,0.8){$y=\sin x$};
+			\draw[domain=-pi:pi]plot(\x,{3*sin(2*\x r)})node[below right]{$y=3\sin(2x)$};
+			\end{tikzpicture}
+		\end{enumerate}
+		\item \begin{tikzpicture}[samples=100,scale=0.9]
+			\draw[-Stealth](-5.5,0)--(0,0)node[below right]{$O$}--(5.5,0)node[below]{$x$};
+			\draw[-Stealth](0,-3)--(0,3)node[left]{$y$};
+			\draw[thick,domain=-4.3:-2]plot(\x,{tan(\x r)});
+			\draw[thick,domain=-1.16:1.16]plot(\x,{tan(\x r)});
+			\draw[thick,domain=2:4.3]plot(\x,{tan(\x r)});
+			\draw[domain=-4.7:-3.55]plot(\x,{cot(\x r)});
+			\draw[domain=-2.73:-0.41]plot(\x,{cot(\x r)});
+			\draw[domain=0.41:2.73]plot(\x,{cot(\x r)});
+			\draw[domain=3.55:4.7]plot(\x,{cot(\x r)});
+			\node[below left]at(-3*pi/2,0){$-\dfrac32\pi$};
+			\node[below left]at(3*pi/2,0){$\dfrac32\pi$};
+			\node[below left]at(pi/2,0){$\dfrac\pi2$};\node[below left]at(-pi/2,0){$-\dfrac\pi2$};
+			\node[below]at(pi,0){$\pi$};\node[below]at(-pi,0){$-\pi$};
+			\node(a)at(5.2,2.3){$y=\tan x$};
+			\node(a)at(5.35,0.4){$y=\cot x$};
+		\end{tikzpicture}
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item 是；$T=\dfrac{\pi}{2}$；\\
+			\begin{tikzpicture}[samples=100]
+				\draw[-Stealth](-3.5,0)--(0,0)node[below right]{$O$}--(3.5,0)node[below]{$x$};
+				\draw[-Stealth](0,-1.2)--(0,1.5)node[left]{$y$};
+				\draw[domain=-pi:pi]plot(\x,{cos(4*\x r)});
+				\node at(1.9,1.2){$y=\cos x$};
+				\node[below] at(-pi/2,0){$-\dfrac\pi2$};
+				\node[below]at(pi/2,0){$\dfrac\pi2$};
+				\node[below]at(1,0){$1$};
+			\end{tikzpicture}
+			\item 是；$T=\dfrac{2\pi}{\omega}$
+		\end{enumerate}
+		\item 
+		\begin{tikzpicture}[samples=500]
+			\draw[-Stealth](-3.2,0)--(0,0)node[below right]{$O$}--(3.2,0)node[below]{$x$};
+			\draw[-Stealth](0,-0.3)--(0,1.3)node[left]{$y$};
+			\draw[domain=-3:3]plot(\x,{abs(sin(pi*\x r))});
+			\node(a)at(2.3,1.2){$y=f(x)$};
+		\end{tikzpicture}
+		\item \begin{enumerate}[label=(\arabic*)]
+			\item \begin{proof}$ $\\
+				$
+				\begin{aligned}
+					\cosh^2(x)-\sinh^2(x)&=\left(\dfrac{e^x+e^{-x}}{2}\right)^2-\left(\dfrac{e^x-e^{-x}}{2}\right)^2\\
+					&=\dfrac{e^{2x}+e^{-2x}+2}{4}-\dfrac{e^{2x}+e^{-2x}-2}{4}\\
+					&=1\\
+				\end{aligned}\\
+				$\\
+			\end{proof}
+			\item \begin{proof}$ $\\
+				$
+				\begin{aligned}
+					\sinh(x+y)&=\dfrac{e^{x+y}-e^{x-y}}{2}\\
+					&=\dfrac{2\left(e^{x+y}-e^{-x-y}\right)}{4}\\
+					&=\dfrac{e^{x+y}+e^{y-x}-e^{x-y}-e^{-x-y}}{4}+\dfrac{e^{x+y}-e^{y-x}+e^{x-y}-e^{-x-y}}{4}\\
+					&=\left(\dfrac{e^x+e^{-x}}{2}\right)\left(\dfrac{e^y-e^{-y}}{2}\right)+\left(\dfrac{e^y+e^{-y}}{2}\right)\left(\dfrac{e^x-e^{-x}}{2}\right)\\
+					&=\sinh(x)\cosh(y)+\sinh(y)\cosh(x)
+				\end{aligned}\\
+				$\\
+			\end{proof}
+		\end{enumerate}
+		\item \begin{proof}
+			对$\forall T\in Q, x\in R, n\in Z$，\\
+			若$x\in Q$，则$x+nT\in Q$，此时$D(x)=D(x+nT)=1$；\\
+			若$x\notin Q$，则$x+nT\notin Q$，此时$D(x)=D(x+nT)=0$\\
+			因此$\forall T\in Q$，$T$均为$D(x)$的周期\\
+		\end{proof}
+	\end{enumerate}
+	\subsection{补充题}
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 否，定义域不一样
+			\item 是
+			\item 是
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $-1\le x\le2, 0\le y\le1.5$
+			\item $x\in\left[2k\pi,2k\pi+\pi\right], 0\le y\le1 (k\in Z)$
+			\item $x\in\left(\dfrac{1}{2k+1},\dfrac{1}{2k}\right)$ or $x\in\left(-\dfrac{1}{2k+1},-\dfrac{1}{2k+2}\right), y\le0 (k\in N)$
+			\item $x\in R\backslash Z, y\in\left(-\infty,-1\right]\cup\left[1,\infty\right)$
+			\item $x\in R, -1\le y\le3$
+			\item $x\in R, 0\le y\le\pi$
+		\end{enumerate}
+		\item
+		\begin{proof}
+			$ \\
+			\begin{aligned}
+				&\hspace{1.4em} f(x+3)-3f(x+2)+3f(x+1)-f(x)\\
+				&=a(x+3)^2+b(x+3)+c-3a(x+2)^2-3b(x+2)-3c+3a(x+1)^2\\
+				&\quad +3b(x+1)+3c-ax^2-bx-c\\
+				&=ax^2+6ax+9a+bx+3b+c-3ax^2-12ax-12a-3bx-6b-3c\\
+				&\quad +3ax^2+6ax+3a+3bx+3b+3c-ax^2-bx-c\\
+				&=x^2(a-3a+3a-a)+x(6a-12a+6a+b-3b+3b-b)\\
+				&\quad +(c+3c-3c-c+9a-12a+3a)\\
+				&\equiv 0
+			\end{aligned}
+			$
+		\end{proof}
+		\item
+		\begin{proof}
+			对于$f(x)=ax+b$，设$x_n=\alpha n+\beta$，则$y_n=f(x_n)=a(\alpha n+\beta)+b=a\alpha n+(b+a\beta)$也是一等差级数
+		\end{proof}
+		\item
+		\begin{proof}
+			对于$f(x)=a^x$，设设$x_n=\alpha n+\beta$，则$y_n=f(x_n)=a^{\alpha n+\beta}=a\beta\cdot(a^\alpha)^n$也是一等比级数
+		\end{proof}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 奇函数
+			\item 偶函数（$a=0$）or\ 非奇非偶（$a\neq0$）
+			\item 非奇非偶
+			\item 偶函数
+			\item 非奇非偶
+			\item 偶函数
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $y=-\sqrt{x}\ (x\ge0)$
+			\item $y=-\sqrt{1-x^2}\ (x\ge0)$
+			\item $y=\ln(x+\sqrt{x^{2}+1})\ (x\in R)$
+			\item $\left\{\begin{matrix}
+					y=x\ (x<1)\\
+					y=\sqrt{x}\ (1\le x\le16)\\
+					y=log_2(x)\ (x>16)\\
+				\end{matrix}\right.$
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $x\in R,\ y\le1$
+			\item $-1<x<1,\ y\le0$
+			\item $x\in R,\ y\in{0,2}$
+			\item Nope
+		\end{enumerate}
+		\item \begin{tikzpicture}[samples=800]
+			\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[domain=-3.5:3.5]plot(\x,{1/(\x)-floor(1/(\x))})node[right]{$y=\dfrac{1}{x}-\mathrm{floor}\left(\dfrac{1}{x}\right)$};
+		\end{tikzpicture}
+		\item \begin{tikzpicture}[samples=200]
+			\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[domain=-0.8:0.8]plot(4*\x,{sign(sin(4*pi/\x))})node[right]{$y=\mathrm{sgn}\sin \dfrac{\pi}{x} $};
+		\end{tikzpicture}
+	\end{enumerate}
+	
+	\section{极限}
+	\subsection{极限方法}
+	\subsection{数列的极限}
+	\subsubsection{极限的定义}
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 略
+			\item 
+			\begin{proof}
+				易知对于$\forall n\in N$，$x_n<1$. 则取$N=\max\left\{\dfrac{1}{\varepsilon},1\right\}$，当$n>N$时，则有$|x_n-1|<\varepsilon$
+			\end{proof}
+			\item \ \\
+			\begin{longtable}[c]{lllllllllll}
+				\hline
+				$\varepsilon$ & 0.01 & 0.009 & 0.008 & 0.007 & 0.006 & 0.005 & 0.004 & 0.003 & 0.002 & 0.001 \\ \hline
+				N & 99   & 111   & 124   & 142   & 166   & 199   & 249   & 333   & 499   & 999   \\ \hline
+			\end{longtable}
+		\end{enumerate}
+		\item 
+		\begin{enumerate}
+			\item 
+			\begin{proof}
+				取$N=\sqrt{\dfrac{2}{\varepsilon}}$，当$n>N$时，则有$|x_n-0|<\varepsilon$
+			\end{proof}
+			\item 
+			\begin{proof}
+				取$N=\dfrac{1}{4\varepsilon}+2$，当$n>N$时，则有$|x_n-\dfrac{2}{3}|<\varepsilon$
+			\end{proof}
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			对两边取对数，即证$\lim_{n\rightarrow\infty}\left(\dfrac{\ln a}{n}\right)=0$.\\
+			取$N=\dfrac{-\ln a}{\varepsilon}$，当$n>N$时，则有$|\dfrac{\ln a}{n}-0|<\varepsilon$
+		\end{proof}
+		\item 
+		\begin{proof}
+			取$N=\max\left\{233,-\log_2{\varepsilon}\right\}$，当$n>N$时，则有$|x_n-0|<\varepsilon$
+		\end{proof}
+		\item \ \\
+		\begin{longtable}[c]{llllllllllll}
+			\hline
+			n & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 是否有极限 \\ \hline
+			(1) & 0 & $\dfrac{2}{3}$ & 0 & $\dfrac{2}{3}$ & 0 & $\dfrac{2}{3}$ & 0 & $\dfrac{2}{3}$ & 0 & $\dfrac{2}{3}$ & 没{\color{white}$\dfrac{\dfrac{1}{2}}{\dfrac{1}{2}}$}\\ \hline
+			(2) & $-\dfrac{1}{2}$ & $\dfrac{2}{3}$ & $-\dfrac{3}{4}$ & $\dfrac{4}{5}$ &$ -\dfrac{5}{6}$ & $\dfrac{6}{7}$ & $-\dfrac{7}{8}$ & $\dfrac{8}{9}$ & $-\dfrac{9}{10}$ & $\dfrac{10}{11}$ & 有{\color{white}$\dfrac{\dfrac{1}{2}}{\dfrac{1}{2}}$}\\ \hline
+		\end{longtable}
+		\item 
+		\begin{proof}
+			对两边取对数，即证$\lim_{n\rightarrow\infty}\left(\dfrac{\ln n}{n}\right)=0$.\\
+			对于$f(x)=\sqrt{x}-\ln x$，$x<4$时显然$\sqrt{x}>\ln x$；在$x\ge4$时，因为$f(4)=2-ln4>2-\ln(e^2)=0$，$f'(x)=\dfrac{1}{2\sqrt{x}}-\dfrac{1}{x}=\dfrac{\sqrt{x}-2}{2x}\ge0$，所以有$\ln x<\sqrt{x}$.\\
+			故取$N=4\varepsilon^{-2}$，当$n>N$时，有$|\dfrac{\ln n}{n}-0|=\dfrac{\ln n}{n}<\dfrac{1}{\sqrt{n}}=0.5\varepsilon<\varepsilon$
+		\end{proof}
+	\end{enumerate}
+	
+	\subsubsection{极限的性质与运算}
+	\begin{enumerate}
+		\item 由P34定理4(1)易得
+		\item 令$y_n=\beta$，易知$\lim_{n\rightarrow\infty}y_n=\beta$，故由P34定理4(2)易得
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\dfrac{3}{4}$
+			\item 0
+			\item 0
+			\item 0
+		\end{enumerate}
+		\item 由P34定理3易得
+		\item 
+		\begin{proof}
+			对于$\forall\varepsilon>0$，由定义知必有$N\in N^+$，当$n>N$时，$|x_n-a|<\varepsilon$，此时$\bigl||x_n|-|a|\bigl|\le|x_n-a|<\varepsilon$
+		\end{proof}
+		\item 
+		\begin{proof}
+			因为$|\sqrt{x_n}-\sqrt{a}|=\dfrac{|x_n-a|}{\sqrt{x_n}+\sqrt{a}}\le\dfrac{|x_n-a|}{\sqrt{a}}$.\\
+			所以对$\forall\varepsilon>0$，存在$N$，当$n>N$时，有$|x_n-a|<\varepsilon\sqrt{a}$，故有$|\sqrt{x_n}-\sqrt{a}|\le\dfrac{|x_n-a|}{\sqrt{a}}<\varepsilon$
+		\end{proof}
+	\end{enumerate}
+	
+	\subsubsection{存在性定理}
+	\begin{enumerate}
+		\item 
+		\begin{proof}
+			设数列$x_n$是有下界的减数列，$x_n\ge N$，则令$y_n=-x_n$，易知$y_n$是增数列，且因为$y_n=-x_n\le-N$，知$y_n$是有上界的. 由定理8，可得$y_n$趋于有限极限，不妨设$\lim_{n\rightarrow\infty}y_n=M$，则可得$\lim_{n\rightarrow\infty}x_n=-M$
+		\end{proof}
+		\item $a_n=0,\ b_n=\dfrac{1}{n}$
+		\item $y_k=x_{2k}=\dfrac{2k}{2k+1}$
+		\item 
+		\begin{proof}
+			不能.\\
+			设$a_n$，$b_n$是数列$x_n$的两个子序列，且$\lim_{n\rightarrow\infty}a_n=a$，$\lim_{n\rightarrow\infty}b_n=b$，不妨设$b>a$，则取$\varepsilon=\dfrac{b-a}{2}$，由定义有$\exists N_1$，对于$\forall n>N_1$，$|a_n-a|<\varepsilon$；$\exists N_2$，对于$\forall n>N_2$，$|b_n-b|<\varepsilon$. 则对于$n>max\left\{a_{N_1},b_{N_2}\right\}$，有$x_n<a+\varepsilon=\dfrac{a+b}{2}$且$x_n>b-\varepsilon=\dfrac{a+b}{2}$，矛盾.
+		\end{proof}
+		\item 
+		\begin{proof}
+			易知$x_{i+1}=\sqrt{3+x_i}\ (i\in N^+)$且$x_n>0$.\\
+			对上式，若$x_i<\dfrac{1+\sqrt{13}}{2}$，则$x_{i+1}<\sqrt{3+\dfrac{1+\sqrt{13}}{2}}=\dfrac{1+\sqrt{13}}{2}$，又由$x_1=\sqrt{3}<\dfrac{1+\sqrt{13}}{2}$，所以有$x_i<\dfrac{1+\sqrt{13}}{2}$，即$x_n$有上界.\\
+			又由于当$a<\dfrac{1+\sqrt{13}}{2}$时，易知$\sqrt{3+a}>a$，所以有$x_{i+1}=\sqrt{3+x_i}>x_i$，即$x_n$递增.\\
+			由此可得$x_n$收敛.
+		\end{proof}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 收敛
+			\item 收敛
+			\item 收敛
+			\item 收敛
+			\item 发散
+			\item 发散
+		\end{enumerate}
+	\end{enumerate}
+	\subsubsection{极限是无穷大的情形}
+	\begin{enumerate}
+		\item 
+		\begin{proof}
+			对于任意给定的正数$G$，都有正整数$N=\left[\sqrt[5]{G}\right]$存在，使当$n>N$时，有$x_n>G$，由此可得$\lim_{n\rightarrow\infty}x_n=+\infty$
+		\end{proof}
+		\item 
+		\begin{proof}
+			对于任意给定的正数$G$，都有正整数$N=G^2$存在，使当$n>N$时，有$x_n<-G$，由此可得$\lim_{n\rightarrow\infty}x_n=-\infty$
+		\end{proof}
+		\item 
+		\begin{proof}
+			对于任意给定的正数$G$，都有正整数$N=[\ln G]$存在，使当$n>N$时，有$|x_n|>G$，由此可得$\lim_{n\rightarrow\infty}x_n=\infty$
+		\end{proof}
+		\item 
+		\begin{proof}
+			对于任意给定的正数$G$，设$\varepsilon=\dfrac{1}{G}$，由定义知有正整数$N$存在，使当$n>N$时，有$|x_n-0|<\varepsilon$，此时$|\dfrac{1}{x_n}|>\dfrac{1}{\varepsilon}=G$，由此可得$\lim_{n\rightarrow\infty}x_n=\infty$
+		\end{proof}
+		\item 
+		\begin{proof}
+			由于得$\lim_{n\rightarrow\infty}y_n=\infty$，所以对于任意给定的正数$G$，都有正整数$N$存在，使当$n>N$时，有$y_n>G$，由$x_n\ge y_n$可知此时$x_n>G$，由此可得$\lim_{n\rightarrow\infty}x_n=\infty$
+		\end{proof}
+		\item 
+		\begin{proof}
+			TBD
+		\end{proof}
+		\item 
+		\begin{proof}
+			TBD
+		\end{proof}
+		\item 
+		\begin{proof}
+			否. \\
+			令$x_n=(-1)^n\left[\dfrac{n}{2}\right]$，即$x_{2n}=n$，$x_{2n+1}=-n$，则有$\lim_{n\rightarrow\infty}x_n=\infty$且$y_n=\dfrac{x_1+x_2+\dotsb+x_n}{n}$不存在极限.
+		\end{proof}
+	\end{enumerate}
+	\subsection{函数的极限}
+	\subsubsection{极限定义}
+	TBD
+	\subsubsection{函数极限的性质及运算}
+	\begin{enumerate}
+		\item TBD
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item -9
+			\item 3
+			\item 0
+			\item -0.4
+			\item 5
+			\item $\infty$
+			\item 0.5
+			\item 1.5
+			\item $\dfrac{2\sqrt{2}}{3}$
+			\item 0
+			\item $\dfrac{2}{3}$
+			\item $\dfrac{\sqrt{2}}{4}$
+			\item -2
+		\end{enumerate}
+		% following proof generated by Deepseek
+		\item \ \\
+		\begin{enumerate}[label=定理\arabic*]
+			\item 
+			\begin{proof}
+				假设 $A\ne B$，取$\varepsilon=\dfrac{|A-B|}{2}>0$.\\
+				因为$\lim_{x\to a}f(x)=A$，存在 $\delta_1>0$，当 $0<|x-a|<\delta_1$ 时，$|f(x)-A|<\varepsilon$.\\
+				又因为 $\lim_{x\to a}f(x)=B$，存在 $\delta_2>0$，当 $0<|x-a|<\delta_2$ 时，$|f(x)-B|<\varepsilon$.\\
+				取 $\delta=\min\{\delta_1,\delta_2\}>0$.则当$0<|x-a|<\delta$ 时，同时有$|f(x)-A|<\varepsilon,|f(x)-B|<\varepsilon$.\\
+				于是$|A-B|=|A-f(x)+f(x)-B|\le |A-f(x)|+|f(x)-B|<2\varepsilon=|A-B|$，矛盾.\\
+				因此必有 $A=B$.
+			\end{proof}
+			\item 
+			\begin{proof}
+				取 $\varepsilon=1>0$.\\
+				因为 $\lim_{x\to a}f(x)=A$，存在 $\delta>0$，当 $0<|x-a|<\delta$ 时，$|f(x)-A|<1$.\\
+				于是$|f(x)|=|f(x)-A+A|\le |f(x)-A|+|A|<1+|A|$.令 $M=1+|A|>0$，则在该去心邻域 $0<|x-a|<\delta$ 内，有$|f(x)|<M$.\\
+				因此 $f(x)$ 在 $a$ 的某去心邻域内有界。
+			\end{proof}
+			\item 
+			\begin{proof}
+				当$A>0$时任取 $C$ 满足 $0<C<A$，令$\varepsilon=A-C>0$.\\
+				因为 $\lim_{x\to a}f(x)=A$，存在 $\delta>0$，当 $0<|x-a|<\delta$ 时，$|f(x)-A|<\varepsilon$.\\
+				于是$A-\varepsilon<f(x)<A+\varepsilon$.而$A-\varepsilon=A-(A-C)=C$，所以$f(x)>C>0$，这就证明了当 $A>0$ 时的保号性.\\
+				当$A<0$时任取 $C$ 满足 $A<C<0$，令$\varepsilon=C-A>0$，由 $\lim_{x\to a}f(x)=A$，存在 $\delta>0$，当 $0<|x-a|<\delta$ 时，$|f(x)-A|<\varepsilon$.\\
+				于是$A-\varepsilon<f(x)<A+\varepsilon$，而$A+\varepsilon=A+(C-A)=C$.所以$f(x)<C<0$.
+			\end{proof}
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			首先，因为 $B\ne 0$，取$\varepsilon_0=\dfrac{|B|}{2}>0$.\\
+			由 $\lim_{x\to a}g(x)=B$，存在 $\delta_1>0$，当 $0<|x-a|<\delta_1$ 时，$|g(x)-B|<\dfrac{|B|}{2}$.\\
+			于是$|g(x)|=|B-(B-g(x))|\ge |B|-|B-g(x)|>|B|-\dfrac{|B|}{2}=\dfrac{|B|}{2}>0$.\\
+			因此在该去心邻域内 $g(x)\ne 0$，且$\dfrac{1}{|g(x)|}<\dfrac{2}{|B|}$.\\
+			接下来估计：$\left|\dfrac{f(x)}{g(x)}-\dfrac{A}{B}\right|=\left|\dfrac{Bf(x)-Ag(x)}{Bg(x)}\right|=\dfrac{|Bf(x)-Ag(x)|}{|B|\,|g(x)|}$.\\
+			而$Bf(x)-Ag(x)=B(f(x)-A)+A(B-g(x))$，所以$|Bf(x)-Ag(x)|\le |B|\,|f(x)-A|+|A|\,|g(x)-B|$.\\
+			于是$\left|\dfrac{f(x)}{g(x)}-\dfrac{A}{B}\right|\le \dfrac{|B|\,|f(x)-A|+|A|\,|g(x)-B|}{|B|\,|g(x)|}$.\\
+			利用 $|g(x)|>|B|/2$，得$\left|\dfrac{f(x)}{g(x)}-\dfrac{A}{B}\right|\le \dfrac{2}{|B|^2}\bigl(|B|\,|f(x)-A|+|A|\,|g(x)-B|\bigr)$.\\
+			任给 $\varepsilon>0$，因为 $\lim f(x)=A$，存在 $\delta_2>0$，当 $0<|x-a|<\delta_2$ 时，$|f(x)-A|<\dfrac{\varepsilon |B|^2}{4|B|}=\dfrac{\varepsilon |B|}{4}$.\\
+			因为 $\lim g(x)=B$，存在 $\delta_3>0$，当 $0<|x-a|<\delta_3$ 时，$|g(x)-B|<\dfrac{\varepsilon |B|^2}{4(|A|+1)}$.\\
+			取$\delta=\min\{\delta_1,\delta_2,\delta_3\}>0$.则当 $0<|x-a|<\delta$ 时，$|B|\,|f(x)-A|<|B|\cdot \dfrac{\varepsilon |B|}{4}=\dfrac{\varepsilon |B|^2}{4},$$|A|\,|g(x)-B|<|A|\cdot \dfrac{\varepsilon |B|^2}{4(|A|+1)}<\dfrac{\varepsilon |B|^2}{4}$.\\
+			所以$|B|\,|f(x)-A|+|A|\,|g(x)-B|<\dfrac{\varepsilon |B|^2}{4}+\dfrac{\varepsilon |B|^2}{4}=\dfrac{\varepsilon |B|^2}{2}$.\\
+			从而$\left|\dfrac{f(x)}{g(x)}-\dfrac{A}{B}\right|\le \dfrac{2}{|B|^2}\cdot \dfrac{\varepsilon |B|^2}{2}=\varepsilon$.\\
+			因此$\lim_{x\to a}\dfrac{f(x)}{g(x)}=\dfrac{A}{B}$.
+		\end{proof}
+	\end{enumerate}
+	\subsubsection{其他各种极限}
+	\begin{enumerate}
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{enumerate}
+				\item $\lim_{x\to 1-0}y=4$
+				\item $\lim_{x\to 1+0}y=4$
+				\item $\lim_{x\to 1}y=4$
+			\end{enumerate}
+			\begin{tikzpicture}[samples=200]
+				\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+				\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+				\draw[thick,domain=-2.8:0.8]plot(\x,{(1+\x)^2})node[right]{$y=(1+x)^2$};
+			\end{tikzpicture}
+			\item 
+			\begin{enumerate}
+				\item $\lim_{x\to 0-0}y=-1$
+				\item $\lim_{x\to 0+0}y=1$
+				\item $\lim_{x\to 0}y=???$
+			\end{enumerate}
+			\begin{tikzpicture}[samples=200]
+				\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+				\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+				\draw[thick,domain=-3.5:3.5]plot(\x,{\x/abs(\x)})node[right]{$y=\dfrac{x}{|x|}$};
+			\end{tikzpicture}
+			\item 
+			\begin{enumerate}
+				\item $\lim_{x\to 2-0}y=2$
+				\item $\lim_{x\to 2+0}y=0$
+				\item $\lim_{x\to 2}y=???$
+			\end{enumerate}
+			\begin{tikzpicture}[samples=200]
+				\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+				\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+				\draw[thick,domain=0:2]plot(\x,{\x})node[right]{$\ $};
+			\end{tikzpicture}
+			\item 
+			\begin{enumerate}
+				\item $\lim_{x\to 0-0}y=-\infty$
+				\item $\lim_{x\to 0+0}y=+\infty$
+				\item $\lim_{x\to 0}y=\infty$
+			\end{enumerate}
+			\begin{tikzpicture}[samples=200]
+				\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+				\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+				\draw[thick,domain=0.65:3.5]plot(\x,{1/(\x^3)})node[right]{$y=\dfrac{1}{x^3}$};
+				\draw[thick,domain=-3.5:-0.65]plot(\x,{1/(\x^3)});
+			\end{tikzpicture}
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			由 $\lim\limits_{x\to a}f(x)=\infty$ 知，对任意 $M>0$，存在 $\delta>0$，当 $0<|x-a|<\delta$ 时，有$f(x)>M$.\\
+			任给 $\varepsilon>0$，取 $M=\dfrac{1}{\varepsilon}$，则存在 $\delta>0$，当 $0<|x-a|<\delta$ 时，$f(x)>\frac{1}{\varepsilon}>0$.\\
+			于是$\left|\frac{1}{f(x)}-0\right|=\frac{1}{f(x)}<\varepsilon$.\\
+			因此$\lim_{x\to a}\frac{1}{f(x)}=0$.
+		\end{proof}
+		\item 
+		\begin{proof}
+			任给 $\varepsilon>0$，要使$\left|\frac{1}{\sqrt{x}}-0\right|=\frac{1}{\sqrt{x}}<\varepsilon$，只需$\sqrt{x}>\frac{1}{\varepsilon}\quad\Longleftrightarrow\quad x>\frac{1}{\varepsilon^2}$.\\
+			取 $X=\dfrac{1}{\varepsilon^2}>0$，则当 $x>X$ 时，有$\frac{1}{\sqrt{x}}<\varepsilon.$因此$\lim_{x\to +\infty}\frac{1}{\sqrt{x}}=0$.
+		\end{proof}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 2
+			\item 0
+			\item 不存在
+			\item $\dfrac{1}{e}$
+			\item $\dfrac{1}{2}$
+			\item 0
+			\item 不存在
+			\item 0
+			\item $+\infty$
+			\item $+\infty$
+			\item 0
+			\item -1
+			\item $+\infty$
+		\end{enumerate}
+	\end{enumerate}
+	\subsubsection{函数极限和数列极限的关系、收敛准则}
+	\begin{enumerate}
+		\item TBD
+		\item 对任意以$a$为极限的数列$x_n$，都有$\lim_{n\rightarrow\infty}f(x_n)=\infty$
+		\item 对任意以$+\infty$为极限的数列$x_n$，都有$\lim_{n\rightarrow\infty}f(x_n)=A$
+		\item TBD
+	\end{enumerate}
+	\subsubsection{无穷小量的比较与无穷大量的比较}
+	\begin{enumerate}
+		\item 略 
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 等价
+			\item 右边更高阶
+			\item 右边更高阶
+			\item 
+		\end{enumerate}
+	\end{enumerate}
+	\subsection{补充题}
+	TBD
+	
+	\section{连续函数}
+\end{document}
