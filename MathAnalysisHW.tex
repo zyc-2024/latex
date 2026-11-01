@@ -1620,22 +1620,22 @@
 	
 	\section{补充题}
 	\begin{enumerate}
-	\item 令$F_1=F_2=1,\ F_{n+2}=F_{n+1}+F_n,\ b_n=\dfrac{F_{n+1}}{F_n}$求$\lim_{n\rightarrow \infty}b_n$
-	\begin{proof}
-		由$F_{n+2}=F_{n+1}+F_n$可得$b_{n+1}=\dfrac{F_{n+2}}{F_{n+1}}=\dfrac{F_{n+1}+F_n}{F_{n+1}}=1+\dfrac{F_n}{F_{n+1}}=1+\dfrac1{b_n}$.\\
-		又$b_1=\dfrac{F_2}{F_1}=1$设极限为 $L$若$b_n\to L$则对递推式两边取极限得$L=1+\dfrac{1}{L}$即$L^2-L-1=0$.\\
-		解得$L=\dfrac{1\pm\sqrt{5}}{2}$.因为 $b_n>0$所以 $L=\dfrac{1+\sqrt{5}}{2}$.\\
-		下面说明极限确实存在.令 $\varphi=\dfrac{1+\sqrt{5}}{2}$则 $\varphi=1+\dfrac{1}{\varphi}$.
-		于是\\
-		$
-		\begin{aligned}
-			|b_{n+1}-\varphi| &= \left|\left(1+\dfrac{1}{b_n}\right)-\left(1+\dfrac{1}{\varphi}\right)\right| \\
-			&= \left|\dfrac{1}{b_n}-\dfrac{1}{\varphi}\right| \\
-			&= \dfrac{|b_n-\varphi|}{b_n\varphi}\\
-		\end{aligned}
-		$
-		由于 $b_n\ge1$所以$|b_{n+1}-\varphi|\le\dfrac{1}{\varphi}|b_n-\varphi|$.\\
-		而$0<\dfrac{1}{\varphi}<1$故$b_n$收敛到 $\varphi$.因此$\lim_{n\to\infty}b_n=\dfrac{1+\sqrt{5}}{2}$.
-	\end{proof}
+		\item 令$F_1=F_2=1,\ F_{n+2}=F_{n+1}+F_n,\ b_n=\dfrac{F_{n+1}}{F_n}$求$\lim_{n\rightarrow \infty}b_n$
+		\begin{proof}
+			由$F_{n+2}=F_{n+1}+F_n$可得$b_{n+1}=\dfrac{F_{n+2}}{F_{n+1}}=\dfrac{F_{n+1}+F_n}{F_{n+1}}=1+\dfrac{F_n}{F_{n+1}}=1+\dfrac1{b_n}$.\\
+			又$b_1=\dfrac{F_2}{F_1}=1$设极限为 $L$若$b_n\to L$则对递推式两边取极限得$L=1+\dfrac{1}{L}$即$L^2-L-1=0$.\\
+			解得$L=\dfrac{1\pm\sqrt{5}}{2}$.因为 $b_n>0$所以 $L=\dfrac{1+\sqrt{5}}{2}$.\\
+			下面说明极限确实存在.令 $\varphi=\dfrac{1+\sqrt{5}}{2}$则 $\varphi=1+\dfrac{1}{\varphi}$.
+			于是\\
+			$
+			\begin{aligned}
+				|b_{n+1}-\varphi| &= \left|\left(1+\dfrac{1}{b_n}\right)-\left(1+\dfrac{1}{\varphi}\right)\right| \\
+				&= \left|\dfrac{1}{b_n}-\dfrac{1}{\varphi}\right| \\
+				&= \dfrac{|b_n-\varphi|}{b_n\varphi}\\
+			\end{aligned}
+			$
+			由于 $b_n\ge1$所以$|b_{n+1}-\varphi|\le\dfrac{1}{\varphi}|b_n-\varphi|$.\\
+			而$0<\dfrac{1}{\varphi}<1$故$b_n$收敛到 $\varphi$.因此$\lim_{n\to\infty}b_n=\dfrac{1+\sqrt{5}}{2}$.
+		\end{proof}
 	\end{enumerate}
 \end{document}
