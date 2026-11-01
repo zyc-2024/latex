@@ -1511,28 +1511,28 @@
 	
 	\begin{enumerate}
 		\item 略
-		\item $v(t) = s'(t) = (3t^2+1)' = 6t$。\\
-		当 $t=2$ 时，$v(2) = 12 \mathrm{m/s}$。
+		\item $v(t) = s'(t) = (3t^2+1)' = 6t$.\\
+		当 $t=2$ 时，$v(2) = 12 \mathrm{m/s}$.
 		
-		\item 设从时刻 $0$ 到时刻 $t$ 通过导线横截面的电荷量为 $Q(t)$，则时刻 $t$ 的电流 $I(t)$ 为电荷量对时间的导数：$I(t) = \lim_{\Delta t \to 0} \dfrac{Q(t+\Delta t)-Q(t)}{\Delta t} = Q'(t)$。（注：原题题干似缺少电荷量函数 $Q(t)$ 的具体表达式）
+		\item 设从时刻 $0$ 到时刻 $t$ 通过导线横截面的电荷量为 $Q(t)$，则时刻 $t$ 的电流 $I(t)$ 为电荷量对时间的导数：$I(t) = \lim_{\Delta t \to 0} \dfrac{Q(t+\Delta t)-Q(t)}{\Delta t} = Q'(t)$.（注：原题题干似缺少电荷量函数 $Q(t)$ 的具体表达式）
 		
 		\item $y' = (\cos x)' = -\sin x$；\\
 		$\left. y' \right|_{x=0} = -\sin 0 = 0$；\\
 		$\left. y' \right|_{x=\dfrac{\pi}{2}} = -\sin\dfrac{\pi}{2} = -1$；\\
-		$\left. y' \right|_{x=-\dfrac{\pi}{2}} = -\sin\left(-\dfrac{\pi}{2}\right) = 1$。
+		$\left. y' \right|_{x=-\dfrac{\pi}{2}} = -\sin\left(-\dfrac{\pi}{2}\right) = 1$.
 		
 		\item $f'(x) = 2x+3$；\\
 		$f'(0) = 2(0)+3 = 3$；\\
 		$f'(1) = 2(1)+3 = 5$；\\
-		$f'\left(-\dfrac{1}{2}\right) = 2\left(-\dfrac{1}{2}\right)+3 = -1+3 = 2$。
+		$f'\left(-\dfrac{1}{2}\right) = 2\left(-\dfrac{1}{2}\right)+3 = -1+3 = 2$.
 		
 		\item $\dfrac{\mathrm{d}y}{\mathrm{d}x} = (e^x-2x)' = e^x-2$；\\
-		$\left. \dfrac{\mathrm{d}y}{\mathrm{d}x} \right|_{x=0} = e^0-2 = 1-2 = -1$。
+		$\left. \dfrac{\mathrm{d}y}{\mathrm{d}x} \right|_{x=0} = e^0-2 = 1-2 = -1$.
 		
 		\item 
 		\begin{proof}
-			函数 $y=\sqrt[3]{x^2}=x^{\dfrac{2}{3}}$ 仅在 $x=0$ 处不可导。\\
-			理由：在 $x=0$ 处，根据导数定义有 $\lim_{x\to 0}\dfrac{f(x)-f(0)}{x-0} = \lim_{x\to 0}\dfrac{x^{\dfrac{2}{3}}}{x} = \lim_{x\to 0}\dfrac{1}{x^{\dfrac{1}{3}}} = \infty$，该极限不存在，故不可导。对于任意 $x \neq 0$，导函数 $y' = \dfrac{2}{3}x^{-\dfrac{1}{3}}$ 均存在且有限，故在 $x \neq 0$ 处均可导。\\
+			函数 $y=\sqrt[3]{x^2}=x^{\dfrac{2}{3}}$ 仅在 $x=0$ 处不可导.\\
+			理由：在 $x=0$ 处，根据导数定义有 $\lim_{x\to 0}\dfrac{f(x)-f(0)}{x-0} = \lim_{x\to 0}\dfrac{x^{\dfrac{2}{3}}}{x} = \lim_{x\to 0}\dfrac{1}{x^{\dfrac{1}{3}}} = \infty$，该极限不存在，故不可导.对于任意 $x \neq 0$，导函数 $y' = \dfrac{2}{3}x^{-\dfrac{1}{3}}$ 均存在且有限，故在 $x \neq 0$ 处均可导.\\
 			\begin{tikzpicture}
 				\draw[-Stealth](-1.25,0)--(0,0)node[below left]{$O$}--(1.25,0)node[below]{$x$};
 				\draw[-Stealth](0,-1.25)--(0,1.25)node[left]{$y$};
@@ -1545,47 +1545,49 @@
 		
 		\item 
 		\begin{proof}
-			根据导数定义，$f'(0) = \lim_{x\to 0}\dfrac{f(x)-f(0)}{x-0}$。\\
-			由于 $f(x)$ 是偶函数，有 $f(-x)=f(x)$。考虑左右导数：\\
-			$f'(0) = \lim_{x\to 0^+}\dfrac{f(x)-f(0)}{x} = \lim_{x\to 0^+}\dfrac{f(-x)-f(0)}{x}$。\\
-			令 $t=-x$，当 $x \to 0^+$ 时，$t \to 0^-$，则上式变为 $\lim_{t\to 0^-}\dfrac{f(t)-f(0)}{-t} = -\lim_{t\to 0^-}\dfrac{f(t)-f(0)}{t} = -f'(0)$。\\
-			因为函数在 $x=0$ 处可导，所以左导数等于右导数，即 $f'(0) = -f'(0)$，解得 $f'(0)=0$。\\
-			几何意义：偶函数的图形关于 $y$ 轴对称，如果它在 $x=0$ 处可导（即曲线在该点有切线），则该切线必定平行于 $x$ 轴（即水平切线）。
+			根据导数定义，$f'(0) = \lim_{x\to 0}\dfrac{f(x)-f(0)}{x-0}$.\\
+			由于 $f(x)$ 是偶函数，有 $f(-x)=f(x)$.考虑左右导数：\\
+			$f'(0) = \lim_{x\to 0^+}\dfrac{f(x)-f(0)}{x} = \lim_{x\to 0^+}\dfrac{f(-x)-f(0)}{x}$.\\
+			令 $t=-x$，当 $x \to 0^+$ 时，$t \to 0^-$，则上式变为 $\lim_{t\to 0^-}\dfrac{f(t)-f(0)}{-t} = -\lim_{t\to 0^-}\dfrac{f(t)-f(0)}{t} = -f'(0)$.\\
+			因为函数在 $x=0$ 处可导，所以左导数等于右导数，即 $f'(0) = -f'(0)$，解得 $f'(0)=0$.\\
+			几何意义：偶函数的图形关于 $y$ 轴对称，如果它在 $x=0$ 处可导（即曲线在该点有切线），则该切线必定平行于 $x$ 轴（即水平切线）.
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			设 $f(x)$ 是以 $T$ 为周期的可导函数，即对任意 $x$ 都有 $f(x+T)=f(x)$。\\
+			设 $f(x)$ 是以 $T$ 为周期的可导函数，即对任意 $x$ 都有 $f(x+T)=f(x)$.\\
 			对等式两边同时关于 $x$ 求导，根据复合函数求导法则，得：
-			$f'(x+T) \cdot (x+T)' = f'(x)$，即 $f'(x+T) \cdot 1 = f'(x)$。\\
-			所以 $f'(x+T) = f'(x)$，这说明导函数 $f'(x)$ 也是以 $T$ 为周期的周期函数。
+			$f'(x+T) \cdot (x+T)' = f'(x)$，即 $f'(x+T) \cdot 1 = f'(x)$.\\
+			所以 $f'(x+T) = f'(x)$，这说明导函数 $f'(x)$ 也是以 $T$ 为周期的周期函数.
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			必要性：若 $f(x)$ 在 $x_0$ 可导，由导数的定义可知，其导数即为 $f'(x_0) = \lim_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}$。因为导数存在且为有限值，所以该极限必然存在且有限。\\
-			充分性：若极限 $\lim_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0} = A$（$A$ 为有限常数），则根据导数的定义，$f(x)$ 在 $x_0$ 处的导数存在且等于 $A$，即 $f(x)$ 在 $x_0$ 可导。
+			必要性：若 $f(x)$ 在 $x_0$ 可导，由导数的定义可知，其导数即为 $f'(x_0) = \lim_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}$.因为导数存在且为有限值，所以该极限必然存在且有限.\\
+			充分性：若极限 $\lim_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0} = A$（$A$ 为有限常数），则根据导数的定义，$f(x)$ 在 $x_0$ 处的导数存在且等于 $A$，即 $f(x)$ 在 $x_0$ 可导.
 		\end{proof}
-		
-		\item 根据导数的定义，在 $x=a$ 处的导数为：
-		$f'(a) = \lim_{x\to a}\dfrac{f(x)-f(a)}{x-a}$。\\
-		因为 $f(a) = (a-a)\varphi(a) = 0$，代入得：
-		$f'(a) = \lim_{x\to a}\dfrac{(x-a)\varphi(x) - 0}{x-a} = \lim_{x\to a}\varphi(x)$。\\
-		又因为已知 $\varphi(x)$ 在 $x=a$ 处连续，所以 $\lim_{x\to a}\varphi(x) = \varphi(a)$。\\
-		因此，$f'(a) = \varphi(a)$。
 		
 		\item 
 		\begin{proof}
-			① 在 $x=0$ 处：因为 $f(0)=0$，所以
-			$f'(0) = \lim_{x\to 0}\dfrac{f(x)-f(0)}{x-0} = \lim_{x\to 0}\dfrac{f(x)}{x}$。\\
+			$f'(a) = \lim_{x\to a}\dfrac{f(x)-f(a)}{x-a}$.\\
+			因为 $f(a) = (a-a)\varphi(a) = 0$，代入得：
+			$f'(a) = \lim_{x\to a}\dfrac{(x-a)\varphi(x) - 0}{x-a} = \lim_{x\to a}\varphi(x)$.\\
+			又因为 $\varphi(x)$ 在 $x=a$ 处连续，所以 $\lim_{x\to a}\varphi(x) = \varphi(a)$.\\
+			因此$f'(a) = \varphi(a)$.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			在 $x=0$ 处，因为 $f(0)=0$，所以
+			$f'(0) = \lim_{x\to 0}\dfrac{f(x)-f(0)}{x-0} = \lim_{x\to 0}\dfrac{f(x)}{x}$.\\
 			当 $x$ 沿有理数趋于 $0$ 时，$\dfrac{f(x)}{x} = \dfrac{x^2}{x} = x \to 0$；\\
-			当 $x$ 沿无理数趋于 $0$ 时，$\dfrac{f(x)}{x} = \dfrac{0}{x} = 0 \to 0$。\\
-			由于沿任何方式趋于 $0$ 时极限均为 $0$，所以 $f'(0)=0$，即在 $x=0$ 处可导。
+			当 $x$ 沿无理数趋于 $0$ 时，$\dfrac{f(x)}{x} = \dfrac{0}{x} = 0 \to 0$.\\
+			由于沿任何方式趋于 $0$ 时极限均为 $0$，所以 $f'(0)=0$，即在 $x=0$ 处可导.
 			
 			② 对于任意 $x_0 \neq 0$：
-			若 $x_0$ 为有理数，则 $f(x_0)=x_0^2$。取无理数列 $x_n \to x_0$，则 $\dfrac{f(x_n)-f(x_0)}{x_n-x_0} = \dfrac{0-x_0^2}{x_n-x_0} \to \infty$（因为 $x_0 \neq 0$），所以极限不存在，不可导。\\
-			若 $x_0$ 为无理数，则 $f(x_0)=0$。取有理数列 $x_n \to x_0$，则 $\dfrac{f(x_n)-f(x_0)}{x_n-x_0} = \dfrac{x_n^2-0}{x_n-x_0} \to \infty$（因为 $x_0 \neq 0$），所以极限不存在，不可导。\\
-			综上所述，$f(x)$ 仅在 $x=0$ 处有导数。
+			若 $x_0$ 为有理数，则 $f(x_0)=x_0^2$.取无理数列 $x_n \to x_0$，则 $\dfrac{f(x_n)-f(x_0)}{x_n-x_0} = \dfrac{0-x_0^2}{x_n-x_0} \to \infty$（因为 $x_0 \neq 0$），所以极限不存在，不可导.\\
+			若 $x_0$ 为无理数，则 $f(x_0)=0$.取有理数列 $x_n \to x_0$，则 $\dfrac{f(x_n)-f(x_0)}{x_n-x_0} = \dfrac{x_n^2-0}{x_n-x_0} \to \infty$（因为 $x_0 \neq 0$），所以极限不存在，不可导.\\
+			综上所述，$f(x)$ 仅在 $x=0$ 处有导数.
 		\end{proof}
 	\end{enumerate}
 	
