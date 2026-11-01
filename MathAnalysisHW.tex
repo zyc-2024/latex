@@ -1155,45 +1155,60 @@
 	\subsubsection{中间值定理}
 	\subsubsection{最大值与最小值定理、上确界与下确界}
 	\subsubsection{一致连续性}
-\begin{enumerate}
-	\item 证明方程 $x^5-6x-1=0$ 在 1 与 2 之间至少有一个根. (提示:对函数 $f(x)=x^5-6x-1$ 以及 $a=1$, $b=2$, 应用定理 1.)
-	\item 证明方程
-	$
-	x = 2\sin x + 3
-	$
-	至少有一个正根.
-	\item 试求下列数集的上确界与下确界:
+	
 	\begin{enumerate}
-		\item $E = \left\{-1, -\frac{1}{2}, \frac{1}{3}, -\frac{1}{4}, \cdots, -\frac{1}{n}, \cdots\right\}$;
-		\item $E = \{0.9, 0.99, 0.999, 0.999\ 9, \cdots\}$;
-		\item $E = \left\{1, \frac{1}{2^2}, \frac{1}{3^2}, \frac{1}{4^2}, \cdots, \frac{1}{n^2}, \cdots\right\}$;
-		\item $E = \left\{y \mid y = \sin x, 0 \leqslant x \leqslant \frac{\pi}{2}\right\}$;
-		\item $E = \left\{y \mid y = \sin x, 0 < x < \frac{\pi}{2}\right\}$;
-		\item $E = \left\{y \mid y = \frac{1}{x^2+1}, -\infty < x < +\infty\right\}$.
+		\item 证明：令 \(f(x)=x^5-6x-1\)。由于 \(f(x)\) 是多项式函数，故在闭区间 \([1,2]\) 上连续。计算端点值：\(f(1)=1^5-6\times 1-1=-6<0\)，\(f(2)=2^5-6\times 2-1=32-12-1=19>0\)。根据零点定理（连续函数介值定理），至少存在一点 \(\xi \in (1,2)\)，使得 \(f(\xi)=0\)，即方程 \(x^5-6x-1=0\) 在 \(1\) 与 \(2\) 之间至少有一个根。
+		
+		\item 证明：令 \(f(x)=x-2\sin x-3\)。因为 \(f(x)\) 在 \([0,\pi]\) 上连续，且 \(f(0) = 0 - 0 - 3 = -3 < 0\)，\(f(\pi) = \pi - 2\sin\pi - 3 = \pi - 3 > 0\)。由零点定理可知，至少存在一点 \(c \in (0,\pi)\)，使得 \(f(c)=0\)，即方程 \(x=2\sin x+3\) 至少有一个正根。
+		
+		\item 试求下列数集的上确界与下确界：
+		\begin{enumerate}
+			\item \(E = \left\{-1, \frac{1}{2}, -\frac{1}{3}, \frac{1}{4}, \cdots, \frac{(-1)^n}{n}, \cdots\right\}\)。上确界 \(\sup E = \frac{1}{2}\)，下确界 \(\inf E = -1\)。
+			\item \(E = \{0.9, 0.99, 0.999, 0.9999, \cdots\}\)。上确界 \(\sup E = 1\)，下确界 \(\inf E = 0.9\)。
+			\item \(E = \left\{1, \frac{1}{2^2}, \frac{1}{3^2}, \frac{1}{4^2}, \cdots, \frac{1}{n^2}, \cdots\right\}\)。上确界 \(\sup E = 1\)，下确界 \(\inf E = 0\)。
+			\item \(E = \left\{y \mid y = \sin x, 0 \leqslant x \leqslant \frac{\pi}{2}\right\}\)。上确界 \(\sup E = 1\)，下确界 \(\inf E = 0\)。
+			\item \(E = \left\{y \mid y = \sin x, 0 < x < \frac{\pi}{2}\right\}\)。上确界 \(\sup E = 1\)，下确界 \(\inf E = 0\)。
+			\item \(E = \left\{y \mid y = \frac{1}{x^2+1}, -\infty < x < +\infty\right\}\)。上确界 \(\sup E = 1\)，下确界 \(\inf E = 0\)。
+		\end{enumerate}
+		
+		\item 证明：假设 \(f(x)\) 在 \([a,b]\) 上不恒为正且不恒为负，由于 \(f(x)\) 无零点，则必存在两点 \(x_1, x_2 \in [a,b]\)，使得 \(f(x_1) > 0\) 且 \(f(x_2) < 0\)。因为 \(f(x)\) 在 \([a,b]\) 上连续，由介值定理，在 \(x_1\) 与 \(x_2\) 之间至少存在一点 \(c\)，使得 \(f(c)=0\)。这与 \(f(x)\) 在 \([a,b]\) 上无零点的条件矛盾。因此，\(f(x)\) 在 \([a,b]\) 上必恒为正或恒为负。
+		
+		\item 证明：
+		\begin{enumerate}
+			\item 已知 \(\beta\) 为 \(E\) 的上界，故对任意 \(x \in E\)，均有 \(x \leqslant \beta\)。因 \(x_n \in E\)，所以 \(x_n \leqslant \beta\) 恒成立。又因为 \(\lim_{n\to\infty} x_n = \beta\)，根据极限的保序性，\(\beta\) 是最小的上界（若存在更小的上界 \(\beta' < \beta\)，则当 \(n\) 充分大时 \(x_n > \beta'\)，与 \(\beta'\) 为上界矛盾）。同理可证下确界的情况。
+			\item 设 \(\beta = \sup E\) 且 \(\beta \notin E\)。由上确界的定义，对任意 \(\varepsilon > 0\)，必存在 \(x \in E\)，使得 \(\beta - \varepsilon < x < \beta\)。取 \(\varepsilon_n = \frac{1}{n}\)，则存在 \(x_n \in E\) 满足 \(\beta - \frac{1}{n} < x_n < \beta\)。由夹逼定理可知，\(\lim_{n\to\infty} x_n = \beta\)。同理可证下确界情形。
+		\end{enumerate}
+		
+		\item 证明：假设 \(f(x)\) 在 \([a,b]\) 上无界。将区间 \([a,b]\) 二等分，则至少有一个子区间使 \(f(x)\) 在其上无界，记该子区间为 \([a_1, b_1]\)。再将 \([a_1, b_1]\) 二等分，取其中一个使 \(f(x)\) 无界的子区间，记为 \([a_2, b_2]\)。如此无限进行，得到闭区间套 \(\{[a_n, b_n]\}\)，满足 \(b_n - a_n = \frac{b-a}{2^n} \to 0\)，且 \(f(x)\) 在每个 \([a_n, b_n]\) 上均无界。由区间套定理，存在唯一一点 \(\xi \in \bigcap_{n=1}^\infty [a_n, b_n]\)。因 \(f(x)\) 在 \(\xi\) 处连续，故存在 \(\delta > 0\)，使得 \(f(x)\) 在 \((\xi-\delta, \xi+\delta) \cap [a,b]\) 上有界。但当 \(n\) 充分大时，\([a_n, b_n] \subset (\xi-\delta, \xi+\delta)\)，这与 \(f(x)\) 在 \([a_n, b_n]\) 上无界矛盾。故闭区间上的连续函数必有界。
+		
+		\item 证明：由题 6 知 \(f(x)\) 在 \([a,b]\) 上有界。令 \(M = \inf_{x \in [a,b]} f(x)\)。由下确界的定义，存在数列 \(x_n \in [a,b]\)，使得 \(\lim_{n\to\infty} f(x_n) = M\)。由于 \(\{x_n\}\) 有界，由致密性定理（Bolzano-Weierstrass 定理），存在子列 \(x_{n_k}\) 收敛于某点 \(x_0 \in [a,b]\)。因 \(f(x)\) 在 \(x_0\) 处连续，故 \(f(x_0) = \lim_{k\to\infty} f(x_{n_k}) = M\)。因此 \(f(x)\) 在 \(x_0\) 处取得最小值。
+		
+		\item 举例：考虑定义在闭区间 \([-1, 1]\) 上的函数 \(f(x) = \begin{cases} x, & x \in [-1, 0) \\ 0, & x = 0 \\ x - 1, & x \in (0, 1] \end{cases}\)。该函数在除 \(x=0\) 以外的点均连续，即中间点 \(x=0\) 是不连续点。函数的上确界为 \(0\)，但因为当 \(x \in [-1, 0)\) 时 \(f(x) < 0\)，当 \(x \in (0, 1]\) 时 \(f(x) \leqslant 0\)，且 \(f(0)=0\)，因此该函数能取到最大值 \(0\)。再尝试：\(f(x) = \begin{cases} x, & x \in [0, 1/2) \\ 0, & x = 1/2 \\ x-1, & x \in (1/2, 1] \end{cases}\)。此函数在中间点 \(x=1/2\) 处不连续。其在 \([0,1/2)\) 上的取值范围是 \([0, 1/2)\)，在 \((1/2, 1]\) 上的取值范围是 \((-1/2, 0]\)。因此函数值域为 \((-1/2, 1/2)\) 的上确界 \(1/2\) 无法取到，所以该函数在闭区间 \([0, 1]\) 上没有最大值。
+		
+		\item 证明：\(f(x) = \sin x\) 的导函数为 \(f'(x) = \cos x\)，由于 \(|\cos x| \leqslant 1\)，因此对任意 \(x, y \in (-\infty, +\infty)\)，由拉格朗日中值定理，存在 \(\xi\) 介于 \(x,y\) 之间，使得 \(|f(x)-f(y)| = |\cos \xi| |x-y| \leqslant |x-y|\)。对任意 \(\varepsilon > 0\)，取 \(\delta = \varepsilon\)，则当 \(|x-y| < \delta\) 时，必有 \(|f(x)-f(y)| < \varepsilon\)，故 \(\sin x\) 在 \((-\infty, +\infty)\) 上一致连续。
+		
+		\item 证明：已知 \(f(x)\) 在 \([a,c]\) 和 \([c,b]\) 上均一致连续。对任意 \(\varepsilon > 0\)，存在 \(\delta_1 > 0\)，当 \(x, y \in [a,c]\) 且 \(|x-y| < \delta_1\) 时，有 \(|f(x)-f(y)| < \frac{\varepsilon}{2}\)；存在 \(\delta_2 > 0\)，当 \(x, y \in [c,b]\) 且 \(|x-y| < \delta_2\) 时，有 \(|f(x)-f(y)| < \frac{\varepsilon}{2}\)。取 \(\delta = \min(\delta_1, \delta_2)\)。对任意 \(x, y \in [a,b]\) 且 \(|x-y| < \delta\)：
+		若 \(x, y\) 同属 \([a,c]\) 或 \([c,b]\)，则 \(|f(x)-f(y)| < \frac{\varepsilon}{2} < \varepsilon\)；
+		若 \(x, y\) 分属两个区间，不妨设 \(x < c < y\)，则 \(|x-c| \leqslant |x-y| < \delta \leqslant \delta_1\)，且 \(|y-c| \leqslant |x-y| < \delta \leqslant \delta_2\)，从而 \(|f(x)-f(y)| \leqslant |f(x)-f(c)| + |f(c)-f(y)| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon\)。因此 \(f(x)\) 在 \([a,b]\) 上一致连续。
+		
+		\item 证明：设 \(\lim_{x\to+\infty} f(x) = L\)。由极限定义，对任意 \(\varepsilon > 0\)，存在 \(M > a\)，使得当 \(x > M\) 时，有 \(|f(x) - L| < \frac{\varepsilon}{2}\)。由于 \(f(x)\) 在 \([a, M+1]\) 上连续，故在 \([a, M+1]\) 上一致连续，因此存在 \(\delta_1 > 0\)，当 \(x, y \in [a, M+1]\) 且 \(|x-y| < \delta_1\) 时，有 \(|f(x)-f(y)| < \varepsilon\)。取 \(\delta = \min(\delta_1, 1)\)。对任意 \(x, y \in [a, +\infty)\) 且 \(|x-y| < \delta\)：
+		若 \(x, y \geqslant M\)，则 \(|f(x)-f(y)| \leqslant |f(x)-L| + |f(y)-L| < \varepsilon\)；
+		若 \(x < M \leqslant y\)，则 \(|x-M| \leqslant |x-y| < \delta \leqslant 1\)，故 \(x, y \in [a, M+1]\)，从而 \(|f(x)-f(y)| < \varepsilon\)。综上，\(f(x)\) 在 \([a, +\infty)\) 上一致连续。
+		
+		\item 试研究下列函数在指定区间上的一致连续性：
+		\begin{enumerate}
+			\item \(f(x) = x\sin\frac{1}{x}\) 在 \((0,1)\) 上一致连续。因为 \(\lim_{x\to 0^+} x\sin\frac{1}{x} = 0\)，\(\lim_{x\to 1^-} x\sin\frac{1}{x} = \sin 1\)，补充定义端点值后，函数在闭区间 \([0,1]\) 上连续，由 Cantor 定理知其在 \([0,1]\) 上一致连续，故在 \((0,1)\) 上也一致连续。
+			\item \(f(x) = \sqrt{x}\) 在 \([0, +\infty)\) 上一致连续。因为 \(f(x)\) 在 \([0,1]\) 上连续，从而一致连续。在 \([1, +\infty)\) 上，\(|\sqrt{x}-\sqrt{y}| = \frac{|x-y|}{\sqrt{x}+\sqrt{y}} \leqslant \frac{1}{2}|x-y|\)，满足 Lipschitz 条件，故一致连续。综合两端可知，函数在 \([0, +\infty)\) 上一致连续。
+			\item \(f(x) = \ln x\) 在 \((0,1)\) 上不一致连续。取 \(x_n = e^{-n}, y_n = e^{-(n+1)}\)，则 \(|x_n-y_n| \to 0\)，但 \(|f(x_n)-f(y_n)| = 1\)，不趋于 \(0\)。\(f(x) = \ln x\) 在 \([1, +\infty)\) 上一致连续。因为 \(f'(x) = \frac{1}{x} \leqslant 1\)，由拉格朗日中值定理，\(|\ln x - \ln y| \leqslant |x-y|\)，满足 Lipschitz 条件，故一致连续。
+		\end{enumerate}
+		
+		\item 证明：因 \(f(x)\) 在 \((a,b)\) 内一致连续，对 \(\varepsilon = 1\)，存在 \(\delta > 0\)，当 \(x, y \in (a,b)\) 且 \(|x-y| < \delta\) 时，\(|f(x)-f(y)| < 1\)。对任意 \(x_0 \in (a,b)\)，令 \(N = \left\lceil\frac{b-a}{\delta}\right\rceil\)，将区间 \((a,b)\) 分割为有限个长度为 \(\frac{b-a}{N} < \delta\) 的小区间。在每个小区间内任取一点 \(c_i\)，则对任意 \(x \in (a,b)\)，有 \(|f(x)| \leqslant |f(x)-f(c_i)| + |f(c_i)| < 1 + \max_i |f(c_i)|\)，故 \(f(x)\) 在 \((a,b)\) 内有界。
+		
+		\item 证明：
+		必要性（\(\Rightarrow\)）：设 \(f(x)\) 在 \((a,b)\) 上一致连续。任取数列 \(x_n \in (a,b)\) 且 \(x_n \to a^+\)，则 \(\{x_n\}\) 是 Cauchy 列。由一致连续性，\(\{f(x_n)\}\) 也是 Cauchy 列，故收敛。设其极限为 \(L\)。若另有 \(y_n \to a^+\)，则 \(|f(x_n)-f(y_n)| \to 0\)，故 \(f(y_n) \to L\)。因此 \(\lim_{x\to a^+} f(x) = L\) 存在且有限。同理 \(\lim_{x\to b^-} f(x)\) 存在且有限。
+		充分性（\(\Leftarrow\)）：设 \(f(a+0)\) 与 \(f(b-0)\) 均存在且有限。补充定义 \(f(a) = f(a+0)\)，\(f(b) = f(b-0)\)，则 \(f(x)\) 在闭区间 \([a,b]\) 上连续。由 Cantor 定理，\(f(x)\) 在 \([a,b]\) 上一致连续，从而在子区间 \((a,b)\) 上也一致连续。
 	\end{enumerate}
-	\item 若 $f(x)$ 在 $[a,b]$ 连续, 且无零点, 则 $f(x)$ 在 $[a,b]$ 上必恒为正或恒为负.
-	\item 试证:
-	\begin{enumerate}
-		\renewcommand{\labelenumii}{(\arabic{enumii})}
-		\item 若 $\beta(\alpha)$ 为 $E$ 的上(下)界, 且在 $E$ 中有一数列 $x_n \to \beta(\alpha)$, 则 $\beta = \sup E (\alpha = \inf E)$;
-		\item 若 $E$ 的上确界 $\beta$ (或下确界 $\alpha$) 不在 $E$ 中, 则必有 $E$ 中数列 $x_n \to \beta$ (或 $\alpha$).
-	\end{enumerate}
-	\item 试用区间套定理证明: 在闭区间上连续的函数必定有界.
-	\item 试证: 闭区间上的连续函数必有最小值.
-	\item 试举出一个函数, 它在某闭区间上除去中间某一点外都是连续的, 但在该闭区间上没有最大值.
-	\item 试证: 正弦函数 $f(x) = \sin x$ 在 $(-\infty, +\infty)$ 上一致连续.
-	\item 设 $f(x)$ 在 $[a,c]$、$[c,b]$ 上都一致连续, 试证: $f(x)$ 必在 $[a,b]$ 上一致连续.
-	\item 设 $f(x)$ 在 $[a, +\infty)$ 连续且 $\lim\limits_{x \to +\infty} f(x)$ 存在有限, 试证: $f(x)$ 必在 $[a, +\infty)$ 上一致连续.
-	\item 试研究下列函数在指定区间上的一致连续性:
-	\begin{enumerate}
-		\renewcommand{\labelenumii}{(\arabic{enumii})}
-		\item $f(x) = x\sin\frac{1}{x}$, $(0,1)$;
-		\item $f(x) = \sqrt{x}$, $[0, +\infty)$;
-		\item $f(x) = \ln x$, $(0,1)$ 及 $[1, +\infty)$.
-	\end{enumerate}
-	\item 若 $f(x)$ 在有限区间 $(a,b)$ 内一致连续, 则 $f(x)$ 在 $(a,b)$ 内必有界.
-	\item[${}^\ast$14.] 试证: 在开区间 $(a,b)$ 上的连续函数 $f(x)$ 为一致连续的充要条件是: $f(a+0)$, $f(b-0)$ 都存在且有限.
-\end{enumerate}
+	
 	\section{补充题}
 	\begin{enumerate}
 	\item 令$F_1=F_2=1,\ F_{n+2}=F_{n+1}+F_n,\ b_n=\dfrac{F_{n+1}}{F_n}$，求$\lim_{n\rightarrow \infty}b_n$
