@@ -1190,7 +1190,6 @@
 				设 $\beta = \sup E$ 且 $\beta \notin E$.由上确界的定义，对任意 $\varepsilon > 0$，必存在 $x \in E$，使得 $\beta - \varepsilon < x < \beta$.取 $\varepsilon_n = \frac{1}{n}$，则存在 $x_n \in E$ 满足 $\beta - \frac{1}{n} < x_n < \beta$.由夹逼定理可知，$\lim_{n\to\infty} x_n = \beta$.同理可证下确界情形.
 			\end{proof}
 		\end{enumerate}
-		\end{proof}
 		\item 
 		\begin{proof}
 			假设 $f(x)$ 在 $[a,b]$ 上无界.将区间 $[a,b]$ 二等分，则至少有一个子区间使 $f(x)$ 在其上无界，记该子区间为 $[a_1, b_1]$.再将 $[a_1, b_1]$ 二等分，取其中一个使 $f(x)$ 无界的子区间，记为 $[a_2, b_2]$.如此无限进行，得到闭区间套 $\{[a_n, b_n]\}$，满足 $b_n - a_n = \frac{b-a}{2^n} \to 0$，且 $f(x)$ 在每个 $[a_n, b_n]$ 上均无界.由区间套定理，存在唯一一点 $\xi \in \bigcap_{n=1}^\infty [a_n, b_n]$.因 $f(x)$ 在 $\xi$ 处连续，故存在 $\delta > 0$，使得 $f(x)$ 在 $(\xi-\delta, \xi+\delta) \cap [a,b]$ 上有界.但当 $n$ 充分大时，$[a_n, b_n] \subset (\xi-\delta, \xi+\delta)$，这与 $f(x)$ 在 $[a_n, b_n]$ 上无界矛盾.故闭区间上的连续函数必有界.
