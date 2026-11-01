@@ -1220,6 +1220,8 @@
 		
 		\end{proof}
 		\item 
+
+
 		\begin{enumerate}[label=(\arabic*)]
 			\item 
 			\begin{proof}
@@ -1515,6 +1517,106 @@
 			(5) $\Rightarrow$ (1)：单调有界数列必为 Cauchy 列由(5)知必收敛.
 		\end{proof}
 	\end{enumerate}
+	
+	\section{微分学}
+	\subsection{导数概念}
+	\subsubsection{客观实际中的变化率问题}
+	\subsubsection{导数定义及其几何定义}
+	\subsubsection{可导与连续的关系}
+	
+	\begin{enumerate}
+		\item 略
+		\item 设一质点作直线运动，它所经过的路程 $s$（单位：$\mathrm{m}$）和时间 $t$（单位：$\mathrm{s}$）的关系是 $s=3t^2+1$。试求：$t=2\mathrm{s}$ 时的瞬时速度。
+		
+		解：速度是路程对时间的导数，即 $v(t) = s'(t) = (3t^2+1)' = 6t$。\\
+		当 $t=2$ 时，瞬时速度 $v(2) = 6 \times 2 = 12 \mathrm{m/s}$。
+		
+		\item 设在某导线中有交流电通过，若已知从时刻 $t=0$ 到时刻 $t$，求此导线中任何时刻 $t$ 的电流。
+		
+		解：设从时刻 $0$ 到时刻 $t$ 通过导线横截面的电荷量为 $Q(t)$，则时刻 $t$ 的电流 $I(t)$ 为电荷量对时间的导数：$I(t) = \lim_{\Delta t \to 0} \frac{Q(t+\Delta t)-Q(t)}{\Delta t} = Q'(t)$。（注：原题题干似缺少电荷量函数 $Q(t)$ 的具体表达式）
+		
+		\item 设 $y=\cos x$，试求 $y'$，$\left. y' \right|_{x=0}$，$\left. y' \right|_{x=\frac{\pi}{2}}$，$\left. y' \right|_{x=-\frac{\pi}{2}}$。
+		
+		解：$y' = (\cos x)' = -\sin x$；\\
+		$\left. y' \right|_{x=0} = -\sin 0 = 0$；\\
+		$\left. y' \right|_{x=\frac{\pi}{2}} = -\sin\frac{\pi}{2} = -1$；\\
+		$\left. y' \right|_{x=-\frac{\pi}{2}} = -\sin\left(-\frac{\pi}{2}\right) = 1$。
+		
+		\item 设 $f(x)=x^2+3x-1$，试求 $f'(x)$，$f'(0)$，$f'(1)$，$f'\left(-\frac{1}{2}\right)$。
+		
+		解：$f'(x) = 2x+3$；\\
+		$f'(0) = 2(0)+3 = 3$；\\
+		$f'(1) = 2(1)+3 = 5$；\\
+		$f'\left(-\frac{1}{2}\right) = 2\left(-\frac{1}{2}\right)+3 = -1+3 = 2$。
+		
+		\item 设 $y=e^x-2x$，试求 $\frac{\mathrm{d}y}{\mathrm{d}x}$，$\left. \frac{\mathrm{d}y}{\mathrm{d}x} \right|_{x=0}$。
+		
+		解：$\frac{\mathrm{d}y}{\mathrm{d}x} = (e^x-2x)' = e^x-2$；\\
+		$\left. \frac{\mathrm{d}y}{\mathrm{d}x} \right|_{x=0} = e^0-2 = 1-2 = -1$。
+		
+		\item 问：函数 $y=\sqrt[3]{x^2}$ 在哪些点不可导？为什么？并作出此函数的简图。
+		\begin{proof}
+			函数 $y=\sqrt[3]{x^2}=x^{\frac{2}{3}}$ 仅在 $x=0$ 处不可导。\\
+			理由：在 $x=0$ 处，根据导数定义有 $\lim_{x\to 0}\frac{f(x)-f(0)}{x-0} = \lim_{x\to 0}\frac{x^{\frac{2}{3}}}{x} = \lim_{x\to 0}\frac{1}{x^{\frac{1}{3}}} = \infty$，该极限不存在，故不可导。对于任意 $x \neq 0$，导函数 $y' = \frac{2}{3}x^{-\frac{1}{3}}$ 均存在且有限，故在 $x \neq 0$ 处均可导。\\
+			简图（按用户要求使用指定绘图代码）：
+			\begin{tikzpicture}
+				\draw[-Stealth](-1.25,0)--(0,0)node[below left]{$O$}--(1.25,0)node[below]{$x$};
+				\draw[-Stealth](0,-1.25)--(0,1.25)node[left]{$y$};
+				\draw(0,0.5)--(1.2,0.5)(0,-0.5)--(-1.2,-0.5);
+				\filldraw[fill=white](0,0.5)circle(1.5pt)(0,-0.5)circle(1.5pt);
+				\node[left]at(0,0.5){$1$};\node[right]at(0,-0.5){$-1$};
+				\fill(0,0)circle(1.2pt);\node at(-1,0.6){$ $};
+			\end{tikzpicture}
+		\end{proof}
+		
+		\item 设 $y=f(x)$ 是偶函数，且在点 $x=0$ 可导。试证 $f'(0)=0$，并说明其几何意义。
+		\begin{proof}
+			根据导数定义，$f'(0) = \lim_{x\to 0}\frac{f(x)-f(0)}{x-0}$。\\
+			由于 $f(x)$ 是偶函数，有 $f(-x)=f(x)$。考虑左右导数：\\
+			$f'(0) = \lim_{x\to 0^+}\frac{f(x)-f(0)}{x} = \lim_{x\to 0^+}\frac{f(-x)-f(0)}{x}$。\\
+			令 $t=-x$，当 $x \to 0^+$ 时，$t \to 0^-$，则上式变为 $\lim_{t\to 0^-}\frac{f(t)-f(0)}{-t} = -\lim_{t\to 0^-}\frac{f(t)-f(0)}{t} = -f'(0)$。\\
+			因为函数在 $x=0$ 处可导，所以左导数等于右导数，即 $f'(0) = -f'(0)$，解得 $f'(0)=0$。\\
+			几何意义：偶函数的图形关于 $y$ 轴对称，如果它在 $x=0$ 处可导（即曲线在该点有切线），则该切线必定平行于 $x$ 轴（即水平切线）。
+		\end{proof}
+		
+		\item 试证：可导的周期函数其导函数必仍为周期函数。
+		\begin{proof}
+			设 $f(x)$ 是以 $T$ 为周期的可导函数，即对任意 $x$ 都有 $f(x+T)=f(x)$。\\
+			对等式两边同时关于 $x$ 求导，根据复合函数求导法则，得：
+			$f'(x+T) \cdot (x+T)' = f'(x)$，即 $f'(x+T) \cdot 1 = f'(x)$。\\
+			所以 $f'(x+T) = f'(x)$，这说明导函数 $f'(x)$ 也是以 $T$ 为周期的周期函数。
+		\end{proof}
+		
+		\item 试证：$f(x)$ 在 $x_0$ 可导的充要条件是：$\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$ 存在有限。
+		\begin{proof}
+			必要性：若 $f(x)$ 在 $x_0$ 可导，由导数的定义可知，其导数即为 $f'(x_0) = \lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$。因为导数存在且为有限值，所以该极限必然存在且有限。\\
+			充分性：若极限 $\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0} = A$（$A$ 为有限常数），则根据导数的定义，$f(x)$ 在 $x_0$ 处的导数存在且等于 $A$，即 $f(x)$ 在 $x_0$ 可导。
+		\end{proof}
+		
+		\item 设 $f(x)=(x-a)\varphi(x)$，且 $\varphi(x)$ 在 $x=a$ 连续，求 $f'(a)$。
+		
+		解：根据导数的定义，在 $x=a$ 处的导数为：
+		$f'(a) = \lim_{x\to a}\frac{f(x)-f(a)}{x-a}$。\\
+		因为 $f(a) = (a-a)\varphi(a) = 0$，代入得：
+		$f'(a) = \lim_{x\to a}\frac{(x-a)\varphi(x) - 0}{x-a} = \lim_{x\to a}\varphi(x)$。\\
+		又因为已知 $\varphi(x)$ 在 $x=a$ 处连续，所以 $\lim_{x\to a}\varphi(x) = \varphi(a)$。\\
+		因此，$f'(a) = \varphi(a)$。
+		
+		\item 试证：$f(x)=\begin{cases} x^2, & \text{当 } x \text{ 为有理数}, \\ 0, & \text{当 } x \text{ 为无理数} \end{cases}$ 仅在 $x=0$ 有导数。
+		\begin{proof}
+			① 在 $x=0$ 处：因为 $f(0)=0$，所以
+			$f'(0) = \lim_{x\to 0}\frac{f(x)-f(0)}{x-0} = \lim_{x\to 0}\frac{f(x)}{x}$。\\
+			当 $x$ 沿有理数趋于 $0$ 时，$\frac{f(x)}{x} = \frac{x^2}{x} = x \to 0$；\\
+			当 $x$ 沿无理数趋于 $0$ 时，$\frac{f(x)}{x} = \frac{0}{x} = 0 \to 0$。\\
+			由于沿任何方式趋于 $0$ 时极限均为 $0$，所以 $f'(0)=0$，即在 $x=0$ 处可导。
+			
+			② 对于任意 $x_0 \neq 0$：
+			若 $x_0$ 为有理数，则 $f(x_0)=x_0^2$。取无理数列 $x_n \to x_0$，则 $\frac{f(x_n)-f(x_0)}{x_n-x_0} = \frac{0-x_0^2}{x_n-x_0} \to \infty$（因为 $x_0 \neq 0$），所以极限不存在，不可导。\\
+			若 $x_0$ 为无理数，则 $f(x_0)=0$。取有理数列 $x_n \to x_0$，则 $\frac{f(x_n)-f(x_0)}{x_n-x_0} = \frac{x_n^2-0}{x_n-x_0} \to \infty$（因为 $x_0 \neq 0$），所以极限不存在，不可导。\\
+			综上所述，$f(x)$ 仅在 $x=0$ 处有导数。
+		\end{proof}
+	\end{enumerate}
+	
 	
 	\section{补充题}
 	\begin{enumerate}
