@@ -1247,291 +1247,283 @@
 	\subsection{补充题}%3.3
 	\begin{enumerate}
 		\item 
-		\begin{enumerate}
+		\begin{enumerate}[label=(\arabic*)]
 			\item 
 			\begin{proof}
 				定义域为 $[0,+\infty)$.任取 $x_0 \in [0,+\infty)$.
 				若 $x_0 > 0$，对于任意给定的 $\varepsilon > 0$，取 $\delta = \sqrt{x_0}\varepsilon$.当 $x \in [0,+\infty)$ 且 $|x-x_0| < \delta$ 时，有 $|\sqrt{x}-\sqrt{x_0}| = \frac{|x-x_0|}{\sqrt{x}+\sqrt{x_0}} \leqslant \frac{|x-x_0|}{\sqrt{x_0}} < \frac{\delta}{\sqrt{x_0}} = \varepsilon$.因此函数在 $x_0$ 处连续.
-				若 $x_0 = 0$，对于任意给定的 $\varepsilon > 0$，取 $\delta = \varepsilon^2$.当 $x \in [0,+\infty)$ 且 $|x-0| < \delta$ 时，有 $|\sqrt{x}-0| = \sqrt{x} < \sqrt{\delta} = \varepsilon$.因此函数在 $x=0$ 处右连续.综上，$y=\sqrt{x}$ 在 $[0,+\infty)$ 上连续.
+				若 $x_0 = 0$，对于任意给定的 $\varepsilon > 0$，取 $\delta = \varepsilon^2$.当 $x \in [0,+\infty)$ 且 $|x-0| < \delta$ 时，有 $|\sqrt{x}-0| = \sqrt{x} < \sqrt{\delta} = \varepsilon$.因此函数在 $x=0$ 处右连续.综上$y=\sqrt{x}$ 在 $[0,+\infty)$ 上连续.
 			\end{proof}
 			
 			\item 
 			\begin{proof}
-				定义域为 $(-\infty,0)\cup(0,+\infty)$.任取 $x_0 \neq 0$.对于任意给定的 $\varepsilon > 0$，由于 $x_0 \neq 0$，限制 $|x-x_0| < \frac{|x_0|}{2}$，则 $|x| > \frac{|x_0|}{2}$.取 $\delta = \min\left(\frac{|x_0|}{2}, \frac{x_0^2}{2}\varepsilon\right)$.当 $0 < |x-x_0| < \delta$ 时，有 $\left|\frac{1}{x}-\frac{1}{x_0}\right| = \frac{|x-x_0|}{|x||x_0|} < \frac{|x-x_0|}{\frac{|x_0|^2}{2}} < \frac{\delta}{\frac{x_0^2}{2}} \leqslant \varepsilon$.故函数在 $x_0$ 处连续.
+				定义域为 $(-\infty,0)\cup(0,+\infty)$.任取 $x_0 \neq 0$.对于任意给定的 $\varepsilon > 0$由于 $x_0 \neq 0$限制 $|x-x_0| < \frac{|x_0|}{2}$则 $|x| > \frac{|x_0|}{2}$.取 $\delta = \min\left(\frac{|x_0|}{2}, \frac{x_0^2}{2}\varepsilon\right)$.当 $0 < |x-x_0| < \delta$ 时有 $\left|\frac{1}{x}-\frac{1}{x_0}\right| = \frac{|x-x_0|}{|x||x_0|} < \frac{|x-x_0|}{\frac{|x_0|^2}{2}} < \frac{\delta}{\frac{x_0^2}{2}} \leqslant \varepsilon$.故函数在 $x_0$ 处连续.
 			\end{proof}
 			
 			\item 
 			\begin{proof}
-				定义域为 $(-\infty,+\infty)$.任取 $x_0 \in (-\infty,+\infty)$.对于任意给定的 $\varepsilon > 0$，取 $\delta = \varepsilon$.当 $|x-x_0| < \delta$ 时，由绝对值不等式的性质，有 $||x|-|x_0|| \leqslant |x-x_0| < \delta = \varepsilon$.故函数在 $x_0$ 处连续.
+				定义域为 $(-\infty,+\infty)$.任取 $x_0 \in (-\infty,+\infty)$.对于任意给定的 $\varepsilon > 0$取 $\delta = \varepsilon$.当 $|x-x_0| < \delta$ 时由绝对值不等式的性质有 $||x|-|x_0|| \leqslant |x-x_0| < \delta = \varepsilon$.故函数在 $x_0$ 处连续.
 			\end{proof}
 			
 			\item 
 			\begin{proof}
-				定义域为 $(-\infty,0)\cup(0,+\infty)$.任取 $x_0 \neq 0$.对于任意给定的 $\varepsilon > 0$，限制 $|x-x_0| < \frac{|x_0|}{2}$，则 $|x| > \frac{|x_0|}{2}$.取 $\delta = \min\left(\frac{|x_0|}{2}, \frac{x_0^2}{2}\varepsilon\right)$.当 $0 < |x-x_0| < \delta$ 时，有 $|\sin\frac{1}{x}-\sin\frac{1}{x_0}| \leqslant \left|\frac{1}{x}-\frac{1}{x_0}\right| = \frac{|x-x_0|}{|x||x_0|} < \frac{|x-x_0|}{\frac{|x_0|^2}{2}} < \varepsilon$.故函数在 $x_0$ 处连续.
+				定义域为 $(-\infty,0)\cup(0,+\infty)$.任取 $x_0 \neq 0$.对于任意给定的 $\varepsilon > 0$限制 $|x-x_0| < \frac{|x_0|}{2}$则 $|x| > \frac{|x_0|}{2}$.取 $\delta = \min\left(\frac{|x_0|}{2}, \frac{x_0^2}{2}\varepsilon\right)$.当 $0 < |x-x_0| < \delta$ 时有 $|\sin\frac{1}{x}-\sin\frac{1}{x_0}| \leqslant \left|\frac{1}{x}-\frac{1}{x_0}\right| = \frac{|x-x_0|}{|x||x_0|} < \frac{|x-x_0|}{\frac{|x_0|^2}{2}} < \varepsilon$.故函数在 $x_0$ 处连续.
 			\end{proof}
 		\end{enumerate}
 		
-		\item ：
-		\begin{enumerate}
-			\item $y=\tan x$ 的连续范围为 $\{x \mid x \neq k\pi + \frac{\pi}{2}, k \in \mathbb{Z}\}$.
-			\item $y=\frac{1}{x^n}$ ($n$为自然数) 的连续范围为 $\{x \mid x \neq 0\}$.
-			\item $y=\sec x+\cos x = \frac{1}{\cos x}+\cos x$ 的连续范围为 $\{x \mid x \neq k\pi + \frac{\pi}{2}, k \in \mathbb{Z}\}$.
-			\item $y=\frac{1}{\sqrt{\cos x}}$ 的连续范围需满足 $\cos x > 0$，即 $\bigcup_{k \in \mathbb{Z}} (2k\pi - \frac{\pi}{2}, 2k\pi + \frac{\pi}{2})$.
-			\item $y=\frac{x}{\sin x}$ 的连续范围为 $\{x \mid x \neq k\pi, k \in \mathbb{Z}\}$.
-			\item $y=\cos^2\frac{1}{x}$ 的连续范围为 $\{x \mid x \neq 0\}$.
-			\item $y=\sqrt{x}\arctan\frac{1}{x}$ 的连续范围为 $\{x \mid x > 0\}$.
-			\item $y=\frac{1}{\ln x}$ 的连续范围为 $\{x \mid x > 0 \text{ 且 } x \neq 1\}$，即 $(0,1) \cup (1,+\infty)$.
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\{x \mid x \neq k\pi + \frac{\pi}{2}, k \in \mathbb{Z}\}$.
+			\item $\{x \mid x \neq 0\}$.
+			\item $\{x \mid x \neq k\pi + \frac{\pi}{2}, k \in \mathbb{Z}\}$.
+			\item $\cos x > 0$即 $\bigcup_{k \in \mathbb{Z}} (2k\pi - \frac{\pi}{2}, 2k\pi + \frac{\pi}{2})$.
+			\item $\{x \mid x \neq k\pi, k \in \mathbb{Z}\}$.
+			\item $\{x \mid x \neq 0\}$.
+			\item $\{x \mid x > 0\}$.
+			\item $\{x \mid x > 0 \text{ 且 } x \neq 1\}$即 $(0,1) \cup (1,+\infty)$.
 		\end{enumerate}
 		
-		\item 研究下列函数的连续性，求出间断点，指明其类型，并作其略图：
-		\begin{enumerate}
-			\item $y=\begin{cases} \frac{x^2-4}{x-2}, & x \neq 2, \\ 4, & x=2. \end{cases}$ 
-			在 $x \neq 2$ 时 $y=x+2$ 连续.在 $x=2$ 处，$\lim_{x\to 2} y = 4 = y(2)$，故在 $x=2$ 处连续.函数在 $\mathbb{R}$ 上处处连续，无间断点.略图是一条挖去点 $(2,4)$ 后补上的直线 $y=x+2$.
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 在 $x \neq 2$ 时 $y=x+2$ 连续.在 $x=2$ 处$\lim_{x\to 2} y = 4 = y(2)$故在 $x=2$ 处连续.函数在 $\mathbb{R}$ 上处处连续无间断点.略图是一条挖去点 $(2,4)$ 后补上的直线 $y=x+2$.
 			
-			\item $y=\arctan\frac{1}{x}$
-			定义域为 $x \neq 0$.在 $(-\infty,0)$ 和 $(0,+\infty)$ 上连续.在 $x=0$ 处，$\lim_{x\to 0^-} y = -\frac{\pi}{2}$，$\lim_{x\to 0^+} y = \frac{\pi}{2}$.左右极限存在但不相等，故 $x=0$ 是第一类跳跃间断点.略图在 $x=0$ 处从 $-\frac{\pi}{2}$ 跳跃到 $\frac{\pi}{2}$.
+			\item 定义域为 $x \neq 0$.在 $(-\infty,0)$ 和 $(0,+\infty)$ 上连续.在 $x=0$ 处$\lim_{x\to 0^-} y = -\frac{\pi}{2}$$\lim_{x\to 0^+} y = \frac{\pi}{2}$.左右极限存在但不相等故 $x=0$ 是第一类跳跃间断点.略图在 $x=0$ 处从 $-\frac{\pi}{2}$ 跳跃到 $\frac{\pi}{2}$.
 			
-			\item $y=e^{\frac{1}{x}}$
-			定义域为 $x \neq 0$.在 $(-\infty,0)$ 和 $(0,+\infty)$ 上连续.在 $x=0$ 处，$\lim_{x\to 0^-} y = 0$，$\lim_{x\to 0^+} y = +\infty$.因右极限不存在，$x=0$ 是第二类无穷间断点.略图在 $x=0$ 处有一条右垂直渐近线.
+			\item 定义域为 $x \neq 0$.在 $(-\infty,0)$ 和 $(0,+\infty)$ 上连续.在 $x=0$ 处$\lim_{x\to 0^-} y = 0$$\lim_{x\to 0^+} y = +\infty$.因右极限不存在$x=0$ 是第二类无穷间断点.略图在 $x=0$ 处有一条右垂直渐近线.
 			
-			\item $y=1-e^{-\frac{1}{x^2}}$
-			定义域为 $x \neq 0$.在 $x=0$ 处，$\lim_{x\to 0} y = 1 - 0 = 1$.极限存在但不等于函数在该点的值（该点无定义），故 $x=0$ 是第一类可去间断点.略图在 $x=0$ 处有一个空心点 $(0,1)$.
+			\item 定义域为 $x \neq 0$.在 $x=0$ 处$\lim_{x\to 0} y = 1 - 0 = 1$.极限存在但不等于函数在该点的值（该点无定义）故 $x=0$ 是第一类可去间断点.略图在 $x=0$ 处有一个空心点 $(0,1)$.
 			
-			\item $y=\text{sgn } x$
-			定义域为 $\mathbb{R}$.在 $x \neq 0$ 处连续.在 $x=0$ 处，$\lim_{x\to 0^-} y = -1$，$\lim_{x\to 0^+} y = 1$.为第一类跳跃间断点.略图在 $y$ 轴两侧分别为 $-1$ 和 $1$.
+			\item 定义域为 $\mathbb{R}$.在 $x \neq 0$ 处连续.在 $x=0$ 处$\lim_{x\to 0^-} y = -1$$\lim_{x\to 0^+} y = 1$.为第一类跳跃间断点.略图在 $y$ 轴两侧分别为 $-1$ 和 $1$.
 			
-			\item $y=[x]$
-			在整数点 $x=k$ 处，$\lim_{x\to k^-} y = k-1$，$\lim_{x\to k^+} y = k$.为第一类跳跃间断点.在非整数点连续.略图呈阶梯状.
+			\item 在整数点 $x=k$ 处$\lim_{x\to k^-} y = k-1$$\lim_{x\to k^+} y = k$.为第一类跳跃间断点.在非整数点连续.略图呈阶梯状.
 			
-			\item $y=\text{sgn}(\sin\frac{\pi}{x}), 0<x\leqslant 1$
-			在 $x \neq \frac{1}{n}$ 处连续.在 $x=\frac{1}{n}$ ($n=2,3,\dots$) 处，$\sin\frac{\pi}{x}$ 在 $0$ 两侧变号，产生跳跃，故为第一类跳跃间断点.在 $x=0$ 处，随着 $x \to 0^+$，$\sin\frac{\pi}{x}$ 在 $[-1,1]$ 间无限振荡，故为第二类间断点.
+			\item 在 $x \neq \frac{1}{n}$ 处连续.在 $x=\frac{1}{n}$ ($n=2,3,\dots$) 处$\sin\frac{\pi}{x}$ 在 $0$ 两侧变号产生跳跃故为第一类跳跃间断点.在 $x=0$ 处随着 $x \to 0^+$$\sin\frac{\pi}{x}$ 在 $[-1,1]$ 间无限振荡故为第二类间断点.
 			
-			\item $f(x)=\begin{cases} \frac{\sin x}{x}, & -\infty<x<0, \\ x, & x\geqslant 0. \end{cases}$
-			在 $x \neq 0$ 处连续.在 $x=0$ 处，$\lim_{x\to 0^-} f(x) = 1$，$\lim_{x\to 0^+} f(x) = 0$.为第一类跳跃间断点.
+			\item 在 $x \neq 0$ 处连续.在 $x=0$ 处$\lim_{x\to 0^-} f(x) = 1$$\lim_{x\to 0^+} f(x) = 0$.为第一类跳跃间断点.
 			
 			\item $y=\frac{1}{x}-\left[\frac{1}{x}\right], 0<x\leqslant 1$
-			令 $u=\frac{1}{x}$，则 $u \geqslant 1$，函数化为 $y = u - [u]$.当 $u$ 为整数，即 $x = \frac{1}{n}$ ($n=1,2,\dots$) 时，左极限为 $1$，右极限为 $0$，为第一类跳跃间断点.在非整数点连续.
+			令 $u=\frac{1}{x}$则 $u \geqslant 1$函数化为 $y = u - [u]$.当 $u$ 为整数即 $x = \frac{1}{n}$ ($n=1,2,\dots$) 时左极限为 $1$右极限为 $0$为第一类跳跃间断点.在非整数点连续.
 			
 			\item $f(x)=\begin{cases} x^2-1, & x\leqslant 1, \\ x+3, & x>1. \end{cases}$
-			在 $x \neq 1$ 处连续.在 $x=1$ 处，$\lim_{x\to 1^-} f(x) = 0$，$\lim_{x\to 1^+} f(x) = 4$.为第一类跳跃间断点.
+			在 $x \neq 1$ 处连续.在 $x=1$ 处$\lim_{x\to 1^-} f(x) = 0$$\lim_{x\to 1^+} f(x) = 4$.为第一类跳跃间断点.
 		\end{enumerate}
 		
-		\item 求下列函数的间断点，并指出是哪一类间断点：
-		\begin{enumerate}
-			\item $y=\frac{1}{(1+x)^2}$：间断点 $x=-1$，为第二类无穷间断点.
-			\item $y=x\sin\frac{1}{x}$：间断点 $x=0$，$\lim_{x\to 0} y = 0$，为第一类可去间断点.
-			\item $y=\frac{1+x}{1+x^3}$：间断点 $x=-1$，$\lim_{x\to -1} y = \lim_{x\to -1} \frac{1}{1-x+x^2} = \frac{1}{3}$，为第一类可去间断点.
-			\item $y=\frac{\sin x}{x}$：间断点 $x=0$，$\lim_{x\to 0} y = 1$，为第一类可去间断点.
-			\item $y=\cos^2\frac{1}{x}$：间断点 $x=0$，极限不存在（在 $0$ 到 $1$ 之间振荡），为第二类振荡间断点.
-			\item $y=\begin{cases} x & |x|\leqslant 1, \\ 1 & |x|>1 \end{cases}$：在 $x=1$ 处左极限 $1$，右极限 $1$，连续；在 $x=-1$ 处左极限 $1$，右极限 $-1$，为第一类跳跃间断点.
-			\item $y=\frac{e^{\frac{1}{x}}+1}{e^{\frac{1}{x}}-1}$：间断点 $x=0$，$\lim_{x\to 0^-} y = -1$，$\lim_{x\to 0^+} y = 1$，为第一类跳跃间断点.
-			\item $y=\frac{\frac{1}{x}-\frac{1}{x+1}}{\frac{1}{x-1}-\frac{1}{x}} = \frac{\frac{1}{x(x+1)}}{\frac{1}{x(x-1)}} = \frac{x-1}{x+1}$：间断点为 $x=0, x=-1$.在 $x=0$ 处，$\lim_{x\to 0} y = -1$，第一类可去间断点.在 $x=-1$ 处，极限为无穷大，第二类无穷间断点.
-			\item $D(x)$：处处不连续，均为第二类间断点.
-			\item $R(x)$：当 $x$ 为无理数时连续；当 $x$ 为有理数 $x=\frac{m}{n}$ 时，$\lim_{x\to x_0} R(x) = 0 \neq \frac{1}{n}$，为第一类可去间断点.
+		\item 求下列函数的间断点并指出是哪一类间断点：
+		\begin{enumerate}[label=(\arabic*)]
+			\item $y=\frac{1}{(1+x)^2}$：间断点 $x=-1$为第二类无穷间断点.
+			\item $y=x\sin\frac{1}{x}$：间断点 $x=0$$\lim_{x\to 0} y = 0$为第一类可去间断点.
+			\item $y=\frac{1+x}{1+x^3}$：间断点 $x=-1$$\lim_{x\to -1} y = \lim_{x\to -1} \frac{1}{1-x+x^2} = \frac{1}{3}$为第一类可去间断点.
+			\item $y=\frac{\sin x}{x}$：间断点 $x=0$$\lim_{x\to 0} y = 1$为第一类可去间断点.
+			\item $y=\cos^2\frac{1}{x}$：间断点 $x=0$极限不存在（在 $0$ 到 $1$ 之间振荡）为第二类振荡间断点.
+			\item $y=\begin{cases} x & |x|\leqslant 1, \\ 1 & |x|>1 \end{cases}$：在 $x=1$ 处左极限 $1$右极限 $1$连续；在 $x=-1$ 处左极限 $1$右极限 $-1$为第一类跳跃间断点.
+			\item $y=\frac{e^{\frac{1}{x}}+1}{e^{\frac{1}{x}}-1}$：间断点 $x=0$$\lim_{x\to 0^-} y = -1$$\lim_{x\to 0^+} y = 1$为第一类跳跃间断点.
+			\item $y=\frac{\frac{1}{x}-\frac{1}{x+1}}{\frac{1}{x-1}-\frac{1}{x}} = \frac{\frac{1}{x(x+1)}}{\frac{1}{x(x-1)}} = \frac{x-1}{x+1}$：间断点为 $x=0, x=-1$.在 $x=0$ 处$\lim_{x\to 0} y = -1$第一类可去间断点.在 $x=-1$ 处极限为无穷大第二类无穷间断点.
+			\item $D(x)$：处处不连续均为第二类间断点.
+			\item $R(x)$：当 $x$ 为无理数时连续；当 $x$ 为有理数 $x=\frac{m}{n}$ 时$\lim_{x\to x_0} R(x) = 0 \neq \frac{1}{n}$为第一类可去间断点.
 		\end{enumerate}
 		
-		\item 用定义证明 $f(x)=\begin{cases} x, & \text{当 } x \text{ 为有理数}, \\ 0, & \text{当 } x \text{ 为无理数} \end{cases}$ 在 $x=0$ 连续，而在其他任何点均不连续.
+		\item 用定义证明 $f(x)=\begin{cases} x, & \text{当 } x \text{ 为有理数}, \\ 0, & \text{当 } x \text{ 为无理数} \end{cases}$ 在 $x=0$ 连续而在其他任何点均不连续.
 		\begin{proof}
-			在 $x=0$ 处，$|f(x)-f(0)| = |f(x)| \leqslant |x|$.任给 $\varepsilon > 0$，取 $\delta = \varepsilon$，当 $|x-0| < \delta$ 时，$|f(x)-f(0)| \leqslant |x| < \varepsilon$，故在 $x=0$ 处连续.
-			在 $x_0 \neq 0$ 处，若 $x_0$ 为有理数，$f(x_0)=x_0 \neq 0$.取无理数列 $x_n \to x_0$，则 $f(x_n)=0 \to 0 \neq x_0$，故不连续.若 $x_0$ 为无理数，$f(x_0)=0$.取有理数列 $x_n \to x_0$，则 $f(x_n)=x_n \to x_0 \neq 0$，故不连续.综上，仅原点连续.
+			在 $x=0$ 处$|f(x)-f(0)| = |f(x)| \leqslant |x|$.任给 $\varepsilon > 0$取 $\delta = \varepsilon$当 $|x-0| < \delta$ 时$|f(x)-f(0)| \leqslant |x| < \varepsilon$故在 $x=0$ 处连续.
+			在 $x_0 \neq 0$ 处若 $x_0$ 为有理数$f(x_0)=x_0 \neq 0$.取无理数列 $x_n \to x_0$则 $f(x_n)=0 \to 0 \neq x_0$故不连续.若 $x_0$ 为无理数$f(x_0)=0$.取有理数列 $x_n \to x_0$则 $f(x_n)=x_n \to x_0 \neq 0$故不连续.综上仅原点连续.
 		\end{proof}
 		
-		\item 若 $f(x)$ 连续，$|f(x)|$ 和 $f^2(x)$ 是否连续？又若 $|f(x)|$ 或 $f^2(x)$ 连续，$f(x)$ 是否连续？
+		\item 若 $f(x)$ 连续$|f(x)|$ 和 $f^2(x)$ 是否连续？又若 $|f(x)|$ 或 $f^2(x)$ 连续$f(x)$ 是否连续？
 		\begin{proof}
-			(1) 若 $f(x)$ 连续，由于 $y=|u|$ 和 $y=u^2$ 为连续函数，由复合函数连续性，$|f(x)|$ 和 $f^2(x)$ 均连续.
-			(2) 若 $|f(x)|$ 连续，$f(x)$ 未必连续.例如 $f(x) = \begin{cases} 1, & x \geqslant 0 \\ -1, & x < 0 \end{cases}$，$|f(x)| \equiv 1$ 连续，但 $f(x)$ 在 $x=0$ 不连续.
-			(3) 若 $f^2(x)$ 连续，$f(x)$ 未必连续.同上例，$f^2(x) \equiv 1$ 连续，但 $f(x)$ 不连续.
+			(1) 若 $f(x)$ 连续由于 $y=|u|$ 和 $y=u^2$ 为连续函数由复合函数连续性$|f(x)|$ 和 $f^2(x)$ 均连续.
+			(2) 若 $|f(x)|$ 连续$f(x)$ 未必连续.例如 $f(x) = \begin{cases} 1, & x \geqslant 0 \\ -1, & x < 0 \end{cases}$$|f(x)| \equiv 1$ 连续但 $f(x)$ 在 $x=0$ 不连续.
+			(3) 若 $f^2(x)$ 连续$f(x)$ 未必连续.同上例$f^2(x) \equiv 1$ 连续但 $f(x)$ 不连续.
 		\end{proof}
 		
-		\item 试定义 $f(0)$ 的数值，使 $f(x)$ 在 $x=0$ 连续：
-		\begin{enumerate}
+		\item 试定义 $f(0)$ 的数值使 $f(x)$ 在 $x=0$ 连续：
+		\begin{enumerate}[label=(\arabic*)]
 			\item $f(x)=\frac{\sqrt{1+x}-1}{\sqrt[3]{1+x}-1}$.$\lim_{x\to 0} f(x) = \lim_{x\to 0} \frac{\frac{1}{2}x}{\frac{1}{3}x} = \frac{3}{2}$.故定义 $f(0) = \frac{3}{2}$.
 			\item $f(x)=\frac{\tan 2x}{x}$.$\lim_{x\to 0} f(x) = \lim_{x\to 0} \frac{2x}{x} = 2$.故定义 $f(0) = 2$.
 			\item $f(x)=\sin x \cdot \sin\frac{1}{x}$.$\lim_{x\to 0} f(x) = 0$.故定义 $f(0) = 0$.
 			\item $f(x)=(1+x)^{\frac{1}{x}}$.$\lim_{x\to 0} f(x) = e$.故定义 $f(0) = e$.
 		\end{enumerate}
 		
-		\item (1) 若 $f(x)$ 在 $x_0$ 连续，而 $g(x)$ 在 $x_0$ 不连续，问 $f(x)\pm g(x)$ 在 $x_0$ 是否连续？
-		答：必不连续.反证法，若 $f(x)\pm g(x)$ 连续，则 $g(x) = [f(x)\pm g(x)] \mp f(x)$ 作为连续函数的和差也应连续，与已知矛盾.
-		(2) 若 $f(x), g(x)$ 都在 $x_0$ 不连续，问 $f(x)+g(x)$ 是否在 $x_0$ 必定不连续？举例说明.
-		答：不一定.例如 $f(x)=\text{sgn}(x)$，$g(x)=-\text{sgn}(x)$ 在 $x=0$ 均不连续，但 $f(x)+g(x)=0$ 在 $x=0$ 连续.
+		\item (1) 若 $f(x)$ 在 $x_0$ 连续而 $g(x)$ 在 $x_0$ 不连续问 $f(x)\pm g(x)$ 在 $x_0$ 是否连续？
+		答：必不连续.反证法若 $f(x)\pm g(x)$ 连续则 $g(x) = [f(x)\pm g(x)] \mp f(x)$ 作为连续函数的和差也应连续与已知矛盾.
+		(2) 若 $f(x), g(x)$ 都在 $x_0$ 不连续问 $f(x)+g(x)$ 是否在 $x_0$ 必定不连续？举例说明.
+		答：不一定.例如 $f(x)=\text{sgn}(x)$$g(x)=-\text{sgn}(x)$ 在 $x=0$ 均不连续但 $f(x)+g(x)=0$ 在 $x=0$ 连续.
 		
-		\item (1) 若 $f(x)$ 在 $x_0$ 连续，而 $g(x)$ 在 $x_0$ 不连续；研究 $f(x)\cdot g(x)$ 在 $x_0$ 的连续性.
-		答：不一定连续.例如 $f(x)=x$ 在 $x=0$ 连续，$g(x)=\frac{1}{x}$ 在 $x=0$ 不连续，此时 $f(x)g(x)=1$ 在 $x=0$ 不连续.也可能连续，如 $f(x)=0$ 恒成立，则 $f(x)g(x)=0$ 连续.
-		(2) 若 $f(x), g(x)$ 都在 $x_0$ 不连续，研究 $f(x)\cdot g(x)$ 在 $x_0$ 的连续性，举例说明.
-		答：不一定连续.例如 $f(x)=g(x)=\text{sgn}(x)$，乘积为 $1$（除 $x=0$ 处为 $0$），在 $0$ 处不连续.也可能连续，例如 $f(x)=\text{sgn}(x)$，$g(x)=|\text{sgn}(x)|$，乘积在 $x \neq 0$ 时为 $\text{sgn}(x)$，在 $x=0$ 为 $0$，不连续.更好的例子：$f(x)=1/x$（$x \neq 0$），$f(0)=0$；$g(x)=x$（$x \neq 0$），$g(0)=1$.二者均在 $0$ 不连续，但 $f(x)g(x)=1$（$x \neq 0$），在 $0$ 处定义为一个值，仍不连续.若 $f(x)=\text{sgn}(x)$，$g(x)=\text{sgn}(x)$，乘积在 $x \neq 0$ 为 $1$，$x=0$ 为 $0$，不连续.再如 $f(x)=\frac{1}{x}$，$g(x)=x$ 且 $g(0)=0$，则在 $0$ 处不连续，但 $f(x)g(x) \equiv 1$ 是连续的.
+		\item (1) 若 $f(x)$ 在 $x_0$ 连续而 $g(x)$ 在 $x_0$ 不连续；研究 $f(x)\cdot g(x)$ 在 $x_0$ 的连续性.
+		答：不一定连续.例如 $f(x)=x$ 在 $x=0$ 连续$g(x)=\frac{1}{x}$ 在 $x=0$ 不连续此时 $f(x)g(x)=1$ 在 $x=0$ 不连续.也可能连续如 $f(x)=0$ 恒成立则 $f(x)g(x)=0$ 连续.
+		(2) 若 $f(x), g(x)$ 都在 $x_0$ 不连续研究 $f(x)\cdot g(x)$ 在 $x_0$ 的连续性举例说明.
+		答：不一定连续.例如 $f(x)=g(x)=\text{sgn}(x)$乘积为 $1$（除 $x=0$ 处为 $0$）在 $0$ 处不连续.也可能连续例如 $f(x)=\text{sgn}(x)$$g(x)=|\text{sgn}(x)|$乘积在 $x \neq 0$ 时为 $\text{sgn}(x)$在 $x=0$ 为 $0$不连续.更好的例子：$f(x)=1/x$（$x \neq 0$）$f(0)=0$；$g(x)=x$（$x \neq 0$）$g(0)=1$.二者均在 $0$ 不连续但 $f(x)g(x)=1$（$x \neq 0$）在 $0$ 处定义为一个值仍不连续.若 $f(x)=\text{sgn}(x)$$g(x)=\text{sgn}(x)$乘积在 $x \neq 0$ 为 $1$$x=0$ 为 $0$不连续.再如 $f(x)=\frac{1}{x}$$g(x)=x$ 且 $g(0)=0$则在 $0$ 处不连续但 $f(x)g(x) \equiv 1$ 是连续的.
 		
-		\item 若 $f(x)$ 在 $[a,+\infty)$ 上连续，且 $\lim_{x\to+\infty} f(x)$ 存在有限，试证 $f(x)$ 在 $[a,+\infty)$ 上有界.
+		\item 若 $f(x)$ 在 $[a,+\infty)$ 上连续且 $\lim_{x\to+\infty} f(x)$ 存在有限试证 $f(x)$ 在 $[a,+\infty)$ 上有界.
 		\begin{proof}
-			设 $\lim_{x\to+\infty} f(x) = L$.对 $\varepsilon=1$，存在 $M > a$，当 $x > M$ 时，$|f(x)-L| < 1$，故 $|f(x)| \leqslant |L|+1$.又因 $f(x)$ 在闭区间 $[a, M]$ 上连续，由闭区间连续函数性质知 $f(x)$ 在 $[a, M]$ 上有界，即存在 $K > 0$ 使 $|f(x)| \leqslant K$.取 $N = \max(K, |L|+1)$，则对任意 $x \in [a,+\infty)$，都有 $|f(x)| \leqslant N$.
+			设 $\lim_{x\to+\infty} f(x) = L$.对 $\varepsilon=1$存在 $M > a$当 $x > M$ 时$|f(x)-L| < 1$故 $|f(x)| \leqslant |L|+1$.又因 $f(x)$ 在闭区间 $[a, M]$ 上连续由闭区间连续函数性质知 $f(x)$ 在 $[a, M]$ 上有界即存在 $K > 0$ 使 $|f(x)| \leqslant K$.取 $N = \max(K, |L|+1)$则对任意 $x \in [a,+\infty)$都有 $|f(x)| \leqslant N$.
 		\end{proof}
 		
-		\item 若对任给 $\varepsilon>0$，$f(x)$ 在 $[a+\varepsilon, b-\varepsilon]$ 上连续，问：
+		\item 若对任给 $\varepsilon>0$$f(x)$ 在 $[a+\varepsilon, b-\varepsilon]$ 上连续问：
 		(1) $f(x)$ 是否在 $(a,b)$ 上连续？ (2) $f(x)$ 是否在 $[a,b]$ 上连续？
 		\begin{proof}
-			(1) 是.对任意 $x_0 \in (a,b)$，取 $\varepsilon$ 满足 $0 < \varepsilon < \min(x_0-a, b-x_0)$，则 $x_0 \in [a+\varepsilon, b-\varepsilon]$.由条件知 $f(x)$ 在该闭区间连续，故在 $x_0$ 连续.因此 $f(x)$ 在 $(a,b)$ 上连续.
-			(2) 不一定.例如 $f(x)=1/x$ 在 $(0,1)$ 上满足条件（在任何 $[\varepsilon, 1-\varepsilon]$ 上连续），但在 $x=0$ 处无定义且极限不存在，故在 $[0,1]$ 上不连续.
+			(1) 是.对任意 $x_0 \in (a,b)$取 $\varepsilon$ 满足 $0 < \varepsilon < \min(x_0-a, b-x_0)$则 $x_0 \in [a+\varepsilon, b-\varepsilon]$.由条件知 $f(x)$ 在该闭区间连续故在 $x_0$ 连续.因此 $f(x)$ 在 $(a,b)$ 上连续.
+			(2) 不一定.例如 $f(x)=1/x$ 在 $(0,1)$ 上满足条件（在任何 $[\varepsilon, 1-\varepsilon]$ 上连续）但在 $x=0$ 处无定义且极限不存在故在 $[0,1]$ 上不连续.
 		\end{proof}
 		
-		\item 若 $f(x)$ 在 $[a,b]$ 上连续，$a<x_1<x_2<\cdots<x_n<b$，则在 $[x_1,x_n]$ 中必有一点 $\xi$，使 $f(\xi)=\frac{f(x_1)+f(x_2)+\cdots+f(x_n)}{n}$.
+		\item 若 $f(x)$ 在 $[a,b]$ 上连续$a<x_1<x_2<\cdots<x_n<b$则在 $[x_1,x_n]$ 中必有一点 $\xi$使 $f(\xi)=\frac{f(x_1)+f(x_2)+\cdots+f(x_n)}{n}$.
 		\begin{proof}
-			设 $M = \max\{f(x_1), \dots, f(x_n)\}$，$m = \min\{f(x_1), \dots, f(x_n)\}$.则平均值 $A = \frac{1}{n}\sum_{i=1}^n f(x_i)$ 满足 $m \leqslant A \leqslant M$.由于 $f(x)$ 在 $[x_1,x_n]$ 上连续，必能取到最大值与最小值.由介值定理，存在 $\xi \in [x_1,x_n]$，使 $f(\xi) = A$.
+			设 $M = \max\{f(x_1), \dots, f(x_n)\}$$m = \min\{f(x_1), \dots, f(x_n)\}$.则平均值 $A = \frac{1}{n}\sum_{i=1}^n f(x_i)$ 满足 $m \leqslant A \leqslant M$.由于 $f(x)$ 在 $[x_1,x_n]$ 上连续必能取到最大值与最小值.由介值定理存在 $\xi \in [x_1,x_n]$使 $f(\xi) = A$.
 		\end{proof}
 		
-		\item 设 $f(x)$ 在 $[a,b]$ 上连续，若对数列 $x_n\in[a,b]$，存在极限 $\lim_{n\to\infty} f(x_n)=A$，证明必有点 $x_0\in[a,b]$，使 $f(x_0)=A$.
+		\item 设 $f(x)$ 在 $[a,b]$ 上连续若对数列 $x_n\in[a,b]$存在极限 $\lim_{n\to\infty} f(x_n)=A$证明必有点 $x_0\in[a,b]$使 $f(x_0)=A$.
 		\begin{proof}
-			因 $x_n \in [a,b]$ 为有界数列，由致密性定理，存在收敛子列 $x_{n_k} \to x_0 \in [a,b]$.由于 $f(x)$ 连续，$f(x_{n_k}) \to f(x_0)$.又因整个序列 $f(x_n) \to A$，其子列也收敛到 $A$，故 $f(x_0) = A$.
+			因 $x_n \in [a,b]$ 为有界数列由致密性定理存在收敛子列 $x_{n_k} \to x_0 \in [a,b]$.由于 $f(x)$ 连续$f(x_{n_k}) \to f(x_0)$.又因整个序列 $f(x_n) \to A$其子列也收敛到 $A$故 $f(x_0) = A$.
 		\end{proof}
 		
 		\item 求下列数列或函数的上确界和下确界：
-		\begin{enumerate}
-			\item $x_n=1-\frac{1}{n}$：$\sup=1$，$\inf=0$.
-			\item $x_n=\frac{(-1)^n}{n}+\frac{1+(-1)^n}{2}$：偶数项 $1+\frac{1}{2k}$ 递减趋于 $1$，奇数项 $-\frac{1}{2k+1}$ 递增趋于 $0$.故 $\sup = 1 + \frac{1}{2} = \frac{3}{2}$，$\inf = -\frac{1}{3}$. （注：若认为奇数项从 $n=1$ 开始 $\inf$ 为 $-1$，但子列限制.这里 $n=1$ 为奇数，值为 $-1$.偶数项最大为 $n=2$ 时 $1.5$.所以 $\sup=1.5$，$\inf=-1$）.
-			\item $x_n=1+\frac{n}{n+1}\cos\frac{n\pi}{2}$：$\cos\frac{n\pi}{2} \in \{-1,0,1\}$.最大值为 $n=4k$ 时 $1+\frac{n}{n+1} \to 2$ 且小于 $2$，故 $\sup=2$.最小值 $n=4k+2$ 时 $1-\frac{n}{n+1} \to 0$，$\inf=0$.
-			\item $x_n=\frac{n-1}{n+1}\cos\frac{2n\pi}{3}$：$\cos\frac{2n\pi}{3} \in \{1, -1/2\}$.$n=3k$ 时 $\to 1$，$n=3k+1$ 时 $\to -1/2$.故 $\sup=1$，$\inf=-1/2$.
-			\item $x_n=n^{(-1)^n}$：偶数项为 $n \to \infty$，奇数项为 $1/n \to 0$.故 $\sup=+\infty$，$\inf=0$.
-			\item $E=\{f(x) \mid f(x)=\arctan\frac{1}{x}, 0<x<1\}$：$\sup=\frac{\pi}{2}$，$\inf=\frac{\pi}{4}$.
-			\item $E=\{y \mid y=x\sin\frac{1}{x}, 0<x\leqslant 1\}$：$\sup=\sin 1$，$\inf=0$.
-			\item $E=\{y \mid y=\frac{1}{x}-\left[\frac{1}{x}\right], -1<x<0\}$：令 $u=1/x \in (-\infty,-1)$，$y=u-[u] \in (0,1)$.故 $\sup=1$，$\inf=0$.
-			\item $E=\{R(x) \mid 0\leqslant x\leqslant 1\}$（黎曼函数）：其值域为 $\{1/n\} \cup \{0\}$，故 $\sup=1$，$\inf=0$.
+		\begin{enumerate}[label=(\arabic*)]
+			\item $x_n=1-\frac{1}{n}$：$\sup=1$$\inf=0$.
+			\item $x_n=\frac{(-1)^n}{n}+\frac{1+(-1)^n}{2}$：偶数项 $1+\frac{1}{2k}$ 递减趋于 $1$奇数项 $-\frac{1}{2k+1}$ 递增趋于 $0$.故 $\sup = 1 + \frac{1}{2} = \frac{3}{2}$$\inf = -\frac{1}{3}$. （注：若认为奇数项从 $n=1$ 开始 $\inf$ 为 $-1$但子列限制.这里 $n=1$ 为奇数值为 $-1$.偶数项最大为 $n=2$ 时 $1.5$.所以 $\sup=1.5$$\inf=-1$）.
+			\item $x_n=1+\frac{n}{n+1}\cos\frac{n\pi}{2}$：$\cos\frac{n\pi}{2} \in \{-1,0,1\}$.最大值为 $n=4k$ 时 $1+\frac{n}{n+1} \to 2$ 且小于 $2$故 $\sup=2$.最小值 $n=4k+2$ 时 $1-\frac{n}{n+1} \to 0$$\inf=0$.
+			\item $x_n=\frac{n-1}{n+1}\cos\frac{2n\pi}{3}$：$\cos\frac{2n\pi}{3} \in \{1, -1/2\}$.$n=3k$ 时 $\to 1$$n=3k+1$ 时 $\to -1/2$.故 $\sup=1$$\inf=-1/2$.
+			\item $x_n=n^{(-1)^n}$：偶数项为 $n \to \infty$奇数项为 $1/n \to 0$.故 $\sup=+\infty$$\inf=0$.
+			\item $E=\{f(x) \mid f(x)=\arctan\frac{1}{x}, 0<x<1\}$：$\sup=\frac{\pi}{2}$$\inf=\frac{\pi}{4}$.
+			\item $E=\{y \mid y=x\sin\frac{1}{x}, 0<x\leqslant 1\}$：$\sup=\sin 1$$\inf=0$.
+			\item $E=\{y \mid y=\frac{1}{x}-\left[\frac{1}{x}\right], -1<x<0\}$：令 $u=1/x \in (-\infty,-1)$$y=u-[u] \in (0,1)$.故 $\sup=1$$\inf=0$.
+			\item $E=\{R(x) \mid 0\leqslant x\leqslant 1\}$（黎曼函数）：其值域为 $\{1/n\} \cup \{0\}$故 $\sup=1$$\inf=0$.
 		\end{enumerate}
 		
 		\item (1) 证明单调有界函数处处存在有限的左、右极限；
 		\begin{proof}
-			设 $f(x)$ 在区间 $I$ 上单调递增.任取 $x_0 \in I$.考虑左极限，集合 $\{f(x) \mid x \in I, x < x_0\}$ 有上界 $f(x_0)$，由确界原理存在上确界 $L = \sup \{f(x) \mid x < x_0\}$.对任意 $\varepsilon > 0$，存在 $x_1 < x_0$ 使 $f(x_1) > L-\varepsilon$.由单调性，对任意 $x_1 < x < x_0$，有 $L-\varepsilon < f(x) \leqslant L$，故左极限 $\lim_{x\to x_0^-} f(x) = L$.同理可证右极限存在有限.
+			设 $f(x)$ 在区间 $I$ 上单调递增.任取 $x_0 \in I$.考虑左极限集合 $\{f(x) \mid x \in I, x < x_0\}$ 有上界 $f(x_0)$由确界原理存在上确界 $L = \sup \{f(x) \mid x < x_0\}$.对任意 $\varepsilon > 0$存在 $x_1 < x_0$ 使 $f(x_1) > L-\varepsilon$.由单调性对任意 $x_1 < x < x_0$有 $L-\varepsilon < f(x) \leqslant L$故左极限 $\lim_{x\to x_0^-} f(x) = L$.同理可证右极限存在有限.
 		\end{proof}
 		(2) 证明单调有界函数的一切间断点都为第一类间断点.
 		\begin{proof}
-			由(1)知，单调函数在任意点的左右极限均存在.若在某点 $x_0$ 不连续，则左右极限必不相等，即发生跳跃，根据定义这属于第一类间断点.
+			由(1)知单调函数在任意点的左右极限均存在.若在某点 $x_0$ 不连续则左右极限必不相等即发生跳跃根据定义这属于第一类间断点.
 		\end{proof}
 		
-		\item 若单调有界函数 $f(x)$ 可取到 $f(a)$ 和 $f(b)$ 之间的一切值，则 $f(x)$ 在 $[a,b]$ 上连续.
+		\item 若单调有界函数 $f(x)$ 可取到 $f(a)$ 和 $f(b)$ 之间的一切值则 $f(x)$ 在 $[a,b]$ 上连续.
 		\begin{proof}
-			不妨设 $f(x)$ 单调递增.若存在 $x_0 \in (a,b)$ 为间断点，由题15知其为第一类跳跃间断点，故左极限 $L^- <$ 右极限 $L^+$.任取 $y \in (L^-, L^+)$ 且 $y \neq f(x_0)$.由单调性，当 $x < x_0$ 时 $f(x) \leqslant L^- < y$，当 $x > x_0$ 时 $f(x) \geqslant L^+ > y$，即 $y$ 无法被 $f(x)$ 取到，这与已知可取到任意中间值矛盾.故 $f(x)$ 必然连续.同理可证端点处.
+			不妨设 $f(x)$ 单调递增.若存在 $x_0 \in (a,b)$ 为间断点由题15知其为第一类跳跃间断点故左极限 $L^- <$ 右极限 $L^+$.任取 $y \in (L^-, L^+)$ 且 $y \neq f(x_0)$.由单调性当 $x < x_0$ 时 $f(x) \leqslant L^- < y$当 $x > x_0$ 时 $f(x) \geqslant L^+ > y$即 $y$ 无法被 $f(x)$ 取到这与已知可取到任意中间值矛盾.故 $f(x)$ 必然连续.同理可证端点处.
 		\end{proof}
 		
-		\item 若 $f(x)$ 在 $[a,b]$ 上只有第一类间断点（可以有无穷个），则 $f(x)$ 在 $[a,b]$ 上有界.
+		\item 若 $f(x)$ 在 $[a,b]$ 上只有第一类间断点（可以有无穷个）则 $f(x)$ 在 $[a,b]$ 上有界.
 		\begin{proof}
-			用反证法.若 $f(x)$ 无界，则存在数列 $x_n \in [a,b]$ 使得 $|f(x_n)| \to +\infty$.由致密性定理，存在子列 $x_{n_k} \to x_0 \in [a,b]$.若 $f(x)$ 在 $x_0$ 连续，则 $f(x_{n_k}) \to f(x_0)$，与无界矛盾；若 $f(x)$ 在 $x_0$ 只有第一类间断点，则其左、右极限存在且有限，设为 $A, B$.取 $\delta > 0$，在 $(x_0-\delta, x_0)$ 和 $(x_0, x_0+\delta)$ 内函数值有界，加上 $x_0$ 处的值，合起来 $f(x)$ 在 $(x_0-\delta, x_0+\delta) \cap [a,b]$ 内必有界，这与 $x_{n_k} \to x_0$ 且 $|f(x_{n_k})| \to \infty$ 矛盾.
+			用反证法.若 $f(x)$ 无界则存在数列 $x_n \in [a,b]$ 使得 $|f(x_n)| \to +\infty$.由致密性定理存在子列 $x_{n_k} \to x_0 \in [a,b]$.若 $f(x)$ 在 $x_0$ 连续则 $f(x_{n_k}) \to f(x_0)$与无界矛盾；若 $f(x)$ 在 $x_0$ 只有第一类间断点则其左、右极限存在且有限设为 $A, B$.取 $\delta > 0$在 $(x_0-\delta, x_0)$ 和 $(x_0, x_0+\delta)$ 内函数值有界加上 $x_0$ 处的值合起来 $f(x)$ 在 $(x_0-\delta, x_0+\delta) \cap [a,b]$ 内必有界这与 $x_{n_k} \to x_0$ 且 $|f(x_{n_k})| \to \infty$ 矛盾.
 		\end{proof}
 		
-		\item 证明 $f(x)$ 在 $x=a$ 连续的充要条件是：任给 $\varepsilon>0$，存在 $\delta>0$，当 $|x'-a|<\delta$ 且 $|x''-a|<\delta$ 时，有 $|f(x')-f(x'')|<\varepsilon$.
+		\item 证明 $f(x)$ 在 $x=a$ 连续的充要条件是：任给 $\varepsilon>0$存在 $\delta>0$当 $|x'-a|<\delta$ 且 $|x''-a|<\delta$ 时有 $|f(x')-f(x'')|<\varepsilon$.
 		\begin{proof}
-			必要性：若 $f$ 在 $a$ 连续，对 $\varepsilon>0$，存在 $\delta>0$，当 $|x-a|<\delta$ 时 $|f(x)-f(a)|<\varepsilon/2$.故当 $|x'-a|<\delta, |x''-a|<\delta$ 时，$|f(x')-f(x'')| \leqslant |f(x')-f(a)| + |f(a)-f(x'')| < \varepsilon$.
-			充分性：若条件成立，取 $x'=x$，$x''=a$.对 $\varepsilon>0$，存在 $\delta>0$，当 $|x-a|<\delta$ 时，$|f(x)-f(a)|<\varepsilon$，即 $\lim_{x\to a} f(x)=f(a)$，所以连续.
+			必要性：若 $f$ 在 $a$ 连续对 $\varepsilon>0$存在 $\delta>0$当 $|x-a|<\delta$ 时 $|f(x)-f(a)|<\varepsilon/2$.故当 $|x'-a|<\delta, |x''-a|<\delta$ 时$|f(x')-f(x'')| \leqslant |f(x')-f(a)| + |f(a)-f(x'')| < \varepsilon$.
+			充分性：若条件成立取 $x'=x$$x''=a$.对 $\varepsilon>0$存在 $\delta>0$当 $|x-a|<\delta$ 时$|f(x)-f(a)|<\varepsilon$即 $\lim_{x\to a} f(x)=f(a)$所以连续.
 		\end{proof}
 		
-		\item 证明：若 $f(x)$ 在 $(a,b)$ 上连续，且 $f(a+0), f(b-0)$ 存在有限，则 $f(x)$ 可取到 $f(a+0), f(b-0)$ 之间的所有值，但 $f(a+0), f(b-0)$ 不一定能取到.
+		\item 证明：若 $f(x)$ 在 $(a,b)$ 上连续且 $f(a+0), f(b-0)$ 存在有限则 $f(x)$ 可取到 $f(a+0), f(b-0)$ 之间的所有值但 $f(a+0), f(b-0)$ 不一定能取到.
 		\begin{proof}
-			设 $f(a+0) < f(b-0)$.任取 $y \in (f(a+0), f(b-0))$.由极限定义，存在 $x_1$ 充分靠近 $a$ 使得 $f(x_1) < y$；存在 $x_2$ 充分靠近 $b$ 使得 $f(x_2) > y$.因 $f(x)$ 在 $[x_1, x_2] \subset (a,b)$ 上连续，由介值定理，存在 $\xi \in (x_1, x_2)$ 使得 $f(\xi)=y$，故 $y$ 可取到.例如 $f(x)=x$ 在 $(0,1)$ 上，$f(0+0)=0, f(1-0)=1$，但 $0$ 和 $1$ 在开区间内取不到.
+			设 $f(a+0) < f(b-0)$.任取 $y \in (f(a+0), f(b-0))$.由极限定义存在 $x_1$ 充分靠近 $a$ 使得 $f(x_1) < y$；存在 $x_2$ 充分靠近 $b$ 使得 $f(x_2) > y$.因 $f(x)$ 在 $[x_1, x_2] \subset (a,b)$ 上连续由介值定理存在 $\xi \in (x_1, x_2)$ 使得 $f(\xi)=y$故 $y$ 可取到.例如 $f(x)=x$ 在 $(0,1)$ 上$f(0+0)=0, f(1-0)=1$但 $0$ 和 $1$ 在开区间内取不到.
 		\end{proof}
 		
-		\item 若 $f(x), g(x)$ 在 $[a,b]$ 上连续，试证：$\max\{f(x), g(x)\}$ 亦在 $[a,b]$ 上连续.
+		\item 若 $f(x), g(x)$ 在 $[a,b]$ 上连续试证：$\max\{f(x), g(x)\}$ 亦在 $[a,b]$ 上连续.
 		\begin{proof}
-			利用恒等式 $\max\{f(x), g(x)\} = \frac{f(x)+g(x)+|f(x)-g(x)|}{2}$.由于 $f, g$ 连续，$f+g$ 与 $f-g$ 均连续.绝对值函数连续，故 $|f-g|$ 连续.再由连续函数的四则运算，最终结果连续.
+			利用恒等式 $\max\{f(x), g(x)\} = \frac{f(x)+g(x)+|f(x)-g(x)|}{2}$.由于 $f, g$ 连续$f+g$ 与 $f-g$ 均连续.绝对值函数连续故 $|f-g|$ 连续.再由连续函数的四则运算最终结果连续.
 		\end{proof}
 		
-		\item 若 $f(x)$ 是连续的，证明对任何 $c>0$，函数 $g(x)=\begin{cases} -c, & \text{若 } f(x)<-c, \\ f(x), & \text{若 } |f(x)|\leqslant c, \\ c, & \text{若 } f(x)>c \end{cases}$ 是连续的，并说明其几何意义.
+		\item 若 $f(x)$ 是连续的证明对任何 $c>0$函数 $g(x)=\begin{cases} -c, & \text{若 } f(x)<-c, \\ f(x), & \text{若 } |f(x)|\leqslant c, \\ c, & \text{若 } f(x)>c \end{cases}$ 是连续的并说明其几何意义.
 		\begin{proof}
-			由于 $f(x)$ 连续，且条件恰好覆盖了实数轴，在 $f(x) \notin \{-c, c\}$ 的点处显然连续.若 $f(x_0) = c$，由于 $f$ 连续，在 $x_0$ 附近有 $f(x) < c+\varepsilon$，且 $g(x) = \min(f(x), c)$ 或 $\max(-c, f(x))$.由 $g(x) = \max\{-c, \min\{f(x), c\}\}$，连续函数的复合仍连续.几何意义为：将 $y=f(x)$ 的图像在 $y=c$ 以上和 $y=-c$ 以下的部分截断，并分别替换为水平射线 $y=c$ 和 $y=-c$.
+			由于 $f(x)$ 连续且条件恰好覆盖了实数轴在 $f(x) \notin \{-c, c\}$ 的点处显然连续.若 $f(x_0) = c$由于 $f$ 连续在 $x_0$ 附近有 $f(x) < c+\varepsilon$且 $g(x) = \min(f(x), c)$ 或 $\max(-c, f(x))$.由 $g(x) = \max\{-c, \min\{f(x), c\}\}$连续函数的复合仍连续.几何意义为：将 $y=f(x)$ 的图像在 $y=c$ 以上和 $y=-c$ 以下的部分截断并分别替换为水平射线 $y=c$ 和 $y=-c$.
 		\end{proof}
 		
-		\item 证明：若 $f(x)$ 在 $[a,b]$ 上连续，则 $m(x)=\inf_{a\leqslant\xi\leqslant x}\{f(\xi)\}$ 在 $[a,b]$ 上亦连续.
+		\item 证明：若 $f(x)$ 在 $[a,b]$ 上连续则 $m(x)=\inf_{a\leqslant\xi\leqslant x}\{f(\xi)\}$ 在 $[a,b]$ 上亦连续.
 		\begin{proof}
-			由于 $f$ 在闭区间连续，有界且一致连续.$m(x)$ 显然单调不减.对任意 $x_1 < x_2$，$0 \leqslant m(x_2) - m(x_1) \leqslant \sup_{x_1 \leqslant \xi \leqslant x_2} f(\xi) - \inf_{x_1 \leqslant \xi \leqslant x_2} f(\xi)$.由一致连续性，对任意 $\varepsilon > 0$，存在 $\delta > 0$，当 $x_2-x_1<\delta$ 时，右侧 $< \varepsilon$，从而 $m(x)$ 一致连续，因此连续.
+			由于 $f$ 在闭区间连续有界且一致连续.$m(x)$ 显然单调不减.对任意 $x_1 < x_2$$0 \leqslant m(x_2) - m(x_1) \leqslant \sup_{x_1 \leqslant \xi \leqslant x_2} f(\xi) - \inf_{x_1 \leqslant \xi \leqslant x_2} f(\xi)$.由一致连续性对任意 $\varepsilon > 0$存在 $\delta > 0$当 $x_2-x_1<\delta$ 时右侧 $< \varepsilon$从而 $m(x)$ 一致连续因此连续.
 		\end{proof}
 		
-		\item 设 $f(x)$ 在 $(a,+\infty)$ 上连续并有界.试证对任何数 $T$，可求得数列 $x_n\to+\infty$，使 $\lim_{n\to\infty}[f(x_n+T)-f(x_n)]=0$.
+		\item 设 $f(x)$ 在 $(a,+\infty)$ 上连续并有界.试证对任何数 $T$可求得数列 $x_n\to+\infty$使 $\lim_{n\to\infty}[f(x_n+T)-f(x_n)]=0$.
 		\begin{proof}
-			对于固定 $T>0$.考虑数列 $y_n = f(a+nT)$，由于 $f$ 有界，$y_n$ 有界.假设存在 $c>0$ 使得当 $x$ 充分大时恒有 $f(x+T)-f(x) \geqslant c$，则 $f(a+nT) \geqslant f(a) + nc \to +\infty$，与 $f$ 有界矛盾.若恒有 $f(x+T)-f(x) \leqslant -c$，则 $f(a+nT) \leqslant f(a) - nc \to -\infty$，同样矛盾.因此存在序列 $x_n \to +\infty$ 使得 $[f(x_n+T)-f(x_n)] \to 0$.
+			对于固定 $T>0$.考虑数列 $y_n = f(a+nT)$由于 $f$ 有界$y_n$ 有界.假设存在 $c>0$ 使得当 $x$ 充分大时恒有 $f(x+T)-f(x) \geqslant c$则 $f(a+nT) \geqslant f(a) + nc \to +\infty$与 $f$ 有界矛盾.若恒有 $f(x+T)-f(x) \leqslant -c$则 $f(a+nT) \leqslant f(a) - nc \to -\infty$同样矛盾.因此存在序列 $x_n \to +\infty$ 使得 $[f(x_n+T)-f(x_n)] \to 0$.
 		\end{proof}
 		
-		\item 试证：若 $f(x)$ 为连续但不等于常数的周期函数，则 $f(x)$ 必有最小的正周期.
+		\item 试证：若 $f(x)$ 为连续但不等于常数的周期函数则 $f(x)$ 必有最小的正周期.
 		\begin{proof}
-			设周期集合为 $P = \{T>0 \mid f(x+T)=f(x), \forall x\}$.令 $T_0 = \inf P$.由于 $f$ 连续，若 $T_0 = 0$，则对任意 $x, y$，可以在 $x$ 到 $y$ 之间用一系列长度为 $T_n$ 的步长逼近，由连续性可知 $f(x)=f(y)$，即 $f$ 为常数，与条件矛盾.故 $T_0 > 0$.取序列 $T_n \in P$ 使得 $T_n \to T_0$，对任意 $x$，$f(x+T_0) = \lim_{n\to\infty} f(x+T_n) = f(x)$，故 $T_0$ 也是周期，即为最小正周期.
+			设周期集合为 $P = \{T>0 \mid f(x+T)=f(x), \forall x\}$.令 $T_0 = \inf P$.由于 $f$ 连续若 $T_0 = 0$则对任意 $x, y$可以在 $x$ 到 $y$ 之间用一系列长度为 $T_n$ 的步长逼近由连续性可知 $f(x)=f(y)$即 $f$ 为常数与条件矛盾.故 $T_0 > 0$.取序列 $T_n \in P$ 使得 $T_n \to T_0$对任意 $x$$f(x+T_0) = \lim_{n\to\infty} f(x+T_n) = f(x)$故 $T_0$ 也是周期即为最小正周期.
 		\end{proof}
 		
 		\item 证明：
-		\begin{enumerate}
+		\begin{enumerate}[label=(\arabic*)]
 			\item $f(x)=\sqrt[3]{x}$ 在 $[0,+\infty)$ 上一致连续；
 			\begin{proof}
-				对于 $x, y \geqslant 0$，$|x^{1/3}-y^{1/3}| \leqslant |x-y|^{1/3}$.任给 $\varepsilon>0$，取 $\delta = \varepsilon^3$，则当 $|x-y|<\delta$ 时，$|f(x)-f(y)| < \varepsilon$.
+				对于 $x, y \geqslant 0$$|x^{1/3}-y^{1/3}| \leqslant |x-y|^{1/3}$.任给 $\varepsilon>0$取 $\delta = \varepsilon^3$则当 $|x-y|<\delta$ 时$|f(x)-f(y)| < \varepsilon$.
 			\end{proof}
 			\item $f(x)=x\ln x$ 在 $(1,+\infty)$ 上不一致连续；
 			\begin{proof}
-				取 $x_n = n, y_n = n+1/n$.$|x_n-y_n| \to 0$，但 $|f(x_n)-f(y_n)| = |n\ln n - (n+1/n)\ln(n+1/n)| \approx \ln n \to +\infty \neq 0$.
+				取 $x_n = n, y_n = n+1/n$.$|x_n-y_n| \to 0$但 $|f(x_n)-f(y_n)| = |n\ln n - (n+1/n)\ln(n+1/n)| \approx \ln n \to +\infty \neq 0$.
 			\end{proof}
 			\item $f(x)=x^a\ln x$ ($a>0$) 在 $(0,1)$ 上一致连续；
 			\begin{proof}
-				由于 $\lim_{x\to 0^+} x^a\ln x = 0$，$\lim_{x\to 1^-} x^a\ln x = 0$.通过定义端点值，函数可连续延拓到闭区间 $[0,1]$ 上.闭区间上的连续函数必然一致连续，故在 $(0,1)$ 上也一致连续.
+				由于 $\lim_{x\to 0^+} x^a\ln x = 0$$\lim_{x\to 1^-} x^a\ln x = 0$.通过定义端点值函数可连续延拓到闭区间 $[0,1]$ 上.闭区间上的连续函数必然一致连续故在 $(0,1)$ 上也一致连续.
 			\end{proof}
 			\item $f(x)=\sin\frac{1}{x}$ 在 $(0,1)$ 上不一致连续；
 			\begin{proof}
-				取 $x_n = \frac{1}{2n\pi}, y_n = \frac{1}{2n\pi+\pi/2}$.$|x_n-y_n| \to 0$，但 $|f(x_n)-f(y_n)| = |0-1| = 1 \neq 0$.
+				取 $x_n = \frac{1}{2n\pi}, y_n = \frac{1}{2n\pi+\pi/2}$.$|x_n-y_n| \to 0$但 $|f(x_n)-f(y_n)| = |0-1| = 1 \neq 0$.
 			\end{proof}
 			\item $f(x)=e^x$ 在 $(a,+\infty)$ 上不一致连续；
 			\begin{proof}
-				取 $x_n = n, y_n = n+1/n$.$|x_n-y_n| \to 0$，但 $|e^{x_n}-e^{y_n}| = e^n(e^{1/n}-1) \approx e^n/n \to +\infty$.
+				取 $x_n = n, y_n = n+1/n$.$|x_n-y_n| \to 0$但 $|e^{x_n}-e^{y_n}| = e^n(e^{1/n}-1) \approx e^n/n \to +\infty$.
 			\end{proof}
 			\item $f(x)=x\sin x$ 在 $(0,+\infty)$ 上不一致连续.
 			\begin{proof}
-				取 $x_n = 2n\pi, y_n = 2n\pi+1/n$.$|x_n-y_n| \to 0$，但 $|x_n\sin x_n - y_n\sin y_n| = |0 - (2n\pi+1/n)\sin(1/n)| \approx 2\pi \neq 0$.
+				取 $x_n = 2n\pi, y_n = 2n\pi+1/n$.$|x_n-y_n| \to 0$但 $|x_n\sin x_n - y_n\sin y_n| = |0 - (2n\pi+1/n)\sin(1/n)| \approx 2\pi \neq 0$.
 			\end{proof}
 		\end{enumerate}
 		
 		\item 试用肯定的语气叙述 $f(x)$ 在区间 $I$ 上不一致连续的含义.
-		答：$f(x)$ 在区间 $I$ 上不一致连续意味着：存在某个常数 $\varepsilon_0 > 0$，对于任意给定的 $\delta > 0$，都能在 $I$ 中找到两个点 $x', x''$，尽管满足 $|x'-x''| < \delta$，但却有 $|f(x')-f(x'')| \geqslant \varepsilon_0$.
+		答：$f(x)$ 在区间 $I$ 上不一致连续意味着：存在某个常数 $\varepsilon_0 > 0$对于任意给定的 $\delta > 0$都能在 $I$ 中找到两个点 $x', x''$尽管满足 $|x'-x''| < \delta$但却有 $|f(x')-f(x'')| \geqslant \varepsilon_0$.
 		
-		\item 试证：$f(x)$ 在某区间不一致连续的充要条件是：对某一个 $\varepsilon_0>0$，在此区间内存在两个数列 $\{x_n'\}, \{x_n''\}$ 使 $\lim_{n\to\infty}(x_n'-x_n'')=0$，但 $|f(x_n')-f(x_n'')|\geqslant\varepsilon_0$.
+		\item 试证：$f(x)$ 在某区间不一致连续的充要条件是：对某一个 $\varepsilon_0>0$在此区间内存在两个数列 $\{x_n'\}, \{x_n''\}$ 使 $\lim_{n\to\infty}(x_n'-x_n'')=0$但 $|f(x_n')-f(x_n'')|\geqslant\varepsilon_0$.
 		\begin{proof}
-			必要性：若 $f$ 不一致连续，则存在 $\varepsilon_0>0$，对任意 $\delta=1/n$，存在 $x_n', x_n''$ 使 $|x_n'-x_n''|<1/n$ 且 $|f(x_n')-f(x_n'')|\geqslant\varepsilon_0$.自然有 $\lim(x_n'-x_n'')=0$.
-			充分性：若存在这样的数列，则取 $\varepsilon_0$，对任意 $\delta>0$，由极限 $\lim(x_n'-x_n'')=0$，存在 $N$ 使得 $n>N$ 时 $|x_n'-x_n''|<\delta$.此时 $|f(x_n')-f(x_n'')|\geqslant\varepsilon_0$，说明任何 $\delta$ 都无法满足一致连续的定义，故不一致连续.
+			必要性：若 $f$ 不一致连续则存在 $\varepsilon_0>0$对任意 $\delta=1/n$存在 $x_n', x_n''$ 使 $|x_n'-x_n''|<1/n$ 且 $|f(x_n')-f(x_n'')|\geqslant\varepsilon_0$.自然有 $\lim(x_n'-x_n'')=0$.
+			充分性：若存在这样的数列则取 $\varepsilon_0$对任意 $\delta>0$由极限 $\lim(x_n'-x_n'')=0$存在 $N$ 使得 $n>N$ 时 $|x_n'-x_n''|<\delta$.此时 $|f(x_n')-f(x_n'')|\geqslant\varepsilon_0$说明任何 $\delta$ 都无法满足一致连续的定义故不一致连续.
 		\end{proof}
 		
-		\item 证明：$f(x)=\sin x^2$ 在无限区间 $(-\infty,+\infty)$ 上虽然是连续和有界的，但它在 $(-\infty,+\infty)$ 上并不一致连续.
+		\item 证明：$f(x)=\sin x^2$ 在无限区间 $(-\infty,+\infty)$ 上虽然是连续和有界的但它在 $(-\infty,+\infty)$ 上并不一致连续.
 		\begin{proof}
-			取 $x_n = \sqrt{2n\pi}$，$y_n = \sqrt{2n\pi+\pi/2}$.则 $|x_n-y_n| = \frac{\pi/2}{\sqrt{2n\pi}+\sqrt{2n\pi+\pi/2}} \to 0$.但 $|f(x_n)-f(y_n)| = |\sin(2n\pi) - \sin(2n\pi+\pi/2)| = 1 \neq 0$.故不一致连续.
+			取 $x_n = \sqrt{2n\pi}$$y_n = \sqrt{2n\pi+\pi/2}$.则 $|x_n-y_n| = \frac{\pi/2}{\sqrt{2n\pi}+\sqrt{2n\pi+\pi/2}} \to 0$.但 $|f(x_n)-f(y_n)| = |\sin(2n\pi) - \sin(2n\pi+\pi/2)| = 1 \neq 0$.故不一致连续.
 		\end{proof}
 		
-		\item 若 $f(x)$ 在有限区间 $(a,b)$ 上连续并且有界，试问 $f(x)$ 在 $(a,b)$ 上是否必定一致连续？
-		答：不一定.例如 $f(x) = \sin\frac{1}{x}$ 在 $(0,1)$ 上连续且有界，但由题25(4)知它在 $(0,1)$ 上不一致连续.
+		\item 若 $f(x)$ 在有限区间 $(a,b)$ 上连续并且有界试问 $f(x)$ 在 $(a,b)$ 上是否必定一致连续？
+		答：不一定.例如 $f(x) = \sin\frac{1}{x}$ 在 $(0,1)$ 上连续且有界但由题25(4)知它在 $(0,1)$ 上不一致连续.
 		
-		\item 若 $f(x)$ 在有限或无限开区间内连续，则 $f(x)$ 在这个开区间内的任何一个闭区间上都一致连续.
+		\item 若 $f(x)$ 在有限或无限开区间内连续则 $f(x)$ 在这个开区间内的任何一个闭区间上都一致连续.
 		\begin{proof}
-			任取开区间 $I$ 内的闭区间 $[c,d]$（满足 $a < c < d < b$ 或类似包含关系）.由于 $f(x)$ 在 $I$ 上连续，故在 $[c,d]$ 上连续.闭区间上的连续函数必然一致连续，故结论成立.
+			任取开区间 $I$ 内的闭区间 $[c,d]$（满足 $a < c < d < b$ 或类似包含关系）.由于 $f(x)$ 在 $I$ 上连续故在 $[c,d]$ 上连续.闭区间上的连续函数必然一致连续故结论成立.
 		\end{proof}
 		
 		\item 按定义证明：有限区间上两个一致连续函数的和、积仍一致连续.
 		\begin{proof}
 			设 $f(x), g(x)$ 在有限区间 $I$ 上一致连续.
-			对于和：任给 $\varepsilon>0$，存在 $\delta_1>0$ 使 $|x-y|<\delta_1$ 时 $|f(x)-f(y)|<\varepsilon/2$；存在 $\delta_2>0$ 使 $|x-y|<\delta_2$ 时 $|g(x)-g(y)|<\varepsilon/2$.取 $\delta=\min(\delta_1,\delta_2)$，则当 $|x-y|<\delta$ 时，$|(f(x)+g(x))-(f(y)+g(y))| \leqslant |f(x)-f(y)|+|g(x)-g(y)| < \varepsilon$.
-			对于积：因一致连续函数在有限区间内有界，设 $|f(x)| \leqslant M_1, |g(x)| \leqslant M_2$.任给 $\varepsilon>0$，存在 $\delta_1>0$ 使得 $|x-y|<\delta_1$ 时 $|f(x)-f(y)| < \frac{\varepsilon}{2M_2}$，存在 $\delta_2>0$ 使得 $|x-y|<\delta_2$ 时 $|g(x)-g(y)| < \frac{\varepsilon}{2M_1}$.取 $\delta=\min(\delta_1,\delta_2)$，则当 $|x-y|<\delta$ 时，$|f(x)g(x)-f(y)g(y)| \leqslant M_1|g(x)-g(y)| + M_2|f(x)-f(y)| < \varepsilon$.
+			对于和：任给 $\varepsilon>0$存在 $\delta_1>0$ 使 $|x-y|<\delta_1$ 时 $|f(x)-f(y)|<\varepsilon/2$；存在 $\delta_2>0$ 使 $|x-y|<\delta_2$ 时 $|g(x)-g(y)|<\varepsilon/2$.取 $\delta=\min(\delta_1,\delta_2)$则当 $|x-y|<\delta$ 时$|(f(x)+g(x))-(f(y)+g(y))| \leqslant |f(x)-f(y)|+|g(x)-g(y)| < \varepsilon$.
+			对于积：因一致连续函数在有限区间内有界设 $|f(x)| \leqslant M_1, |g(x)| \leqslant M_2$.任给 $\varepsilon>0$存在 $\delta_1>0$ 使得 $|x-y|<\delta_1$ 时 $|f(x)-f(y)| < \frac{\varepsilon}{2M_2}$存在 $\delta_2>0$ 使得 $|x-y|<\delta_2$ 时 $|g(x)-g(y)| < \frac{\varepsilon}{2M_1}$.取 $\delta=\min(\delta_1,\delta_2)$则当 $|x-y|<\delta$ 时$|f(x)g(x)-f(y)g(y)| \leqslant M_1|g(x)-g(y)| + M_2|f(x)-f(y)| < \varepsilon$.
 		\end{proof}
 		
 		\item 试证：实系数的奇次方程 $a_0x^{2n+1}+a_1x^{2n}+\cdots+a_{2n}x+a_{2n+1}=0$ 至少有一个实根 ($a_0\neq 0$).
 		\begin{proof}
-			设 $f(x) = a_0x^{2n+1} + \cdots + a_{2n+1}$.由于 $a_0 \neq 0$，当 $x \to +\infty$ 时，$f(x)$ 与 $a_0x^{2n+1}$ 同号；当 $x \to -\infty$ 时，$f(x)$ 与 $a_0x^{2n+1}$ 异号.因此存在充分大的正数 $M$，使得 $f(M)$ 与 $f(-M)$ 异号.因为 $f(x)$ 是多项式函数，在 $[-M, M]$ 上连续，由介值定理，在 $(-M, M)$ 内至少存在一点 $\xi$ 使得 $f(\xi)=0$.
+			设 $f(x) = a_0x^{2n+1} + \cdots + a_{2n+1}$.由于 $a_0 \neq 0$当 $x \to +\infty$ 时$f(x)$ 与 $a_0x^{2n+1}$ 同号；当 $x \to -\infty$ 时$f(x)$ 与 $a_0x^{2n+1}$ 异号.因此存在充分大的正数 $M$使得 $f(M)$ 与 $f(-M)$ 异号.因为 $f(x)$ 是多项式函数在 $[-M, M]$ 上连续由介值定理在 $(-M, M)$ 内至少存在一点 $\xi$ 使得 $f(\xi)=0$.
 		\end{proof}
 		
 		\item 试证：(1)“单调有界数列必收敛”；(2)“区间套定理”；(3)“有界数列必有收敛子列”；(4)“有界数集必存在上（下）确界”；(5)“收敛准则”是相互等价的.
 		\begin{proof}
 			证明其循环等价性：
-			(1) $\Rightarrow$ (2)：设 $\{[a_n, b_n]\}$ 为区间套，则 $a_n$ 单调递增有上界 $b_1$，$b_n$ 单调递减有下界 $a_1$.由(1)知 $a_n \to a$，$b_n \to b$.由 $b_n-a_n \to 0$ 得 $a=b$.由 $a_n \leqslant a \leqslant b_n$，存在唯一公共点 $a$.
-			(2) $\Rightarrow$ (3)：设 $\{x_n\}$ 有界，包含于 $[a,b]$.将其二等分，至少一半含 $\{x_n\}$ 的无穷多项，记为 $[a_1,b_1]$.反复操作得区间套，每个区间包含无穷多项.由(2)存在公共点 $\xi$，可在每个区间中选取 $x_{n_k} \in [a_k,b_k]$ 且下标递增，则 $x_{n_k} \to \xi$.
-			(3) $\Rightarrow$ (4)：设 $E$ 有上界 $M$.若 $E$ 有最大值，则上确界为其自身.否则，任取 $x_1 \in E$，考虑二分区间 $[x_1, M]$，若中点以上部分与 $E$ 有交集，则取上半区间；否则取下半区间.构造数列 $y_n$（左端点）和 $z_n$（右端点），由(3)知存在子列收敛于某上确界.
-			(4) $\Rightarrow$ (5)：设 $\{x_n\}$ 为 Cauchy 列，则其有界.由(4)它有上确界和下确界.Cauchy 列不可能发散到无穷，且存在单调子列有极限（由确界性质保证）.Cauchy 列若有收敛子列，则自身必收敛.
-			(5) $\Rightarrow$ (1)：单调有界数列必为 Cauchy 列，由(5)知必收敛.
+			(1) $\Rightarrow$ (2)：设 $\{[a_n, b_n]\}$ 为区间套则 $a_n$ 单调递增有上界 $b_1$$b_n$ 单调递减有下界 $a_1$.由(1)知 $a_n \to a$$b_n \to b$.由 $b_n-a_n \to 0$ 得 $a=b$.由 $a_n \leqslant a \leqslant b_n$存在唯一公共点 $a$.
+			(2) $\Rightarrow$ (3)：设 $\{x_n\}$ 有界包含于 $[a,b]$.将其二等分至少一半含 $\{x_n\}$ 的无穷多项记为 $[a_1,b_1]$.反复操作得区间套每个区间包含无穷多项.由(2)存在公共点 $\xi$可在每个区间中选取 $x_{n_k} \in [a_k,b_k]$ 且下标递增则 $x_{n_k} \to \xi$.
+			(3) $\Rightarrow$ (4)：设 $E$ 有上界 $M$.若 $E$ 有最大值则上确界为其自身.否则任取 $x_1 \in E$考虑二分区间 $[x_1, M]$若中点以上部分与 $E$ 有交集则取上半区间；否则取下半区间.构造数列 $y_n$（左端点）和 $z_n$（右端点）由(3)知存在子列收敛于某上确界.
+			(4) $\Rightarrow$ (5)：设 $\{x_n\}$ 为 Cauchy 列则其有界.由(4)它有上确界和下确界.Cauchy 列不可能发散到无穷且存在单调子列有极限（由确界性质保证）.Cauchy 列若有收敛子列则自身必收敛.
+			(5) $\Rightarrow$ (1)：单调有界数列必为 Cauchy 列由(5)知必收敛.
 		\end{proof}
 	\end{enumerate}
 	
 	\section{补充题}
 	\begin{enumerate}
-	\item 令$F_1=F_2=1,\ F_{n+2}=F_{n+1}+F_n,\ b_n=\dfrac{F_{n+1}}{F_n}$，求$\lim_{n\rightarrow \infty}b_n$
+	\item 令$F_1=F_2=1,\ F_{n+2}=F_{n+1}+F_n,\ b_n=\dfrac{F_{n+1}}{F_n}$求$\lim_{n\rightarrow \infty}b_n$
 	\begin{proof}
 		由$F_{n+2}=F_{n+1}+F_n$可得$b_{n+1}=\frac{F_{n+2}}{F_{n+1}}=\frac{F_{n+1}+F_n}{F_{n+1}}=1+\frac{F_n}{F_{n+1}}=1+\frac1{b_n}$.\\
-		又$b_1=\dfrac{F_2}{F_1}=1$，设极限为 $L$，若$b_n\to L$，则对递推式两边取极限，得$L=1+\dfrac{1}{L}$，即$L^2-L-1=0$.\\
-		解得$L=\dfrac{1\pm\sqrt{5}}{2}$.因为 $b_n>0$，所以 $L=\dfrac{1+\sqrt{5}}{2}$.\\
-		下面说明极限确实存在.令 $\varphi=\dfrac{1+\sqrt{5}}{2}$，则 $\varphi=1+\dfrac{1}{\varphi}$.
+		又$b_1=\dfrac{F_2}{F_1}=1$设极限为 $L$若$b_n\to L$则对递推式两边取极限得$L=1+\dfrac{1}{L}$即$L^2-L-1=0$.\\
+		解得$L=\dfrac{1\pm\sqrt{5}}{2}$.因为 $b_n>0$所以 $L=\dfrac{1+\sqrt{5}}{2}$.\\
+		下面说明极限确实存在.令 $\varphi=\dfrac{1+\sqrt{5}}{2}$则 $\varphi=1+\dfrac{1}{\varphi}$.
 		于是\\
 		$
 		\begin{aligned}
@@ -1540,8 +1532,8 @@
 			&= \dfrac{|b_n-\varphi|}{b_n\varphi}\\
 		\end{aligned}
 		$
-		由于 $b_n\ge1$，所以$|b_{n+1}-\varphi|\le\dfrac{1}{\varphi}|b_n-\varphi|$.\\
-		而$0<\dfrac{1}{\varphi}<1$，故$b_n$收敛到 $\varphi$.因此$\lim_{n\to\infty}b_n=\dfrac{1+\sqrt{5}}{2}$.
+		由于 $b_n\ge1$所以$|b_{n+1}-\varphi|\le\dfrac{1}{\varphi}|b_n-\varphi|$.\\
+		而$0<\dfrac{1}{\varphi}<1$故$b_n$收敛到 $\varphi$.因此$\lim_{n\to\infty}b_n=\dfrac{1+\sqrt{5}}{2}$.
 	\end{proof}
 	\end{enumerate}
 \end{document}
