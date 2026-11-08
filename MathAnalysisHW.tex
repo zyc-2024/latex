@@ -1,0 +1,1722 @@
+\documentclass{article}
+\usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsmath,pgfornament,shapepar,hyperref,amsthm}
+\usepgfplotslibrary{polar,colormaps,colorbrewer}
+\pgfplotsset{compat=1.16}
+\newsavebox{\bbox}
+\usetikzlibrary{calc,decorations.markings,positioning,intersections,arrows,shapes.geometric,through,decorations.pathmorphing,arrows.meta,quotes,mindmap,shapes.symbols,shapes.arrows,automata,angles,3d,trees,shadows,automata,arrows,shapes.callouts,patterns,scopes,math}
+
+
+\title{数学分析·习题}
+\date{}
+\author{zyc}
+
+
+\begin{document}
+	\maketitle
+	
+	\section{函数}%1
+	\subsection{函数的概念}%1.1
+	\begin{enumerate}
+		\item $h=490-5t^2$ ($0\le t\le 7\sqrt{2}, 0\le h\le 490$)
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $x\in R$
+			\item $x\ne 1,x\ne -1; f(0)=-1, f(2)=\dfrac{5}{3}$
+			\item $x\in (-1,1); f(0)=1, f(a)=\dfrac{1}{\sqrt{1-a^2}}, f(\dfrac{1}{b})=\dfrac{b}{\sqrt{b^2-1}}$
+			\item $x\in [1,2]; y|_{x=2}=2, y|_{x=x_0}=2\sqrt{x_0-1}+\sqrt{x_0^2-4}$
+			\item $x\in (-\infty,-\sqrt{3}]\cup[0,\sqrt{3}]; g(-2)=g(1)=\sqrt{2}$
+		\end{enumerate}
+		\item $S=x\cdot \sqrt{4r^2-x^2} (0<x<r)$
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item \begin{tikzpicture}
+				\draw[-Stealth](-1.25,0)--(0,0)node[below left]{$O$}--(1.25,0)node[below]{$x$};
+				\draw[-Stealth](0,-1.25)--(0,1.25)node[left]{$y$};
+				\draw(0,0.5)--(1.2,0.5)(0,-0.5)--(-1.2,-0.5);
+				\filldraw[fill=white](0,0.5)circle(1.5pt)(0,-0.5)circle(1.5pt);
+				\node[left]at(0,0.5){$1$};\node[right]at(0,-0.5){$-1$};
+				\fill(0,0)circle(1.2pt);\node at(-1,0.6){$ $};
+			\end{tikzpicture}
+			\item 
+			\begin{proof}
+			$|x|=\left\{
+			\begin{matrix}
+				-x, x<0 \\
+				0, x=0 \\
+				x, x>0\\
+			\end{matrix}\right.\\
+			x\mathrm{sgn}(x)=\left\{
+			\begin{matrix}
+				-x, x<0 \\
+				0, x=0 \\
+				x, x>0\\
+			\end{matrix}\right.\\$
+			易知二者相等. 
+			\end{proof}
+		\end{enumerate}
+		
+		\item $f(0.9)=1,f(0.99)=1,f(1)=2,f(-0.9)=0,f(-\pi)=-3$
+		\item $f(-2)=-1,f(-1)=0,f(0)=1,f(\dfrac{1}{2})=\sqrt{2},f(\pi)=2^\pi$
+		\item $f(0)=1,f(-x)=\dfrac{1+x}{1-x},f(x+1)=-\dfrac{x}{x+2},f(\dfrac{1}{x})=\dfrac{x-1}{x+1},\dfrac{1}{f(x)}=\dfrac{1+x}{1-x},f[f(x)]=x$
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\begin{matrix}
+				\varphi[\varphi(x)]=x^4\\
+				\psi[\varphi(x)]=2^{x^2}\\
+				\varphi[\psi(x)]=4^x\\
+				\psi[\psi(x)]=2^{2^x}\\
+			\end{matrix}
+			$
+			\item $\begin{matrix}
+				\varphi[\varphi(x)]=\left\{
+				\begin{matrix}
+					0, x\le 0 \\
+					x, x>0\\
+				\end{matrix}\right.\\
+				\psi[\varphi(x)]=\left\{
+				\begin{matrix}
+					0, x\le 0 \\
+					-x^2, x>0\\
+				\end{matrix}\right.\\
+				\varphi[\psi(x)]=0\\
+				\psi[\psi(x)]=0\\
+			\end{matrix}
+			$
+		\end{enumerate}
+	\end{enumerate}
+	
+	\subsection{基本初等函数及其图形}%1.2
+	\subsubsection{幂函数}
+	\begin{enumerate}
+		\item \begin{tikzpicture}[samples=100]
+			\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[domain=-1.4:1.4]plot(\x,{(\x)^4})node[right]{$y=x^4$};
+		\end{tikzpicture}
+		\item \begin{tikzpicture}[samples=100]
+			\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[domain=-1.6:1.6]plot({(\x)^3},\x)node[below]{$y=\sqrt[3]x$};
+		\end{tikzpicture}
+		\item \begin{tikzpicture}[samples=100]
+			\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[domain=0.26:2.2]plot({(\x)^2},{1/(\x)})node[above]{$y=\dfrac{1}{\sqrt{x}}$};
+		\end{tikzpicture}
+		\item 奇函数满足条件$f(-x)=-f(x)$，图像关于$(0,0)$对称\\
+		偶函数满足条件$f(x)=f(-x)$，图像关于$y$轴对称.
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 偶函数
+			\item 奇函数
+			\item 偶函数
+			\item 奇函数
+			\item 都不是
+			\item 偶函数
+		\end{enumerate}
+		\item 是偶函数.
+		\begin{proof}
+			设$f(x)$、$g(x)$为奇函数，$h(x)=f(x)\cdot g(x)$.\\
+			$
+			\begin{aligned}
+				h(-x)&=f(-x)\cdot g(-x)\\
+				&=(-f(x))\cdot(-g(x))\\
+				&=f(x)\cdot g(x)\\
+				&=h(x)\\
+			\end{aligned}
+			$\\
+		\end{proof}
+		\item 
+		\begin{proof}
+			设$g(x)=f(x)+f(-x)$，$h(x)=f(x)-f(-x)$.\\
+			$
+			\begin{aligned}
+				g(-x)&=f(-x)+f(-(-x))\\
+				&=f(-x)+f(x)\\
+				&=g(x)\\
+				h(-x)&=f(-x)-f(-(-x))\\
+				&=f(-x)-f(x)\\
+				&=-h(x)\\
+			\end{aligned}
+			$\\
+			故$g(x)$是偶函数，$h(x)$是奇函数.
+		\end{proof}
+	\end{enumerate}
+	\subsubsection{指数函数}
+	\subsubsection{对数函数}
+	\begin{enumerate}
+		\item 
+		\begin{tikzpicture}[samples=100]
+			\draw[-Stealth](-4,0)--(0,0)node[below left]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[thick,domain=-3.7:2.5]plot(\x,{1.6^(\x)})node[right]{$y=a^x$};
+			\draw[domain=-3.7:2.5]plot(\x,-{1.6^(\x)})node[right]{$y=-a^x$};
+			\draw[domain=-3.7:2.5]plot(\x,{1.6^(\x)+2})node[right]{$y=a^x+2$};
+			\draw[domain=-3.7:2.5]plot(\x,{0.5*1.6^(\x)})node[right]{$y=\dfrac{1}{2}a^x$};
+		\end{tikzpicture}
+		\item 
+		\begin{tikzpicture}[samples=100]
+			\draw[-Stealth](-3,0)--(0,0)node[below left]{$O$}--(3,0)node[below]{$x$};
+			\draw[-Stealth](0,-3)--(0,3)node[left]{$y$};
+			\draw[thick,domain=-3.2:2.4]plot({1.7^(\x)},\x)node[below right]{$y=log_a(x)$};
+			\draw[domain=-3.2:2.7]plot({-1+1.7^(\x)},\x)node[above left]{$y=log_a(x+1)$};
+		\end{tikzpicture}
+		\item $y=f(x) \Leftrightarrow  x=f^{-1}(y)$,通常情况下是定义域与值域互换.
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $x=\dfrac{\sqrt[3]{y}}{2}\ (-\infty<y<+\infty, -\infty<x<+\infty)$
+			\item $x=\dfrac{y+1}{3}\ (-\infty<y<+\infty, -\infty<x<+\infty)$
+			\item $x=\dfrac{\lg y-5}{2}\ (0<y, -\infty<x<+\infty)$
+			\item $x=\dfrac{4^y}{16}+1\ (-\infty<y<+\infty, -\infty<x<+\infty)$
+		\end{enumerate}
+		\item $ $\\
+		$
+		\begin{aligned}
+			y&=\dfrac{1-x}{1+x}\\
+			\dfrac{1-y}{1+y}&=\dfrac{1-\dfrac{1-x}{1+x}}{1+\dfrac{1-x}{1+x}}\\
+			&=\dfrac{(1+x)-(1-x)}{(1+x)+(1-x)}\\
+			&=\dfrac{2x}{2}\\
+			&=x\\
+		\end{aligned}
+		$\\
+			故函数$y=\dfrac{1-x}{1+x}$的反函数就是它本身.
+		\item $t=\sqrt{\dfrac{2s}{g}}(0\le t, 0\le s)$
+	\end{enumerate}
+	\subsubsection{三角函数}
+	\subsubsection{反三角函数}
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{tikzpicture}[samples=100,scale=1.4]
+				\draw[-Stealth](-3.2,0)--(0,0)node[below right]{$O$}--(3.2,0)node[below]{$x$};
+				\draw[-Stealth](0,-2)--(0,2)node[left]{$y$};
+				\draw[thick,domain=-pi:pi]plot(\x,{sin(\x r)})node[above right]{$y=\sin(x)$};
+				\draw[domain=-pi:pi]plot(\x,{sin(\x r+60)})node[above right]{$y=\sin(x+\dfrac{\pi}{3})$};
+			\end{tikzpicture}
+			\item 
+			\begin{tikzpicture}[samples=100,scale=1.4]
+			\draw[-Stealth](-3.2,0)--(0,0)node[below right]{$O$}--(3.2,0)node[below]{$x$};
+			\draw[-Stealth](0,-2)--(0,2)node[left]{$y$};
+			\draw[thick,domain=-pi:pi]plot(\x,{sin(\x r)})node[above right]{$y=\sin(x)$};
+			\draw[domain=-pi:pi]plot(\x,{sin(\x r-30)})node[above right]{$y=\sin(x-\dfrac{\pi}{6})$};
+			\end{tikzpicture}
+			\item 
+			\begin{tikzpicture}[samples=100,scale=1.4]
+			\draw[-Stealth](-3.2,0)--(0,0)node[below right]{$O$}--(3.2,0)node[below]{$x$};
+			\draw[-Stealth](0,-2)--(0,2)node[left]{$y$};
+			\draw[thick,domain=-pi:pi]plot(\x,{sin(\x r)})node[above right]{$y=\sin(x)$};
+			\draw[domain=-pi:pi]plot(\x,{\x+sin(\x r)})node[above right]{$y=x+\sin(x)$};
+			\end{tikzpicture}
+			\item 
+			\begin{tikzpicture}[samples=100,scale=1.4]
+			\draw[-Stealth](-3.2,0)--(0,0)node[below right]{$O$}--(3.5,0)node[above]{$x$};
+			\draw[-Stealth](0,-3.3)--(0,3.3)node[left]{$y$};
+			\draw[thick,domain=-pi:pi]plot(\x,{sin(\x r)});
+			\node at(2.9,0.8){$y=\sin x$};
+			\draw[domain=-pi:pi]plot(\x,{3*sin(2*\x r)})node[below right]{$y=3\sin(2x)$};
+			\end{tikzpicture}
+		\end{enumerate}
+		\item \begin{tikzpicture}[samples=100,scale=0.9]
+			\draw[-Stealth](-5.5,0)--(0,0)node[below right]{$O$}--(5.5,0)node[below]{$x$};
+			\draw[-Stealth](0,-3)--(0,3)node[left]{$y$};
+			\draw[thick,domain=-4.3:-2]plot(\x,{tan(\x r)});
+			\draw[thick,domain=-1.16:1.16]plot(\x,{tan(\x r)});
+			\draw[thick,domain=2:4.3]plot(\x,{tan(\x r)});
+			\draw[domain=-4.7:-3.55]plot(\x,{cot(\x r)});
+			\draw[domain=-2.73:-0.41]plot(\x,{cot(\x r)});
+			\draw[domain=0.41:2.73]plot(\x,{cot(\x r)});
+			\draw[domain=3.55:4.7]plot(\x,{cot(\x r)});
+			\node[below left]at(-3*pi/2,0){$-\dfrac32\pi$};
+			\node[below left]at(3*pi/2,0){$\dfrac32\pi$};
+			\node[below left]at(pi/2,0){$\dfrac\pi2$};\node[below left]at(-pi/2,0){$-\dfrac\pi2$};
+			\node[below]at(pi,0){$\pi$};\node[below]at(-pi,0){$-\pi$};
+			\node(a)at(5.2,2.3){$y=\tan x$};
+			\node(a)at(5.35,0.4){$y=\cot x$};
+		\end{tikzpicture}
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item 是;$T=\dfrac{\pi}{2}$;\\
+			\begin{tikzpicture}[samples=100]
+				\draw[-Stealth](-3.5,0)--(0,0)node[below right]{$O$}--(3.5,0)node[below]{$x$};
+				\draw[-Stealth](0,-1.2)--(0,1.5)node[left]{$y$};
+				\draw[domain=-pi:pi]plot(\x,{cos(4*\x r)});
+				\node at(1.9,1.2){$y=\cos x$};
+				\node[below] at(-pi/2,0){$-\dfrac\pi2$};
+				\node[below]at(pi/2,0){$\dfrac\pi2$};
+				\node[below]at(1,0){$1$};
+			\end{tikzpicture}
+			\item 是;$T=\dfrac{2\pi}{\omega}$
+		\end{enumerate}
+		\item 
+		\begin{tikzpicture}[samples=500]
+			\draw[-Stealth](-3.2,0)--(0,0)node[below right]{$O$}--(3.2,0)node[below]{$x$};
+			\draw[-Stealth](0,-0.3)--(0,1.3)node[left]{$y$};
+			\draw[domain=-3:3]plot(\x,{abs(sin(pi*\x r))});
+			\node(a)at(2.3,1.2){$y=f(x)$};
+		\end{tikzpicture}
+		\item \begin{enumerate}[label=(\arabic*)]
+			\item \begin{proof}$ $\\
+				$
+				\begin{aligned}
+					\cosh^2(x)-\sinh^2(x)&=\left(\dfrac{e^x+e^{-x}}{2}\right)^2-\left(\dfrac{e^x-e^{-x}}{2}\right)^2\\
+					&=\dfrac{e^{2x}+e^{-2x}+2}{4}-\dfrac{e^{2x}+e^{-2x}-2}{4}\\
+					&=1\\
+				\end{aligned}\\
+				$\\
+			\end{proof}
+			\item \begin{proof}$ $\\
+				$
+				\begin{aligned}
+					\sinh(x+y)&=\dfrac{e^{x+y}-e^{x-y}}{2}\\
+					&=\dfrac{2\left(e^{x+y}-e^{-x-y}\right)}{4}\\
+					&=\dfrac{e^{x+y}+e^{y-x}-e^{x-y}-e^{-x-y}}{4}+\dfrac{e^{x+y}-e^{y-x}+e^{x-y}-e^{-x-y}}{4}\\
+					&=\left(\dfrac{e^x+e^{-x}}{2}\right)\left(\dfrac{e^y-e^{-y}}{2}\right)+\left(\dfrac{e^y+e^{-y}}{2}\right)\left(\dfrac{e^x-e^{-x}}{2}\right)\\
+					&=\sinh(x)\cosh(y)+\sinh(y)\cosh(x)
+				\end{aligned}\\
+				$\\
+			\end{proof}
+		\end{enumerate}
+		\item \begin{proof}
+			对$\forall T\in Q, x\in R, n\in Z$，\\
+			若$x\in Q$，则$x+nT\in Q$，此时$D(x)=D(x+nT)=1$;\\
+			若$x\notin Q$，则$x+nT\notin Q$，此时$D(x)=D(x+nT)=0$\\
+			因此$\forall T\in Q$，$T$均为$D(x)$的周期\\
+		\end{proof}
+	\end{enumerate}
+	\subsection{补充题}%1.3
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 否，定义域不一样
+			\item 是
+			\item 是
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $-1\le x\le2, 0\le y\le1.5$
+			\item $x\in\left[2k\pi,2k\pi+\pi\right], 0\le y\le1 (k\in Z)$
+			\item $x\in\left(\dfrac{1}{2k+1},\dfrac{1}{2k}\right)$ or $x\in\left(-\dfrac{1}{2k+1},-\dfrac{1}{2k+2}\right), y\le0 (k\in N)$
+			\item $x\in R\backslash Z, y\in\left(-\infty,-1\right]\cup\left[1,\infty\right)$
+			\item $x\in R, -1\le y\le3$
+			\item $x\in R, 0\le y\le\pi$
+		\end{enumerate}
+		\item
+		\begin{proof}
+			$ \\
+			\begin{aligned}
+				&\hspace{1.4em} f(x+3)-3f(x+2)+3f(x+1)-f(x)\\
+				&=a(x+3)^2+b(x+3)+c-3a(x+2)^2-3b(x+2)-3c+3a(x+1)^2\\
+				&\quad +3b(x+1)+3c-ax^2-bx-c\\
+				&=ax^2+6ax+9a+bx+3b+c-3ax^2-12ax-12a-3bx-6b-3c\\
+				&\quad +3ax^2+6ax+3a+3bx+3b+3c-ax^2-bx-c\\
+				&=x^2(a-3a+3a-a)+x(6a-12a+6a+b-3b+3b-b)\\
+				&\quad +(c+3c-3c-c+9a-12a+3a)\\
+				&\equiv 0
+			\end{aligned}
+			$
+		\end{proof}
+		\item
+		\begin{proof}
+			对于$f(x)=ax+b$，设$x_n=\alpha n+\beta$，则$y_n=f(x_n)=a(\alpha n+\beta)+b=a\alpha n+(b+a\beta)$也是一等差级数
+		\end{proof}
+		\item
+		\begin{proof}
+			对于$f(x)=a^x$，设设$x_n=\alpha n+\beta$，则$y_n=f(x_n)=a^{\alpha n+\beta}=a\beta\cdot(a^\alpha)^n$也是一等比级数
+		\end{proof}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 奇函数
+			\item 偶函数（$a=0$）or\ 非奇非偶（$a\neq0$）
+			\item 非奇非偶
+			\item 偶函数
+			\item 非奇非偶
+			\item 偶函数
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $y=-\sqrt{x}\ (x\ge0)$
+			\item $y=-\sqrt{1-x^2}\ (x\ge0)$
+			\item $y=\ln(x+\sqrt{x^{2}+1})\ (x\in R)$
+			\item $\left\{\begin{matrix}
+					y=x\ (x<1)\\
+					y=\sqrt{x}\ (1\le x\le16)\\
+					y=log_2(x)\ (x>16)\\
+				\end{matrix}\right.$
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $x\in R,\ y\le1$
+			\item $-1<x<1,\ y\le0$
+			\item $x\in R,\ y\in{0,2}$
+			\item Nope
+		\end{enumerate}
+		\item \begin{tikzpicture}[samples=800]
+			\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[domain=-3.5:3.5]plot(\x,{1/(\x)-floor(1/(\x))})node[right]{$y=\dfrac{1}{x}-\mathrm{floor}\left(\dfrac{1}{x}\right)$};
+		\end{tikzpicture}
+		\item \begin{tikzpicture}[samples=200]
+			\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+			\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+			\draw[domain=-0.8:0.8]plot(4*\x,{sign(sin(4*pi/\x))})node[right]{$y=\mathrm{sgn}\sin \dfrac{\pi}{x} $};
+		\end{tikzpicture}
+	\end{enumerate}
+	
+	\section{极限}%2
+	\subsection{极限方法}%2.1
+	\subsection{数列的极限}%2.2
+	\subsubsection{极限的定义}%2.2.1
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 略
+			\item 
+			\begin{proof}
+				易知对于$\forall n\in N$，$x_n<1$. 则取$N=\max\left\{\dfrac{1}{\varepsilon},1\right\}$，当$n>N$时，则有$|x_n-1|<\varepsilon$
+			\end{proof}
+			\item \ \\
+			\begin{longtable}[c]{lllllllllll}
+				\hline
+				$\varepsilon$ & 0.01 & 0.009 & 0.008 & 0.007 & 0.006 & 0.005 & 0.004 & 0.003 & 0.002 & 0.001 \\ \hline
+				N & 99   & 111   & 124   & 142   & 166   & 199   & 249   & 333   & 499   & 999   \\ \hline
+			\end{longtable}
+		\end{enumerate}
+		\item 
+		\begin{enumerate}
+			\item 
+			\begin{proof}
+				取$N=\sqrt{\dfrac{2}{\varepsilon}}$，当$n>N$时，则有$|x_n-0|<\varepsilon$
+			\end{proof}
+			\item 
+			\begin{proof}
+				取$N=\dfrac{1}{4\varepsilon}+2$，当$n>N$时，则有$|x_n-\dfrac{2}{3}|<\varepsilon$
+			\end{proof}
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			对两边取对数，即证$\lim_{n\rightarrow\infty}\left(\dfrac{\ln a}{n}\right)=0$.\\
+			取$N=\dfrac{-\ln a}{\varepsilon}$，当$n>N$时，则有$|\dfrac{\ln a}{n}-0|<\varepsilon$
+		\end{proof}
+		\item 
+		\begin{proof}
+			取$N=\max\left\{233,-\log_2{\varepsilon}\right\}$，当$n>N$时，则有$|x_n-0|<\varepsilon$
+		\end{proof}
+		\item \ \\
+		\begin{longtable}[c]{llllllllllll}
+			\hline
+			n & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 是否有极限 \\ \hline
+			(1) & 0 & $\dfrac{2}{3}$ & 0 & $\dfrac{2}{3}$ & 0 & $\dfrac{2}{3}$ & 0 & $\dfrac{2}{3}$ & 0 & $\dfrac{2}{3}$ & 没{\color{white}$\dfrac{\dfrac{1}{2}}{\dfrac{1}{2}}$}\\ \hline
+			(2) & $-\dfrac{1}{2}$ & $\dfrac{2}{3}$ & $-\dfrac{3}{4}$ & $\dfrac{4}{5}$ &$ -\dfrac{5}{6}$ & $\dfrac{6}{7}$ & $-\dfrac{7}{8}$ & $\dfrac{8}{9}$ & $-\dfrac{9}{10}$ & $\dfrac{10}{11}$ & 有{\color{white}$\dfrac{\dfrac{1}{2}}{\dfrac{1}{2}}$}\\ \hline
+		\end{longtable}
+		\item 
+		\begin{proof}
+			对两边取对数，即证$\lim_{n\rightarrow\infty}\left(\dfrac{\ln n}{n}\right)=0$.\\
+			对于$f(x)=\sqrt{x}-\ln x$，$x<4$时显然$\sqrt{x}>\ln x$;在$x\ge4$时，因为$f(4)=2-ln4>2-\ln(e^2)=0$，$f'(x)=\dfrac{1}{2\sqrt{x}}-\dfrac{1}{x}=\dfrac{\sqrt{x}-2}{2x}\ge0$，所以有$\ln x<\sqrt{x}$.\\
+			故取$N=4\varepsilon^{-2}$，当$n>N$时，有$|\dfrac{\ln n}{n}-0|=\dfrac{\ln n}{n}<\dfrac{1}{\sqrt{n}}=0.5\varepsilon<\varepsilon$
+		\end{proof}
+	\end{enumerate}
+	
+	\subsubsection{极限的性质与运算}%2.2.2
+	\begin{enumerate}
+		\item 由P34定理4(1)易得
+		\item 令$y_n=\beta$，易知$\lim_{n\rightarrow\infty}y_n=\beta$，故由P34定理4(2)易得
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\dfrac{3}{4}$
+			\item 0
+			\item 0
+			\item 0
+		\end{enumerate}
+		\item 由P34定理3易得
+		\item 
+		\begin{proof}
+			对于$\forall\varepsilon>0$，由定义知必有$N\in N^+$，当$n>N$时，$|x_n-a|<\varepsilon$，此时$\bigl||x_n|-|a|\bigl|\le|x_n-a|<\varepsilon$
+		\end{proof}
+		\item 
+		\begin{proof}
+			因为$|\sqrt{x_n}-\sqrt{a}|=\dfrac{|x_n-a|}{\sqrt{x_n}+\sqrt{a}}\le\dfrac{|x_n-a|}{\sqrt{a}}$.\\
+			所以对$\forall\varepsilon>0$，存在$N$，当$n>N$时，有$|x_n-a|<\varepsilon\sqrt{a}$，故有$|\sqrt{x_n}-\sqrt{a}|\le\dfrac{|x_n-a|}{\sqrt{a}}<\varepsilon$
+		\end{proof}
+	\end{enumerate}
+	
+	\subsubsection{存在性定理}%2.2.3
+	\begin{enumerate}
+		\item 
+		\begin{proof}
+			设数列$x_n$是有下界的减数列，$x_n\ge N$，则令$y_n=-x_n$，易知$y_n$是增数列，且因为$y_n=-x_n\le-N$，知$y_n$是有上界的. 由定理8，可得$y_n$趋于有限极限，不妨设$\lim_{n\rightarrow\infty}y_n=M$，则可得$\lim_{n\rightarrow\infty}x_n=-M$
+		\end{proof}
+		\item $a_n=0,\ b_n=\dfrac{1}{n}$
+		\item $y_k=x_{2k}=\dfrac{2k}{2k+1}$
+		\item 
+		\begin{proof}
+			不能.\\
+			设$a_n$，$b_n$是数列$x_n$的两个子序列，且$\lim_{n\rightarrow\infty}a_n=a$，$\lim_{n\rightarrow\infty}b_n=b$，不妨设$b>a$，则取$\varepsilon=\dfrac{b-a}{2}$，由定义有$\exists N_1$，对于$\forall n>N_1$，$|a_n-a|<\varepsilon$;$\exists N_2$，对于$\forall n>N_2$，$|b_n-b|<\varepsilon$. 则对于$n>max\left\{a_{N_1},b_{N_2}\right\}$，有$x_n<a+\varepsilon=\dfrac{a+b}{2}$且$x_n>b-\varepsilon=\dfrac{a+b}{2}$，矛盾.
+		\end{proof}
+		\item 
+		\begin{proof}
+			易知$x_{i+1}=\sqrt{3+x_i}\ (i\in N^+)$且$x_n>0$.\\
+			对上式，若$x_i<\dfrac{1+\sqrt{13}}{2}$，则$x_{i+1}<\sqrt{3+\dfrac{1+\sqrt{13}}{2}}=\dfrac{1+\sqrt{13}}{2}$，又由$x_1=\sqrt{3}<\dfrac{1+\sqrt{13}}{2}$，所以有$x_i<\dfrac{1+\sqrt{13}}{2}$，即$x_n$有上界.\\
+			又由于当$a<\dfrac{1+\sqrt{13}}{2}$时，易知$\sqrt{3+a}>a$，所以有$x_{i+1}=\sqrt{3+x_i}>x_i$，即$x_n$递增.\\
+			由此可得$x_n$收敛.
+		\end{proof}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 收敛
+			\item 收敛
+			\item 收敛
+			\item 收敛. \\
+			$\begin{aligned}
+				x_n&=\Sigma_{i=1}^n\dfrac{1}{i^2}\\
+				&<1+\Sigma_{i=2}^n\left(\dfrac{1}{i-1}-\dfrac{1}{i}\right)\\
+				&=1+1-\dfrac{1}{2}+\dfrac{1}{2}-\dfrac{1}{3}+\dots+\dfrac{1}{n-1}-\dfrac{1}{n}\\
+				&=2-\dfrac{1}{n}\\
+			\end{aligned}
+			$\\
+			因此$\lim_{n\rightarrow \infty}x_n=2$
+			\item 发散，$x_{4k}=0$而$x_{4k+1}=1$（$k\in N^+$）
+			\item 发散，$x_n>\dfrac{n}{2}$
+		\end{enumerate}
+	\end{enumerate}
+	\subsubsection{极限是无穷大的情形}%2.2.4
+	\begin{enumerate}
+		\item 
+		\begin{proof}
+			对于任意给定的正数$G$，都有正整数$N=\left[\sqrt[5]{G}\right]$存在，使当$n>N$时，有$x_n>G$，由此可得$\lim_{n\rightarrow\infty}x_n=+\infty$
+		\end{proof}
+		\item 
+		\begin{proof}
+			对于任意给定的正数$G$，都有正整数$N=G^2$存在，使当$n>N$时，有$x_n<-G$，由此可得$\lim_{n\rightarrow\infty}x_n=-\infty$
+		\end{proof}
+		\item 
+		\begin{proof}
+			对于任意给定的正数$G$，都有正整数$N=[\ln G]$存在，使当$n>N$时，有$|x_n|>G$，由此可得$\lim_{n\rightarrow\infty}x_n=\infty$
+		\end{proof}
+		\item 
+		\begin{proof}
+			对于任意给定的正数$G$，设$\varepsilon=\dfrac{1}{G}$，由定义知有正整数$N$存在，使当$n>N$时，有$|x_n-0|<\varepsilon$，此时$|\dfrac{1}{x_n}|>\dfrac{1}{\varepsilon}=G$，由此可得$\lim_{n\rightarrow\infty}x_n=\infty$
+		\end{proof}
+		\item 
+		\begin{proof}
+			由于得$\lim_{n\rightarrow\infty}y_n=\infty$，所以对于任意给定的正数$G$，都有正整数$N$存在，使当$n>N$时，有$y_n>G$，由$x_n\ge y_n$可知此时$x_n>G$，由此可得$\lim_{n\rightarrow\infty}x_n=\infty$
+		\end{proof}
+		\item 
+		\begin{proof}
+			TBD
+		\end{proof}
+		\item 
+		\begin{proof}
+			TBD
+		\end{proof}
+		\item 
+		\begin{proof}
+			否. \\
+			令$x_n=(-1)^n\left[\dfrac{n}{2}\right]$，即$x_{2n}=n$，$x_{2n+1}=-n$，则有$\lim_{n\rightarrow\infty}x_n=\infty$且$y_n=\dfrac{x_1+x_2+\dotsb+x_n}{n}$不存在极限.
+		\end{proof}
+	\end{enumerate}
+	\subsection{函数的极限}%2.3
+	\subsubsection{极限定义}%2.3.1
+	\begin{enumerate}
+		% Thank you Deepseek
+		\item 
+		\begin{proof}
+			按照定义，对任给$\varepsilon>0$，\\
+			令$\delta=\min\left\{1,\dfrac{\varepsilon}{5}\right\}$，使$0<|x-2|<\delta$时，恒有\\
+			$
+			\begin{aligned}
+				|x^2-4| &= |x-2||x+2| \\
+				&< 5|x-2| \\
+				&< 5\delta \\
+				&\le \varepsilon
+			\end{aligned}
+			$
+		\end{proof}
+		\item 
+		\begin{proof}
+			按照定义，对任给$\varepsilon>0$，\\
+			令$\delta=\min\left\{1,\dfrac{\varepsilon}{8}\right\}$，使$0<|x-2|<\delta$时，恒有\\
+			$
+			\begin{aligned}
+				|(x^2+3x)-10| &= |x-2||x+5| \\
+				&< 8|x-2| \\
+				&< 8\delta \\
+				&\le \varepsilon
+			\end{aligned}
+			$
+		\end{proof}
+		\item 
+		\begin{proof}
+			按照定义，对任给$\varepsilon>0$，\\
+			令$\delta=\min\left\{1,\dfrac{2\varepsilon}{5}\right\}$，使$0<|x-0|<\delta$时，恒有\\
+			$
+			\begin{aligned}
+				\left|\dfrac{1-3x}{2-x}-\dfrac{1}{2}\right| &= \left|\dfrac{2(1-3x)-(2-x)}{2(2-x)}\right| \\
+				&= \left|\dfrac{-5x}{2(2-x)}\right| \\
+				&= \dfrac{5|x|}{2|2-x|} \\
+				&< \dfrac{5}{2}|x| \\
+				&< \dfrac{5}{2}\delta \\
+				&\le \varepsilon
+			\end{aligned}
+			$
+		\end{proof}
+		\item 
+		\begin{proof}
+			按照定义，对任给$\varepsilon>0$，\\
+			若$x_0>0$，令$\delta=\varepsilon\sqrt{x_0}$，使$0<|x-x_0|<\delta$时，恒有\\
+			$
+			\begin{aligned}
+				|\sqrt{x}-\sqrt{x_0}| &= \dfrac{|x-x_0|}{\sqrt{x}+\sqrt{x_0}} \\
+				&\le \dfrac{|x-x_0|}{\sqrt{x_0}} \\
+				&< \dfrac{\delta}{\sqrt{x_0}} \\
+				&= \varepsilon
+			\end{aligned}
+			$\\
+			若$x_0=0$，令$\delta=\varepsilon^2$，使$0<|x-0|<\delta$（$x \ge 0$）时，恒有\\
+			$
+			\begin{aligned}
+				|\sqrt{x}-0| &= \sqrt{x} \\
+				&< \sqrt{\delta} \\
+				&= \varepsilon
+			\end{aligned}
+			$
+		\end{proof}
+		\item 
+		\begin{proof}
+			按照定义，对任给$\varepsilon>0$，\\
+			令$\delta=\varepsilon$，使$0<|x-x_0|<\delta$时，恒有\\
+			$
+			\begin{aligned}
+				|\cos x-\cos x_0| &= \left|-2\sin\dfrac{x+x_0}{2}\sin\dfrac{x-x_0}{2}\right| \\
+				&\le 2\left|\sin\dfrac{x-x_0}{2}\right| \\
+				&\le 2\left|\dfrac{x-x_0}{2}\right| \\
+				&= |x-x_0| \\
+				&< \delta \\
+				&= \varepsilon
+			\end{aligned}
+			$
+		\end{proof}
+		\item 
+		\begin{proof}
+			按照定义，对任给$\varepsilon>0$，\\
+			令$\delta=\min\left\{\dfrac{1}{2},\dfrac{6\varepsilon}{7}\right\}$，使$0<|x-1|<\delta$时，恒有\\
+			$
+			\begin{aligned}
+				\left|\dfrac{x^2+2x-1}{2x+2}-\dfrac{1}{2}\right| &= \left|\dfrac{2(x^2+2x-1)-2(x+1)}{2(2x+2)}\right| \\
+				&= \left|\dfrac{x^2+x-2}{2(x+1)}\right| \\
+				&= \dfrac{|x-1||x+2|}{2|x+1|} \\
+				&< \dfrac{\dfrac{7}{2}|x-1|}{3} \\
+				&= \dfrac{7}{6}|x-1| \\
+				&< \dfrac{7}{6}\delta \\
+				&\le \varepsilon
+			\end{aligned}
+			$
+		\end{proof}
+		\item 
+		\begin{proof}
+			按照定义，对任给$\varepsilon>0$，\\
+			令$\varepsilon_0=\min\left\{\varepsilon,\dfrac{1}{2}\right\}$，取$\delta=\min\left\{-\dfrac{\ln(1+\varepsilon_0)}{\ln a},\dfrac{\ln(1-\varepsilon_0)}{\ln a}\right\}$，\\
+			使$0<|x-0|<\delta$时，恒有$-\delta<x<\delta$.由于$0<a<1$，\\
+			函数$a^x$单调递减，于是\\
+			$
+			\begin{aligned}
+				a^x-1 &< a^{-\delta}-1 \\
+				&\le (1+\varepsilon_0)-1 \\
+				&= \varepsilon_0 \\
+				&\le \varepsilon
+			\end{aligned}
+			$\\
+			同时\\
+			$
+			\begin{aligned}
+				1-a^x &< 1-a^\delta \\
+				&\le 1-(1-\varepsilon_0) \\
+				&= \varepsilon_0 \\
+				&\le \varepsilon
+			\end{aligned}
+			$
+			综上，恒有$|a^x-1|<\varepsilon$.
+		\end{proof}
+	\end{enumerate}
+	\subsubsection{函数极限的性质及运算}%2.3.2
+	\begin{enumerate}
+		\item TBD
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item -9
+			\item 3
+			\item 0
+			\item -0.4
+			\item 5
+			\item $\infty$
+			\item 0.5
+			\item 1.5
+			\item $\dfrac{2\sqrt{2}}{3}$
+			\item 0
+			\item $\dfrac{2}{3}$
+			\item $\dfrac{\sqrt{2}}{4}$
+			\item -2
+		\end{enumerate}
+		% following proof generated by Deepseek
+		\item \ \\
+		\begin{enumerate}[label=定理\arabic*]
+			\item 
+			\begin{proof}
+				假设 $A\ne B$，取$\varepsilon=\dfrac{|A-B|}{2}>0$.\\
+				因为$\lim_{x\to a}f(x)=A$，存在 $\delta_1>0$，当 $0<|x-a|<\delta_1$ 时，$|f(x)-A|<\varepsilon$.\\
+				又因为 $\lim_{x\to a}f(x)=B$，存在 $\delta_2>0$，当 $0<|x-a|<\delta_2$ 时，$|f(x)-B|<\varepsilon$.\\
+				取 $\delta=\min\{\delta_1,\delta_2\}>0$.则当$0<|x-a|<\delta$ 时，同时有$|f(x)-A|<\varepsilon,|f(x)-B|<\varepsilon$.\\
+				于是$|A-B|=|A-f(x)+f(x)-B|\le |A-f(x)|+|f(x)-B|<2\varepsilon=|A-B|$，矛盾.\\
+				因此必有 $A=B$.
+			\end{proof}
+			\item 
+			\begin{proof}
+				取 $\varepsilon=1>0$.\\
+				因为 $\lim_{x\to a}f(x)=A$，存在 $\delta>0$，当 $0<|x-a|<\delta$ 时，$|f(x)-A|<1$.\\
+				于是$|f(x)|=|f(x)-A+A|\le |f(x)-A|+|A|<1+|A|$.令 $M=1+|A|>0$，则在该去心邻域 $0<|x-a|<\delta$ 内，有$|f(x)|<M$.\\
+				因此 $f(x)$ 在 $a$ 的某去心邻域内有界.
+			\end{proof}
+			\item 
+			\begin{proof}
+				当$A>0$时任取 $C$ 满足 $0<C<A$，令$\varepsilon=A-C>0$.\\
+				因为 $\lim_{x\to a}f(x)=A$，存在 $\delta>0$，当 $0<|x-a|<\delta$ 时，$|f(x)-A|<\varepsilon$.\\
+				于是$A-\varepsilon<f(x)<A+\varepsilon$.而$A-\varepsilon=A-(A-C)=C$，所以$f(x)>C>0$，这就证明了当 $A>0$ 时的保号性.\\
+				当$A<0$时任取 $C$ 满足 $A<C<0$，令$\varepsilon=C-A>0$，由 $\lim_{x\to a}f(x)=A$，存在 $\delta>0$，当 $0<|x-a|<\delta$ 时，$|f(x)-A|<\varepsilon$.\\
+				于是$A-\varepsilon<f(x)<A+\varepsilon$，而$A+\varepsilon=A+(C-A)=C$.所以$f(x)<C<0$.
+			\end{proof}
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			首先，因为 $B\ne 0$，取$\varepsilon_0=\dfrac{|B|}{2}>0$.\\
+			由 $\lim_{x\to a}g(x)=B$，存在 $\delta_1>0$，当 $0<|x-a|<\delta_1$ 时，$|g(x)-B|<\dfrac{|B|}{2}$.\\
+			于是$|g(x)|=|B-(B-g(x))|\ge |B|-|B-g(x)|>|B|-\dfrac{|B|}{2}=\dfrac{|B|}{2}>0$.\\
+			因此在该去心邻域内 $g(x)\ne 0$，且$\dfrac{1}{|g(x)|}<\dfrac{2}{|B|}$.\\
+			接下来估计：$\left|\dfrac{f(x)}{g(x)}-\dfrac{A}{B}\right|=\left|\dfrac{Bf(x)-Ag(x)}{Bg(x)}\right|=\dfrac{|Bf(x)-Ag(x)|}{|B|\,|g(x)|}$.\\
+			而$Bf(x)-Ag(x)=B(f(x)-A)+A(B-g(x))$，所以$|Bf(x)-Ag(x)|\le |B|\,|f(x)-A|+|A|\,|g(x)-B|$.\\
+			于是$\left|\dfrac{f(x)}{g(x)}-\dfrac{A}{B}\right|\le \dfrac{|B|\,|f(x)-A|+|A|\,|g(x)-B|}{|B|\,|g(x)|}$.\\
+			利用 $|g(x)|>|B|/2$，得$\left|\dfrac{f(x)}{g(x)}-\dfrac{A}{B}\right|\le \dfrac{2}{|B|^2}\bigl(|B|\,|f(x)-A|+|A|\,|g(x)-B|\bigr)$.\\
+			任给 $\varepsilon>0$，因为 $\lim f(x)=A$，存在 $\delta_2>0$，当 $0<|x-a|<\delta_2$ 时，$|f(x)-A|<\dfrac{\varepsilon |B|^2}{4|B|}=\dfrac{\varepsilon |B|}{4}$.\\
+			因为 $\lim g(x)=B$，存在 $\delta_3>0$，当 $0<|x-a|<\delta_3$ 时，$|g(x)-B|<\dfrac{\varepsilon |B|^2}{4(|A|+1)}$.\\
+			取$\delta=\min\{\delta_1,\delta_2,\delta_3\}>0$.则当 $0<|x-a|<\delta$ 时，$|B|\,|f(x)-A|<|B|\cdot \dfrac{\varepsilon |B|}{4}=\dfrac{\varepsilon |B|^2}{4},$$|A|\,|g(x)-B|<|A|\cdot \dfrac{\varepsilon |B|^2}{4(|A|+1)}<\dfrac{\varepsilon |B|^2}{4}$.\\
+			所以$|B|\,|f(x)-A|+|A|\,|g(x)-B|<\dfrac{\varepsilon |B|^2}{4}+\dfrac{\varepsilon |B|^2}{4}=\dfrac{\varepsilon |B|^2}{2}$.\\
+			从而$\left|\dfrac{f(x)}{g(x)}-\dfrac{A}{B}\right|\le \dfrac{2}{|B|^2}\cdot \dfrac{\varepsilon |B|^2}{2}=\varepsilon$.\\
+			因此$\lim_{x\to a}\dfrac{f(x)}{g(x)}=\dfrac{A}{B}$.
+		\end{proof}
+	\end{enumerate}
+	\subsubsection{其他各种极限}%2.3.3
+	\begin{enumerate}
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{enumerate}
+				\item $\lim_{x\to 1-0}y=4$
+				\item $\lim_{x\to 1+0}y=4$
+				\item $\lim_{x\to 1}y=4$
+			\end{enumerate}
+			\begin{tikzpicture}[samples=200]
+				\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+				\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+				\draw[thick,domain=-2.8:0.8]plot(\x,{(1+\x)^2})node[right]{$y=(1+x)^2$};
+			\end{tikzpicture}
+			\item 
+			\begin{enumerate}
+				\item $\lim_{x\to 0-0}y=-1$
+				\item $\lim_{x\to 0+0}y=1$
+				\item $\lim_{x\to 0}y=???$
+			\end{enumerate}
+			\begin{tikzpicture}[samples=200]
+				\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+				\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+				\draw[thick,domain=-3.5:3.5]plot(\x,{\x/abs(\x)})node[right]{$y=\dfrac{x}{|x|}$};
+			\end{tikzpicture}
+			\item 
+			\begin{enumerate}
+				\item $\lim_{x\to 2-0}y=2$
+				\item $\lim_{x\to 2+0}y=0$
+				\item $\lim_{x\to 2}y=???$
+			\end{enumerate}
+			\begin{tikzpicture}[samples=200]
+				\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+				\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+				\draw[thick,domain=0:2]plot(\x,{\x})node[right]{$\ $};
+			\end{tikzpicture}
+			\item 
+			\begin{enumerate}
+				\item $\lim_{x\to 0-0}y=-\infty$
+				\item $\lim_{x\to 0+0}y=+\infty$
+				\item $\lim_{x\to 0}y=\infty$
+			\end{enumerate}
+			\begin{tikzpicture}[samples=200]
+				\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+				\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+				\draw[thick,domain=0.65:3.5]plot(\x,{1/(\x^3)})node[right]{$y=\dfrac{1}{x^3}$};
+				\draw[thick,domain=-3.5:-0.65]plot(\x,{1/(\x^3)});
+			\end{tikzpicture}
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			由 $\lim\limits_{x\to a}f(x)=\infty$ 知，对任意 $M>0$，存在 $\delta>0$，当 $0<|x-a|<\delta$ 时，有$f(x)>M$.\\
+			任给 $\varepsilon>0$，取 $M=\dfrac{1}{\varepsilon}$，则存在 $\delta>0$，当 $0<|x-a|<\delta$ 时，$f(x)>\dfrac{1}{\varepsilon}>0$.\\
+			于是$\left|\dfrac{1}{f(x)}-0\right|=\dfrac{1}{f(x)}<\varepsilon$.\\
+			因此$\lim_{x\to a}\dfrac{1}{f(x)}=0$.
+		\end{proof}
+		\item 
+		\begin{proof}
+			任给 $\varepsilon>0$，要使$\left|\dfrac{1}{\sqrt{x}}-0\right|=\dfrac{1}{\sqrt{x}}<\varepsilon$，只需$\sqrt{x}>\dfrac{1}{\varepsilon}\quad\Longleftrightarrow\quad x>\dfrac{1}{\varepsilon^2}$.\\
+			取 $X=\dfrac{1}{\varepsilon^2}>0$，则当 $x>X$ 时，有$\dfrac{1}{\sqrt{x}}<\varepsilon.$因此$\lim_{x\to +\infty}\dfrac{1}{\sqrt{x}}=0$.
+		\end{proof}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 2
+			\item 0
+			\item 不存在
+			\item $\dfrac{1}{e}$
+			\item $\dfrac{1}{2}$
+			\item 0
+			\item 不存在
+			\item 0
+			\item $+\infty$
+			\item $+\infty$
+			\item 0
+			\item -1
+			\item $+\infty$
+		\end{enumerate}
+	\end{enumerate}
+	\subsubsection{函数极限和数列极限的关系、收敛准则}%2.3.4
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{proof}
+				取$a_n=2\pi n, b_n=2\pi n+0.5\pi$，\\
+				易知$\lim_{n\rightarrow\infty}\sin(a_n)=0$，而$\lim_{n\rightarrow\infty}\sin(b_n)=1$，\\
+				所以极限$\lim_{x\to +\infty}\sin x$不存在.
+			\end{proof}
+			\item 
+			\begin{proof}
+				取$a_n=\dfrac{1}{2\pi n+0.5\pi}, b_n=\dfrac{1}{2\pi n+1.5\pi}$，\\
+				易知$\lim_{n\rightarrow\infty}\sin(a_n)=+\infty$，而$\lim_{n\rightarrow\infty}\sin(b_n)=-\infty$，\\
+				所以极限$\lim_{x\to0}\dfrac{1}{x}\sin\dfrac{1}{x}$不存在.
+			\end{proof}
+			\item 
+			\begin{proof}
+				取$a_n=\sqrt{2\pi n}, b_n=\sqrt{2\pi n+0.5\pi}$，\\
+				易知$\lim_{n\rightarrow\infty}\sin(a_n)=0$，而$\lim_{n\rightarrow\infty}\sin(b_n)=1$，\\
+				所以极限$\lim_{x\to +\infty}\sin x^2$不存在.
+			\end{proof}
+			\item 
+			\begin{proof}
+				取$a_n=\dfrac{1}{2n+0.5},b_n=\dfrac{1}{2n+1.5}$，\\
+				易知$\lim_{n\rightarrow\\infty}\sin(a_n)=1$，而$\lim_{n\rightarrow\infty}\sin(b_n)=-1$，\\
+				所以极限$\lim_{x\to0}\mathrm{sgn}\left(\sin\dfrac{1}{x}\right)$不存在.
+			\end{proof}
+			\item 
+			\begin{proof}
+				取$a_n=\dfrac{1}{n}, b_n=\dfrac{1}{n+0.9}$，\\
+				易知$\lim_{n\rightarrow\infty}\dfrac{1}{x}-\left[\dfrac{1}{x}\right]=0$，而$\lim_{n\rightarrow \infty}\dfrac{1}{x}-\left[\dfrac{1}{x}\right]=0.9$，\\
+				所以极限$\lim_{x\to 0}\dfrac{1}{x}-\left[\dfrac{1}{x}\right]$不存在.
+			\end{proof}
+			\item 
+			\begin{proof}
+				不妨设$x_0$为有理数.\\
+				取$a_n=x_0-\dfrac{1}{n}, b_n=x_0-\dfrac{\sqrt{2}}{n}$，\\
+				易知$\lim_{n\rightarrow\infty}D(a_n)=0$，而$\lim_{n\rightarrow\infty}D(b_n)=1$，所以极限$\lim_{x\to x_0}D(x)$不存在.
+			\end{proof}
+		\end{enumerate}
+		\item 对任意以$a$为极限的数列$x_n$，都有$\lim_{n\rightarrow\infty}f(x_n)=\infty$
+		\item 对任意以$+\infty$为极限的数列$x_n$，都有$\lim_{n\rightarrow\infty}f(x_n)=A$
+		\item 略
+	\end{enumerate}
+	\subsubsection{无穷小量的比较与无穷大量的比较}%2.3.5
+	\begin{enumerate}
+		\item 略
+		\item 略（总之就是比较x的最高次幂）
+		\item 略（同上）
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 无穷小量
+			\item 无穷大量
+		\end{enumerate}
+	\end{enumerate}
+	\subsection{补充题}
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\dfrac{\sin1}{3}$，$\dfrac{\sin8}{6}$，$\dfrac{\sin27}{9}$
+			\item $mx$，$\dfrac{m(m-1)x^2}{2}$，$\dfrac{m(m-1)(m-2)x^3}{6}$
+			\item $\dfrac{1}{\sqrt{2}}$，$\dfrac1{\sqrt5}+\dfrac1{\sqrt6}$，$\dfrac1{\sqrt{10}}+\dfrac1{\sqrt{11}}+\dfrac1{\sqrt{12}}$
+			\item $x_n$：$a$，$\sqrt{ab}$，$\sqrt{\dfrac{a+b}{2}\sqrt{ab}}$\\
+			      $y_n$：$b$，$\dfrac{a+b}{2}$，$\dfrac{2a+2b+\sqrt{ab}}{4}$
+			\item 未定义，1，1.5
+		\end{enumerate}
+		\item 易证，略\\
+		（5）易知原式小于1/n，故可得\\
+		（15）由（14）得$\lim_{n\rightarrow\infty}\dfrac{\log_a n}{n}=0\ (a>1)$，则\\
+		①$\alpha>\beta$，原式可化为$\lim_{n\rightarrow\infty}\left(\dfrac{\log_a n}{n}\right)^\beta\cdot\log_a^{\alpha-\beta} n=0$\\
+		②$\alpha<\beta$，原式可化为$\lim_{n\rightarrow\infty}\left(\dfrac{\log_a n}{n}\right)^\alpha\cdot\dfrac{1}{n}^{\beta-\alpha}=0$
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 不等价
+			\item 不等价
+			\item 等价
+			\item 不等价
+			\item 不等价
+			\item 等价
+			\item 等价
+			\item 等价
+			\item 等价
+			\item 等价
+		\end{enumerate}
+		\item 易证
+		\item 易证
+		\item 易证\\
+		（3）一定成立
+		\item 易证
+		\item 不能，取$x_n=n$，$y_n=\dfrac{1}{n}$，则$\{x_n\}$不收敛而$\{x_n y_n\}$收敛于1
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 0
+			\item $\dfrac{1}{3}$
+			\item $\dfrac{1-b}{1-a}$
+			\item $\dfrac{1}{2}$
+			\item $\dfrac{1}{2}$
+			\item $\dfrac{1}{3}$
+			\item 3
+			\item 1
+			\item 2
+			\item 1
+			\item $\max\left\{a_1,a_2,\dots,a_k\right\}$
+			\item $\dfrac{1}{1-x}$
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			$
+			\begin{aligned}
+				LHS&=\lim_{n\to\infty}\dfrac{\sin{\dfrac{x}{2^n}}\prod_{i=1}^{n}\cos\dfrac{x}{2^i}}{\sin{\dfrac{x}{2^n}}}\\
+				&=\lim_{n\to\infty}\dfrac{\dfrac{1}{2^n}\sin x}{\sin{\dfrac{x}{2^n}}}\\
+				&=\lim_{n\to\infty}\dfrac{\dfrac{1}{2^n}\sin x}{\dfrac{x}{2^n}}\\
+				&=\dfrac{\sin x}{x}
+			\end{aligned}
+			$
+		\end{proof}
+		\item 
+		\begin{proof}
+			设$a_n=2\cos\dfrac{\pi}{2^{n+1}}$，则有$a_1=\sqrt{2}$，\\
+			$
+			\begin{aligned}
+				a_n&=2\sqrt{\dfrac{1+\cos\dfrac{\pi}{2^n}}{2}}\\
+				&=\sqrt{2+2\cos\dfrac{\pi}{2^n}}\\
+				&=\sqrt{2+a_{n-1}}
+			\end{aligned}
+			$\\
+			故知原式可化为$\lim_{n\rightarrow \infty}\prod_{i=1}^{n}a_i$，于是有\\
+			$
+			\begin{aligned}
+				LHS&=\lim_{n\rightarrow \infty}\prod_{i=1}^{n}a_i\\
+				&=\lim_{n\rightarrow \infty}\left(2^n\prod_{i=1}^{n}cos\dfrac{\pi}{2^{i+1}}\right)\\
+				&=\lim_{n\rightarrow \infty}2^n\cdot2\sin\dfrac{\pi}{2^{n+2}}\\
+				&=2^{n+1}\sin\dfrac{\pi}{2^{n+2}}\\
+				&=2^{n+1}\dfrac{\pi}{2^{n+2}}\\
+				&=\dfrac{\pi}{2}\\
+			\end{aligned}
+			$
+		\end{proof}
+		\item 略
+		\item 略
+		\item 
+		\begin{proof}
+			记 $a_n=\left(1+\dfrac{1}{n}\right)^n$\\
+			对 $n\ge2$，\\
+			$\begin{aligned}
+				\dfrac{a_{n}}{a_{n-1}}
+				&=\dfrac{\left(1+\dfrac1n\right)^n}{\left(1+\dfrac{1}{n-1}\right)^{n-1}}\\
+				&=\dfrac{n^{2n}}{(n+1)^n(n -1)^{n-1}}\ldots>1
+			\end{aligned}$\\
+			又易得 $a_n$ 单增、$b_n$ 单减.\\
+			因$a_n<b_n$，$a_n<a_{n+1}<b_n$，故两者都有极限且相等，记为 $e$.于是 $\lim x_n=\lim b_n=e$.
+		\end{proof}
+		\item 
+		\begin{proof}
+			由 $\ln\left(1+\dfrac{1}{n}\right)<\dfrac{1}{n}$ 得 \\
+			$
+			\begin{aligned}
+				x_{n+1}-x_n&=\dfrac{1}{n+1}-\ln\dfrac{n+1}{n}\\
+				&=\dfrac{1}{n+1}-\ln\left(1+\dfrac{1}{n+1}\right)\\
+				&>0
+			\end{aligned}$\\
+			故 ${x_n}$单增.\\
+			⼜ $\ln\dfrac{k+1}{k}=\int_{k}^{k+1}\dfrac{dt}{t}>\dfrac{1}{k+1}$，故 \\
+			$
+			\begin{aligned}
+			x_n&=\sum_{k=1}^n\dfrac1k-\ln n\\
+			&>\sum_{k=1}^n\left[\ln(k+1)-\ln k\right]-\ln n\\
+			&=\ln(n+1)-\ln n\\
+			&\to0
+			\end{aligned}$
+			即$x_n>0$.\\
+			故 ${x_n}$单增且有下界$0$，从⽽收敛，有有限极限.
+		\end{proof}
+		\item $\ln2$
+		\item 略
+		\item 证明略，极限分别为2、$\dfrac{1+\sqrt{1+4c}}{2}$、$\sqrt{2}$.
+		\item 略
+		\item $a_n=\begin{cases}
+			n  & \text{ if } n=2k-1 \\
+			0  & \text{ if } n=2k
+		\end{cases}\ (k\in N^*),\ b_n=c_n=\sin\pi n$
+	\end{enumerate}
+	21-33.\ 略
+	34.\ $\dfrac{a+2b}{3}$
+	35-40.\ 略
+	\begin{enumerate}[start=41]
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 1 
+			\item $\dfrac{2}{3}$
+			\item $\dfrac{1}{2}$
+			\item $\dfrac{1}{2}$
+			\item 3 
+			\item $\dfrac{1}{4}$
+			\item 10 
+			\item $\dfrac{mn(n-m)}{2}$
+			\item $-\dfrac{1}{2}$
+			\item $+\infty$ 
+			\item $\dfrac{5}{2}$
+			\item $\dfrac{m}{n}$
+			\item -1 
+			\item $-\sin x$ 
+			\item 0 
+			\item 0
+			\item 2 
+			\item 1
+			\item $(-1)^{m-n}\dfrac{m}{n}$
+			\item 1
+			\item 0
+			\item 0
+			\item $\dfrac{1}{e}$
+			\item $e^{2a}$
+			\item 0
+			\item $+\infty$
+			\item 1
+			\item 不存在
+			\item 0
+			\item 0
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item%Thank you Deepseek
+			\begin{proof}
+				假设 $A \neq B$，不妨设 $A > B$.\\
+				取 $\varepsilon = \dfrac{A - B}{2} > 0$.\\
+				因为 $\lim\limits_{x \to a} f(x) = A$，存在 $\delta_1 > 0$，当 $0 < |x - a| < \delta_1$ 时，有 $|f(x) - A| < \varepsilon$，即 $f(x) > A - \varepsilon = \dfrac{A + B}{2}$;\\
+				因为 $\lim\limits_{x \to a} f(x) = B$，存在 $\delta_2 > 0$，当 $0 < |x - a| < \delta_2$ 时，有 $|f(x) - B| < \varepsilon$，即 $f(x) < B + \varepsilon = \dfrac{A + B}{2}$.\\
+				取 $\delta = \min\{\delta_1, \delta_2\}$，当 $0 < |x - a| < \delta$ 时，既有 $f(x) > \dfrac{A + B}{2}$ 又有 $f(x) < \dfrac{A + B}{2}$，产生矛盾.故 $A = B$.
+			\end{proof}
+			\item
+			\begin{proof}
+				取 $\varepsilon = 1 > 0$，因为 $\lim\limits_{x \to a} f(x) = A$，存在 $\delta > 0$，当 $0 < |x - a| < \delta$ 时，有 $|f(x) - A| < 1$，从而 $|f(x)| \le |f(x) - A| + |A| < 1 + |A|$.\\
+				若 $f(a)$ 有定义，取 $M = \max\{1 + |A|, |f(a)|\}$，则在邻域 $U(a, \delta)$ 内 $|f(x)| \le M$;\\
+				若 $f(a)$ 无定义，则在去心邻域 $\mathring{U}(a, \delta)$ 内 $|f(x)| < 1 + |A|$.\\
+				故 $f(x)$ 局部有界.
+			\end{proof}
+			\item
+			\begin{proof}
+				若 $A > 0$ 且 $0 < C < A$，取 $\varepsilon = A - C > 0$.\\
+				由 $\lim\limits_{x \to a} f(x) = A$，存在 $\delta > 0$，当 $0 < |x - a| < \delta$ 时，$|f(x) - A| < \varepsilon = A - C$，从而 $f(x) > A - (A - C) = C > 0$.\\
+				若 $A < 0$ 且 $A < C < 0$，取 $\varepsilon = C - A > 0$.\\
+				同理，存在 $\delta > 0$，当 $0 < |x - a| < \delta$ 时，$|f(x) - A| < \varepsilon = C - A$，从而 $f(x) < A + (C - A) = C < 0$.
+			\end{proof}
+			\item
+			\begin{proof}
+				对任意 $\varepsilon > 0$，由 $\lim\limits_{x \to a} g(x) = A$，存在 $\delta_1 > 0$，当 $0 < |x - a| < \delta_1$ 时，$|g(x) - A| < \varepsilon$，即 $g(x) > A - \varepsilon$;\\
+				由 $\lim\limits_{x \to a} h(x) = A$，存在 $\delta_2 > 0$，当 $0 < |x - a| < \delta_2$ 时，$|h(x) - A| < \varepsilon$，即 $h(x) < A + \varepsilon$;\\
+				已知存在 $\delta_3 > 0$，当 $0 < |x - a| < \delta_3$ 时，$g(x) \le f(x) \le h(x)$.\\
+				取 $\delta = \min\{\delta_1, \delta_2, \delta_3\}$，当 $0 < |x - a| < \delta$ 时，有 $A - \varepsilon < g(x) \le f(x) \le h(x) < A + \varepsilon$，即 $|f(x) - A| < \varepsilon$.\\
+				故 $\lim\limits_{x \to a} f(x) = A$.
+			\end{proof}	
+		\end{enumerate}
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{proof}
+				因为 $\lim\limits_{x \to a} f(x) = A$，$\lim\limits_{x \to a} g(x) = B$，所以 $f(x) = A + \alpha(x)$，$g(x) = B + \beta(x)$，其中 $\lim\limits_{x \to a} \alpha(x) = 0$，$\lim\limits_{x \to a} \beta(x) = 0$.\\
+				则 $f(x) \pm g(x) = (A \pm B) + (\alpha(x) \pm \beta(x))$.因为 $\lim\limits_{x \to a} (\alpha(x) \pm \beta(x)) = 0$，所以 \\
+				$
+				\begin{aligned}
+					\lim\limits_{x \to a} [f(x) \pm g(x)] &= \lim\limits_{x \to a} f(x) \pm \lim\limits_{x \to a} g(x) \\
+					&= A \pm B
+				\end{aligned}
+				$
+			\end{proof}
+			\item
+			\begin{proof}
+				由 $f(x) = A + \alpha(x)$，$g(x) = B + \beta(x)$，其中 $\lim\limits_{x \to a} \alpha(x) = 0$，$\lim\limits_{x \to a} \beta(x) = 0$.\\
+				则 $f(x)g(x) = (A + \alpha(x))(B + \beta(x)) = AB + A\beta(x) + B\alpha(x) + \alpha(x)\beta(x)$.\\
+				因为 $\lim\limits_{x \to a} [A\beta(x) + B\alpha(x) + \alpha(x)\beta(x)] = 0$，所以 \\
+				$
+				\begin{aligned}
+					\lim\limits_{x \to a} [f(x)g(x)] &= \lim\limits_{x \to a} f(x) \lim\limits_{x \to a} g(x) \\
+					&= AB
+				\end{aligned}
+				$
+			\end{proof}
+			\item
+			\begin{proof}
+				先证 $\lim\limits_{x \to a} \dfrac{1}{g(x)} = \dfrac{1}{B}$.\\
+				因为 $\lim\limits_{x \to a} g(x) = B \neq 0$，由局部保号性，存在 $\delta_1 > 0$，当 $0 < |x - a| < \delta_1$ 时，$|g(x)| > \dfrac{|B|}{2}$.\\
+				对任意 $\varepsilon > 0$，存在 $\delta_2 > 0$，当 $0 < |x - a| < \delta_2$ 时，$|g(x) - B| < \dfrac{\varepsilon |B|^2}{2}$.\\
+				取 $\delta = \min\{\delta_1, \delta_2\}$，当 $0 < |x - a| < \delta$ 时，$|\dfrac{1}{g(x)} - \dfrac{1}{B}| = \dfrac{|B - g(x)|}{|g(x)||B|} < \dfrac{\varepsilon |B|^2 / 2}{(|B|/2) |B|} = \varepsilon$.\\
+				所以 $\lim\limits_{x \to a} \dfrac{1}{g(x)} = \dfrac{1}{B}$.\\
+				由乘法法则，$\lim\limits_{x \to a} \dfrac{f(x)}{g(x)} = \lim\limits_{x \to a} [f(x) \cdot \dfrac{1}{g(x)}] = A \cdot \dfrac{1}{B} = \dfrac{A}{B}$.\\
+				由此可得\\
+				$
+				\begin{aligned}
+					\lim\limits_{x \to a} \dfrac{f(x)}{g(x)} &= \dfrac{\lim\limits_{x \to a} f(x)}{\lim\limits_{x \to a} g(x)} \\
+					&= \dfrac{A}{B}
+				\end{aligned}
+				$.
+			\end{proof}
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			必要性：已知 $\lim\limits_{x \to \infty} f(x) = \infty$，即对任意 $M > 0$，存在 $X > 0$，当 $|x| > X$ 时，有 $|f(x)| > M$.\\
+			设 $\{x_n\}$ 是任意满足 $\lim\limits_{n \to \infty} x_n = \infty$ 的数列，则对上述 $X > 0$，存在正整数 $N$，当 $n > N$ 时，有 $|x_n| > X$.\\
+			从而当 $n > N$ 时，有 $|f(x_n)| > M$.这就证明了 $\lim\limits_{n \to \infty} f(x_n) = \infty$.\\
+			
+			充分性：用反证法.假设 $\lim\limits_{x \to \infty} f(x) \neq \infty$，则存在 $M_0 > 0$，对任意 $X > 0$，都存在 $x$ 满足 $|x| > X$，但 $|f(x)| \le M_0$.\\
+			取 $X = 1, 2, \cdots, n, \cdots$，可以找到一列 $x_n$，满足 $|x_n| > n$ 且 $|f(x_n)| \le M_0$.
+			由于 $|x_n| > n$，显然当 $n \to \infty$ 时，$x_n \to \infty$.\\
+			但 $|f(x_n)| \le M_0$，说明数列 $\{f(x_n)\}$ 不趋于无穷大，即 $\lim\limits_{n \to \infty} f(x_n) \neq \infty$，\\
+			这与已知条件“对每一个 $x_n \to \infty$，恒有 $\lim\limits_{n \to \infty} f(x_n) = \infty$”矛盾.\\
+			因此假设不成立，即 $\lim\limits_{x \to \infty} f(x) = \infty$.
+		\end{proof}
+		\item 证明略
+		\begin{enumerate}[label=(\arabic*)]
+			\item 不存在
+			\item 0
+			\item 不存在
+			\item 1
+			\item 1
+		\end{enumerate}
+		\item 略
+		\item 顺序为左、右、是否存在
+		\begin{enumerate}[label=(\arabic*)]
+			\item 3，0，不存在
+			\item 不存在，不存在，不存在
+			\item 0.5，1，不存在;2.25，2.25，存在;4，4，存在
+			\item 0，0，存在
+			\item -1，1，不存在
+			\item 0，1，不存在
+		\end{enumerate}
+		\item $a=1,\ b=-1$
+		\item $a_1=-1,\ b_1=0.5;\ a_2=1,\ b_2=-0.5$
+		\item 
+		\begin{proof}
+			\ \\$
+			\begin{aligned}
+				\lim_{x\to +\infty}\left(\sum_{k=1}^na_k\sqrt{x+k}\right)&=\lim_{x\to +\infty}\left(\sum_{k=1}^na_k\sqrt{x+k}-\sum_{k=1}^na_k\right)\\
+				&=\lim_{x\to +\infty}\left(\sum_{k=1}^na_k\left(\sqrt{x+k}-\sqrt{x}\right)\right)\\
+				&=\lim_{x\to +\infty}\left(\sum_{k=1}^n\dfrac{a_kk}{\sqrt{x+k}+\sqrt{x}}\right)
+			\end{aligned}
+			$\\
+			又有
+			$
+			\begin{aligned}
+				0&\le\left|\sum_{k=1}^n\dfrac{a_kk}{\sqrt{x+k}+\sqrt{x}}\right|\\
+				&\le\sum_{k=1}^n\dfrac{|a_k|k}{\sqrt{x+k}+\sqrt{x}}\\
+				&\le\sum_{k=1}^n\dfrac{|a_k| k}{\sqrt{x}}\\
+				&=\dfrac{1}{\sqrt{x}}\sum_{k=1}^n k|a_k|
+			\end{aligned}
+			$\\
+			于是有$0\le\left|\sum_{k=1}^na_k\sqrt{x+k}\right|\le\dfrac{M}{\sqrt{x}}$\\
+			因为$\lim_{x\to\infty}\dfrac{M}{\sqrt{x}}=0$，根据夹逼定理得$\lim_{x\to\infty}\left|\sum_{k=1}^na_k\sqrt{x+k}\right|=0$\\
+			从而$\lim_{x\to\infty}\sum_{k=1}^na_k\sqrt{x+k}=0$
+		\end{proof}
+	\end{enumerate}
+	\section{连续函数}%3
+	\subsection{函数的连续性}%3.1
+	\subsubsection{函数的连续性与间断点}%3.1.1
+	\subsubsection{连续函数的四则运算}%3.1.2
+	\begin{enumerate}
+		\item 略
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $(-\infty,1)\cup(1,2)\cup(2,+\infty);\ \dfrac{\sqrt[3]{4}}{2}$
+			\item $(-\infty,2);\ +\infty$
+			\item $[2,4];\ 2$
+			\item $x\neq1$且$\dfrac{x(1+x)}{1-x}\neq6+12k\ (k\in Z);\ $极限不存在
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item TBD
+		\end{enumerate}
+		\item TBD
+	\end{enumerate}
+	\subsection{连续函数的性质}%3.2
+	\subsubsection{中间值定理}%3.2.1
+	\subsubsection{最大值与最小值定理、上确界与下确界}%3.2.2
+	\subsubsection{一致连续性}%3.2.3
+	
+	\begin{enumerate}
+		\item 
+		\begin{proof}
+			令 $f(x)=x^5-6x-1$.由于 $f(x)$ 是多项式函数，故在闭区间 $[1,2]$ 上连续.计算端点值：$f(1)=1^5-6\times 1-1=-6<0$，$f(2)=2^5-6\times 2-1=32-12-1=19>0$.根据零点定理（连续函数介值定理），至少存在一点 $\xi \in (1,2)$，使得 $f(\xi)=0$，即方程 $x^5-6x-1=0$ 在 $1$ 与 $2$ 之间至少有一个根.
+		\end{proof}
+		\item 
+		\begin{proof}
+			令 $f(x)=x-2\sin x-3$.因为 $f(x)$ 在 $[0,\pi]$ 上连续，且 $f(0) = 0 - 0 - 3 = -3 < 0$，$f(\pi) = \pi - 2\sin\pi - 3 = \pi - 3 > 0$.由零点定理可知，至少存在一点 $c \in (0,\pi)$，使得 $f(c)=0$，即方程 $x=2\sin x+3$ 至少有一个正根.
+		\end{proof}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 上确界 $\sup E = \dfrac{1}{2}$，下确界 $\inf E = -1$.
+			\item 上确界 $\sup E = 1$，下确界 $\inf E = 0.9$.
+			\item 上确界 $\sup E = 1$，下确界 $\inf E = 0$.
+			\item 上确界 $\sup E = 1$，下确界 $\inf E = 0$.
+			\item 上确界 $\sup E = 1$，下确界 $\inf E = 0$.
+			\item 上确界 $\sup E = 1$，下确界 $\inf E = 0$.
+		\end{enumerate}
+		
+		\item 
+		\begin{proof}
+			假设 $f(x)$ 在 $[a,b]$ 上不恒为正且不恒为负，由于 $f(x)$ 无零点，则必存在两点 $x_1, x_2 \in [a,b]$，使得 $f(x_1) > 0$ 且 $f(x_2) < 0$.因为 $f(x)$ 在 $[a,b]$ 上连续，由介值定理，在 $x_1$ 与 $x_2$ 之间至少存在一点 $c$，使得 $f(c)=0$.这与 $f(x)$ 在 $[a,b]$ 上无零点的条件矛盾.因此，$f(x)$ 在 $[a,b]$ 上必恒为正或恒为负.
+		\end{proof}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{proof}
+				已知 $\beta$ 为 $E$ 的上界，故对任意 $x \in E$，均有 $x \leqslant \beta$.因 $x_n \in E$，所以 $x_n \leqslant \beta$ 恒成立.又因为 $\lim_{n\to\infty} x_n = \beta$，根据极限的保序性，$\beta$ 是最小的上界（若存在更小的上界 $\beta' < \beta$，则当 $n$ 充分大时 $x_n > \beta'$，与 $\beta'$ 为上界矛盾）.同理可证下确界的情况.
+			\end{proof}
+			\item 
+			\begin{proof}
+				设 $\beta = \sup E$ 且 $\beta \notin E$.由上确界的定义，对任意 $\varepsilon > 0$，必存在 $x \in E$，使得 $\beta - \varepsilon < x < \beta$.取 $\varepsilon_n = \dfrac{1}{n}$，则存在 $x_n \in E$ 满足 $\beta - \dfrac{1}{n} < x_n < \beta$.由夹逼定理可知，$\lim_{n\to\infty} x_n = \beta$.同理可证下确界情形.
+			\end{proof}
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			假设 $f(x)$ 在 $[a,b]$ 上无界.将区间 $[a,b]$ 二等分，则至少有一个子区间使 $f(x)$ 在其上无界，记该子区间为 $[a_1, b_1]$.再将 $[a_1, b_1]$ 二等分，取其中一个使 $f(x)$ 无界的子区间，记为 $[a_2, b_2]$.如此无限进行，得到闭区间套 $\{[a_n, b_n]\}$，满足 $b_n - a_n = \dfrac{b-a}{2^n} \to 0$，且 $f(x)$ 在每个 $[a_n, b_n]$ 上均无界.由区间套定理，存在唯一一点 $\xi \in \bigcap_{n=1}^\infty [a_n, b_n]$.因 $f(x)$ 在 $\xi$ 处连续，故存在 $\delta > 0$，使得 $f(x)$ 在 $(\xi-\delta, \xi+\delta) \cap [a,b]$ 上有界.但当 $n$ 充分大时，$[a_n, b_n] \subset (\xi-\delta, \xi+\delta)$，这与 $f(x)$ 在 $[a_n, b_n]$ 上无界矛盾.故闭区间上的连续函数必有界.
+		\end{proof}
+		\item 
+		\begin{proof}
+			由题 6 知 $f(x)$ 在 $[a,b]$ 上有界.令 $M = \inf_{x \in [a,b]} f(x)$.由下确界的定义，存在数列 $x_n \in [a,b]$，使得 $\lim_{n\to\infty} f(x_n) = M$.由于 $\{x_n\}$ 有界，由致密性定理（Bolzano-Weierstrass 定理），存在子列 $x_{n_k}$ 收敛于某点 $x_0 \in [a,b]$.因 $f(x)$ 在 $x_0$ 处连续，故 $f(x_0) = \lim_{k\to\infty} f(x_{n_k}) = M$.因此 $f(x)$ 在 $x_0$ 处取得最小值.
+		\end{proof}
+		\item 
+		\begin{proof}
+			考虑定义在闭区间 $[-1, 1]$ 上的函数 $f(x) = \begin{cases} x, & x \in [-1, 0) \\ 0, & x = 0 \\ x - 1, & x \in (0, 1] \end{cases}$.该函数在除 $x=0$ 以外的点均连续，即中间点 $x=0$ 是不连续点.函数的上确界为 $0$，但因为当 $x \in [-1, 0)$ 时 $f(x) < 0$，当 $x \in (0, 1]$ 时 $f(x) \leqslant 0$，且 $f(0)=0$，因此该函数能取到最大值 $0$.再尝试：$f(x) = \begin{cases} x, & x \in [0, 1/2) \\ 0, & x = 1/2 \\ x-1, & x \in (1/2, 1] \end{cases}$.此函数在中间点 $x=1/2$ 处不连续.其在 $[0,1/2)$ 上的取值范围是 $[0, 1/2)$，在 $(1/2, 1]$ 上的取值范围是 $(-1/2, 0]$.因此函数值域为 $(-1/2, 1/2)$ 的上确界 $1/2$ 无法取到，所以该函数在闭区间 $[0, 1]$ 上没有最大值.
+		\end{proof}
+		\item 
+		\begin{proof}
+				$f(x) = \sin x$ 的导函数为 $f'(x) = \cos x$，由于 $|\cos x| \leqslant 1$，因此对任意 $x, y \in (-\infty, +\infty)$，由拉格朗日中值定理，存在 $\xi$ 介于 $x,y$ 之间，使得 $|f(x)-f(y)| = |\cos \xi| |x-y| \leqslant |x-y|$.对任意 $\varepsilon > 0$，取 $\delta = \varepsilon$，则当 $|x-y| < \delta$ 时，必有 $|f(x)-f(y)| < \varepsilon$，故 $\sin x$ 在 $(-\infty, +\infty)$ 上一致连续.
+		\end{proof}
+		\item 
+		\begin{proof}
+				已知 $f(x)$ 在 $[a,c]$ 和 $[c,b]$ 上均一致连续.对任意 $\varepsilon > 0$，存在 $\delta_1 > 0$，当 $x, y \in [a,c]$ 且 $|x-y| < \delta_1$ 时，有 $|f(x)-f(y)| < \dfrac{\varepsilon}{2}$;存在 $\delta_2 > 0$，当 $x, y \in [c,b]$ 且 $|x-y| < \delta_2$ 时，有 $|f(x)-f(y)| < \dfrac{\varepsilon}{2}$.取 $\delta = \min(\delta_1, \delta_2)$.对任意 $x, y \in [a,b]$ 且 $|x-y| < \delta$：
+				若 $x, y$ 同属 $[a,c]$ 或 $[c,b]$，则 $|f(x)-f(y)| < \dfrac{\varepsilon}{2} < \varepsilon$;
+				若 $x, y$ 分属两个区间，不妨设 $x < c < y$，则 $|x-c| \leqslant |x-y| < \delta \leqslant \delta_1$，且 $|y-c| \leqslant |x-y| < \delta \leqslant \delta_2$，从而 $|f(x)-f(y)| \leqslant |f(x)-f(c)| + |f(c)-f(y)| < \dfrac{\varepsilon}{2} + \dfrac{\varepsilon}{2} = \varepsilon$.因此 $f(x)$ 在 $[a,b]$ 上一致连续.
+		\end{proof}
+		\item 
+		\begin{proof}
+			设 $\lim_{x\to+\infty} f(x) = L$.由极限定义，对任意 $\varepsilon > 0$，存在 $M > a$，使得当 $x > M$ 时，有 $|f(x) - L| < \dfrac{\varepsilon}{2}$.由于 $f(x)$ 在 $[a, M+1]$ 上连续，故在 $[a, M+1]$ 上一致连续，因此存在 $\delta_1 > 0$，当 $x, y \in [a, M+1]$ 且 $|x-y| < \delta_1$ 时，有 $|f(x)-f(y)| < \varepsilon$.取 $\delta = \min(\delta_1, 1)$.对任意 $x, y \in [a, +\infty)$ 且 $|x-y| < \delta$：
+			若 $x, y \geqslant M$，则 $|f(x)-f(y)| \leqslant |f(x)-L| + |f(y)-L| < \varepsilon$;
+			若 $x < M \leqslant y$，则 $|x-M| \leqslant |x-y| < \delta \leqslant 1$，故 $x, y \in [a, M+1]$，从而 $|f(x)-f(y)| < \varepsilon$.综上，$f(x)$ 在 $[a, +\infty)$ 上一致连续.
+		
+		\end{proof}
+		\item 
+
+
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{proof}
+				$f(x) = x\sin\dfrac{1}{x}$ 在 $(0,1)$ 上一致连续.因为 $\lim_{x\to 0^+} x\sin\dfrac{1}{x} = 0$，$\lim_{x\to 1^-} x\sin\dfrac{1}{x} = \sin 1$，补充定义端点值后，函数在闭区间 $[0,1]$ 上连续，由 Cantor 定理知其在 $[0,1]$ 上一致连续，故在 $(0,1)$ 上也一致连续.
+			\end{proof}
+			\item 
+			\begin{proof}
+				$f(x) = \sqrt{x}$ 在 $[0, +\infty)$ 上一致连续.因为 $f(x)$ 在 $[0,1]$ 上连续，从而一致连续.在 $[1, +\infty)$ 上，$|\sqrt{x}-\sqrt{y}| = \dfrac{|x-y|}{\sqrt{x}+\sqrt{y}} \leqslant \dfrac{1}{2}|x-y|$，满足 Lipschitz 条件，故一致连续.综合两端可知，函数在 $[0, +\infty)$ 上一致连续.
+			\end{proof}
+			\item 
+			\begin{proof}
+				$f(x) = \ln x$ 在 $(0,1)$ 上不一致连续.取 $x_n = e^{-n}, y_n = e^{-(n+1)}$，则 $|x_n-y_n| \to 0$，但 $|f(x_n)-f(y_n)| = 1$，不趋于 $0$.$f(x) = \ln x$ 在 $[1, +\infty)$ 上一致连续.因为 $f'(x) = \dfrac{1}{x} \leqslant 1$，由拉格朗日中值定理，$|\ln x - \ln y| \leqslant |x-y|$，满足 Lipschitz 条件，故一致连续.
+			\end{proof}
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			因 $f(x)$ 在 $(a,b)$ 内一致连续，对 $\varepsilon = 1$，存在 $\delta > 0$，当 $x, y \in (a,b)$ 且 $|x-y| < \delta$ 时，$|f(x)-f(y)| < 1$.对任意 $x_0 \in (a,b)$，令 $N = \left\lceil\dfrac{b-a}{\delta}\right\rceil$，将区间 $(a,b)$ 分割为有限个长度为 $\dfrac{b-a}{N} < \delta$ 的小区间.在每个小区间内任取一点 $c_i$，则对任意 $x \in (a,b)$，有 $|f(x)| \leqslant |f(x)-f(c_i)| + |f(c_i)| < 1 + \max_i |f(c_i)|$，故 $f(x)$ 在 $(a,b)$ 内有界.
+		\end{proof}
+		\item 
+		\begin{proof}
+			必要性（$\Rightarrow$）：设 $f(x)$ 在 $(a,b)$ 上一致连续.任取数列 $x_n \in (a,b)$ 且 $x_n \to a^+$，则 $\{x_n\}$ 是 Cauchy 列.由一致连续性，$\{f(x_n)\}$ 也是 Cauchy 列，故收敛.设其极限为 $L$.若另有 $y_n \to a^+$，则 $|f(x_n)-f(y_n)| \to 0$，故 $f(y_n) \to L$.因此 $\lim_{x\to a^+} f(x) = L$ 存在且有限.同理 $\lim_{x\to b^-} f(x)$ 存在且有限.
+			充分性（$\Leftarrow$）：设 $f(a+0)$ 与 $f(b-0)$ 均存在且有限.补充定义 $f(a) = f(a+0)$，$f(b) = f(b-0)$，则 $f(x)$ 在闭区间 $[a,b]$ 上连续.由 Cantor 定理，$f(x)$ 在 $[a,b]$ 上一致连续，从而在子区间 $(a,b)$ 上也一致连续.
+		\end{proof}
+	\end{enumerate}
+	\subsection{补充题}%3.3
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{proof}
+				定义域为 $[0,+\infty)$.任取 $x_0 \in [0,+\infty)$.
+				若 $x_0 > 0$，对于任意给定的 $\varepsilon > 0$，取 $\delta = \sqrt{x_0}\varepsilon$.当 $x \in [0,+\infty)$ 且 $|x-x_0| < \delta$ 时，有 $|\sqrt{x}-\sqrt{x_0}| = \dfrac{|x-x_0|}{\sqrt{x}+\sqrt{x_0}} \leqslant \dfrac{|x-x_0|}{\sqrt{x_0}} < \dfrac{\delta}{\sqrt{x_0}} = \varepsilon$.因此函数在 $x_0$ 处连续.
+				若 $x_0 = 0$，对于任意给定的 $\varepsilon > 0$，取 $\delta = \varepsilon^2$.当 $x \in [0,+\infty)$ 且 $|x-0| < \delta$ 时，有 $|\sqrt{x}-0| = \sqrt{x} < \sqrt{\delta} = \varepsilon$.因此函数在 $x=0$ 处右连续.综上$y=\sqrt{x}$ 在 $[0,+\infty)$ 上连续.
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				定义域为 $(-\infty,0)\cup(0,+\infty)$.任取 $x_0 \neq 0$.对于任意给定的 $\varepsilon > 0$由于 $x_0 \neq 0$限制 $|x-x_0| < \dfrac{|x_0|}{2}$则 $|x| > \dfrac{|x_0|}{2}$.取 $\delta = \min\left(\dfrac{|x_0|}{2}, \dfrac{x_0^2}{2}\varepsilon\right)$.当 $0 < |x-x_0| < \delta$ 时有 $\left|\dfrac{1}{x}-\dfrac{1}{x_0}\right| = \dfrac{|x-x_0|}{|x||x_0|} < \dfrac{|x-x_0|}{\dfrac{|x_0|^2}{2}} < \dfrac{\delta}{\dfrac{x_0^2}{2}} \leqslant \varepsilon$.故函数在 $x_0$ 处连续.
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				定义域为 $(-\infty,+\infty)$.任取 $x_0 \in (-\infty,+\infty)$.对于任意给定的 $\varepsilon > 0$取 $\delta = \varepsilon$.当 $|x-x_0| < \delta$ 时由绝对值不等式的性质有 $||x|-|x_0|| \leqslant |x-x_0| < \delta = \varepsilon$.故函数在 $x_0$ 处连续.
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				定义域为 $(-\infty,0)\cup(0,+\infty)$.任取 $x_0 \neq 0$.对于任意给定的 $\varepsilon > 0$限制 $|x-x_0| < \dfrac{|x_0|}{2}$则 $|x| > \dfrac{|x_0|}{2}$.取 $\delta = \min\left(\dfrac{|x_0|}{2}, \dfrac{x_0^2}{2}\varepsilon\right)$.当 $0 < |x-x_0| < \delta$ 时有 $|\sin\dfrac{1}{x}-\sin\dfrac{1}{x_0}| \leqslant \left|\dfrac{1}{x}-\dfrac{1}{x_0}\right| = \dfrac{|x-x_0|}{|x||x_0|} < \dfrac{|x-x_0|}{\dfrac{|x_0|^2}{2}} < \varepsilon$.故函数在 $x_0$ 处连续.
+			\end{proof}
+		\end{enumerate}
+		
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\{x \mid x \neq k\pi + \dfrac{\pi}{2}, k \in \mathbb{Z}\}$.
+			\item $\{x \mid x \neq 0\}$.
+			\item $\{x \mid x \neq k\pi + \dfrac{\pi}{2}, k \in \mathbb{Z}\}$.
+			\item $\cos x > 0$即 $\bigcup_{k \in \mathbb{Z}} (2k\pi - \dfrac{\pi}{2}, 2k\pi + \dfrac{\pi}{2})$.
+			\item $\{x \mid x \neq k\pi, k \in \mathbb{Z}\}$.
+			\item $\{x \mid x \neq 0\}$.
+			\item $\{x \mid x > 0\}$.
+			\item $\{x \mid x > 0 \text{ 且 } x \neq 1\}$即 $(0,1) \cup (1,+\infty)$.
+		\end{enumerate}
+		
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 在 $x \neq 2$ 时 $y=x+2$ 连续.在 $x=2$ 处$\lim_{x\to 2} y = 4 = y(2)$故在 $x=2$ 处连续.函数在 $\mathbb{R}$ 上处处连续无间断点.略图是一条挖去点 $(2,4)$ 后补上的直线 $y=x+2$.
+			
+			\item 定义域为 $x \neq 0$.在 $(-\infty,0)$ 和 $(0,+\infty)$ 上连续.在 $x=0$ 处$\lim_{x\to 0^-} y = -\dfrac{\pi}{2}$$\lim_{x\to 0^+} y = \dfrac{\pi}{2}$.左右极限存在但不相等故 $x=0$ 是第一类跳跃间断点.略图在 $x=0$ 处从 $-\dfrac{\pi}{2}$ 跳跃到 $\dfrac{\pi}{2}$.
+			
+			\item 定义域为 $x \neq 0$.在 $(-\infty,0)$ 和 $(0,+\infty)$ 上连续.在 $x=0$ 处$\lim_{x\to 0^-} y = 0$$\lim_{x\to 0^+} y = +\infty$.因右极限不存在$x=0$ 是第二类无穷间断点.略图在 $x=0$ 处有一条右垂直渐近线.
+			
+			\item 定义域为 $x \neq 0$.在 $x=0$ 处$\lim_{x\to 0} y = 1 - 0 = 1$.极限存在但不等于函数在该点的值（该点无定义）故 $x=0$ 是第一类可去间断点.略图在 $x=0$ 处有一个空心点 $(0,1)$.
+			
+			\item 定义域为 $\mathbb{R}$.在 $x \neq 0$ 处连续.在 $x=0$ 处$\lim_{x\to 0^-} y = -1$$\lim_{x\to 0^+} y = 1$.为第一类跳跃间断点.略图在 $y$ 轴两侧分别为 $-1$ 和 $1$.
+			
+			\item 在整数点 $x=k$ 处$\lim_{x\to k^-} y = k-1$$\lim_{x\to k^+} y = k$.为第一类跳跃间断点.在非整数点连续.略图呈阶梯状.
+			
+			\item 在 $x \neq \dfrac{1}{n}$ 处连续.在 $x=\dfrac{1}{n}$ ($n=2,3,\dots$) 处$\sin\dfrac{\pi}{x}$ 在 $0$ 两侧变号产生跳跃故为第一类跳跃间断点.在 $x=0$ 处随着 $x \to 0^+$$\sin\dfrac{\pi}{x}$ 在 $[-1,1]$ 间无限振荡故为第二类间断点.
+			
+			\item 在 $x \neq 0$ 处连续.在 $x=0$ 处$\lim_{x\to 0^-} f(x) = 1$$\lim_{x\to 0^+} f(x) = 0$.为第一类跳跃间断点.
+			
+			\item $y=\dfrac{1}{x}-\left[\dfrac{1}{x}\right], 0<x\leqslant 1$
+			令 $u=\dfrac{1}{x}$则 $u \geqslant 1$函数化为 $y = u - [u]$.当 $u$ 为整数即 $x = \dfrac{1}{n}$ ($n=1,2,\dots$) 时左极限为 $1$右极限为 $0$为第一类跳跃间断点.在非整数点连续.
+			
+			\item $f(x)=\begin{cases} x^2-1, & x\leqslant 1, \\ x+3, & x>1. \end{cases}$
+			在 $x \neq 1$ 处连续.在 $x=1$ 处$\lim_{x\to 1^-} f(x) = 0$$\lim_{x\to 1^+} f(x) = 4$.为第一类跳跃间断点.
+		\end{enumerate}
+		
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $x=-1$为第二类间断点.
+			\item $x=0$为可去间断点.
+			\item $x=-1$为可去间断点.
+			\item $x=0$为可去间断点.
+			\item $x=0$为第二类间断点.
+			\item $x=-1$为跳跃间断点.
+			\item $x=0$为跳跃间断点.
+			\item $x=0$为可去间断点; $x=-1$为第二类间断点.
+			\item 处处均为第二类间断点.
+			\item 当 $x$为有理数时为可去间断点.
+		\end{enumerate}
+		
+		\item 
+		\begin{proof}
+			在 $x=0$ 处$|f(x)-f(0)| = |f(x)| \leqslant |x|$.任给 $\varepsilon > 0$取 $\delta = \varepsilon$当 $|x-0| < \delta$ 时$|f(x)-f(0)| \leqslant |x| < \varepsilon$故在 $x=0$ 处连续.\\
+			在 $x_0 \neq 0$ 处若 $x_0$ 为有理数$f(x_0)=x_0 \neq 0$.取无理数列 $x_n \to x_0$则 $f(x_n)=0 \to 0 \neq x_0$故不连续.若 $x_0$ 为无理数$f(x_0)=0$.取有理数列 $x_n \to x_0$则 $f(x_n)=x_n \to x_0 \neq 0$故不连续.综上仅原点连续.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			(1) 若 $f(x)$ 连续由于 $y=|u|$ 和 $y=u^2$ 为连续函数由复合函数连续性$|f(x)|$ 和 $f^2(x)$ 均连续.\\
+			(2) 若 $|f(x)|$ 连续$f(x)$ 未必连续.例如 $f(x) = \begin{cases} 1, & x \geqslant 0 \\ -1, & x < 0 \end{cases}$$|f(x)| \equiv 1$ 连续但 $f(x)$ 在 $x=0$ 不连续.\\
+			(3) 若 $f^2(x)$ 连续$f(x)$ 未必连续.同上例$f^2(x) \equiv 1$ 连续但 $f(x)$ 不连续.
+		\end{proof}
+		
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $f(0) = \dfrac{3}{2}$.
+			\item $f(0) = 2$.
+			\item $f(0) = 0$.
+			\item $f(0) = e$.
+		\end{enumerate}
+		
+		\item (1)必不连续.反证法若 $f(x)\pm g(x)$ 连续则 $g(x) = [f(x)\pm g(x)] \mp f(x)$ 作为连续函数的和差也应连续与已知矛盾.\\
+		(2) 不一定.例如 $f(x)=\text{sgn}(x)$$g(x)=-\text{sgn}(x)$ 在 $x=0$ 均不连续但 $f(x)+g(x)=0$ 在 $x=0$ 连续.
+		
+		\item (1)不一定连续.例如 $f(x)=x$ 在 $x=0$ 连续$g(x)=\dfrac{1}{x}$ 在 $x=0$ 不连续此时 $f(x)g(x)=1$ 在 $x=0$ 不连续.也可能连续如 $f(x)=0$ 恒成立则 $f(x)g(x)=0$ 连续.\\
+		(2) 不一定连续.例如 $f(x)=g(x)=\text{sgn}(x)$乘积为 $1$（除 $x=0$ 处为 $0$）在 $0$ 处不连续.也可能连续例如 $f(x)=\text{sgn}(x)$$g(x)=|\text{sgn}(x)|$乘积在 $x \neq 0$ 时为 $\text{sgn}(x)$在 $x=0$ 为 $0$不连续.更好的例子：$f(x)=1/x$（$x \neq 0$）$f(0)=0$;$g(x)=x$（$x \neq 0$）$g(0)=1$.二者均在 $0$ 不连续但 $f(x)g(x)=1$（$x \neq 0$）在 $0$ 处定义为一个值仍不连续.若 $f(x)=\text{sgn}(x)$$g(x)=\text{sgn}(x)$乘积在 $x \neq 0$ 为 $1$$x=0$ 为 $0$不连续.再如 $f(x)=\dfrac{1}{x}$$g(x)=x$ 且 $g(0)=0$则在 $0$ 处不连续但 $f(x)g(x) \equiv 1$ 是连续的.
+		
+		\item 
+		\begin{proof}
+			设 $\lim_{x\to+\infty} f(x) = L$.对 $\varepsilon=1$存在 $M > a$当 $x > M$ 时$|f(x)-L| < 1$故 $|f(x)| \leqslant |L|+1$.又因 $f(x)$ 在闭区间 $[a, M]$ 上连续由闭区间连续函数性质知 $f(x)$ 在 $[a, M]$ 上有界即存在 $K > 0$ 使 $|f(x)| \leqslant K$.取 $N = \max(K, |L|+1)$则对任意 $x \in [a,+\infty)$都有 $|f(x)| \leqslant N$.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			(1) 是.对任意 $x_0 \in (a,b)$取 $\varepsilon$ 满足 $0 < \varepsilon < \min(x_0-a, b-x_0)$则 $x_0 \in [a+\varepsilon, b-\varepsilon]$.由条件知 $f(x)$ 在该闭区间连续故在 $x_0$ 连续.因此 $f(x)$ 在 $(a,b)$ 上连续.\\
+			(2) 不一定.例如 $f(x)=1/x$ 在 $(0,1)$ 上满足条件（在任何 $[\varepsilon, 1-\varepsilon]$ 上连续）但在 $x=0$ 处无定义且极限不存在故在 $[0,1]$ 上不连续.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			设 $M = \max\{f(x_1), \dots, f(x_n)\}$$m = \min\{f(x_1), \dots, f(x_n)\}$.则平均值 $A = \dfrac{1}{n}\sum_{i=1}^n f(x_i)$ 满足 $m \leqslant A \leqslant M$.由于 $f(x)$ 在 $[x_1,x_n]$ 上连续必能取到最大值与最小值.由介值定理存在 $\xi \in [x_1,x_n]$使 $f(\xi) = A$.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			因 $x_n \in [a,b]$ 为有界数列由致密性定理存在收敛子列 $x_{n_k} \to x_0 \in [a,b]$.由于 $f(x)$ 连续$f(x_{n_k}) \to f(x_0)$.又因整个序列 $f(x_n) \to A$其子列也收敛到 $A$故 $f(x_0) = A$.
+		\end{proof}
+		
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\sup=1$,$\inf=0$.
+			\item 偶数项 $1+\dfrac{1}{2k}$ 递减趋于 $1$奇数项 $-\dfrac{1}{2k+1}$ 递增趋于 $0$.故 $\sup = 1 + \dfrac{1}{2} = \dfrac{3}{2}$$\inf = -\dfrac{1}{3}$. （注：若认为奇数项从 $n=1$ 开始 $\inf$ 为 $-1$但子列限制.这里 $n=1$ 为奇数值为 $-1$.偶数项最大为 $n=2$ 时 $1.5$.所以 $\sup=1.5$$\inf=-1$）.
+			\item $\cos\dfrac{n\pi}{2} \in \{-1,0,1\}$.最大值为 $n=4k$ 时 $1+\dfrac{n}{n+1} \to 2$ 且小于 $2$故 $\sup=2$.最小值 $n=4k+2$ 时 $1-\dfrac{n}{n+1} \to 0$$\inf=0$.
+			\item $\cos\dfrac{2n\pi}{3} \in \{1, -1/2\}$.$n=3k$ 时 $\to 1$$n=3k+1$ 时 $\to -1/2$.故 $\sup=1$$\inf=-1/2$.
+			\item 偶数项为 $n \to \infty$奇数项为 $1/n \to 0$.故 $\sup=+\infty$$\inf=0$.
+			\item $\sup=\dfrac{\pi}{2}$,$\inf=\dfrac{\pi}{4}$.
+			\item $\sup=\sin 1$,$\inf=0$.
+			\item 令 $u=1/x \in (-\infty,-1)$$y=u-[u] \in (0,1)$.故 $\sup=1$$\inf=0$.
+			\item $\sup=1$,$\inf=0$.
+		\end{enumerate}
+		
+		\item 下次一定
+		
+		\item 
+		\begin{proof}
+			不妨设 $f(x)$ 单调递增.若存在 $x_0 \in (a,b)$ 为间断点由题15知其为第一类跳跃间断点故左极限 $L^- <$ 右极限 $L^+$.任取 $y \in (L^-, L^+)$ 且 $y \neq f(x_0)$.由单调性当 $x < x_0$ 时 $f(x) \leqslant L^- < y$当 $x > x_0$ 时 $f(x) \geqslant L^+ > y$即 $y$ 无法被 $f(x)$ 取到这与已知可取到任意中间值矛盾.故 $f(x)$ 必然连续.同理可证端点处.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			用反证法.若 $f(x)$ 无界则存在数列 $x_n \in [a,b]$ 使得 $|f(x_n)| \to +\infty$.由致密性定理存在子列 $x_{n_k} \to x_0 \in [a,b]$.若 $f(x)$ 在 $x_0$ 连续则 $f(x_{n_k}) \to f(x_0)$与无界矛盾;若 $f(x)$ 在 $x_0$ 只有第一类间断点则其左、右极限存在且有限设为 $A, B$.取 $\delta > 0$在 $(x_0-\delta, x_0)$ 和 $(x_0, x_0+\delta)$ 内函数值有界加上 $x_0$ 处的值合起来 $f(x)$ 在 $(x_0-\delta, x_0+\delta) \cap [a,b]$ 内必有界这与 $x_{n_k} \to x_0$ 且 $|f(x_{n_k})| \to \infty$ 矛盾.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			必要性：若 $f$ 在 $a$ 连续对 $\varepsilon>0$存在 $\delta>0$当 $|x-a|<\delta$ 时 $|f(x)-f(a)|<\varepsilon/2$.故当 $|x'-a|<\delta, |x''-a|<\delta$ 时$|f(x')-f(x'')| \leqslant |f(x')-f(a)| + |f(a)-f(x'')| < \varepsilon$.
+			充分性：若条件成立取 $x'=x$$x''=a$.对 $\varepsilon>0$存在 $\delta>0$当 $|x-a|<\delta$ 时$|f(x)-f(a)|<\varepsilon$即 $\lim_{x\to a} f(x)=f(a)$所以连续.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			设 $f(a+0) < f(b-0)$.任取 $y \in (f(a+0), f(b-0))$.由极限定义存在 $x_1$ 充分靠近 $a$ 使得 $f(x_1) < y$;存在 $x_2$ 充分靠近 $b$ 使得 $f(x_2) > y$.因 $f(x)$ 在 $[x_1, x_2] \subset (a,b)$ 上连续由介值定理存在 $\xi \in (x_1, x_2)$ 使得 $f(\xi)=y$故 $y$ 可取到.例如 $f(x)=x$ 在 $(0,1)$ 上$f(0+0)=0, f(1-0)=1$但 $0$ 和 $1$ 在开区间内取不到.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			利用恒等式 $\max\{f(x), g(x)\} = \dfrac{f(x)+g(x)+|f(x)-g(x)|}{2}$.由于 $f, g$ 连续$f+g$ 与 $f-g$ 均连续.绝对值函数连续故 $|f-g|$ 连续.再由连续函数的四则运算最终结果连续.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			由于 $f(x)$ 连续且条件恰好覆盖了实数轴在 $f(x) \notin \{-c, c\}$ 的点处显然连续.若 $f(x_0) = c$由于 $f$ 连续在 $x_0$ 附近有 $f(x) < c+\varepsilon$且 $g(x) = \min(f(x), c)$ 或 $\max(-c, f(x))$.由 $g(x) = \max\{-c, \min\{f(x), c\}\}$连续函数的复合仍连续.几何意义为：将 $y=f(x)$ 的图像在 $y=c$ 以上和 $y=-c$ 以下的部分截断并分别替换为水平射线 $y=c$ 和 $y=-c$.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			由于 $f$ 在闭区间连续有界且一致连续.$m(x)$ 显然单调不减.对任意 $x_1 < x_2$$0 \leqslant m(x_2) - m(x_1) \leqslant \sup_{x_1 \leqslant \xi \leqslant x_2} f(\xi) - \inf_{x_1 \leqslant \xi \leqslant x_2} f(\xi)$.由一致连续性对任意 $\varepsilon > 0$存在 $\delta > 0$当 $x_2-x_1<\delta$ 时右侧 $< \varepsilon$从而 $m(x)$ 一致连续因此连续.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			对于固定 $T>0$.考虑数列 $y_n = f(a+nT)$由于 $f$ 有界$y_n$ 有界.假设存在 $c>0$ 使得当 $x$ 充分大时恒有 $f(x+T)-f(x) \geqslant c$则 $f(a+nT) \geqslant f(a) + nc \to +\infty$与 $f$ 有界矛盾.若恒有 $f(x+T)-f(x) \leqslant -c$则 $f(a+nT) \leqslant f(a) - nc \to -\infty$同样矛盾.因此存在序列 $x_n \to +\infty$ 使得 $[f(x_n+T)-f(x_n)] \to 0$.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			设周期集合为 $P = \{T>0 \mid f(x+T)=f(x), \forall x\}$.令 $T_0 = \inf P$.由于 $f$ 连续若 $T_0 = 0$则对任意 $x, y$可以在 $x$ 到 $y$ 之间用一系列长度为 $T_n$ 的步长逼近由连续性可知 $f(x)=f(y)$即 $f$ 为常数与条件矛盾.故 $T_0 > 0$.取序列 $T_n \in P$ 使得 $T_n \to T_0$对任意 $x$$f(x+T_0) = \lim_{n\to\infty} f(x+T_n) = f(x)$故 $T_0$ 也是周期即为最小正周期.
+		\end{proof}
+		
+		\item 证明：
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{proof}
+				对于 $x, y \geqslant 0$$|x^{1/3}-y^{1/3}| \leqslant |x-y|^{1/3}$.任给 $\varepsilon>0$取 $\delta = \varepsilon^3$则当 $|x-y|<\delta$ 时$|f(x)-f(y)| < \varepsilon$.
+			\end{proof}
+			\item 
+			\begin{proof}
+				取 $x_n = n, y_n = n+1/n$.$|x_n-y_n| \to 0$但 $|f(x_n)-f(y_n)| = |n\ln n - (n+1/n)\ln(n+1/n)| \approx \ln n \to +\infty \neq 0$.
+			\end{proof}
+			\item 
+			\begin{proof}
+				由于 $\lim_{x\to 0^+} x^a\ln x = 0$$\lim_{x\to 1^-} x^a\ln x = 0$.通过定义端点值函数可连续延拓到闭区间 $[0,1]$ 上.闭区间上的连续函数必然一致连续故在 $(0,1)$ 上也一致连续.
+			\end{proof}
+			\item 
+			\begin{proof}
+				取 $x_n = \dfrac{1}{2n\pi}, y_n = \dfrac{1}{2n\pi+\pi/2}$.$|x_n-y_n| \to 0$但 $|f(x_n)-f(y_n)| = |0-1| = 1 \neq 0$.
+			\end{proof}
+			\item 
+			\begin{proof}
+				取 $x_n = n, y_n = n+1/n$.$|x_n-y_n| \to 0$但 $|e^{x_n}-e^{y_n}| = e^n(e^{1/n}-1) \approx e^n/n \to +\infty$.
+			\end{proof}
+			\item 
+			\begin{proof}
+				取 $x_n = 2n\pi, y_n = 2n\pi+1/n$.$|x_n-y_n| \to 0$但 $|x_n\sin x_n - y_n\sin y_n| = |0 - (2n\pi+1/n)\sin(1/n)| \approx 2\pi \neq 0$.
+			\end{proof}
+		\end{enumerate}
+		
+		\item $f(x)$ 在区间 $I$ 上不一致连续意味着：存在某个常数 $\varepsilon_0 > 0$对于任意给定的 $\delta > 0$都能在 $I$ 中找到两个点 $x', x''$尽管满足 $|x'-x''| < \delta$但却有 $|f(x')-f(x'')| \geqslant \varepsilon_0$.
+		
+		\item 
+		\begin{proof}
+			必要性：若 $f$ 不一致连续则存在 $\varepsilon_0>0$对任意 $\delta=1/n$存在 $x_n', x_n''$ 使 $|x_n'-x_n''|<1/n$ 且 $|f(x_n')-f(x_n'')|\geqslant\varepsilon_0$.自然有 $\lim(x_n'-x_n'')=0$.
+			充分性：若存在这样的数列则取 $\varepsilon_0$对任意 $\delta>0$由极限 $\lim(x_n'-x_n'')=0$存在 $N$ 使得 $n>N$ 时 $|x_n'-x_n''|<\delta$.此时 $|f(x_n')-f(x_n'')|\geqslant\varepsilon_0$说明任何 $\delta$ 都无法满足一致连续的定义故不一致连续.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			取 $x_n = \sqrt{2n\pi}$$y_n = \sqrt{2n\pi+\pi/2}$.则 $|x_n-y_n| = \dfrac{\pi/2}{\sqrt{2n\pi}+\sqrt{2n\pi+\pi/2}} \to 0$.但 $|f(x_n)-f(y_n)| = |\sin(2n\pi) - \sin(2n\pi+\pi/2)| = 1 \neq 0$.故不一致连续.
+		\end{proof}
+		
+		\item 不一定.$f(x) = \sin\dfrac{1}{x}$ 在 $(0,1)$ 上连续且有界但由题25(4)知它在 $(0,1)$ 上不一致连续.
+		
+		\item
+		\begin{proof}
+			任取开区间 $I$ 内的闭区间 $[c,d]$（满足 $a < c < d < b$ 或类似包含关系）.由于 $f(x)$ 在 $I$ 上连续故在 $[c,d]$ 上连续.闭区间上的连续函数必然一致连续故结论成立.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			设 $f(x), g(x)$ 在有限区间 $I$ 上一致连续.
+			对于和：任给 $\varepsilon>0$存在 $\delta_1>0$ 使 $|x-y|<\delta_1$ 时 $|f(x)-f(y)|<\varepsilon/2$;存在 $\delta_2>0$ 使 $|x-y|<\delta_2$ 时 $|g(x)-g(y)|<\varepsilon/2$.取 $\delta=\min(\delta_1,\delta_2)$则当 $|x-y|<\delta$ 时$|(f(x)+g(x))-(f(y)+g(y))| \leqslant |f(x)-f(y)|+|g(x)-g(y)| < \varepsilon$.
+			对于积：因一致连续函数在有限区间内有界设 $|f(x)| \leqslant M_1, |g(x)| \leqslant M_2$.任给 $\varepsilon>0$存在 $\delta_1>0$ 使得 $|x-y|<\delta_1$ 时 $|f(x)-f(y)| < \dfrac{\varepsilon}{2M_2}$存在 $\delta_2>0$ 使得 $|x-y|<\delta_2$ 时 $|g(x)-g(y)| < \dfrac{\varepsilon}{2M_1}$.取 $\delta=\min(\delta_1,\delta_2)$则当 $|x-y|<\delta$ 时$|f(x)g(x)-f(y)g(y)| \leqslant M_1|g(x)-g(y)| + M_2|f(x)-f(y)| < \varepsilon$.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			设 $f(x) = a_0x^{2n+1} + \cdots + a_{2n+1}$.由于 $a_0 \neq 0$当 $x \to +\infty$ 时$f(x)$ 与 $a_0x^{2n+1}$ 同号;当 $x \to -\infty$ 时$f(x)$ 与 $a_0x^{2n+1}$ 异号.因此存在充分大的正数 $M$使得 $f(M)$ 与 $f(-M)$ 异号.因为 $f(x)$ 是多项式函数在 $[-M, M]$ 上连续由介值定理在 $(-M, M)$ 内至少存在一点 $\xi$ 使得 $f(\xi)=0$.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			(1) $\Rightarrow$ (2)：设 $\{[a_n, b_n]\}$ 为区间套则 $a_n$ 单调递增有上界 $b_1$$b_n$ 单调递减有下界 $a_1$.由(1)知 $a_n \to a$$b_n \to b$.由 $b_n-a_n \to 0$ 得 $a=b$.由 $a_n \leqslant a \leqslant b_n$存在唯一公共点 $a$.
+			(2) $\Rightarrow$ (3)：设 $\{x_n\}$ 有界包含于 $[a,b]$.将其二等分至少一半含 $\{x_n\}$ 的无穷多项记为 $[a_1,b_1]$.反复操作得区间套每个区间包含无穷多项.由(2)存在公共点 $\xi$可在每个区间中选取 $x_{n_k} \in [a_k,b_k]$ 且下标递增则 $x_{n_k} \to \xi$.
+			(3) $\Rightarrow$ (4)：设 $E$ 有上界 $M$.若 $E$ 有最大值则上确界为其自身.否则任取 $x_1 \in E$考虑二分区间 $[x_1, M]$若中点以上部分与 $E$ 有交集则取上半区间;否则取下半区间.构造数列 $y_n$（左端点）和 $z_n$（右端点）由(3)知存在子列收敛于某上确界.
+			(4) $\Rightarrow$ (5)：设 $\{x_n\}$ 为 Cauchy 列则其有界.由(4)它有上确界和下确界.Cauchy 列不可能发散到无穷且存在单调子列有极限（由确界性质保证）.Cauchy 列若有收敛子列则自身必收敛.
+			(5) $\Rightarrow$ (1)：单调有界数列必为 Cauchy 列由(5)知必收敛.
+		\end{proof}
+	\end{enumerate}
+	
+	\section{微分学}%4
+	\subsection{导数概念}%4.1
+	\subsubsection{客观实际中的变化率问题}%4.1.1
+	\subsubsection{导数定义及其几何定义}%4.1.2
+	\subsubsection{可导与连续的关系}%4.1.3
+	
+	\begin{enumerate}
+		\item 略
+		\item $v(t) = s'(t) = (3t^2+1)' = 6t$.\\
+		当 $t=2$ 时，$v(2) = 12 \mathrm{m/s}$.
+		
+		\item 略
+		
+		\item $y' = (\cos x)' = -\sin x$\\
+		$y'|_{x=0} = -\sin 0 = 0$\\
+		$y'|_{x=\dfrac{\pi}{2}}=-\sin\dfrac{\pi}{2}=-1$\\
+		$y'|_{x=-\dfrac{\pi}{2}}=-\sin\left(-\dfrac{\pi}{2}\right)=1$
+		
+		\item $f'(x) = 2x+3$\\
+		$f'(0) = 2(0)+3 = 3$;$f'(1) = 2(1)+3 = 5$\\
+		$f'\left(-\dfrac{1}{2}\right) = 2\left(-\dfrac{1}{2}\right)+3 = -1+3 = 2$.
+		
+		\item $\dfrac{\mathrm{d}y}{\mathrm{d}x} = (e^x-2x)' = e^x-2$\\
+		$\left. \dfrac{\mathrm{d}y}{\mathrm{d}x} \right|_{x=0} = e^0-2 = 1-2 = -1$.
+		
+		\item 
+		\begin{proof}
+			在 $x=0$ 处，根据导数定义有 $\lim_{x\to 0}\dfrac{f(x)-f(0)}{x-0} = \lim_{x\to 0}\dfrac{x^{\dfrac{2}{3}}}{x} = \lim_{x\to 0}\dfrac{1}{x^{\dfrac{1}{3}}} = \infty$，该极限不存在，故不可导.对于任意 $x \neq 0$，导函数 $y' = \dfrac{2}{3}x^{-\dfrac{1}{3}}$ 均存在且有限，故在 $x \neq 0$ 处均可导.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			根据导数定义，$f'(0) = \lim_{x\to 0}\dfrac{f(x)-f(0)}{x-0}$.\\
+			由于 $f(x)$ 是偶函数，有 $f(-x)=f(x)$.考虑左右导数：\\
+			$f'(0) = \lim_{x\to 0^+}\dfrac{f(x)-f(0)}{x} = \lim_{x\to 0^+}\dfrac{f(-x)-f(0)}{x}$.\\
+			令 $t=-x$，当 $x \to 0^+$ 时，$t \to 0^-$，则上式变为 $\lim_{t\to 0^-}\dfrac{f(t)-f(0)}{-t} = -\lim_{t\to 0^-}\dfrac{f(t)-f(0)}{t} = -f'(0)$.\\
+			因为函数在 $x=0$ 处可导，所以左导数等于右导数，即 $f'(0) = -f'(0)$，解得 $f'(0)=0$.\\
+			几何意义：偶函数的图形关于y轴对称，如果它在 $x=0$ 处可导，则切线必平行于x轴
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			设 $f(x)$ 是以 $T$ 为周期的可导函数，即对任意 $x$ 都有 $f(x+T)=f(x)$.\\
+			对等式两边同时关于 $x$ 求导，根据复合函数求导法则，得：
+			$f'(x+T) \cdot (x+T)' = f'(x)$，即 $f'(x+T) \cdot 1 = f'(x)$.\\
+			所以 $f'(x+T) = f'(x)$，这说明导函数 $f'(x)$ 也是以 $T$ 为周期的周期函数.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			必要性：若 $f(x)$ 在 $x_0$ 可导，由导数的定义可知，其导数即为 $f'(x_0) = \lim_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}$.因为导数存在且为有限值，所以该极限必然存在且有限.\\
+			充分性：若极限 $\lim_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0} = A$（$A$ 为有限常数），则根据导数的定义，$f(x)$ 在 $x_0$ 处的导数存在且等于 $A$，即 $f(x)$ 在 $x_0$ 可导.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			$f'(a) = \lim_{x\to a}\dfrac{f(x)-f(a)}{x-a}$.\\
+			因为 $f(a) = (a-a)\varphi(a) = 0$，代入得：
+			$f'(a) = \lim_{x\to a}\dfrac{(x-a)\varphi(x) - 0}{x-a} = \lim_{x\to a}\varphi(x)$.\\
+			又因为 $\varphi(x)$ 在 $x=a$ 处连续，所以 $\lim_{x\to a}\varphi(x) = \varphi(a)$.\\
+			因此$f'(a) = \varphi(a)$.
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			在 $x=0$ 处，因为 $f(0)=0$，所以
+			$f'(0) = \lim_{x\to 0}\dfrac{f(x)-f(0)}{x-0} = \lim_{x\to 0}\dfrac{f(x)}{x}$.\\
+			当 $x$ 沿有理数趋于 $0$ 时，$\dfrac{f(x)}{x} = \dfrac{x^2}{x} = x \to 0$;\\
+			当 $x$ 沿无理数趋于 $0$ 时，$\dfrac{f(x)}{x} = \dfrac{0}{x} = 0 \to 0$.\\
+			由于沿任何方式趋于 $0$ 时极限均为 $0$，所以 $f'(0)=0$，即在 $x=0$ 处可导.
+			
+			② 对于任意 $x_0 \neq 0$：
+			若 $x_0$ 为有理数，则 $f(x_0)=x_0^2$.取无理数列 $x_n \to x_0$，则 $\dfrac{f(x_n)-f(x_0)}{x_n-x_0} = \dfrac{0-x_0^2}{x_n-x_0} \to \infty$（因为 $x_0 \neq 0$），所以极限不存在，不可导.\\
+			若 $x_0$ 为无理数，则 $f(x_0)=0$.取有理数列 $x_n \to x_0$，则 $\dfrac{f(x_n)-f(x_0)}{x_n-x_0} = \dfrac{x_n^2-0}{x_n-x_0} \to \infty$（因为 $x_0 \neq 0$），所以极限不存在，不可导.\\
+			综上所述，$f(x)$ 仅在 $x=0$ 处有导数.
+		\end{proof}
+	\end{enumerate}
+	\subsection{微分法}%4.2
+	\subsubsection{导数的四则运算}%4.2.1
+	\subsubsection{反函数的导数}%4.2.2
+	\begin{enumerate}
+		\item 略
+		\item $f'(1)=15$
+		\item $y'|_{x=\pi/2}=-2+\dfrac{\sqrt{2}}{\pi\sqrt{\pi}}$
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $y'=3x^2+0.5x^{-0.5}-\dfrac{1}{3}x^{-\frac{3}{4}}$
+			\item $\cos x-\dfrac{1}{4}x^{-\frac{5}{4}}$
+			\item $-4x^{-2}$
+			\item $\dfrac{2x+1}{p+q}$
+			\item $\dfrac{a}{a+b}-\dfrac{c}{(a+b)x^2}$
+			\item $-\dfrac{1}{x^2}+\dfrac{10}{x^3}-\dfrac{3}{x^4}$
+			\item $15x^2+\dfrac{2}{x^3}-1$
+			\item $\dfrac{1+x^2}{(1-x^2)^2}$
+			\item $\dfrac{x-1}{2x\sqrt{x}}$
+			\item $\dfrac{1-x^2}{(x^2+1)^2}$
+			\item $x\cos x$
+			\item $x^2\sin x$
+			\item $\dfrac{x^2}{(\cos x+x\sin x)^2}$
+			\item $x^2e^x$
+			\item $-\dfrac{\sin x(1+\ln^23)}{3^x}$
+			\item $\dfrac{e^x((x-1)\tan x+x\sec^2x)}{x^2}$
+			\item $\dfrac{a^x\ln a+\csc^2x}{\sqrt{2}}$
+			\item $e^x\cos^2x\left(\cos x\ln x-3\sin x\ln x+\dfrac{\cos x}{x}\right)$
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+		\item $-\csc^2x$
+		\item $-\dfrac{1}{\sqrt{1-x^2}}$
+		\item $-\dfrac{1}{1+x^2}$
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\dfrac{2\arcsin x}{x}+\dfrac{2\ln x}{\sqrt{1-x^2}}$
+			\item $\arccos x-\dfrac{x}{\sqrt{1-x^2}}-\dfrac{1-x+x\ln x}{x\ln a(1-x)^2}$
+			\item $2x\log_ax+\dfrac{x}{\ln a}-e^x\arctan x-\dfrac{e^x}{1+x^2}$
+			\item $-\dfrac{x(1+\ln x)+(1+x^2)\left(1+\dfrac{1}{\arctan x}\right)}{x(1+x^2)(1+\ln x)^2}$
+		\end{enumerate}
+	\end{enumerate}
+	\subsubsection{复合函数的导数}%4.2.3
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $6(x^3-x)^5(3x^2-1)$
+			\item $\dfrac{x}{(1-x^2)\sqrt{1-x^2}}$
+			\item $5\left(\dfrac{1+x^2}{x}\right)^4\left(1-\dfrac{1}{x^2}\right)$
+			\item $-\dfrac{2x}{3(1+x^2)\sqrt[3]{1+x^2}}$
+			\item $\dfrac{3(2x+1)}{2}\sqrt{x^2+x+2}$
+			\item $-\sin(2x)$
+			\item $\dfrac{\ln x}{x\sqrt{1+\ln^2x}}$
+			\item $2\sin(4x-2)$
+			\item $4\sin(2x)(1+\sin^2x)^3$
+			\item $\dfrac{x\cos\sqrt{1+x^2}}{\sqrt{1+x^2}}$
+			\item $\dfrac{e^x}{2\sqrt{1+e^x}}$
+			\item $\dfrac{2}{2x-1}$
+			\item $\dfrac{2a}{a^2-x^2}$
+			\item $2x\sin\dfrac{1}{x}-\cos\dfrac{1}{x}$
+			\item $2x\sqrt{1+\sqrt{x}}+\dfrac{x\sqrt{x}}{4\sqrt{1+\sqrt{x}}}$
+			\item $-\dfrac{1}{x\sqrt{1-x^2}(x+\sqrt{1-x^2})}$
+			\item $\dfrac{1}{\sqrt{x^2-a^2}}$
+			\item $\sqrt{a^2-x^2}$
+			\item $\csc x$
+			\item $e^{ax}(a^2+b^2)\sin bx$
+			\item $\dfrac{2a^3}{(x^2+a^2)^2}$
+			\item $-\dfrac{1}{2x\sqrt{x-1}\arccos\dfrac{1}{\sqrt{x}}}$
+			\item $4x$
+			\item $\dfrac{e^x-1}{1+e^{2x}}$
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{proof}
+				$(\sinh x)'=\left(\dfrac{e^x-e^{-x}}{2}\right)'=\dfrac{e^x-(-e^{-x})}{2}=\cosh x$
+			\end{proof}
+			\item 
+			\begin{proof}
+				$(\cosh x)'=\left(\dfrac{e^x+e^{-x}}{2}\right)'=\dfrac{e^x+(-e^{-x})}{2}=\sinh x$
+			\end{proof}
+			\item 
+			\begin{proof}
+				$(\tanh x)'=\left(\dfrac{\sinh x}{\cosh x}\right)'=\dfrac{(\sinh x)'\cosh x-(\cosh x)'\sinh x}{\cosh^2x}=\dfrac{\cosh^2x-\sinh^2x}{\cosh^2x}=\dfrac{1}{\cosh^2x}$
+			\end{proof}
+			\item 
+			\begin{proof}
+				$(\coth x)'=\left(\dfrac{\cosh x}{\sinh x}\right)'=\dfrac{(\cosh x)'\sinh x-(\sinh x)'\cosh x}{\sinh^2x}=\dfrac{\sinh^2x-\cosh^2x}{\sinh^2x}=-\dfrac{1}{\sinh^2x}$
+			\end{proof}
+		\end{enumerate}
+		\item 3m/s,1.5s
+		\item 144$\pi$m$^2$/s
+		\item 以2.8km/h相互靠近
+	\end{enumerate}
+	
+	\subsubsection{对数求导法}%4.2.4
+	\subsubsection{参数方程所表示函数的求导法}%4.2.5
+	\subsubsection{向量函数的求导法}%4.2.6
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $y'=x^x(1+\ln x)$
+			\item $y'=(\sin x)^{\cos x}(\dfrac{\cos^2x}{\sin x}-\sin x\ln\sin x)$
+			\item $y'=x^{\sin x}(\dfrac{\sin x}{x}+\cos\ln x)$
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $y'=\dfrac{x^2+2x+9}{2(x+1)\sqrt{(x-3)(x+3)(x+1)}}$
+			\item $y'=\dfrac{n(x+\sqrt{1+x^2})^n}{\sqrt{1+x^2}}$
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\dfrac{dy}{dt}=1-\cos t,\ \dfrac{dx}{dt}=\sin t,\ \dfrac{dy}{dx}=\dfrac{\sin t}{1-\cos t}$
+			\item $\dfrac{dy}{dt}=-2t,\ \dfrac{dx}{dt}=1-3t^2,\ \dfrac{dy}{dx}=\dfrac{3t^2-1}{2t}$
+			\item $\dfrac{dy}{d\theta}=,\ \dfrac{dx}{d\theta}=,\ \dfrac{dy}{dx}=-\dfrac{b}{a}\cot\theta$
+		\end{enumerate}
+	\end{enumerate}
+	
+	\section{补充题}
+	\begin{enumerate}
+		\item 令$F_1=F_2=1,\ F_{n+2}=F_{n+1}+F_n,\ b_n=\dfrac{F_{n+1}}{F_n}$求$\lim_{n\rightarrow \infty}b_n$
+		\begin{proof}
+			由$F_{n+2}=F_{n+1}+F_n$可得$b_{n+1}=\dfrac{F_{n+2}}{F_{n+1}}=\dfrac{F_{n+1}+F_n}{F_{n+1}}=1+\dfrac{F_n}{F_{n+1}}=1+\dfrac1{b_n}$.\\
+			又$b_1=\dfrac{F_2}{F_1}=1$设极限为 $L$若$b_n\to L$则对递推式两边取极限得$L=1+\dfrac{1}{L}$即$L^2-L-1=0$.\\
+			解得$L=\dfrac{1\pm\sqrt{5}}{2}$.因为 $b_n>0$所以 $L=\dfrac{1+\sqrt{5}}{2}$.\\
+			下面说明极限确实存在.令 $\varphi=\dfrac{1+\sqrt{5}}{2}$则 $\varphi=1+\dfrac{1}{\varphi}$.
+			于是\\
+			$
+			\begin{aligned}
+				|b_{n+1}-\varphi| &= \left|\left(1+\dfrac{1}{b_n}\right)-\left(1+\dfrac{1}{\varphi}\right)\right| \\
+				&= \left|\dfrac{1}{b_n}-\dfrac{1}{\varphi}\right| \\
+				&= \dfrac{|b_n-\varphi|}{b_n\varphi}\\
+			\end{aligned}
+			$\\
+			由于 $b_n\ge1$所以$|b_{n+1}-\varphi|\le\dfrac{1}{\varphi}|b_n-\varphi|$.\\
+			而$0<\dfrac{1}{\varphi}<1$故$b_n$收敛到 $\varphi$.因此$\lim_{n\to\infty}b_n=\dfrac{1+\sqrt{5}}{2}$.
+		\end{proof}
+		\item 双曲函数导数见4.2.3的第二题
+	\end{enumerate}
+\end{document}

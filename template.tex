@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsmath,pgfornament,shapepar,hyperref,amsthm}
+\usepgfplotslibrary{polar,colormaps,colorbrewer}
+\pgfplotsset{compat=1.16}
+\newsavebox{\bbox}
+\usetikzlibrary{calc,decorations.markings,positioning,intersections,arrows,shapes.geometric,through,decorations.pathmorphing,arrows.meta,quotes,mindmap,shapes.symbols,shapes.arrows,automata,angles,3d,trees,shadows,automata,arrows,shapes.callouts,patterns,scopes,math}
+
+\title{标题}
+\date{\today}
+\author{zyc}
+
+\begin{document}
+	
+	\maketitle
+	
+	这是一个CTEX的utf-8编码例子，{\kaishu 这里是楷体显示}，{\songti 这里是宋体显示}，{\heiti 这里是黑体显示}，{\fangsong 这里是仿宋显示}。
+	
+	对于数学公式，可以这样：$\cfrac{-b\pm\sqrt{b^2-4ac}}{2a}$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item 项目
+	\end{enumerate}
+	\begin{table}[h!]
+		\begin{center}
+			\caption{Your first table.}
+			\begin{tabular}{l|c|r} % Alignments: 1st column left, 2nd middle, 3rd right
+				\textbf{Value 1} & \textbf{Value 2} & \textbf{Value 3}\\
+				$\alpha$ & $\beta$ & $\gamma$ \\
+				\hline
+				1 & 1110.1 & a\\
+				2 & 10.1 & b\\
+				3 & 23.113231 & c\\
+			\end{tabular}
+		\end{center}
+	\end{table}
+	\begin{longtable}[c]{lllllllllll}
+		\caption{Table Title}\\ \hline
+		$\varepsilon$ & 0.01 & 0.009 & 0.008 & 0.007 & 0.006 & 0.005 & 0.004 & 0.003 & 0.002 & 0.001 \\ \hline
+		N & 99   & 111   & 124   & 142   & 166   & 199   & 249   & 333   & 499   & 999   \\ \hline
+	\end{longtable}
+	\begin{tikzpicture}[samples=200]
+		\draw[-Stealth](-4,0)--(0,0)node[below right]{$O$}--(4,0)node[below]{$x$};
+		\draw[-Stealth](0,-4)--(0,4)node[left]{$y$};
+		\draw[domain=-3.5:3.5]plot(\x,{(sin(\x r))})node[right]{$y\sin x $};
+	\end{tikzpicture}
+	
+\end{document}
