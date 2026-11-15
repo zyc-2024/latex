@@ -1932,189 +1932,149 @@
 			令 $t = -h$，当 $h\to 0$ 时，$t\to 0$，$f'(-x_0) = \lim_{t\to 0} \dfrac{-f(x_0+t) + f(x_0)}{-t} = \lim_{t\to 0} \dfrac{f(x_0+t) - f(x_0)}{t} = f'(x_0) $\\
 			故 $f'(x)$ 为偶函数.
 		\end{proof}
-		\item AAAAABBBBB
+		\item 
 		\begin{proof}
 			由于 $x'_n < x_0 < x''_n$，可以将差商改写为：
-			$\dfrac{f(x''_n) - f(x'_n)}{x''_n - x'_n} = \dfrac{f(x''_n) - f(x_0) + f(x_0) - f(x'_n)}{x''_n - x'_n} = \dfrac{x''_n - x_0}{x''_n - x'_n} \cdot \dfrac{f(x''_n) - f(x_0)}{x''_n - x_0} + \dfrac{x_0 - x'_n}{x''_n - x'_n} \cdot \dfrac{f(x'_n) - f(x_0)}{x'_n - x_0} $
-			令 $\alpha_n = \dfrac{x''_n - x_0}{x''_n - x'_n}$，由于 $x'_n < x_0 < x''_n$，有 $0 < \alpha_n < 1$ 且 $1 - \alpha_n = \dfrac{x_0 - x'_n}{x''_n - x'_n}$.上式变为：
-			$\alpha_n \dfrac{f(x''_n) - f(x_0)}{x''_n - x_0} + (1-\alpha_n) \dfrac{f(x'_n) - f(x_0)}{x'_n - x_0} $
-			因为 $f(x)$ 在 $x_0$ 可导，当 $n \to \infty$ 时（此时 $x'_n \to x_0, x''_n \to x_0$），两个差商均趋于 $f'(x_0)$.由夹逼定理（或极限的四则运算），该式极限为 $f'(x_0)$.
-			\textbf{几何意义：} 表示曲线上两点 $(x'_n, f(x'_n))$ 和 $(x''_n, f(x''_n))$ 之间割线的斜率.当 $n \to \infty$ 时，这两点分别从左右两侧趋近于切点 $(x_0, f(x_0))$，割线斜率的极限即为曲线在 $x_0$ 处的切线斜率.
+			$\dfrac{f(x''_n) - f(x'_n)}{x''_n - x'_n} = \dfrac{f(x''_n) - f(x_0) + f(x_0) - f(x'_n)}{x''_n - x'_n} = \dfrac{x''_n - x_0}{x''_n - x'_n} \cdot \dfrac{f(x''_n) - f(x_0)}{x''_n - x_0} + \dfrac{x_0 - x'_n}{x''_n - x'_n} \cdot \dfrac{f(x'_n) - f(x_0)}{x'_n - x_0} $\\
+			令 $\alpha_n = \dfrac{x''_n - x_0}{x''_n - x'_n}$，由于 $x'_n < x_0 < x''_n$，有 $0 < \alpha_n < 1$ 且 $1 - \alpha_n = \dfrac{x_0 - x'_n}{x''_n - x'_n}$.\\
+			上式变为：$\alpha_n \dfrac{f(x''_n) - f(x_0)}{x''_n - x_0} + (1-\alpha_n) \dfrac{f(x'_n) - f(x_0)}{x'_n - x_0} $\\
+			因为 $f(x)$ 在 $x_0$ 可导，当 $n \to \infty$ 时（此时 $x'_n \to x_0, x''_n \to x_0$），两个差商均趋于 $f'(x_0)$.由夹逼定理（或极限的四则运算），该式极限为 $f'(x_0)$.\\
+			几何意义：表示曲线上两点 $(x'_n, f(x'_n))$ 和 $(x''_n, f(x''_n))$ 之间割线的斜率.当 $n \to \infty$ 时，这两点分别从左右两侧趋近于切点 $(x_0, f(x_0))$，割线斜率的极限即为曲线在 $x_0$ 处的切线斜率.
 		\end{proof}
-		\item 试问：在什么条件下函数
-		$f(x) = \begin{cases} x^n \sin \dfrac{1}{x}, & x \neq 0, \\ 0, & x = 0 \end{cases} $
-		(1) 在 $x=0$ 连续； (2) 在 $x=0$ 可微； (3) 在 $x=0$ 导数连续.\\
-		\textbf{解：}
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $\lim_{x \to 0} x^n \sin \dfrac{1}{x} = 0 = f(0)$.由于 $\sin\dfrac{1}{x}$ 有界，需要 $n > 0$（若 $n$ 为整数，则 $n \ge 1$）.
+			\item $\lim_{x \to 0} x^n \sin \dfrac{1}{x} = 0 = f(0)$.\\
+			由于 $\sin\dfrac{1}{x}$ 有界，需要 $n > 0$（若 $n$ 为整数，则 $n \ge 1$）.
 			\item $f'(0) = \lim_{x \to 0} \dfrac{x^n \sin \dfrac{1}{x} - 0}{x} = \lim_{x \to 0} x^{n-1} \sin \dfrac{1}{x}$ 存在，需要 $n-1 > 0$，即 $n > 1$（若 $n$ 为整数，则 $n \ge 2$）.
 			\item 当 $x \neq 0$ 时，$f'(x) = n x^{n-1} \sin \dfrac{1}{x} - x^{n-2} \cos \dfrac{1}{x}$.要使 $\lim_{x \to 0} f'(x) = f'(0) = 0$，需要 $x^{n-2} \cos \dfrac{1}{x} \to 0$，因此 $n-2 > 0$，即 $n > 2$（若 $n$ 为整数，则 $n \ge 3$）.
 		\end{enumerate}
 		\item 
 		\begin{proof}
-			由 $\varphi(x)$ 在 $a$ 处连续且 $\varphi(a) \neq 0$，计算单侧导数：
-			$f'_-(a) = \lim_{x \to a^-} \dfrac{|x-a|\varphi(x) - 0}{x-a} = \lim_{x \to a^-} \dfrac{-(x-a)\varphi(x)}{x-a} = -\varphi(a) $
-			$	f'_+(a) = \lim_{x \to a^+} \dfrac{|x-a|\varphi(x) - 0}{x-a} = \lim_{x \to a^+} \dfrac{(x-a)\varphi(x)}{x-a} = \varphi(a) $
+			由 $\varphi(x)$ 在 $a$ 处连续且 $\varphi(a) \neq 0$，有\\
+			$f'_-(a) = \lim_{x \to a^-} \dfrac{|x-a|\varphi(x) - 0}{x-a} = \lim_{x \to a^-} \dfrac{-(x-a)\varphi(x)}{x-a} = -\varphi(a) $\\
+			$f'_+(a) = \lim_{x \to a^+} \dfrac{|x-a|\varphi(x) - 0}{x-a} = \lim_{x \to a^+} \dfrac{(x-a)\varphi(x)}{x-a} = \varphi(a) $\\
 			由于 $\varphi(a) \neq 0$，有 $f'_-(a) \neq f'_+(a)$，故 $f(x)$ 在 $x=a$ 处不可导.
 		\end{proof}
-		\item \textbf{解：} 例如函数 $f(x) = \sum_{i=1}^n |x-a_i|$.该函数在 $(-\infty, +\infty)$ 上连续，但在 $x=a_i$ ($i=1,2,\dots,n$) 处均不可导.
+		\item $f(x) = \sum_{i=1}^n |x-a_i|$在 $(-\infty, +\infty)$ 上连续，但在 $x=a_i$ ($i=1,2,\dots,n$) 处均不可导.
 		\item 
 		\begin{proof}
-			(1) 研究 $f(x) \pm g(x)$：假设 $F(x) = f(x) + g(x)$ 在 $x_0$ 处可导.由 $g(x) = F(x) - f(x)$，且 $F(x)$ 与 $f(x)$ 均可导，可得 $g(x)$ 可导，与已知矛盾.故 $f(x) \pm g(x)$ 在 $x_0$ 处一定不可导.
+			(1) 假设 $F(x) = f(x) + g(x)$ 在 $x_0$ 处可导.\\
+			由 $g(x) = F(x) - f(x)$，且 $F(x)$ 与 $f(x)$ 均可导，可得 $g(x)$ 可导，与已知矛盾.\\
+			故 $f(x) \pm g(x)$ 在 $x_0$ 处一定不可导.
 			
-			(2) 研究 $f(x)g(x)$：
-			若 $f(x_0) \neq 0$，假设 $H(x) = f(x)g(x)$ 在 $x_0$ 处可导，则 $g(x) = \dfrac{H(x)}{f(x)}$ 也可导（分母在邻域内非零），矛盾.故此时 $f(x)g(x)$ 不可导.
-			若 $f(x_0) = 0$，则 $f(x)g(x)$ 可能可导.例如 $f(x) = x$，$g(x) = |x|$，在 $x_0=0$ 处 $f(0)=0$，此时 $f(x)g(x) = x|x|$ 在 $x=0$ 处可导（导数为 $0$）.
+			(2) 若 $f(x_0) \neq 0$，假设 $H(x) = f(x)g(x)$ 在 $x_0$ 处可导，则 $g(x) = \dfrac{H(x)}{f(x)}$ 也可导（分母在邻域内非零），矛盾，故此时 $f(x)g(x)$ 不可导.\\
+			若 $f(x_0) = 0$，则 $f(x)g(x)$ 可能可导.\\
 		\end{proof}
-		\item 求下列参数方程的导数：
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $\begin{cases} x = a \operatorname{ch} t \\ y = b \operatorname{sh} t \end{cases}$ \\
-			\textbf{解：} $\dfrac{dx}{dt} = a \operatorname{sh} t$, $\dfrac{dy}{dt} = b \operatorname{ch} t$，故 $\dfrac{dy}{dx} = \dfrac{b \operatorname{ch} t}{a \operatorname{sh} t} = \dfrac{b}{a} \coth t$.
-			\item $\begin{cases} x = a \cos^3 \theta \\ y = a \sin^3 \theta \end{cases}$ \\
-			\textbf{解：} $\dfrac{dx}{d\theta} = -3a \cos^2 \theta \sin \theta$, $\dfrac{dy}{d\theta} = 3a \sin^2 \theta \cos \theta$，故 $\dfrac{dy}{dx} = \dfrac{3a \sin^2 \theta \cos \theta}{-3a \cos^2 \theta \sin \theta} = -\tan \theta$.
+			\item $\dfrac{dy}{dx} =\dfrac{b}{a} \coth t$.
+			\item $\dfrac{dy}{dx}= -\tan \theta$.
 		\end{enumerate}
-		\item 利用微分求近似值：
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $\sqrt[3]{1.01}$ \\
-			\textbf{解：} 设 $f(x) = \sqrt[3]{x}$，取 $x_0 = 1, \Delta x = 0.01$.$f(1)=1, f'(1)=\dfrac{1}{3}$.\\
-			$\sqrt[3]{1.01} \approx 1 + \dfrac{1}{3} \times 0.01 \approx 1.00333$.
-			\item $\sin 29^\circ$ \\
-			\textbf{解：} 设 $f(x) = \sin x$，取 $x_0 = \dfrac{\pi}{6}, \Delta x = -1^\circ = -\dfrac{\pi}{180}$.$f(\dfrac{\pi}{6})=\dfrac{1}{2}, f'(\dfrac{\pi}{6})=\dfrac{\sqrt{3}}{2}$.\\
-			$\sin 29^\circ \approx \dfrac{1}{2} + \dfrac{\sqrt{3}}{2} \left(-\dfrac{\pi}{180}\right) \approx 0.4849$.
+			\item ~1.00333
+			\item ~0.4849
 		\end{enumerate}
-		\item 求下列函数在指定点 $x_0$ 的微分 $dy$：
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $y = a_n x^n + \dots + a_1 x + a_0$，在 $x_0 = 0, 1$；\\
-			\textbf{解：} $y'=n a_n x^{n-1} + \dots + a_1$.$x_0=0$ 时 $dy = a_1 dx$；$x_0=1$ 时 $dy = (\sum_{k=1}^n k a_k) dx$.
-			\item $y = \sec x + \tan x$，在 $x_0 = 0, \dfrac{\pi}{4}, \pi$；\\
-			\textbf{解：} $y'=\sec x \tan x + \sec^2 x = \sec x(\tan x + \sec x)$.\\
-			$x_0=0$ 时 $dy = 1 dx$；$x_0=\dfrac{\pi}{4}$ 时 $dy = (2+\sqrt{2}) dx$；$x_0=\pi$ 时 $dy = 1 dx$.
-			\item $y = \dfrac{1}{a} \arctan \dfrac{x}{a}$，在 $x_0 = 0, a$；\\
-			\textbf{解：} $y'=\dfrac{1}{a^2+x^2}$.$x_0=0$ 时 $dy = \dfrac{1}{a^2} dx$；$x_0=a$ 时 $dy = \dfrac{1}{2a^2} dx$.
-			\item $y = \dfrac{1}{x} + \dfrac{1}{x^2}$，在 $x_0 = 0.1, 0.01$.\\
-			\textbf{解：} $y'=-\dfrac{1}{x^2} - \dfrac{2}{x^3}$.$x_0=0.1$ 时 $dy = -2100 dx$；$x_0=0.01$ 时 $dy = -2010000 dx$.
+			\item $x_0=0$ 时 $dy = a_1 dx$；$x_0=1$ 时 $dy = (\sum_{k=1}^n k a_k) dx$.
+			\item $x_0=0$ 时 $dy = 1 dx$；$x_0=\dfrac{\pi}{4}$ 时 $dy = (2+\sqrt{2}) dx$；$x_0=\pi$ 时 $dy = 1 dx$.
+			\item $x_0=0$ 时 $dy = \dfrac{1}{a^2} dx$；$x_0=a$ 时 $dy = \dfrac{1}{2a^2} dx$.
+			\item $x_0=0.1$ 时 $dy = -2100 dx$；$x_0=0.01$ 时 $dy = -2010000 dx$.
 		\end{enumerate}
-		\item 求下列函数的微分：
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $y = x^2 \sin x$；\\
-			\textbf{解：} $dy = (2x \sin x + x^2 \cos x) dx$.
-			\item $y = \dfrac{x}{1-x^2}$；\\
-			\textbf{解：} $dy = \dfrac{1+x^2}{(1-x^2)^2} dx$.
-			\item $y = \sqrt{x} + \ln x - \dfrac{1}{\sqrt{x}}$；\\
-			\textbf{解：} $dy = \left(\dfrac{1}{2\sqrt{x}} + \dfrac{1}{x} + \dfrac{1}{2x\sqrt{x}}\right) dx$.
-			\item $y = \ln \tan x$；\\
-			\textbf{解：} $dy = \dfrac{2}{\sin 2x} dx$.
-			\item $y = \arcsin \sqrt{1-x^2}$.\\
-			\textbf{解：} $dy = -\dfrac{x}{|x|\sqrt{1-x^2}} dx$.
+			\item $dy = (2x \sin x + x^2 \cos x) dx$.
+			\item $dy = \dfrac{1+x^2}{(1-x^2)^2} dx$.
+			\item $dy = \left(\dfrac{1}{2\sqrt{x}} + \dfrac{1}{x} + \dfrac{1}{2x\sqrt{x}}\right) dx$.
+			\item $dy = \dfrac{2}{\sin 2x} dx$.
+			\item $dy = -\dfrac{x}{|x|\sqrt{1-x^2}} dx$.
 		\end{enumerate}
-		\item 求下列函数的微分：
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $y = \sin^2 t, t = \ln(3x+1)$；\\
-			\textbf{解：} $dy = 2\sin t \cos t \cdot \dfrac{3}{3x+1} dx = \dfrac{3\sin(2\ln(3x+1))}{3x+1} dx$.
-			\item $y = \ln(3t+1), t = \sin^2 x$；\\
-			\textbf{解：} $dy = \dfrac{3}{3t+1} \cdot 2\sin x \cos x dx = \dfrac{3\sin 2x}{3\sin^2 x + 1} dx$.
-			\item $y = \arctan u, u = (\ln t)^2, t = 1+x^2-\cot x$.\\
-			\textbf{解：} $dy = \dfrac{1}{1+u^2} \cdot 2\ln t \cdot \dfrac{1}{t} \cdot (2x + \csc^2 x) dx = \dfrac{2\ln(1+x^2-\cot x)(2x+\csc^2 x)}{(1+x^2-\cot x)[1+(\ln(1+x^2-\cot x))^4]} dx$.
+			\item $dy = 2\sin t \cos t \cdot \dfrac{3}{3x+1} dx = \dfrac{3\sin(2\ln(3x+1))}{3x+1} dx$.
+			\item $dy = \dfrac{3}{3t+1} \cdot 2\sin x \cos x dx = \dfrac{3\sin 2x}{3\sin^2 x + 1} dx$.
+			\item $dy = \dfrac{1}{1+u^2} \cdot 2\ln t \cdot \dfrac{1}{t} \cdot (2x + \csc^2 x) dx = \dfrac{2\ln(1+x^2-\cot x)(2x+\csc^2 x)}{(1+x^2-\cot x)[1+(\ln(1+x^2-\cot x))^4]} dx$.
 		\end{enumerate}
-		\item 若 $u, v, w$ 为 $x$ 的可微函数，求 $dy$.
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $y = u v w$；\\
-			\textbf{解：} $dy = v w du + u w dv + u v dw$.
-			\item $y = \dfrac{u w}{v^2}$；\\
-			\textbf{解：} $dy = \dfrac{v(w du + u dw) - 2u w dv}{v^3}$.
-			\item $y = \dfrac{1}{\sqrt{u^2+v^2}}$；\\
-			\textbf{解：} $dy = -\dfrac{u du + v dv}{(u^2+v^2)^{3/2}}$.
-			\item $y = \ln \sqrt{u^2+v^2}$；\\
-			\textbf{解：} $dy = \dfrac{u du + v dv}{u^2+v^2}$.
-			\item $y = \arctan \dfrac{u}{v}$.\\
-			\textbf{解：} $dy = \dfrac{v du - u dv}{u^2+v^2}$.
+			\item $dy = v w du + u w dv + u v dw$.
+			\item $dy = \dfrac{v(w du + u dw) - 2u w dv}{v^3}$.
+			\item $dy = -\dfrac{u du + v dv}{(u^2+v^2)^{3/2}}$.
+			\item $dy = \dfrac{u du + v dv}{u^2+v^2}$.
+			\item $dy = \dfrac{v du - u dv}{u^2+v^2}$.
 		\end{enumerate}
-		\item 求下列函数的高阶导数：
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $y = \dfrac{x}{\sqrt{1-x^2}}$，求 $y''$；\\
-			\textbf{解：} $y'=(1-x^2)^{-3/2}$，$\mathbf{y'' = 3x(1-x^2)^{-5/2}}$.
-			\item $y = \dfrac{\arcsin x}{\sqrt{1-x^2}}$，求 $y''$；\\
-			\textbf{解：} $y'=\dfrac{1+xy}{1-x^2}$.进一步求导化简得 $\mathbf{y'' = \dfrac{3x}{(1-x^2)^2} + \dfrac{(1+2x^2)\arcsin x}{(1-x^2)^{5/2}}}$.
-			\item $y = x^2 e^{2x}$，求 $y'''$.\\
-			\textbf{解：} $\mathbf{y''' = 4(3+6x+2x^2)e^{2x}}$.
+			\item $y'' = 3x(1-x^2)^{-5/2}$.
+			\item $y'' = \dfrac{3x}{(1-x^2)^2} + \dfrac{(1+2x^2)\arcsin x}{(1-x^2)^{5/2}}$.
+			\item $y''' = 4(3+6x+2x^2)e^{2x}$.
 		\end{enumerate}
-		\item 求 $\dfrac{d^2 y}{dx^2}$：
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $\begin{cases} x = 2t-t^2 \\ y = 3t-t^3 \end{cases}$；\\
-			\textbf{解：} $y'_x = \dfrac{3(1-t^2)}{2(1-t)} = \dfrac{3(1+t)}{2}$.$\mathbf{y''_{xx} = \dfrac{3}{4(1-t)}}$.
-			\item $\begin{cases} x = e^t \cos t \\ y = e^t \sin t \end{cases}$；\\
-			\textbf{解：} $y'_x = \dfrac{\sin t+\cos t}{\cos t-\sin t}$.$\mathbf{y''_{xx} = \dfrac{2}{e^t(\cos t-\sin t)^3}}$.
-			\item $\begin{cases} x = f'(t) \\ y = t f'(t) - f(t) \end{cases}$.\\
-			\textbf{解：} $y'_x = t$.$\mathbf{y''_{xx} = \dfrac{1}{f''(t)}}$.
+			\item $y''_{xx} = \dfrac{3}{4(1-t)}$.
+			\item $y''_{xx} = \dfrac{2}{e^t(\cos t-\sin t)^3}$.
+			\item $y''_{xx} = \dfrac{1}{f''(t)}$.
 		\end{enumerate}
-		\item 求 $\dfrac{d^n y}{dx^n}$：
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $y = (ax+b)^m$ ($m$ 为自然数)；\\
-			\textbf{解：} 当 $n \le m$ 时，$y^{(n)} = m(m-1)\dots(m-n+1)a^n (ax+b)^{m-n}$；当 $n > m$ 时，$y^{(n)} = 0$.
-			\item $y = \ln x$；\\
-			\textbf{解：} $\mathbf{y^{(n)} = (-1)^{n-1} (n-1)! x^{-n}}$.
-			\item $y = \dfrac{1}{1-x^2}$；\\
-			\textbf{解：} $\mathbf{y^{(n)} = \dfrac{n!}{2} \left[ \dfrac{1}{(1-x)^{n+1}} + \dfrac{(-1)^n}{(1+x)^{n+1}} \right]}$.
-			\item $y = \dfrac{e^x}{x}$.\\
-			\textbf{解：} 由莱布尼茨公式，$\mathbf{y^{(n)} = e^x \sum_{k=0}^n (-1)^k \dfrac{n!}{(n-k)!} x^{-(k+1)}}$.
+			\item 当 $n \le m$ 时，$y^{(n)} = m(m-1)\dots(m-n+1)a^n (ax+b)^{m-n}$；当 $n > m$ 时，$y^{(n)} = 0$.
+			\item $y^{(n)} = (-1)^{n-1} (n-1)! x^{-n}$.
+			\item $y^{(n)} = \dfrac{n!}{2} \left[ \dfrac{1}{(1-x)^{n+1}} + \dfrac{(-1)^n}{(1+x)^{n+1}} \right]$.
+			\item $y^{(n)} = e^x \sum_{k=0}^n (-1)^k \dfrac{n!}{(n-k)!} x^{-(k+1)}$.
 		\end{enumerate}
 		\item 
 		\begin{proof}
-			令 $v = (x^2-1)^m$，则 $v' = 2mx(x^2-1)^{m-1}$，即 $(x^2-1)v' = 2mxv$.
-			对等式两边求 $m+1$ 阶导数，由莱布尼茨公式得：
-			$(x^2-1)v^{(m+2)} + 2x(m+1)v^{(m+1)} + m(m+1)v^{(m)} = 2mxv^{(m+1)} + 2m(m+1)v^{(m)} $
-			整理得：
-			$(x^2-1)v^{(m+2)} + 2xv^{(m+1)} - m(m+1)v^{(m)} = 0 $
-			因为 $P_m(x) = \dfrac{1}{2^m m!} v^{(m)}$，代入上式即得：
-			$(x^2-1)P_m'' + 2xP_m' - m(m+1)P_m = 0 $
+			令 $v = (x^2-1)^m$，则 $v' = 2mx(x^2-1)^{m-1}$，即 $(x^2-1)v' = 2mxv$.\\
+			对等式两边求 $m+1$ 阶导数，由莱布尼茨公式得$(x^2-1)v^{(m+2)} + 2x(m+1)v^{(m+1)} + m(m+1)v^{(m)} = 2mxv^{(m+1)} + 2m(m+1)v^{(m)} $\\
+			整理得$(x^2-1)v^{(m+2)} + 2xv^{(m+1)} - m(m+1)v^{(m)} = 0 $\\
+			因为 $P_m(x) = \dfrac{1}{2^m m!} v^{(m)}$，代入上式即得$(x^2-1)P_m'' + 2xP_m' - m(m+1)P_m = 0 $
 		\end{proof}
 		\item 
 		\begin{proof}
-			由题意，$f(x)$ 满足罗尔定理条件（即 $f(a)=f(b)$），且不恒等于常数，则存在 $c \in (a,b)$ 使得 $f'(c)=0$.由于不恒为常数，存在 $x_0 \in (a,b)$ 使得 $f(x_0) \neq f(a)$.
-			若 $f(x_0) > f(a)$，在 $[a, x_0]$ 上使用拉格朗日中值定理，存在 $\xi \in (a, x_0)$ 使得 $f'(\xi) = \dfrac{f(x_0)-f(a)}{x_0-a} > 0$.
-			若 $f(x_0) < f(a)$，在 $[x_0, b]$ 上使用拉格朗日中值定理，存在 $\xi \in (x_0, b)$ 使得 $f'(\xi) = \dfrac{f(b)-f(x_0)}{b-x_0} > 0$.
+			由题意，$f(x)$ 满足罗尔定理条件（即 $f(a)=f(b)$），且不恒等于常数，则存在 $c \in (a,b)$ 使得 $f'(c)=0$.\\
+			由于不恒为常数，存在 $x_0 \in (a,b)$ 使得 $f(x_0) \neq f(a)$.\\
+			若 $f(x_0) > f(a)$，在 $[a, x_0]$ 上使用拉格朗日中值定理，存在 $\xi \in (a, x_0)$ 使得 $f'(\xi) = \dfrac{f(x_0)-f(a)}{x_0-a} > 0$.\\
+			若 $f(x_0) < f(a)$，在 $[x_0, b]$ 上使用拉格朗日中值定理，存在 $\xi \in (x_0, b)$ 使得 $f'(\xi) = \dfrac{f(b)-f(x_0)}{b-x_0} > 0$.\\
 			故必存在 $\xi \in (a,b)$ 使 $f'(\xi) > 0$.
 		\end{proof}
 		\item 
 		\begin{proof}
-			因为 $f'_+(a)f'_-(b) > 0$，不失一般性，设 $f'_+(a) > 0, f'_-(b) > 0$.
-			由 $f'_+(a) = \lim_{x \to a^+} \dfrac{f(x)-f(a)}{x-a} > 0$，知存在 $x_1 \in (a,b)$ 使得 $f(x_1) > f(a) = 0$.
-			由 $f'_-(b) = \lim_{x \to b^-} \dfrac{f(x)-f(b)}{x-b} > 0$，且 $x-b < 0$，知存在 $x_2 \in (a,b)$ 使得 $f(x_2) < f(b) = 0$.
+			因为 $f'_+(a)f'_-(b) > 0$，设 $f'_+(a) > 0, f'_-(b) > 0$.\\
+			由 $f'_+(a) = \lim_{x \to a^+} \dfrac{f(x)-f(a)}{x-a} > 0$，知存在 $x_1 \in (a,b)$ 使得 $f(x_1) > f(a) = 0$.\\
+			由 $f'_-(b) = \lim_{x \to b^-} \dfrac{f(x)-f(b)}{x-b} > 0$，且 $x-b < 0$，知存在 $x_2 \in (a,b)$ 使得 $f(x_2) < f(b) = 0$.\\
 			由于 $f(x)$ 在 $[a,b]$ 上连续，由连续函数的介值定理，在 $x_1$ 和 $x_2$ 之间必存在一点使 $f(x) = 0$.
 		\end{proof}
 		\item 
 		\begin{proof}
-			因为 $f'(x)$ 在闭区间 $[a,b]$ 上连续，根据闭区间上连续函数的性质，它在 $[a,b]$ 上有界.即存在常数 $l > 0$，使得对任意 $x \in [a,b]$ 有 $|f'(x)| \le l$.
-			任取 $x_1, x_2 \in [a,b]$，由拉格朗日中值定理，存在 $\xi$ 介于 $x_1, x_2$ 之间，使得 $f(x_2)-f(x_1) = f'(\xi)(x_2-x_1)$.
+			因为 $f'(x)$ 在闭区间 $[a,b]$ 上连续，根据闭区间上连续函数的性质，它在 $[a,b]$ 上有界，即存在常数 $l > 0$，使得对任意 $x \in [a,b]$ 有 $|f'(x)| \le l$.\\
+			任取 $x_1, x_2 \in [a,b]$，由拉格朗日中值定理，存在 $\xi$ 介于 $x_1, x_2$ 之间，使得 $f(x_2)-f(x_1) = f'(\xi)(x_2-x_1)$.\\
 			取绝对值，得 $|f(x_2)-f(x_1)| = |f'(\xi)||x_2-x_1| \le l|x_2-x_1|$.
 		\end{proof}
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
 			\item \begin{proof}
-				设 $f(t) = \sin t$，在 $x, y$ 为端点的闭区间上应用拉格朗日中值定理，存在 $\xi$ 介于 $x, y$ 之间，使得
-				$ \sin x - \sin y = \cos \xi (x-y) $
+				设 $f(t) = \sin t$，在 $x, y$ 为端点的闭区间上应用拉格朗日中值定理，存在 $\xi$ 介于 $x, y$ 之间，使得$ \sin x - \sin y = \cos \xi (x-y) $\\
 				两边取绝对值，得 $|\sin x - \sin y| = |\cos \xi| \cdot |x-y| \le |x-y|$.
 			\end{proof}
 			
 			\item \begin{proof}
-				设 $f(x) = \arctan x$，在 $[a,b]$ 上应用拉格朗日中值定理，存在 $\xi \in (a,b)$，使得
-				$ \arctan b - \arctan a = \dfrac{b-a}{1+\xi^2} $
+				设 $f(x) = \arctan x$，在 $[a,b]$ 上应用拉格朗日中值定理，存在 $\xi \in (a,b)$，使得$ \arctan b - \arctan a = \dfrac{b-a}{1+\xi^2} $\\
 				由于 $0 < a < \xi < b$，有 $1+a^2 < 1+\xi^2 < 1+b^2$，故
-				$ \dfrac{1}{1+b^2} < \dfrac{1}{1+\xi^2} < \dfrac{1}{1+a^2} $
+				$ \dfrac{1}{1+b^2} < \dfrac{1}{1+\xi^2} < \dfrac{1}{1+a^2} $\\
 				同乘 $b-a > 0$，即证 $\dfrac{b-a}{1+b^2} < \arctan b - \arctan a < \dfrac{b-a}{1+a^2}$.
 			\end{proof}
 			
 			\item \begin{proof}
-				设 $f(x) = \ln x$，在 $[a,b]$ 上应用拉格朗日中值定理，存在 $\xi \in (a,b)$，使得
-				$ \ln b - \ln a = \dfrac{b-a}{\xi} $
-				因为 $a < \xi < b$，故 $\dfrac{1}{b} < \dfrac{1}{\xi} < \dfrac{1}{a}$.同乘 $b-a$ 得
-				$ \dfrac{b-a}{b} < \ln\dfrac{b}{a} < \dfrac{b-a}{a} $
+				设 $f(x) = \ln x$，在 $[a,b]$ 上应用拉格朗日中值定理，存在 $\xi \in (a,b)$，使得$ \ln b - \ln a = \dfrac{b-a}{\xi} $\\
+				因为 $a < \xi < b$，故 $\dfrac{1}{b}<\dfrac{1}{\xi} < \dfrac{1}{a}$.\\
+				同乘 $b-a$ 得$ \dfrac{b-a}{b} < \ln\dfrac{b}{a} < \dfrac{b-a}{a} $
 				即 $(1-\dfrac{a}{b}) < \ln\dfrac{b}{a} < (\dfrac{b}{a}-1)$.
 			\end{proof}
 			
 			\item \begin{proof}
-				设 $f(x) = 2\arctan x + \arcsin\dfrac{2x}{1+x^2}$.当 $|x|>1$ 时，
-				$ f'(x) = \dfrac{2}{1+x^2} + \dfrac{1}{\sqrt{1-(\dfrac{2x}{1+x^2})^2}} \cdot \dfrac{2(1-x^2)}{(1+x^2)^2} = \dfrac{2}{1+x^2} + \dfrac{2(1-x^2)}{|1-x^2|(1+x^2)} = 0 $
+				设 $f(x) = 2\arctan x + \arcsin\dfrac{2x}{1+x^2}$.\\
+				当 $|x|>1$ 时，$ f'(x) = \dfrac{2}{1+x^2} + \dfrac{1}{\sqrt{1-(\dfrac{2x}{1+x^2})^2}} \cdot \dfrac{2(1-x^2)}{(1+x^2)^2} = \dfrac{2}{1+x^2} + \dfrac{2(1-x^2)}{|1-x^2|(1+x^2)} = 0 $
 				故 $f(x)$ 在 $(1,+\infty)$ 和 $(-\infty,-1)$ 上恒为常数.
 				当 $x>1$ 时，$f(x) = f(1) = 2\cdot\dfrac{\pi}{4} + \dfrac{\pi}{2} = \pi$.
 				当 $x<-1$ 时，$f(x) = f(-1) = 2(-\dfrac{\pi}{4}) - \dfrac{\pi}{2} = -\pi$.
