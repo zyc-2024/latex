@@ -1746,53 +1746,16 @@
 		$\dfrac{\delta_V}{V}\approx0.593\%$
 		\item $V=\pi r^2h\approx31415.93cm^3$\\
 		$\dfrac{\delta_V}{V}\approx\dfrac{|V'(r)|\delta_r}{V}=\dfrac{2\pi rh \delta_r}{\pi r^2h}=0.5\%$
+		\item 略
+		\item 当$\Delta x=0.1$时$d^2y=12\times(0.1)^2=0.12$\\
+		当$\Delta x = 0.01$时，$d^2y=12\times(0.01)^2=0.0012$
 		
-		\item 今测其圆钢，从而计算其断面面积，试证断面面积的相对误差是直径的相对误差的两倍。\\
-		\textbf{证明：} \\
-		设圆钢直径为 $D$，断面面积 $A = \dfrac{\pi D^2}{4}$。\\
-		面积的绝对误差：$\delta_A \approx |A'(D)|\delta_D = \dfrac{\pi D}{2}\delta_D$ \\
-		面积的相对误差：
-		$ \dfrac{\delta_A}{A} = \dfrac{\dfrac{\pi D}{2}\delta_D}{\dfrac{\pi D^2}{4}} = 2\dfrac{\delta_D}{D} $
-		其中 $\dfrac{\delta_D}{D}$ 为直径的相对误差。故命题得证。
-		
-		\item 已知 $y=x^3-x$，在 $x=2$ 时计算当 $\Delta x$ 分别等于 $0.1$，$0.01$ 时的 $d^2y$。\\
-		\textbf{解：} \\
-		$y' = 3x^2 - 1$，$y'' = 6x$。\\
-		在 $x=2$ 时，$y''(2) = 12$。\\
-		二阶微分公式：$d^2y = y''(x)(\Delta x)^2 = 12(\Delta x)^2$ \\
-		当 $\Delta x = 0.1$ 时，$d^2y = 12 \times (0.1)^2 = \mathbf{0.12}$ \\
-		当 $\Delta x = 0.01$ 时，$d^2y = 12 \times (0.01)^2 = \mathbf{0.0012}$
-		
-		\item 求下列函数的二阶微分与三阶微分：
-		*(注：$d^2y = y''dx^2, d^3y = y'''dx^3$)*
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $y = 0.5x^4$ \\
-			$y' = 2x^3$，$y'' = 6x^2$，$y''' = 12x$ \\
-			\textbf{解：} $d^2y = 6x^2dx^2$，$d^3y = 12xdx^3$
-			
-			\item $y = \ln(x+1)$ \\
-			$y' = \dfrac{1}{x+1} = (x+1)^{-1}$ \\
-			$y'' = -(x+1)^{-2} = -\dfrac{1}{(x+1)^2}$ \\
-			$y''' = 2(x+1)^{-3} = \dfrac{2}{(x+1)^3}$ \\
-			\textbf{解：} $d^2y = -\dfrac{1}{(x+1)^2}dx^2$，$d^3y = \dfrac{2}{(x+1)^3}dx^3$
-			
-			\item $y = x\sin x$ \\
-			$y' = \sin x + x\cos x$ \\
-			$y'' = \cos x + \cos x - x\sin x = 2\cos x - x\sin x$ \\
-			$y''' = -2\sin x - (\sin x + x\cos x) = -3\sin x - x\cos x$ \\
-			\textbf{解：} $d^2y = (2\cos x - x\sin x)dx^2$，$d^3y = -(3\sin x + x\cos x)dx^3$
-			
-			\item $y = (1-x-x^2)^3$ \\
-			$y' = 3(1-x-x^2)^2 \cdot (-1-2x) = -3(1+2x)(1-x-x^2)^2$ \\
-			$y'' = -3\left[2(1-x-x^2)^2 + (1+2x)\cdot 2(1-x-x^2)(-1-2x)\right]$ \\
-			$= -3(1-x-x^2)\left[2(1-x-x^2) - 2(1+2x)^2\right]$ \\
-			$= -6(1-x-x^2)\left[1-x-x^2 - (1+4x+4x^2)\right]$ \\
-			$= -6(1-x-x^2)(-5x-5x^2) = 30x(1+x)(1-x-x^2)$ \\
-			$y''' = 30\left[(1+2x)(1-x-x^2) + (x+x^2)(-1-2x)\right]$ \\
-			$= 30\left[(1-x-x^2+2x-2x^2-2x^3) + (-x-2x^2-x^2-2x^3)\right]$ \\
-			$= 30(1-6x^2-4x^3)$ \\
-			\textbf{解：} $d^2y = 30x(1+x)(1-x-x^2)dx^2$ \\
-			$d^3y = 30(1-6x^2-4x^3)dx^3$
+			\item $d^2y=6x^2dx^2,\ d^3y=12xdx^3$
+			\item $d^2y=-\dfrac{1}{(x+1)^2}dx^2,\ d^3y=\dfrac{2}{(x+1)^3}dx^3$
+			\item $d^2y=(2\cos x-x\sin x)dx^2,\ d^3y=-(3\sin x+x\cos x)dx^3$
+			\item $d^2y=30x(1+x)(1-x-x^2)dx^2,\ d^3y=30(1-6x^2-4x^3)dx^3$
 		\end{enumerate}
 	\end{enumerate}
 	\subsection{微分学的基本公式}%4.5
