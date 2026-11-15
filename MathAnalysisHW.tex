@@ -1528,8 +1528,8 @@
 		$f'(0) = 2(0)+3 = 3$;$f'(1) = 2(1)+3 = 5$\\
 		$f'\left(-\dfrac{1}{2}\right) = 2\left(-\dfrac{1}{2}\right)+3 = -1+3 = 2$.
 		
-		\item $\dfrac{\mathrm{d}y}{\mathrm{d}x} = (e^x-2x)' = e^x-2$\\
-		$\left. \dfrac{\mathrm{d}y}{\mathrm{d}x} \right|_{x=0} = e^0-2 = 1-2 = -1$.
+		\item $\dfrac{dy}{dx} = (e^x-2x)' = e^x-2$\\
+		$\left. \dfrac{dy}{dx} \right|_{x=0} = e^0-2 = 1-2 = -1$.
 		
 		\item 
 		\begin{proof}
@@ -1592,8 +1592,8 @@
 		\item $y'|_{x=\pi/2}=-2+\dfrac{\sqrt{2}}{\pi\sqrt{\pi}}$
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $y'=3x^2+0.5x^{-0.5}-\dfrac{1}{3}x^{-\frac{3}{4}}$
-			\item $\cos x-\dfrac{1}{4}x^{-\frac{5}{4}}$
+			\item $y'=3x^2+0.5x^{-0.5}-\dfrac{1}{3}x^{-\dfrac{3}{4}}$
+			\item $\cos x-\dfrac{1}{4}x^{-\dfrac{5}{4}}$
 			\item $-4x^{-2}$
 			\item $\dfrac{2x+1}{p+q}$
 			\item $\dfrac{a}{a+b}-\dfrac{c}{(a+b)x^2}$
@@ -1726,124 +1726,61 @@
 	
 	\subsection{微分}%4.4
 	\begin{enumerate}
-		\item 解释近似公式 $\Delta s \approx \mathrm{d}s = s'(t)\Delta t$ 的物理意义。\\
-		\textbf{物理意义：} 当时间间隔 $\Delta t$ 很小时，物体在这段时间内的实际位移 $\Delta s$ 可以用它在该时刻 $t$ 的瞬时速度 $s'(t)$ 与时间间隔 $\Delta t$ 的乘积来近似代替。即，在极短的时间内，可以将变速直线运动近似看作以瞬时速度 $s'(t)$ 进行的匀速直线运动。
-		
-		\item 求函数 $y=x^2-2x+1$ 在 $x=1$ 对应于 $\Delta x=0.01$ 的微分 $\mathrm{d}y$ 和增量 $\Delta y$。\\
-		\textbf{解：} \\
-		求增量 $\Delta y$：
-		\begin{align*}
-			\Delta y &= y(x+\Delta x) - y(x) = y(1.01) - y(1) \\
-			y(1.01) &= (1.01)^2 - 2(1.01) + 1 = 1.0201 - 2.02 + 1 = 0.0001 \\
-			y(1) &= 1^2 - 2(1) + 1 = 0 \\
-			\Delta y &= 0.0001 - 0 = 0.0001
-		\end{align*}
-		求微分 $\mathrm{d}y$：
-		\begin{align*}
-			y' &= 2x - 2 \\
-			y'(1) &= 2(1) - 2 = 0 \\
-			\mathrm{d}y &= y'(1)\Delta x = 0 \times 0.01 = 0
-		\end{align*}
-		
-		\item 求下列函数的微分：
+		\item 略
+		\item $\Delta y=1e-4,\ dy=0$
+		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $y = \frac{\sqrt[3]{x}}{0.2} = 5x^{\frac{1}{3}}$ \\
-			$y' = 5 \cdot \frac{1}{3}x^{-\frac{2}{3}} = \frac{5}{3\sqrt[3]{x^2}}$ \\
-			\textbf{解：} $\mathrm{d}y = \frac{5}{3\sqrt[3]{x^2}}\mathrm{d}x$
-			
-			\item $y = (1+x-x^2)^2$ \\
-			$y' = 2(1+x-x^2) \cdot (1-2x)$ \\
-			\textbf{解：} $\mathrm{d}y = 2(1+x-x^2)(1-2x)\mathrm{d}x$
-			
-			\item $y = \frac{1}{2}\arctan\frac{x}{2}$ \\
-			$y' = \frac{1}{2} \cdot \frac{1}{1+(\frac{x}{2})^2} \cdot \frac{1}{2} = \frac{1}{4(1+\frac{x^2}{4})} = \frac{1}{4+x^2}$ \\
-			\textbf{解：} $\mathrm{d}y = \frac{1}{4+x^2}\mathrm{d}x$
-			
-			\item $y = xe^x$ \\
-			$y' = e^x + xe^x = e^x(1+x)$ \\
-			\textbf{解：} $\mathrm{d}y = e^x(1+x)\mathrm{d}x$
-			
-			\item $y = \frac{x}{\sqrt{1-x^2}}$ \\
-			$y' = \frac{1\cdot\sqrt{1-x^2} - x\cdot\frac{-2x}{2\sqrt{1-x^2}}}{1-x^2} = \frac{\sqrt{1-x^2} + \frac{x^2}{\sqrt{1-x^2}}}{1-x^2} = \frac{\frac{1}{\sqrt{1-x^2}}}{1-x^2} = \frac{1}{(1-x^2)^{\frac{3}{2}}}$ \\
-			\textbf{解：} $\mathrm{d}y = \frac{1}{(1-x^2)^{\frac{3}{2}}}\mathrm{d}x$
-			
-			\item $y = \frac{\sin x}{2\cos^2 x} + \frac{1}{2}\ln\tan\left(\frac{x}{2}+\frac{\pi}{4}\right)$ \\
-			第一项求导：$\left(\frac{1}{2}\tan x\sec x\right)' = \frac{1}{2}(\sec^3 x + \sec x\tan^2 x) = \frac{1}{2}\sec x(\sec^2 x + \tan^2 x) = \frac{1+\sin^2 x}{2\cos^3 x}$ \\
-			第二项求导：$\left(\frac{1}{2}\ln\tan\left(\frac{x}{2}+\frac{\pi}{4}\right)\right)' = \frac{1}{2} \cdot \frac{1}{\tan\left(\frac{x}{2}+\frac{\pi}{4}\right)} \cdot \sec^2\left(\frac{x}{2}+\frac{\pi}{4}\right) \cdot \frac{1}{2} = \frac{1}{4\sin\left(\frac{x}{2}+\frac{\pi}{4}\right)\cos\left(\frac{x}{2}+\frac{\pi}{4}\right)} = \frac{1}{2\sin\left(x+\frac{\pi}{2}\right)} = \frac{1}{2\cos x}$ \\
-			合并：$y' = \frac{1+\sin^2 x}{2\cos^3 x} + \frac{1}{2\cos x} = \frac{1+\sin^2 x+\cos^2 x}{2\cos^3 x} = \frac{2}{2\cos^3 x} = \sec^3 x$ \\
-			\textbf{解：} $\mathrm{d}y = \sec^3 x\mathrm{d}x$
+			\item $dy=\dfrac{5}{3\sqrt[3]{x^2}}dx$
+			\item $dy=2(1+x-x^2)(1-2x)dx$
+			\item $dy=\dfrac{1}{4+x^2}dx$
+			\item $dy=e^x(1+x)dx$
+			\item $dy=\dfrac{1}{(1-x^2)^{1.5}}dx$
+			\item $dy=\sec^3 xdx$
 		\end{enumerate}
+		\item $\sqrt[3]{1+x}\approx1+\dfrac{x}{3}$ \\
+		$ \sqrt[3]{1002}\approx10.00667$
+		\item $\arctan1.02\approx0.7954$
 		
-		\item 建立函数 $\sqrt[3]{1+x}$ 的近似公式（当 $|x|$ 很小时），并由此计算 $\sqrt[3]{1002}$ 的近似值。\\
-		\textbf{解：} \\
-		设 $f(x) = \sqrt[3]{1+x} = (1+x)^{\frac{1}{3}}$，当 $|x|$ 很小时，$f(x) \approx f(0) + f'(0)x$。\\
-		$f(0) = 1$，$f'(x) = \frac{1}{3}(1+x)^{-\frac{2}{3}}$，则 $f'(0) = \frac{1}{3}$ \\
-		近似公式为：$\sqrt[3]{1+x} \approx 1 + \frac{x}{3}$ \\
-		计算 $\sqrt[3]{1002}$：\\
-		$\sqrt[3]{1002} = \sqrt[3]{1000(1+0.002)} = 10 \cdot \sqrt[3]{1+0.002}$ \\
-		令 $x = 0.002$，代入近似公式：
-		$ \sqrt[3]{1002} \approx 10\left(1 + \frac{0.002}{3}\right) = 10(1 + 0.000666\dots) \approx \mathbf{10.00667} $
-		
-		\item 计算 $\arctan 1.02$ 的近似值。\\
-		\textbf{解：} \\
-		设 $f(x) = \arctan x$，取 $x_0 = 1$，$\Delta x = 1.02 - 1 = 0.02$。\\
-		$f(1) = \arctan 1 = \frac{\pi}{4} \approx 0.7854$ \\
-		$f'(x) = \frac{1}{1+x^2}$，$f'(1) = \frac{1}{2} = 0.5$ \\
-		$f(1.02) \approx f(1) + f'(1)\Delta x = \frac{\pi}{4} + 0.5 \times 0.02 = \frac{\pi}{4} + 0.01$ \\
-		$\arctan 1.02 \approx 0.7854 + 0.01 = \mathbf{0.7954}$
-		
-		\item 测得钢球直径 $D=10.12\text{ mm}$，绝对误差 $\delta_D=0.02\text{ mm}$。计算钢球体积及其绝对误差与相对误差。\\
-		\textbf{解：} \\
-		钢球体积：
-		$ V = \frac{1}{6}\pi D^3 = \frac{1}{6}\pi(10.12)^3 \approx \mathbf{542.68\text{ mm}^3} $
-		绝对误差：
-		$ \delta_V \approx |V'(D)|\delta_D = \left|\frac{1}{2}\pi D^2\right| \delta_D = \frac{1}{2}\pi(10.12)^2 \times 0.02 \approx \mathbf{3.22\text{ mm}^3} $
-		相对误差：
-		$ \frac{\delta_V}{V} \approx \frac{3.22}{542.68} \approx 0.00593 = \mathbf{0.593\%} $
-		*(注：也可利用公式 $\frac{\delta_V}{V} = 3\frac{\delta_D}{D} = 3 \times \frac{0.02}{10.12} \approx 0.593\%$)*
-		
-		\item 有一圆柱高为 $25\text{ cm}$，半径为 $(20\pm 0.05)\text{ cm}$，求这圆柱的体积及其相对误差。\\
-		\textbf{解：} \\
-		圆柱体积：
-		$ V = \pi r^2 h = \pi \times 20^2 \times 25 = 10000\pi \approx \mathbf{31415.93\text{ cm}^3} $
-		相对误差：\\
-		$V = \pi r^2 h$，视为 $h$ 为常量，只有 $r$ 有误差。
-		$ \frac{\delta_V}{V} \approx \frac{|V'(r)|\delta_r}{V} = \frac{2\pi r h \delta_r}{\pi r^2 h} = 2\frac{\delta_r}{r} = 2 \times \frac{0.05}{20} = 0.005 = \mathbf{0.5\%} $
+		\item $V=\dfrac{1}{6}\pi D^3\approx542.68mm^3$\\
+		$\delta_V\approx|V'(D)|\delta_D=\left|\dfrac{1}{2}\pi D^2\right|\delta_D\approx3.22mm^3$\\
+		$\dfrac{\delta_V}{V}\approx0.593\%$
+		\item $V=\pi r^2h\approx31415.93cm^3$\\
+		$\dfrac{\delta_V}{V}\approx\dfrac{|V'(r)|\delta_r}{V}=\dfrac{2\pi rh \delta_r}{\pi r^2h}=0.5\%$
 		
 		\item 今测其圆钢，从而计算其断面面积，试证断面面积的相对误差是直径的相对误差的两倍。\\
 		\textbf{证明：} \\
-		设圆钢直径为 $D$，断面面积 $A = \frac{\pi D^2}{4}$。\\
-		面积的绝对误差：$\delta_A \approx |A'(D)|\delta_D = \frac{\pi D}{2}\delta_D$ \\
+		设圆钢直径为 $D$，断面面积 $A = \dfrac{\pi D^2}{4}$。\\
+		面积的绝对误差：$\delta_A \approx |A'(D)|\delta_D = \dfrac{\pi D}{2}\delta_D$ \\
 		面积的相对误差：
-		$ \frac{\delta_A}{A} = \frac{\frac{\pi D}{2}\delta_D}{\frac{\pi D^2}{4}} = 2\frac{\delta_D}{D} $
-		其中 $\frac{\delta_D}{D}$ 为直径的相对误差。故命题得证。
+		$ \dfrac{\delta_A}{A} = \dfrac{\dfrac{\pi D}{2}\delta_D}{\dfrac{\pi D^2}{4}} = 2\dfrac{\delta_D}{D} $
+		其中 $\dfrac{\delta_D}{D}$ 为直径的相对误差。故命题得证。
 		
-		\item 已知 $y=x^3-x$，在 $x=2$ 时计算当 $\Delta x$ 分别等于 $0.1$，$0.01$ 时的 $\mathrm{d}^2y$。\\
+		\item 已知 $y=x^3-x$，在 $x=2$ 时计算当 $\Delta x$ 分别等于 $0.1$，$0.01$ 时的 $d^2y$。\\
 		\textbf{解：} \\
 		$y' = 3x^2 - 1$，$y'' = 6x$。\\
 		在 $x=2$ 时，$y''(2) = 12$。\\
-		二阶微分公式：$\mathrm{d}^2y = y''(x)(\Delta x)^2 = 12(\Delta x)^2$ \\
-		当 $\Delta x = 0.1$ 时，$\mathrm{d}^2y = 12 \times (0.1)^2 = \mathbf{0.12}$ \\
-		当 $\Delta x = 0.01$ 时，$\mathrm{d}^2y = 12 \times (0.01)^2 = \mathbf{0.0012}$
+		二阶微分公式：$d^2y = y''(x)(\Delta x)^2 = 12(\Delta x)^2$ \\
+		当 $\Delta x = 0.1$ 时，$d^2y = 12 \times (0.1)^2 = \mathbf{0.12}$ \\
+		当 $\Delta x = 0.01$ 时，$d^2y = 12 \times (0.01)^2 = \mathbf{0.0012}$
 		
 		\item 求下列函数的二阶微分与三阶微分：
-		*(注：$\mathrm{d}^2y = y''\mathrm{d}x^2, \mathrm{d}^3y = y'''\mathrm{d}x^3$)*
+		*(注：$d^2y = y''dx^2, d^3y = y'''dx^3$)*
 		\begin{enumerate}[label=(\arabic*)]
 			\item $y = 0.5x^4$ \\
 			$y' = 2x^3$，$y'' = 6x^2$，$y''' = 12x$ \\
-			\textbf{解：} $\mathrm{d}^2y = 6x^2\mathrm{d}x^2$，$\mathrm{d}^3y = 12x\mathrm{d}x^3$
+			\textbf{解：} $d^2y = 6x^2dx^2$，$d^3y = 12xdx^3$
 			
 			\item $y = \ln(x+1)$ \\
-			$y' = \frac{1}{x+1} = (x+1)^{-1}$ \\
-			$y'' = -(x+1)^{-2} = -\frac{1}{(x+1)^2}$ \\
-			$y''' = 2(x+1)^{-3} = \frac{2}{(x+1)^3}$ \\
-			\textbf{解：} $\mathrm{d}^2y = -\frac{1}{(x+1)^2}\mathrm{d}x^2$，$\mathrm{d}^3y = \frac{2}{(x+1)^3}\mathrm{d}x^3$
+			$y' = \dfrac{1}{x+1} = (x+1)^{-1}$ \\
+			$y'' = -(x+1)^{-2} = -\dfrac{1}{(x+1)^2}$ \\
+			$y''' = 2(x+1)^{-3} = \dfrac{2}{(x+1)^3}$ \\
+			\textbf{解：} $d^2y = -\dfrac{1}{(x+1)^2}dx^2$，$d^3y = \dfrac{2}{(x+1)^3}dx^3$
 			
 			\item $y = x\sin x$ \\
 			$y' = \sin x + x\cos x$ \\
 			$y'' = \cos x + \cos x - x\sin x = 2\cos x - x\sin x$ \\
 			$y''' = -2\sin x - (\sin x + x\cos x) = -3\sin x - x\cos x$ \\
-			\textbf{解：} $\mathrm{d}^2y = (2\cos x - x\sin x)\mathrm{d}x^2$，$\mathrm{d}^3y = -(3\sin x + x\cos x)\mathrm{d}x^3$
+			\textbf{解：} $d^2y = (2\cos x - x\sin x)dx^2$，$d^3y = -(3\sin x + x\cos x)dx^3$
 			
 			\item $y = (1-x-x^2)^3$ \\
 			$y' = 3(1-x-x^2)^2 \cdot (-1-2x) = -3(1+2x)(1-x-x^2)^2$ \\
@@ -1854,8 +1791,8 @@
 			$y''' = 30\left[(1+2x)(1-x-x^2) + (x+x^2)(-1-2x)\right]$ \\
 			$= 30\left[(1-x-x^2+2x-2x^2-2x^3) + (-x-2x^2-x^2-2x^3)\right]$ \\
 			$= 30(1-6x^2-4x^3)$ \\
-			\textbf{解：} $\mathrm{d}^2y = 30x(1+x)(1-x-x^2)\mathrm{d}x^2$ \\
-			$\mathrm{d}^3y = 30(1-6x^2-4x^3)\mathrm{d}x^3$
+			\textbf{解：} $d^2y = 30x(1+x)(1-x-x^2)dx^2$ \\
+			$d^3y = 30(1-6x^2-4x^3)dx^3$
 		\end{enumerate}
 	\end{enumerate}
 	\subsection{微分学的基本公式}%4.5
