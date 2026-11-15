@@ -1760,7 +1760,67 @@
 	\end{enumerate}
 	\subsection{微分学的基本公式}%4.5
 	\begin{enumerate}
-		\item 
+		\item
+		\begin{proof}
+			不妨设$x_1<x_2$，设函数$f(x)=\sinx$，$f(x)$在$[x_1,x_2]$上连续，在$(x_1,x_2)$内可导\\
+			根据拉格朗日中值定理，存在$\xi\in(x_1,x_2)$，使得$f(x_1)-f(x_2)=f'(\xi)(x_1-x_2)$，
+			即$\sinx_1-\sinx_2=\cos\xi\cdot(x_1-x_2)$\\
+			对两边取绝对值，得$|\sinx_1-\sinx_2|=|\cos\xi|\cdot|x_1-x_2|$\\
+			由于对于任意实数$\xi$，都有$|\cos\xi|\le1$，因此有$|\sinx_1-\sinx_2|\le|x_1-x_2|$\\
+			同理可得$x_1=x_2$或$x_1>x_2$时不等式成立\\
+			故对任意的$x_1,x_2$，不等式均成立
+		\end{proof}
+		\item
+		\begin{proof}
+			因为$f'(x)$在$(a,b)$内有界，所以存在常数$M>0$，使得对任意$x\in(a,b)$，有$|f'(x)|\leM$\\
+			对于任意给定的$\varepsilon>0$，取$\delta=\dfrac{\varepsilon}{M}$\\
+			对任意$x_1,x_2\in(a,b)$，当$|x_1-x_2|<\delta$时，由拉格朗日中值定理，存在$\xi$介于$x_1$和$x_2$之间，使得$f(x_1)-f(x_2)=f'(\xi)(x_1-x_2)$\\
+			从而$|f(x_1)-f(x_2)|=|f'(\xi)|\cdot|x_1-x_2|\leM|x_1-x_2|<M\cdot\dfrac{\varepsilon}{M}=\varepsilon$\\
+			根据一致连续的定义，$f(x)$在$(a,b)$内必一致连续
+		\end{proof}
+		\item
+		\begin{proof}
+			已知$f(a)=f(c)=f(b)=0$\\
+			因为$f(x)$在$[a,c]$上连续，在$(a,c)$内可导，且$f(a)=f(c)$，根据罗尔定理，存在$\xi_1\in(a,c)$，使得$f'(\xi_1)=0$\\
+			同理，对于区间$[c,b]$，存在$\xi_2\in(c,b)$，使得$f'(\xi_2)=0$\\
+			考虑$f'(x)$，因为$f'(x)$在$[a,b]$上连续，所以它在$[\xi_1,\xi_2]$上也连续；又因为$f''(x)$在$(a,b)$内存在，所以$f'(x)$在$(\xi_1,\xi_2)$内可导\\
+			对函数$f'(x)$在区间$[\xi_1,\xi_2]$上应用罗尔定理，存在$c^*\in(\xi_1,\xi_2)\subset(a,b)$，使得$(f')'(c^*)=f''(c^*)=0$\\
+			故结论成立
+		\end{proof}
+		\item
+		\begin{proof}
+			令$F(x)=f(x)-kx$\\
+			则在区间$I$上，$F(x)$可导，且$F'(x)=f'(x)-k=k-k=0$\\
+			因为$F'(x)$在区间$I$上恒为0，根据拉格朗日中值定理的推论，$F(x)$在区间$I$上必为常数\\
+			设$F(x)=b$，则$f(x)-kx=b$，即$f(x)=kx+b$
+		\end{proof}
+		\item
+		\begin{proof}
+			根据导数的定义，$f'(x_0)=\lim_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}$\\
+			因为$f(x)$在$x_0$处连续，所以当$x\to x_0$时，$f(x)\to f(x_0)$，该极限为$\frac{0}{0}$型\\
+			对于$x\neq x_0$，由拉格朗日中值定理，存在$\xi$介于$x$与$x_0$之间，使得$\dfrac{f(x)-f(x_0)}{x-x_0}=f'(\xi)$\\
+			当$x\to x_0$时，必有$\xi\to x_0$。又已知$\lim_{x\to x_0}f'(x)=A$，所以$\lim_{x\tox_0}\dfrac{f(x)-f(x_0)}{x-x_0}=\lim_{\xi\tox_0}f'(\xi)=A$\\
+			即$f'(x_0)$存在且等于$A$\\
+			下面求$f(x)$在$x=0$处的$n$阶导数。\\
+			$x\neq0$时，$f'(x)=e^{-1/x^2}\cdot\left(\dfrac{2}{x^3}\right)=\dfrac{2}{x^3}e^{-1/x^2}$\\
+			对于$x=0$，有$f'(0)=\lim_{x\to0}\dfrac{f(x)-f(0)}{x}=\lim_{x\to0}\dfrac{e^{-1/x^2}}{x}=\lim_{t\to\infty}\dfrac{t}{e^{t^2}}=0\ (t=1/x)$\\
+			假设$f^{(n-1)}(0)=0$，且当$x\neq0$时$f^{(n-1)}(x)=P_{n-1}(\dfrac{1}{x})e^{-1/x^2}$，（其中$P_{n-1}$为多项式）\\
+			$f^{(n)}(0)=\lim_{x\to0}\dfrac{f^{(n-1)}(x)-f^{(n-1)}(0)}{x}=\lim_{x\to0}\dfrac{P_{n-1}(\dfrac{1}{x})e^{-1/x^2}}{x}$\\
+			令$t=1/x$，当$x\to0$时，$|t|\to\infty$\\
+			$\lim_{x\to0}\dfrac{P_{n-1}(\dfrac{1}{x})}{x}e^{-1/x^2}=\lim_{|t|\to\infty}tP_{n-1}(t)e^{-t^2}=0$\\
+			因为多项式$tP_{n-1}(t)$的增长速度远慢于指数函数$e^{t^2}$的增长速度，故极限为$0$\\
+			因此，对任意$n=1,2,\cdots$，都有$f^{(n)}(0)=0$
+		\end{proof}
+		\item
+		\begin{proof}
+			令$F(x)=f(x)-Cx$，因为$f(x)$在$[a,b]$上可微，所以$F(x)$在$[a,b]$上连续，在$(a,b)$内可导，且$F'(x)=f'(x)-C$\\
+			已知$F'(a)=f'(a)-C=A-C$，$F'(b)=f'(b)-C=B-C$\\
+			不妨设$A<C<B$，则$F'(a)=A-C<0$，$F'(b)=B-C>0$\\
+			由$F'(a)<0$，根据极限的保号性，存在$x_1\in(a,b)$，使得$F(x_1)<F(a)$\\
+			由$F'(b)>0$，根据极限的保号性，存在$x_2\in(a,b)$，使得$F(x_2)<F(b)$\\
+			这说明连续函数$F(x)$在闭区间$[a,b]$上的最小值不可能在$a$或$b$处取得，必然在$(a,b)$内某点$\xi$处取得\\
+			根据费马引理，函数在极值点处的导数为零，即$F'(\xi)=0\implies f'(\xi)-C=0\implies f'(\xi)=C$
+		\end{proof}
 	\end{enumerate}
 	
 	\section{补充题}
