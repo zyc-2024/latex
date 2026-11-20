@@ -2283,6 +2283,80 @@
 	\subsubsection{凹凸性、拐点}%5.2.4
 	\subsubsection{渐近线}%5.2.5
 	\subsubsection{函数作图(P188习题四)}%5.2.6
+	\begin{enumerate}
+		\item 
+		\begin{tikzpicture}[scale=0.6,samples=100]
+				\draw[-Stealth](-2.6,0)--(2.6,0) node[below]{$x$};
+				\draw[-Stealth](0,-3)--(0,3) node[left]{$y$};
+				\node[below right] at (0,0) {$O$};
+				\draw[domain=-2:2] plot(\x,{3*\x-(\x)^3});
+		\end{tikzpicture}
+		
+		\item 
+		\begin{tikzpicture}[scale=0.55,samples=100]
+				\draw[-Stealth](-4,0)--(4,0) node[below]{$x$};
+				\draw[-Stealth](0,-0.6)--(0,6) node[left]{$y$};
+				\node[below right] at (0,0) {$O$};
+				\draw[dashed](-4,1)--(4,1);
+				\draw[domain=-4:-0.75] plot(\x,{(1-2*\x)/(\x)^2+1});
+				\draw[domain=0.3:4] plot(\x,{(1-2*\x)/(\x)^2+1});
+		\end{tikzpicture}
+		
+		\item 
+		\begin{tikzpicture}[scale=0.5,samples=100]
+				\draw[-Stealth](-5,0)--(8,0) node[below]{$x$};
+				\draw[-Stealth](0,-8)--(0,6) node[left]{$y$};
+				\node[below right] at (0,0) {$O$};
+				\draw[dashed](1,-8)--(1,6);
+				\draw[dashed,domain=-5:8] plot(\x,{(\x-5)/4});
+				\draw[domain=-5:0.8] plot(\x,{((\x-3)^2)/(4*(\x-1))});
+				\draw[domain=1.2:8] plot(\x,{((\x-3)^2)/(4*(\x-1))});
+		\end{tikzpicture}
+		
+		\item 
+		\begin{tikzpicture}[scale=0.6,samples=100]
+				\draw[-Stealth](-3,0)--(3,0) node[below]{$x$};
+				\draw[-Stealth](0,-0.5)--(0,5.5) node[left]{$y$};
+				\node[below right] at (0,0) {$O$};
+				\draw[domain=-3:3] plot(\x,{5*exp(-(\x)^2)});
+		\end{tikzpicture}
+		
+		\item 
+		\begin{tikzpicture}[scale=0.7,samples=100]
+				\draw[-Stealth](-2.2,0)--(2.2,0) node[below]{$x$};
+				\draw[-Stealth](0,-0.5)--(0,4) node[left]{$y$};
+				\node[below right] at (0,0) {$O$};
+				\draw[domain=-2:2] plot(\x,{(exp(\x)+exp(-\x))/2});
+		\end{tikzpicture}
+		
+		\item 
+		\begin{tikzpicture}[scale=0.5,samples=100]
+				\draw[-Stealth](-5,0)--(5,0) node[below]{$x$};
+				\draw[-Stealth](0,-1)--(0,6) node[left]{$y$};
+				\node[below right] at (0,0) {$O$};
+				\draw[dashed](1,-1)--(1,6);
+				\draw[dashed,domain=1:5] plot(\x,{\x+0.5});
+				\draw[dashed,domain=-5:0] plot(\x,{-\x-0.5});
+				\draw[domain=-5:0] plot(\x,{sqrt((\x)^3/(\x-1))});
+				\draw[domain=1.2:5] plot(\x,{sqrt((\x)^3/(\x-1))});
+		\end{tikzpicture}
+		
+		\item 
+		\begin{tikzpicture}[scale=0.65,samples=100]
+				\draw[-Stealth](-1.5,0)--(4.5,0) node[below]{$x$};
+				\draw[-Stealth](0,-4)--(0,1) node[left]{$y$};
+				\node[below right] at (0,0) {$O$};
+				\draw[domain=-1.2:4] plot(\x,{\x*exp(-\x)});
+		\end{tikzpicture}
+		
+		\item 
+		\begin{tikzpicture}[scale=0.55,samples=100]
+				\draw[-Stealth](-4,0)--(4,0) node[below]{$x$};
+				\draw[-Stealth](0,-0.3)--(0,3) node[left]{$y$};
+				\node[below right] at (0,0) {$O$};
+				\draw[domain=-4:4] plot(\x,{ln((\x)^2+1)});
+		\end{tikzpicture}
+	\end{enumerate}
 	\subsection{待定式(P198习题五)}%5.3
 	\subsection{曲率(P205习题六)}%5.4
 	\subsection{补充题(P206)}
