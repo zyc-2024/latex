@@ -2206,6 +2206,55 @@
 	\end{enumerate}
 	\subsection{函数图形的讨论}%5.2
 	\subsubsection{增减性(P174习题二)}%5.2,1
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 在 $(-\infty, -1)$、$(1, +\infty)$上单减，$(-1, 1)$上单增
+			\item 在 $(-\infty, -\sqrt{2})$ 、 $(\sqrt{2}, +\infty)$ 上单增， $(-\sqrt{2}, \sqrt{2})$ 上单减
+			\item 在 $(-\infty, -1)$ 、 $(1, +\infty)$ 上单减，在 $(-1, 1)$ 上单增
+			\item 在 $(-\infty, +\infty)$ 上单增
+			\item 在 $(0, \frac{3}{4})$ 上单增，在 $(\frac{3}{4}, 1)$ 上单减。
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			设 $f(x) = x^3+x-1$，则 $f(x)$ 在 $R$ 上连续且可导\\
+			因为 $f'(x) = 3x^2+1 > 0$ 对任意 $x \in R$ 成立，所以 $f(x)$ 在 $(-\infty, +\infty)$ 上严格单调递增，故最多有一个实根\\
+			又因为 $f(0) = -1 < 0$，$f(1) = 1 > 0$，根据零点存在定理，存在 $c \in (0,1)$ 使得 $f(c) = 0$\\
+			综上所述，方程 $x^3+x-1=0$ 恰有一个实根
+		\end{proof}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{proof}
+				设 $f(x) = \tan x - x$，$x \in [0, \frac{\pi}{2})$\\
+				$f'(x) = \sec^2 x - 1 = \tan^2 x > 0$ 对 $x \in (0, \frac{\pi}{2})$ 成立，所以 $f(x)$ 在 $[0, \frac{\pi}{2})$ 上单增\\
+				当 $x>0$ 时，$f(x) > f(0) = 0$，即 $\tan x - x > 0$，故 $\tan x > x$
+			\end{proof}
+			\item 
+			\begin{proof}
+				设 $f(x) = x - \ln(1+x)$，$x \ge 0$，$f'(x) = \frac{x}{1+x}$\\
+				当 $x>0$ 时，$f'(x)>0$，所以 $f(x)$ 在 $[0, +\infty)$ 上单增\\
+				$f(x) > f(0) = 0$，即 $x > \ln(1+x)$\\
+				设 $g(x) = \ln(1+x) - x + \frac{x^2}{2}$，$g'(x) = \frac{1}{1+x} - 1 + x = \frac{x^2}{1+x}$\\
+				当 $x>0$ 时，$g'(x) > 0$，所以 $g(x)$ 在 $[0, +\infty)$ 上单增\\
+				所以$g(x) > g(0) = 0$，即 $\ln(1+x) > x - \frac{x^2}{2}$\\
+				综上，当 $x>0$ 时，$x>\ln(1+x)>x-\frac{x^2}{2}$
+			\end{proof}
+			\item 
+			\begin{proof}
+				设 $f(x) = \cos x - 1 + \frac{x^2}{2}$，$f'(x) = x - \sin x$\\
+				设 $g(x) = x - \sin x$，$g'(x) = 1 - \cos x \ge 0$，所以 $g(x)$ 在 $[0, +\infty)$ 上单增\\
+				当 $x>0$ 时，$g(x) > g(0) = 0$，从而 $f'(x) > 0$，所以 $f(x)$ 在 $[0, +\infty)$ 上单增\\
+				$f(x) > f(0) = 0$，即 $\cos x > 1 - \frac{x^2}{2}$
+			\end{proof}
+			\item 
+			\begin{proof}
+				设 $f(x) = \sin x - x + \frac{x^3}{6}$，$x \ge 0$。$f'(x) = \cos x - 1 + \frac{x^2}{2}$\\
+				由(3)知，当 $x>0$ 时，$\cos x > 1 - \frac{x^2}{2}$，所以 $f'(x) > 0$\\
+				因此 $f(x)$ 在 $[0, +\infty)$ 上单增，$f(x) > f(0) = 0$，即 $\sin x > x - \frac{x^3}{6}$
+			\end{proof}
+		\end{enumerate}
+	\end{enumerate}
 	\subsubsection{极值}%5.2.2
 	\subsubsection{生产实际中的最小最大问题(P181习题三)}%5.2.3
 	\subsubsection{凹凸性、拐点}%5.2.4
