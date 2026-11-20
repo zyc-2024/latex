@@ -2522,14 +2522,14 @@
 		\item 略
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $\frac{1}{2}$
+			\item $\dfrac{1}{2}$
 			\item 3
-			\item $\frac{1}{a} - \frac{1}{b}$
-			\item $\frac{a-1}{\ln a}$
+			\item $\dfrac{1}{a} - \dfrac{1}{b}$
+			\item $\dfrac{a-1}{\ln a}$
 		\end{enumerate}
 		\item 
 		\begin{proof}
-			函数 $f(x)$ 在 $(0,1]$ 上的间断点仅可能为 $\sin\frac{\pi}{x}=0$ 的点，即 $x=\frac{1}{k}$ ($k=1,2,\dots$)\\
+			函数 $f(x)$ 在 $(0,1]$ 上的间断点仅可能为 $\sin\dfrac{\pi}{x}=0$ 的点，即 $x=\dfrac{1}{k}$ ($k=1,2,\dots$)\\
 			这些点与 $x=0$ 构成一个可数集，测度为零\\
 			又因为 $|f(x)| \le 1$ 有界，根据黎曼可积的充要条件，$f(x)$ 在 $[0,1]$ 上可积
 		\end{proof}
@@ -2541,13 +2541,13 @@
 		\item 
 		\begin{proof}
 			因 $f(x) \not\equiv 0$，存在 $x_0 \in [a,b]$ 使得 $f(x_0) > 0$\\
-			由连续性，存在 $\delta > 0$，使得在邻域 $U(x_0,\delta) \cap [a,b]$ 内，有 $f(x) \ge \frac{f(x_0)}{2} > 0$\\
-			设此邻域与 $[a,b]$ 交集长度（测度）为 $l > 0$，则 $\int_a^b f(x)dx \ge \int_{U \cap [a,b]} f(x)dx \ge \frac{f(x_0)}{2}l > 0$
+			由连续性，存在 $\delta > 0$，使得在邻域 $U(x_0,\delta) \cap [a,b]$ 内，有 $f(x) \ge \dfrac{f(x_0)}{2} > 0$\\
+			设此邻域与 $[a,b]$ 交集长度（测度）为 $l > 0$，则 $\int_a^b f(x)dx \ge \int_{U \cap [a,b]} f(x)dx \ge \dfrac{f(x_0)}{2}l > 0$
 		\end{proof}
 		\item 
 		\begin{proof}
-			由于 $f(x)$ 在连续点 $x_0$ 处满足 $f(x_0)>0$ 且非负，存在包含 $x_0$ 的小区间 $[c,d] \subset [a,b]$，使得在 $[c,d]$ 上 $f(x) \ge \frac{f(x_0)}{2} > 0$\\
-			故 $\int_c^d f(x)dx \ge \frac{f(x_0)}{2}(d-c) > 0$\\
+			由于 $f(x)$ 在连续点 $x_0$ 处满足 $f(x_0)>0$ 且非负，存在包含 $x_0$ 的小区间 $[c,d] \subset [a,b]$，使得在 $[c,d]$ 上 $f(x) \ge \dfrac{f(x_0)}{2} > 0$\\
+			故 $\int_c^d f(x)dx \ge \dfrac{f(x_0)}{2}(d-c) > 0$\\
 			由非负性，$\int_a^b f(x)dx \ge \int_c^d f(x)dx > 0$
 		\end{proof}
 		\item 
@@ -2569,50 +2569,261 @@
 		\item 
 		\begin{proof}
 			若 $f(x)$ 为常数，则结论显然成立\\
-			若 $f(x)$ 不为常数，由连续函数最值定理，$f(x)$ 在 $[a,b]$ 上取得最大值 $M$ 和最小值 $m$，且 $m < \frac{1}{b-a}\int_a^b f(x)dx < M$\\
-			由于 $f(x)$ 连续，由介值定理，存在 $\xi \in (a,b)$ 使 $f(\xi) = \frac{1}{b-a}\int_a^b f(x)dx$
+			若 $f(x)$ 不为常数，由连续函数最值定理，$f(x)$ 在 $[a,b]$ 上取得最大值 $M$ 和最小值 $m$，且 $m < \dfrac{1}{b-a}\int_a^b f(x)dx < M$\\
+			由于 $f(x)$ 连续，由介值定理，存在 $\xi \in (a,b)$ 使 $f(\xi) = \dfrac{1}{b-a}\int_a^b f(x)dx$
 		\end{proof}
 		\item 
 		\begin{proof}
-			在 $[0,1]$ 上，$0 \le \frac{x^n}{1+x} \le x^n$\\
-			积分得 $0 \le \int_0^1 \frac{x^n}{1+x}dx \le \int_0^1 x^ndx = \frac{1}{n+1}$\\
-			由夹逼定理，当 $n \to \infty$ 时，$\frac{1}{n+1} \to 0$，故原极限为 0
+			在 $[0,1]$ 上，$0 \le \dfrac{x^n}{1+x} \le x^n$\\
+			积分得 $0 \le \int_0^1 \dfrac{x^n}{1+x}dx \le \int_0^1 x^ndx = \dfrac{1}{n+1}$\\
+			由夹逼定理，当 $n \to \infty$ 时，$\dfrac{1}{n+1} \to 0$，故原极限为 0
 		\end{proof}
 		\item 
 		\begin{proof}
 			设 $F(x) = \int_a^x f(t)dt$。由 $f(x)$ 连续，$\Delta F = F(x+\Delta x) - F(x) = \int_x^{x+\Delta x} f(t)dt$\\
-			由积分中值定理，$\frac{\Delta F}{\Delta x} = f(\xi)$，其中 $\xi$ 介于 $x$ 与 $x+\Delta x$ 之间\\
+			由积分中值定理，$\dfrac{\Delta F}{\Delta x} = f(\xi)$，其中 $\xi$ 介于 $x$ 与 $x+\Delta x$ 之间\\
 			当 $\Delta x \to 0$ 时，$\xi \to x$\\
-			由 $f(x)$ 的连续性，$\lim_{\Delta x \to 0} \frac{\Delta F}{\Delta x} = f(x)$，即 $F'(x) = f(x)$
+			由 $f(x)$ 的连续性，$\lim_{\Delta x \to 0} \dfrac{\Delta F}{\Delta x} = f(x)$，即 $F'(x) = f(x)$
 		\end{proof}
 		\item 不一定，取$f(x)=\left\{\begin{matrix}1 \quad a\le x<\dfrac{a+b}{2}\\ 0\quad \dfrac{a+b}{2}\le x\le b\end{matrix}\right.$，$g(x)=\left\{\begin{matrix}0 \quad a\le x<\dfrac{a+b}{2}\\ 1\quad \dfrac{a+b}{2}\le x\le b\end{matrix}\right.$，两函数积分结果均为$\dfrac{b-a}{2}$，但乘积积分为0
 		\item 
 		\begin{proof}
-			对任意实数 $\lambda$，$(f(x)+\lambda g(x))^2 \ge 0$，故积分非负：$\lambda^2\int_a^b g^2dx + 2\lambda\int_a^b fgdx + \int_a^b f^2dx \ge 0$。若 $\int_a^b g^2dx = 0$，则必有 $\int_a^b fgdx = 0$，不等式成立。若 $\int_a^b g^2dx > 0$，取 $\lambda = -\frac{\int_a^b fgdx}{\int_a^b g^2dx}$，代入得 $\int_a^b f^2dx - \frac{(\int_a^b fgdx)^2}{\int_a^b g^2dx} \ge 0$，即结论成立。
+			对任意实数 $\lambda$，$(f(x)+\lambda g(x))^2 \ge 0$，故积分非负，$\lambda^2\int_a^b g^2dx + 2\lambda\int_a^b fgdx + \int_a^b f^2dx \ge 0$\\
+			若 $\int_a^b g^2dx = 0$，则必有 $\int_a^b fgdx = 0$，不等式成立。\\
+			若 $\int_a^b g^2dx > 0$，取 $\lambda = -\dfrac{\int_a^b fgdx}{\int_a^b g^2dx}$，代入得 $\int_a^b f^2dx - \dfrac{(\int_a^b fgdx)^2}{\int_a^b g^2dx} \ge 0$，即结论成立
 		\end{proof}
 		\item 
 		\begin{proof}
-			由于 $\max\{f,g\} = \frac{1}{2}(f+g+|f-g|)$。因 $f, g$ 可积，故 $f+g$ 和 $f-g$ 可积。由于可积函数的绝对值仍可积（间断点集不变），因此 $|f-g|$ 也可积。由线性性质知，$\max\{f,g\}$ 在 $[a,b]$ 上可积。
+			由于 $\max\{f,g\} = \dfrac{1}{2}(f+g+|f-g|)$，因 $f, g$ 可积，故 $f+g$ 和 $f-g$ 可积\\
+			由于可积函数的绝对值仍可积，因此 $|f-g|$ 也可积\\
+			由线性性质知，$\max\{f,g\}$ 在 $[a,b]$ 上可积
 		\end{proof}
 		\item 
 		\begin{proof}
-			不妨设 $f(x)$ 严格递增。令 $y=f(x)$，则 $x=\varphi(y)$，$dx = \varphi'(y)dy$。$\int_\alpha^\beta \varphi(y)dy = \int_a^b x f'(x)dx$。利用分部积分法，原式 $= x f(x)\big|_a^b - \int_a^b f(x)dx = b f(b) - a f(a) - \int_a^b f(x)dx = b\beta - a\alpha - \int_a^b f(x)dx$。对于严格递减情形同理可证。
+			不妨设 $f(x)$ 严格递增\\
+			令 $y=f(x)$，则 $x=\varphi(y)$，$dx = \varphi'(y)dy$。$\int_\alpha^\beta \varphi(y)dy = \int_a^b x f'(x)dx$\\
+			利用分部积分法，原式 $= x f(x)\big|_a^b - \int_a^b f(x)dx = b f(b) - a f(a) - \int_a^b f(x)dx = b\beta - a\alpha - \int_a^b f(x)dx$\\
+			对于严格递减情形同理可证。
 		\end{proof}
-		\item 必定可积。因为取整函数 $g(u)=[u]$ 的间断点为整数集。$g(f(x))$ 的间断点只可能出现在 $f(x)$ 的间断点，或 $f(x)$ 取整数值的连续点处。由于 $f$ 可积，其连续点是稠密的，且间断点集为零测集。根据可积函数的复合性质及间断点集判断，$[f(x)]$ 的间断点集仍是零测集，且有界，故必定可积。
+		\item 可积
 		\item 
 		\begin{proof}
-			对任意 $\epsilon>0$，由于 $f(x)$ 在 $[A,B]$ 上可积，存在连续函数 $g(x)$，使得 $\int_a^b |f(x)-g(x)|dx < \epsilon$。设 $|h|$ 足够小，使得 $x+h \in [A,B]$。则 $\int_a^b |f(x+h)-f(x)|dx \le \int_a^b |f(x+h)-g(x+h)|dx + \int_a^b |g(x+h)-g(x)|dx + \int_a^b |g(x)-f(x)|dx$。因 $g(x)$ 在闭区间上一致连续，当 $h \to 0$ 时第二项趋于 0，第一和第三项均小于 $\epsilon$，从而极限为 0。
+			对任意 $\epsilon>0$，由于 $f(x)$ 在 $[A,B]$ 上可积，存在连续函数 $g(x)$，使得 $\int_a^b |f(x)-g(x)|dx < \epsilon$\\
+			设 $|h|$ 足够小，使得 $x+h \in [A,B]$。则 $\int_a^b |f(x+h)-f(x)|dx \le \int_a^b |f(x+h)-g(x+h)|dx + \int_a^b |g(x+h)-g(x)|dx + \int_a^b |g(x)-f(x)|dx$\\
+			因 $g(x)$ 在闭区间上一致连续，当 $h \to 0$ 时第二项趋于 0，第一和第三项均小于 $\epsilon$，从而极限为 0
 		\end{proof}
 	\end{enumerate}
 	\subsection{牛顿—莱布尼茨公式(P232习题二)}%6.2
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\dfrac{35}{12}$
+			\item -1
+			\item $\dfrac{\pi}{6}$
+			\item $\dfrac{\pi}{3}$
+			\item $\dfrac{\pi}{2}$
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\dfrac{3\sqrt{2}}{2}$
+			\item $1+\dfrac{\sqrt{3}}{2}$
+			\item $\dfrac{64}{3}$
+			\item $\dfrac{1}{6}$
+			\item $\dfrac{4}{3}$
+			\item $2-\sqrt{3}$
+		\end{enumerate}
+	\end{enumerate}
 	\subsection{不定积分}%6.3
 	\subsubsection{不定积分的概念(P236习题三)}%6.3.1
+	\begin{enumerate}
+		\item $\dfrac{1}{4}x^8 + C$
+		\item $\dfrac{2}{5}x^{\dfrac{5}{2}} + C$
+		\item $\dfrac{x^3}{6} + \dfrac{2}{x} + C$
+		\item $-\dfrac{2}{3}x^{-\dfrac{3}{2}} + C$
+		\item $\dfrac{2}{3}x^{\dfrac{3}{2}} - \dfrac{3}{25}x^2 + \dfrac{9}{200}x^4 + C$
+		\item $\dfrac{1}{2}x^4 - x^3 - \dfrac{5}{2}x^2 + C$
+		\item $2\sqrt{t} - 4\ln|t| + 5e^t + C$
+		\item $2\arctan x - \tan x - 3\arcsin x + C$
+		\item $\dfrac{1}{2}u^2 + \dfrac{2}{3}u^{\dfrac{3}{2}} - 2u + C$
+		\item $\dfrac{2}{3}x^{\dfrac{3}{2}} + 2x^{\dfrac{1}{2}} + C$
+		\item $x - \dfrac{1}{x} - 2\ln|x| + C$
+		\item $\dfrac{2}{3}x^{\dfrac{3}{2}} + x - 2x^{\dfrac{1}{2}} - \ln|x| + C$
+	\end{enumerate}
 	\subsubsection{“凑微分”法（我还凑企鹅呢）(P239习题四)}%6.3.2
+	\begin{enumerate}
+		\item $-\frac{1}{4}\cos 4x + C$
+		\item $-2e^{-\frac{x}{2}} + C$
+		\item $\frac{1}{4}e^{2x^2+1} + C$
+		\item $-\frac{1}{4}\ln|1-4x| + C$
+		\item $\frac{1}{a}\arctan\frac{x}{a} + C$
+		\item $-\ln|\cos x| + C$
+		\item $\frac{1}{2}\ln(1+x^2) + C$
+		\item $e^x - \ln(1+e^x) + C$
+		\item $\frac{1}{108}(2x+3)^{54} + C$
+		\item $-\frac{3}{10}(1-2x)^{\frac{5}{3}} + C$
+		\item $-\frac{2}{9}(1-t^3)^{\frac{3}{2}} + C$
+		\item $\frac{1}{2}\sin^2 u + C$
+		\item $\frac{x}{8} - \frac{\sin 4x}{32} + C$
+		\item $-\cos x + \frac{1}{3}\cos^3 x + C$
+		\item $-\frac{1}{16}\cos 8x - \frac{1}{8}\cos 4x + C$
+		\item $4\arcsin\frac{x}{8} + C$
+		\item $\sqrt{x^2+2x+3} + C$
+		\item $\frac{3\sqrt{14}}{28}\arctan\frac{2\sqrt{2}x}{\sqrt{7}} + \frac{5}{16}\ln(7+8x^2) + C$
+		\item $\frac{1}{2}\arctan\frac{x+1}{2} + C$
+		\item $\ln|\sec x + \tan x| + C$
+	\end{enumerate}
 	\subsubsection{变量代换法(P243习题五)}%6.3.3
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\frac{3}{2}x^{\frac{2}{3}} - 3x^{\frac{1}{3}} + 3\ln|1+\sqrt[3]{x}| + C$
+			\item $\frac{1}{2a^3}\arctan\frac{x}{a} + \frac{x}{2a^2(x^2+a^2)} + C$
+			\item $\frac{6}{7}x^{\frac{7}{6}} - \frac{6}{5}x^{\frac{5}{6}} + 2x^{\frac{1}{2}} - 6x^{\frac{1}{6}} + 6\arctan(x^{\frac{1}{6}}) + C$
+			\item $\frac{1}{3}(x+5)\sqrt{2x+1} + C$
+			\item $-\frac{x}{a^2\sqrt{x^2-a^2}} + C$
+			\item $\ln|x+\sqrt{x^2-a^2}| + C$
+			\item $\frac{1}{a}\ln\left|\frac{a-\sqrt{a^2-x^2}}{x}\right| + C$
+			\item $\frac{x}{2}\sqrt{a^2+x^2} + \frac{a^2}{2}\ln(x+\sqrt{a^2+x^2}) + C$
+			\item $\frac{1}{3}\sin^3 x - \frac{1}{5}\sin^5 x + C$
+			\item $\frac{1}{3\cos^3 x} - \frac{2}{\cos x} - \cos x + C$
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			由 $y = ax^2+bx+c$，得 $y' = 2ax+b$，且有$4ay = 4a(ax^2+bx+c) = (2ax+b)^2 - (b^2-4ac) = (y')^2 - (b^2-4ac)$\\
+			当 \(a > 0\) 时，由 $dx = \frac{d(2ax+b)}{2a}$，可得\\
+			\begin{align*}
+				\int \frac{\mathrm{d}x}{\sqrt{y}} &= \int \frac{\mathrm{d}(2ax+b)}{2a\sqrt{\frac{(2ax+b)^2 - (b^2-4ac)}{4a}}} \\
+				&= \frac{1}{\sqrt{a}} \int \frac{\mathrm{d}(2ax+b)}{\sqrt{(2ax+b)^2 - (b^2-4ac)}} \\
+				&= \frac{1}{\sqrt{a}} \ln\left|(2ax+b) + \sqrt{(2ax+b)^2 - (b^2-4ac)}\right| + C_1 \\
+				&= \frac{1}{\sqrt{a}} \ln\left|y' + 2\sqrt{ay}\right| + C_1 \\
+				&= \frac{1}{\sqrt{a}} \ln\left|2\left(\frac{y'}{2} + \sqrt{ay}\right)\right| + C_1 \\
+				&= \frac{1}{\sqrt{a}} \ln\left|\frac{y'}{2} + \sqrt{ay}\right| + C
+			\end{align*}
+			当 $a < 0$ 时，配方可得 $y = \frac{b^2-4ac - (2ax+b)^2}{-4a}$\\
+			同理，由 $dx = \frac{d(2ax+b)}{2a}$，可得\\
+			\begin{align*}
+				\int \frac{\mathrm{d}x}{\sqrt{y}} &= \int \frac{\mathrm{d}(2ax+b)}{2a\sqrt{\frac{b^2-4ac - (2ax+b)^2}{-4a}}} \\
+				&= -\frac{1}{\sqrt{-a}} \int \frac{\mathrm{d}(2ax+b)}{\sqrt{b^2-4ac - (2ax+b)^2}} \\
+				&= -\frac{1}{\sqrt{-a}} \arcsin\frac{2ax+b}{\sqrt{b^2-4ac}} + C \\
+				&= \frac{1}{\sqrt{-a}} \arcsin\frac{-(2ax+b)}{\sqrt{b^2-4ac}} + C \\
+				&= \frac{1}{\sqrt{-a}} \arcsin\frac{-y'}{\sqrt{b^2-4ac}} + C
+			\end{align*}
+		\end{proof}
+	\end{enumerate}
 	\subsubsection{分部积分法(P245习题六)}%6.3.4
+	\begin{enumerate}
+		\item $-x \cos x + \sin x + C$
+		\item $x^2 \sin x + 2x \cos x - 2\sin x + C$
+		\item $\frac{1}{4}x^4 \ln x - \frac{1}{16}x^4 + C$
+		\item $x \arcsin x + \sqrt{1-x^2} + C$
+		\item $\frac{1}{4}x^4 \ln^2 x - \frac{1}{8}x^4 \ln x + \frac{1}{32}x^4 + C$
+		\item $-\frac{1}{8}e^{-2x}(4x^3 + 6x^2 + 6x + 3) + C$
+		\item $x \ln(1+x^2) - 2x + 2\arctan x + C$
+		\item $(x^2 - 2x - 3)\sin x + (2x - 2)\cos x + C$
+		\item $\frac{1}{2}e^x(\sin x + \cos x) + C$
+		\item $\frac{e^{ax}}{a^2+b^2}(a\sin bx - b\cos bx) + C$
+	\end{enumerate}
 	\subsubsection{有理分式积分法(P255习题七)}%6.3.5
+	\begin{enumerate}
+		\item $3\ln|x-1| - \ln|x-2| + C$
+		\item $\frac{1}{4}\ln|2x-1| - \frac{1}{8}\ln|2x+3| + \frac{3}{8}\ln|2x-5| + C$
+		\item $\frac{1}{16}\ln\left|\frac{x+1}{x-1}\right| + \frac{1}{8(x+1)^2} - \frac{1}{8(x-1)} + C$
+		\item $\frac{1}{3}\ln|x-1| - \frac{1}{6}\ln(x^2+x+1) - \frac{\sqrt{3}}{3}\arctan\frac{2x+1}{\sqrt{3}} + C$
+		\item $\frac{1}{2}\ln\left|\frac{x+1}{x+3}\right| + C$
+		\item $\frac{1}{\sqrt{3}}\arctan\frac{x-3}{\sqrt{3}} + C$
+		\item $\frac{1}{4}\ln\left|\frac{x}{4-x}\right| + C$
+		\item $\frac{1}{4}\ln(4x^2+1) + \frac{3}{2}\arctan(2x) + C$
+		\item $-\frac{1}{6}\ln|1-6x-9x^2| - \frac{\sqrt{2}}{12}\ln\left|\frac{\sqrt{2}+3x+1}{\sqrt{2}-3x-1}\right| + C$
+		\item $\frac{\sqrt{2}}{8}\ln\frac{x^2+\sqrt{2}x+1}{x^2-\sqrt{2}x+1} + \frac{\sqrt{2}}{4}\arctan(\sqrt{2}x+1) + \frac{\sqrt{2}}{4}\arctan(\sqrt{2}x-1) + C$
+		\item 
+		若 $|a|>|b|$：$\frac{2}{\sqrt{a^2-b^2}}\arctan\left(\sqrt{\frac{a-b}{a+b}}\tan\frac{x}{2}\right)+C$；
+		若 $|a|<|b|$：$\frac{1}{\sqrt{b^2-a^2}}\ln\left|\frac{\sqrt{a+b}+\sqrt{b-a}\tan\frac{x}{2}}{\sqrt{a+b}-\sqrt{b-a}\tan\frac{x}{2}}\right|+C$；
+		若 $a=b$：$\frac{1}{a}\tan\frac{x}{2}+C$；
+		若 $a=-b$：$-\frac{1}{a}\cot\frac{x}{2}+C$
+		\item $\frac{1}{\sqrt{3}}\ln\left|\frac{\tan\frac{x}{2}+2-\sqrt{3}}{\tan\frac{x}{2}+2+\sqrt{3}}\right| + C$
+		\item $\frac{1}{5}x^4|x| + C$
+		\item $\begin{cases} \frac{1}{3}x^3 - \frac{2}{3} + C & x < -1 \\ x + C & -1 \le x \le 1 \\ \frac{1}{3}x^3 + \frac{2}{3} + C & x > 1 \end{cases}$
+		\item $\begin{cases} x + \frac{x^2}{2} - \frac{1}{6} + C & x < -1 \\ x - \frac{x^3}{3} + C & -1 \le x \le 1 \\ x - \frac{x^2}{2} + \frac{1}{6} + C & x > 1 \end{cases}$
+		\item $-\sqrt{4x-x^2} + 4\arcsin\frac{x-2}{2} + C$
+		\item $\frac{3}{2}(1+x)^{\frac{2}{3}} + \frac{12}{7}(1+x)^{\frac{7}{12}} + 2(1+x)^{\frac{1}{2}} + \frac{12}{5}(1+x)^{\frac{5}{12}} + 3(1+x)^{\frac{1}{3}} + 4(1+x)^{\frac{1}{4}} + 6(1+x)^{\frac{1}{6}} + 12(1+x)^{\frac{1}{12}} + 12\ln|\sqrt[12]{1+x}-1| + C$
+		\item $\frac{1}{7}\ln\frac{x^7}{(1+x^7)^2} + C$
+		\item $\ln|x| + C$
+	\end{enumerate}
 	\subsection{定积分的计算(P262习题八)}%6.4
+	\begin{enumerate}
+		\item 略
+		\item 
+		\begin{proof}
+			$\int_{-a}^a f(x)\mathrm{d}x = \int_{-a}^0 f(x)\mathrm{d}x + \int_0^a f(x)\mathrm{d}x$\\
+			在第一项中令 $x=-t$，则 $\int_{-a}^0 f(x)\mathrm{d}x = \int_a^0 f(-t)(-\mathrm{d}t) = \int_0^a f(-t)\mathrm{d}t$\\
+			因为 $f(x)$ 为偶函数，即 $f(-t)=f(t)$，所以此项等于 $\int_0^a f(x)\mathrm{d}x$。故原式 $= 2\int_0^a f(x)\mathrm{d}x$\\
+			（第二问同理可得）
+		\end{proof}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\frac{2}{3}$
+			\item $\frac{\pi}{4a}$
+			\item $\frac{52}{9}$
+			\item $-\frac{513}{10}$
+			\item $\frac{1}{2}\ln\frac{9}{5}$
+			\item $\frac{1}{4}\ln 2 + \frac{3\pi}{8}$
+			\item $\frac{5}{3}$
+			\item $\frac{1}{6}$
+			\item $\frac{\pi a^4}{16}$
+			\item $-\frac{\pi}{2}$
+			\item e-2
+			\item $\frac{1}{3}$
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 
+			\begin{proof}
+				由积化和差公式 $\cos mx \cos nx = \frac{1}{2}[\cos(m+n)x + \cos(m-n)x]$\\
+				当 $m \ne n$ 时，$\int_{-\pi}^\pi \cos mx \cos nx \mathrm{d}x = \frac{1}{2}\left[\frac{\sin(m+n)x}{m+n} + \frac{\sin(m-n)x}{m-n}\right]_{-\pi}^\pi = 0$\\
+				当 $m=n$ 时，$\int_{-\pi}^\pi \cos^2 mx \mathrm{d}x = \int_{-\pi}^\pi \frac{1+\cos 2mx}{2} \mathrm{d}x = \pi$
+			\end{proof}
+			\item 
+			\begin{proof}
+				由积化和差公式 $\sin mx \sin nx = \frac{1}{2}[\cos(m-n)x - \cos(m+n)x]$\\
+				当 $m \ne n$ 时，积分值为 0\\
+				当 $m=n$ 时，$\int_{-\pi}^\pi \sin^2 mx \mathrm{d}x = \int_{-\pi}^\pi \frac{1-\cos 2mx}{2} \mathrm{d}x = \pi$
+			\end{proof}
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\frac{4}{3}p^2$
+			\item $\frac{52\sqrt{13}}{3}$
+		\end{enumerate}
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item 0
+			\item 0
+			\item 0
+			\item $\frac{4}{3}$
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			$\int_a^{a+T} f(x)\mathrm{d}x = \int_a^0 f(x)\mathrm{d}x + \int_0^T f(x)\mathrm{d}x + \int_T^{a+T} f(x)\mathrm{d}x$\\
+			对第三项令 $x=t+T$，则 $\int_T^{a+T} f(x)\mathrm{d}x = \int_0^a f(t+T)\mathrm{d}t$\\
+			由 $f(x)$ 的周期性得 $f(t+T)=f(t)$，故该项等于 $\int_0^a f(t)\mathrm{d}t$\\
+			与原式第一项相加得 0，从而原等式成立（几何意义略）
+		\end{proof}
+		\item 因为在代换 $x=\frac{1}{u}$ 时，没有注意到 $x=0$ 是被积函数的定义域内的点，而在换元后 $u \to \pm\infty$，导致积分区间不连续\\
+		正确的做法是应将积分区间分为 $[-1, 0)$ 和 $(0, 1]$ 两部分分别进行换元，得出的两部分积分均发散，不能直接使用牛顿-莱布尼茨公式进行原函数作差计算
+		\item 
+		\begin{proof}
+			原式左侧极限式内的积分可改写为$\frac{1}{h}\left( \int_{a+h}^{x+h} f(u)\mathrm{d}u - \int_a^x f(t)\mathrm{d}t \right) = \frac{1}{h}\left( \int_x^{x+h} f(u)\mathrm{d}u - \int_a^{a+h} f(u)\mathrm{d}u \right)$\\
+			由积分中值定理，存在 $\xi_1 \in (x, x+h)$ 和 $\xi_2 \in (a, a+h)$，使得$\int_x^{x+h} f(u)\mathrm{d}u = h f(\xi_1)$，$\int_a^{a+h} f(u)\mathrm{d}u = h f(\xi_2)$\\
+			当 $h \to 0$ 时，$\xi_1 \to x$，$\xi_2 \to a$\\
+			由于 $f(x)$ 在 $[A,B]$ 上连续，故 $\lim_{h\to 0} [f(\xi_1) - f(\xi_2)] = f(x) - f(a)$
+		\end{proof}
+	\end{enumerate}
 	\subsection{定积分的近似计算法(P270习题九)}%6.5
+	\begin{enumerate}
+		\item 梯形公式：$S\approx 0.7842$；抛物线公式：$S\approx 0.7854$
+		\item $22.4m^2$。
+		\item $2986.67cm^2$。
+	\end{enumerate}
 	\subsection{补充题(P270)}
 	\section{积分学的应用}%7
 	\subsection{在几何学中的应用}%7.1
