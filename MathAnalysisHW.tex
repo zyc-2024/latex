@@ -2518,6 +2518,92 @@
 	\end{enumerate}
 	\section{积分学}%6
 	\subsection{定积分概念(P227习题一)}%6.1
+	\begin{enumerate}
+		\item 略
+		\item 
+		\begin{enumerate}[label=(\arabic*)]
+			\item $\frac{1}{2}$
+			\item 3
+			\item $\frac{1}{a} - \frac{1}{b}$
+			\item $\frac{a-1}{\ln a}$
+		\end{enumerate}
+		\item 
+		\begin{proof}
+			函数 $f(x)$ 在 $(0,1]$ 上的间断点仅可能为 $\sin\frac{\pi}{x}=0$ 的点，即 $x=\frac{1}{k}$ ($k=1,2,\dots$)\\
+			这些点与 $x=0$ 构成一个可数集，测度为零\\
+			又因为 $|f(x)| \le 1$ 有界，根据黎曼可积的充要条件，$f(x)$ 在 $[0,1]$ 上可积
+		\end{proof}
+		\item 
+		\begin{proof}
+			设 $f(x), g(x)$ 在 $[a,b]$ 上可积，则对任意分割 $T$ 和介点 $\xi_i$，有 $\lim_{d(T)\to 0} \sum f(\xi_i)\Delta x_i = \int_a^b f(x)dx$，$\lim_{d(T)\to 0} \sum g(\xi_i)\Delta x_i = \int_a^b g(x)dx$\\
+			由于 $\sum (f(\xi_i) \pm g(\xi_i))\Delta x_i = \sum f(\xi_i)\Delta x_i \pm \sum g(\xi_i)\Delta x_i$，取极限由极限的四则运算法则即得 $\int_a^b (f(x)\pm g(x))dx = \int_a^b f(x)dx \pm \int_a^b g(x)dx$
+		\end{proof}
+		\item 
+		\begin{proof}
+			因 $f(x) \not\equiv 0$，存在 $x_0 \in [a,b]$ 使得 $f(x_0) > 0$\\
+			由连续性，存在 $\delta > 0$，使得在邻域 $U(x_0,\delta) \cap [a,b]$ 内，有 $f(x) \ge \frac{f(x_0)}{2} > 0$\\
+			设此邻域与 $[a,b]$ 交集长度（测度）为 $l > 0$，则 $\int_a^b f(x)dx \ge \int_{U \cap [a,b]} f(x)dx \ge \frac{f(x_0)}{2}l > 0$
+		\end{proof}
+		\item 
+		\begin{proof}
+			由于 $f(x)$ 在连续点 $x_0$ 处满足 $f(x_0)>0$ 且非负，存在包含 $x_0$ 的小区间 $[c,d] \subset [a,b]$，使得在 $[c,d]$ 上 $f(x) \ge \frac{f(x_0)}{2} > 0$\\
+			故 $\int_c^d f(x)dx \ge \frac{f(x_0)}{2}(d-c) > 0$\\
+			由非负性，$\int_a^b f(x)dx \ge \int_c^d f(x)dx > 0$
+		\end{proof}
+		\item 
+		\begin{proof}
+			因 $-|f(x)| \le f(x) \le |f(x)|$，由积分的比较性质得 $-\int_a^b |f(x)|dx \le \int_a^b f(x)dx \le \int_a^b |f(x)|dx$，即 $\left|\int_a^b f(x)dx\right| \le \int_a^b |f(x)|dx$
+		\end{proof}
+		\item 
+		\begin{proof}
+			由于 $f(x)$ 在闭区间上连续，故有界，设 $|f(x)| \le M$\\
+			又 $g(x)$ 连续，故一致连续。对任意 $\epsilon>0$，当 $d(T)$ 充分小时，对任意介点有 $|g(\bar{x}'_i) - g(\bar{x}_i)| < \epsilon$\\
+			因此 $\left| \sum f(\bar{x}_i)g(\bar{x}'_i)\Delta x_i - \sum f(\bar{x}_i)g(\bar{x}_i)\Delta x_i \right| \le M\epsilon \sum \Delta x_i = M\epsilon(b-a)$，即两者之差趋于 0，由定积分定义，结论成立
+		\end{proof}
+		\item 
+		\begin{proof}
+			由 $f(x)$ 在 $[a,b]$ 上可积，存在阶梯函数序列 $\psi_n(x)$ 使得 $\int_a^b \psi_n(x)dx \to \int_a^b f(x)dx$\\
+			阶梯函数仅有有限个间断点，可通过修改其在这些间断点附近的微小邻域内的值（用线性插值连接）构造出连续函数 $\varphi_n(x)$，使得其积分与阶梯函数的积分之差任意小\\
+			故存在连续函数序列满足条件。
+		\end{proof}
+		\item 
+		\begin{proof}
+			若 $f(x)$ 为常数，则结论显然成立\\
+			若 $f(x)$ 不为常数，由连续函数最值定理，$f(x)$ 在 $[a,b]$ 上取得最大值 $M$ 和最小值 $m$，且 $m < \frac{1}{b-a}\int_a^b f(x)dx < M$\\
+			由于 $f(x)$ 连续，由介值定理，存在 $\xi \in (a,b)$ 使 $f(\xi) = \frac{1}{b-a}\int_a^b f(x)dx$
+		\end{proof}
+		\item 
+		\begin{proof}
+			在 $[0,1]$ 上，$0 \le \frac{x^n}{1+x} \le x^n$\\
+			积分得 $0 \le \int_0^1 \frac{x^n}{1+x}dx \le \int_0^1 x^ndx = \frac{1}{n+1}$\\
+			由夹逼定理，当 $n \to \infty$ 时，$\frac{1}{n+1} \to 0$，故原极限为 0
+		\end{proof}
+		\item 
+		\begin{proof}
+			设 $F(x) = \int_a^x f(t)dt$。由 $f(x)$ 连续，$\Delta F = F(x+\Delta x) - F(x) = \int_x^{x+\Delta x} f(t)dt$\\
+			由积分中值定理，$\frac{\Delta F}{\Delta x} = f(\xi)$，其中 $\xi$ 介于 $x$ 与 $x+\Delta x$ 之间\\
+			当 $\Delta x \to 0$ 时，$\xi \to x$\\
+			由 $f(x)$ 的连续性，$\lim_{\Delta x \to 0} \frac{\Delta F}{\Delta x} = f(x)$，即 $F'(x) = f(x)$
+		\end{proof}
+		\item 不一定，取$f(x)=\left\{\begin{matrix}1 \quad a\le x<\dfrac{a+b}{2}\\ 0\quad \dfrac{a+b}{2}\le x\le b\end{matrix}\right.$，$g(x)=\left\{\begin{matrix}0 \quad a\le x<\dfrac{a+b}{2}\\ 1\quad \dfrac{a+b}{2}\le x\le b\end{matrix}\right.$，两函数积分结果均为$\dfrac{b-a}{2}$，但乘积积分为0
+		\item 
+		\begin{proof}
+			对任意实数 $\lambda$，$(f(x)+\lambda g(x))^2 \ge 0$，故积分非负：$\lambda^2\int_a^b g^2dx + 2\lambda\int_a^b fgdx + \int_a^b f^2dx \ge 0$。若 $\int_a^b g^2dx = 0$，则必有 $\int_a^b fgdx = 0$，不等式成立。若 $\int_a^b g^2dx > 0$，取 $\lambda = -\frac{\int_a^b fgdx}{\int_a^b g^2dx}$，代入得 $\int_a^b f^2dx - \frac{(\int_a^b fgdx)^2}{\int_a^b g^2dx} \ge 0$，即结论成立。
+		\end{proof}
+		\item 
+		\begin{proof}
+			由于 $\max\{f,g\} = \frac{1}{2}(f+g+|f-g|)$。因 $f, g$ 可积，故 $f+g$ 和 $f-g$ 可积。由于可积函数的绝对值仍可积（间断点集不变），因此 $|f-g|$ 也可积。由线性性质知，$\max\{f,g\}$ 在 $[a,b]$ 上可积。
+		\end{proof}
+		\item 
+		\begin{proof}
+			不妨设 $f(x)$ 严格递增。令 $y=f(x)$，则 $x=\varphi(y)$，$dx = \varphi'(y)dy$。$\int_\alpha^\beta \varphi(y)dy = \int_a^b x f'(x)dx$。利用分部积分法，原式 $= x f(x)\big|_a^b - \int_a^b f(x)dx = b f(b) - a f(a) - \int_a^b f(x)dx = b\beta - a\alpha - \int_a^b f(x)dx$。对于严格递减情形同理可证。
+		\end{proof}
+		\item 必定可积。因为取整函数 $g(u)=[u]$ 的间断点为整数集。$g(f(x))$ 的间断点只可能出现在 $f(x)$ 的间断点，或 $f(x)$ 取整数值的连续点处。由于 $f$ 可积，其连续点是稠密的，且间断点集为零测集。根据可积函数的复合性质及间断点集判断，$[f(x)]$ 的间断点集仍是零测集，且有界，故必定可积。
+		\item 
+		\begin{proof}
+			对任意 $\epsilon>0$，由于 $f(x)$ 在 $[A,B]$ 上可积，存在连续函数 $g(x)$，使得 $\int_a^b |f(x)-g(x)|dx < \epsilon$。设 $|h|$ 足够小，使得 $x+h \in [A,B]$。则 $\int_a^b |f(x+h)-f(x)|dx \le \int_a^b |f(x+h)-g(x+h)|dx + \int_a^b |g(x+h)-g(x)|dx + \int_a^b |g(x)-f(x)|dx$。因 $g(x)$ 在闭区间上一致连续，当 $h \to 0$ 时第二项趋于 0，第一和第三项均小于 $\epsilon$，从而极限为 0。
+		\end{proof}
+	\end{enumerate}
 	\subsection{牛顿—莱布尼茨公式(P232习题二)}%6.2
 	\subsection{不定积分}%6.3
 	\subsubsection{不定积分的概念(P236习题三)}%6.3.1
