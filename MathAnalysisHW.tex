@@ -2841,208 +2841,228 @@
 			由于 $f(x) \not\equiv g(x)$，必存在 $x_0 \in [a,b]$ 使 $h(x_0) > 0$\\
 			由连续性，在 $x_0$ 的一个小邻域内 $h(x) > 0$，因此 $\int_a^b h(x) \mathrm{d}x > 0$，即 $\int_a^b f(x) \mathrm{d}x > \int_a^b g(x) \mathrm{d}x$
 		\end{proof}
+		\item 略
 		\item 
 		\begin{proof}
-			由于 $\varphi(x)$ 严格增加且 $\varphi(0)=0$，其反函数 $\psi(x)$ 也严格增加且 $\psi(0)=0$\\
-			若 $b \ge \varphi(a)$，则 $\int_0^a \varphi(x)\mathrm{d}x + \int_0^b \psi(x)\mathrm{d}x = \int_0^a \varphi(x)\mathrm{d}x + \int_0^{\varphi(a)} \psi(x)\mathrm{d}x + \int_{\varphi(a)}^b \psi(x)\mathrm{d}x = a\varphi(a) + \int_{\varphi(a)}^b \psi(x)\mathrm{d}x \ge a\varphi(a) + \varphi(a)(b-\varphi(a))$？不对。利用面积法，两个积分之和表示矩形面积 $ab$ 加上或减去一部分，显然有 $\int_0^a \varphi(x)\mathrm{d}x + \int_0^b \psi(x)\mathrm{d}x \ge ab$。
+			由于 $f$ 可积，其上、下积分相等，$f_n(x)$ 是划分小区间上的上确界，对应的积分为达布上和 $S(T)$\\
+			由可积的定义，当划分直径趋于0时，$\lim_{n\to\infty} \int_a^b f_n(x)\mathrm{d}x = \lim_{n\to\infty} S(T) = \int_a^b f(x)\mathrm{d}x$
 		\end{proof}
 		\item 
 		\begin{proof}
-			由于 $f$ 可积，其上、下积分相等。$f_n(x)$ 是划分小区间上的上确界，对应的积分为达布上和 $S(T)$。由可积的定义，当划分直径趋于0时（即 $n\to\infty$），$\lim_{n\to\infty} \int_a^b f_n(x)\mathrm{d}x = \lim_{n\to\infty} S(T) = \int_a^b f(x)\mathrm{d}x$。
+			由达布定理，$\lim_{d(T)\to 0} S(T) = \overline{\int_a^b} f(x)\mathrm{d}x$，$\lim_{d(T)\to 0} s(T) = \underline{\int_a^b} f(x)\mathrm{d}x$\\
+			函数可积的充要条件是上积分等于下积分，即极限 $\lim_{d(T)\to 0} S(T) = \lim_{d(T)\to 0} s(T)$。此时积分值即为该极限值。
 		\end{proof}
 		\item 
 		\begin{proof}
-			由达布定理，$\lim_{d(T)\to 0} S(T) = \overline{\int_a^b} f(x)\mathrm{d}x$，$\lim_{d(T)\to 0} s(T) = \underline{\int_a^b} f(x)\mathrm{d}x$。函数可积的充要条件是上积分等于下积分，即极限 $\lim_{d(T)\to 0} S(T) = \lim_{d(T)\to 0} s(T)$。此时积分值即为该极限值。
+			若存在 $x_0$ 使 $f(x_0) \ne 0$，不妨设 $f(x_0) > 0$\\
+			由连续性，存在区间 $[c,d] \subset [a,b]$ 使 $f(x) > 0$\\
+			构造连续函数 $g(x)$ 在 $[c,d]$ 上为正，其余为0，则 $\int_a^b f(x)g(x)\mathrm{d}x > 0$，矛盾\\
+			故 $f(x) \equiv 0$。
 		\end{proof}
 		\item 
 		\begin{proof}
-			反证。若存在 $x_0$ 使 $f(x_0) \ne 0$，不妨设 $f(x_0) > 0$。由连续性，存在区间 $[c,d] \subset [a,b]$ 使 $f(x) > 0$。构造连续函数 $g(x)$ 在 $[c,d]$ 上为正，其余为0，则 $\int_a^b f(x)g(x)\mathrm{d}x > 0$，矛盾。故 $f(x) \equiv 0$。
+			设 $M = \max_{x\in[a,b]} g(x)$，由于 $g(x)$ 连续，存在 $x_0$ 使 $g(x_0)=M$。由连续性，在 $x_0$ 附近 $g(x) > M-\epsilon$，而 $f(x) > m_0 > 0$，因此 $\int_a^b f(x)[g(x)]^n\mathrm{d}x \ge m_0(M-\epsilon)^n \delta$\\
+			开 $n$ 次方得极限大于等于 $M-\epsilon$\\
+			另一方面显然有上界 $M \sqrt[n]{\int_a^b f(x)\mathrm{d}x}$，趋于 $M$，由夹逼定理得极限为 $M$
 		\end{proof}
 		\item 
 		\begin{proof}
-			设 $M = \max_{x\in[a,b]} g(x)$。由于 $g(x)$ 连续，存在 $x_0$ 使 $g(x_0)=M$。由连续性，在 $x_0$ 附近 $g(x) > M-\epsilon$，而 $f(x) > m_0 > 0$。因此 $\int_a^b f(x)[g(x)]^n\mathrm{d}x \ge m_0(M-\epsilon)^n \delta$。开 $n$ 次方得极限大于等于 $M-\epsilon$。另一方面显然有上界 $M \sqrt[n]{\int_a^b f(x)\mathrm{d}x}$，趋于 $M$。由夹逼定理得极限为 $M$。
+			由可积的充要条件，对任意 $\epsilon>0$，存在分割使得 $\sum \omega_i \Delta x_i < \epsilon$\\
+			利用闭区间套定理，在振幅足够小的区间列中必有一点连续，由此可证全体连续点集在 $[a,b]$ 中稠密。
 		\end{proof}
 		\item 
 		\begin{proof}
-			由可积的充要条件，对任意 $\epsilon>0$，存在分割使得 $\sum \omega_i \Delta x_i < \epsilon$。利用闭区间套定理，在振幅足够小的区间列中必有一点连续。由此可证全体连续点集在 $[a,b]$ 中稠密。
+			若 $\int_a^b f^2(x)\mathrm{d}x=0$，由于 $f^2(x) \ge 0$，在 $f$ 的连续点处必有 $f(x)=0$\\
+			反之，若在连续点处 $f(x)=0$，由于不连续点集测度为0，$f^2$ 的积分为0
 		\end{proof}
 		\item 
 		\begin{proof}
-			若 $\int_a^b f^2(x)\mathrm{d}x=0$，由于 $f^2(x) \ge 0$，在 $f$ 的连续点处必有 $f(x)=0$（否则变上限积分严格单调）。反之，若在连续点处 $f(x)=0$，由于不连续点集测度为0，$f^2$ 的积分为0。
+			利用达布和的性质，将区间分为 $\omega_i \ge \epsilon$ 和 $\omega_i < \epsilon$ 两部分\\
+			第一部分的总长度控制在 $\sigma$ 内，第二部分的振幅乘以长度可小于 $\epsilon(b-a)$，从而总和任意小
 		\end{proof}
 		\item 
 		\begin{proof}
-			利用达布和的性质，将区间分为 $\omega_i \ge \epsilon$ 和 $\omega_i < \epsilon$ 两部分。第一部分的总长度控制在 $\sigma$ 内，第二部分的振幅乘以长度可小于 $\epsilon(b-a)$，从而总和任意小。
+			因 $f$ 在闭区间 $[m,M]$ 上连续，故一致连续\\
+			对任意 $\epsilon>0$，存在 $\delta>0$，使 $|u_1-u_2|<\delta$ 时 $|f(u_1)-f(u_2)|<\epsilon$，又因 $\varphi$ 可积，可将区间 $[a,b]$ 分割，使得 $\varphi(x)$ 的振幅小于 $\delta$ 的区间上 $f(\varphi(x))$ 的振幅小于 $\epsilon$，从而满足可积条件
 		\end{proof}
 		\item 
 		\begin{proof}
-			因 $f$ 在闭区间 $[m,M]$ 上连续，故一致连续。对任意 $\epsilon>0$，存在 $\delta>0$，使 $|u_1-u_2|<\delta$ 时 $|f(u_1)-f(u_2)|<\epsilon$。又因 $\varphi$ 可积，可将区间 $[a,b]$ 分割，使得 $\varphi(x)$ 的振幅小于 $\delta$ 的区间上 $f(\varphi(x))$ 的振幅小于 $\epsilon$，从而满足可积条件。
+			对任意 $\epsilon>0$，满足 $R(x) \ge \epsilon$ 的点是有限多个，用总长度小于 $\epsilon$ 的区间将这些点覆盖，剩余区间上的振幅小于 $\epsilon$，故黎曼函数可积且积分值为0
 		\end{proof}
 		\item 
 		\begin{proof}
-			对任意 $\epsilon>0$，满足 $R(x) \ge \epsilon$ 的点（即 $1/q \ge \epsilon$，即分母 $q \le 1/\epsilon$）是有限多个。用总长度小于 $\epsilon$ 的区间将这些点覆盖，剩余区间上的振幅小于 $\epsilon$，故黎曼函数可积且积分值为0。
-		\end{proof}
-		\item 
-		\begin{proof}
-			将积分区间分为 $[0, \frac{\pi}{2}-\delta]$ 和 $[\frac{\pi}{2}-\delta, \frac{\pi}{2}]$。在第一部分上 $\sin^n x$ 趋于0，第二部分长度趋于0。故极限为0。
+			将积分区间分为 $[0, \dfrac{\pi}{2}-\delta]$ 和 $[\dfrac{\pi}{2}-\delta, \dfrac{\pi}{2}]$\\
+			在第一部分上 $\sin^n x$ 趋于0，第二部分长度趋于0。故极限为0。
 		\end{proof}
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $\frac{4}{7}x^{7/4} + 4x^{-1/4} + C$
-			\item $\frac{1}{11}\tan^{11} x + C$
-			\item $\frac{e^{(a+\ln 2)x}}{a+\ln 2} + C$
-			\item $\frac{4^t}{\ln 4} + \frac{2 \cdot 6^t}{\ln 6} + \frac{9^t}{\ln 9} + C$
+			\item $\dfrac{4}{7}x^{7/4} + 4x^{-1/4} + C$
+			\item $\dfrac{1}{11}\tan^{11} x + C$
+			\item $\dfrac{e^{(a+\ln 2)x}}{a+\ln 2} + C$
+			\item $\dfrac{4^t}{\ln 4} + \dfrac{2 \cdot 6^t}{\ln 6} + \dfrac{9^t}{\ln 9} + C$
 			\item $-\ln|\cos x| + C$
 			\item $\ln|\ln \ln x| + C$
-			\item $\frac{1}{2\alpha(u+1)}(\alpha x^2 + \beta)^{u+1} + C$
-			\item $\frac{1}{2}\arcsin(2x) + C$
-			\item $-\cos x + \frac{2}{3}\cos^3 x - \frac{1}{5}\cos^5 x + C$
+			\item $\dfrac{1}{2\alpha(u+1)}(\alpha x^2 + \beta)^{u+1} + C$
+			\item $\dfrac{1}{2}\arcsin(2x) + C$
+			\item $-\cos x + \dfrac{2}{3}\cos^3 x - \dfrac{1}{5}\cos^5 x + C$
 			\item $-\ln|\cos\sqrt{1+x^2}| + C$
-			\item $\frac{1}{AB}\arctan\left(\frac{A\tan x}{B}\right) + C$
+			\item $\dfrac{1}{AB}\arctan\left(\dfrac{A\tan x}{B}\right) + C$
 			\item $-\cot x - \csc x + C$
-			\item $\frac{1}{2}\arctan(\sin^2 x) + C$
+			\item $\dfrac{1}{2}\arctan(\sin^2 x) + C$
 			\item $\arctan(e^x) + C$
 			\item $-\cot x + 2\ln|\sin x| + C$
 			\item $2\arctan\sqrt{x} + C$
-			\item $\frac{1}{2}\ln\frac{\sqrt{1+e^{2x}}-1}{\sqrt{1+e^{2x}}+1} + C$
-			\item $\frac{3}{2}(\sin x - \cos x)^{2/3} + C$
-			\item $\frac{2}{3}[\ln(x+\sqrt{1+x^2})]^{3/2} + C$
+			\item $\dfrac{1}{2}\ln\dfrac{\sqrt{1+e^{2x}}-1}{\sqrt{1+e^{2x}}+1} + C$
+			\item $\dfrac{3}{2}(\sin x - \cos x)^{2/3} + C$
+			\item $\dfrac{2}{3}[\ln(x+\sqrt{1+x^2})]^{3/2} + C$
 			\item $\arctan x + C$
 		\end{enumerate}
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
 			\item $-2\cos\sqrt{x} + C$
-			\item $\sqrt{x^2-4} - 2\arccos\frac{2}{x} + C$
-			\item $\arccos\frac{1}{x} + C$
-			\item $a\arcsin\frac{x}{a} - \sqrt{a^2-x^2} + C$
-			\item $\ln\left|x - \frac{a+b}{2} + \sqrt{(x-a)(x-b)}\right| + C$
-			\item $-\frac{1}{\sqrt{\beta}}\ln\left|\frac{\sqrt{\beta} + \sqrt{\alpha x^2+\beta}}{x}\right| + C$
-			\item $\frac{1}{2}\ln(x^2 - 2x\cos\alpha + 1) + \frac{\cos\alpha}{\sin\alpha}\arctan\frac{x-\cos\alpha}{\sin\alpha} + C$
-			\item $-\sqrt{5+x-x^2} + \frac{1}{2}\arcsin\frac{2x-1}{\sqrt{21}} + C$
-			\item $\frac{2x-1}{4}\sqrt{2+x-x^2} + \frac{9}{8}\arcsin\frac{2x-1}{3} + C$
-			\item $\frac{1}{2}\ln\frac{x^2(x^2+\sqrt{x^4+1})}{1+\sqrt{x^4+1}} + C$
+			\item $\sqrt{x^2-4} - 2\arccos\dfrac{2}{x} + C$
+			\item $\arccos\dfrac{1}{x} + C$
+			\item $a\arcsin\dfrac{x}{a} - \sqrt{a^2-x^2} + C$
+			\item $\ln\left|x - \dfrac{a+b}{2} + \sqrt{(x-a)(x-b)}\right| + C$
+			\item $-\dfrac{1}{\sqrt{\beta}}\ln\left|\dfrac{\sqrt{\beta} + \sqrt{\alpha x^2+\beta}}{x}\right| + C$
+			\item $\dfrac{1}{2}\ln(x^2 - 2x\cos\alpha + 1) + \dfrac{\cos\alpha}{\sin\alpha}\arctan\dfrac{x-\cos\alpha}{\sin\alpha} + C$
+			\item $-\sqrt{5+x-x^2} + \dfrac{1}{2}\arcsin\dfrac{2x-1}{\sqrt{21}} + C$
+			\item $\dfrac{2x-1}{4}\sqrt{2+x-x^2} + \dfrac{9}{8}\arcsin\dfrac{2x-1}{3} + C$
+			\item $\dfrac{1}{2}\ln\dfrac{x^2(x^2+\sqrt{x^4+1})}{1+\sqrt{x^4+1}} + C$
 		\end{enumerate}
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $\frac{1}{2}\ln\left|\frac{(x+1)(x+3)}{(x+2)^2}\right| + C$
-			\item $\ln\left|\frac{x-2}{x-1}\right| + C$
-			\item $\frac{1}{4\sqrt{2}}\ln\frac{x^2+\sqrt{2}x+1}{x^2-\sqrt{2}x+1} + \frac{1}{2\sqrt{2}}\arctan(\sqrt{2}x+1) + \frac{1}{2\sqrt{2}}\arctan(\sqrt{2}x-1) + C$
-			\item $\frac{1}{10\sqrt{3}}\ln\left|\frac{x-\sqrt{3}}{x+\sqrt{3}}\right| - \frac{1}{5\sqrt{2}}\arctan\frac{x}{\sqrt{2}} + C$
-			\item $\frac{1}{99(1-x)^{99}} - \frac{1}{49(1-x)^{98}} + \frac{1}{97(1-x)^{97}} + C$
-			\item $\frac{1}{3}(x+1)^{3/2} - \frac{1}{3}(x-1)^{3/2} + C$
-			\item $\frac{1}{2\sqrt{B^2-AC}}\ln\left|\frac{Ax+B-\sqrt{B^2-AC}}{Ax+B+\sqrt{B^2-AC}}\right| + C$
-			\item $-\frac{1}{96(x-1)^{96}} - \frac{3}{97(x-1)^{97}} - \frac{3}{98(x-1)^{98}} - \frac{1}{99(x-1)^{99}} + C$
-			\item $\frac{1}{10}\left[ \ln\frac{x^{10}}{x^{10}+1} + \frac{1}{x^{10}+1} \right] + C$
-			\item $\frac{1}{\sqrt{3}}\arctan\frac{x^2-1}{\sqrt{3}x} + C$
-			\item $\frac{1}{\sqrt{5}}\ln\left|\frac{2x^2+(1-\sqrt{5})x+2}{2x^2+(1+\sqrt{5})x+2}\right| + C$
-			\item $\arctan x + \frac{1}{3}\arctan(x^3) + C$
+			\item $\dfrac{1}{2}\ln\left|\dfrac{(x+1)(x+3)}{(x+2)^2}\right| + C$
+			\item $\ln\left|\dfrac{x-2}{x-1}\right| + C$
+			\item $\dfrac{1}{4\sqrt{2}}\ln\dfrac{x^2+\sqrt{2}x+1}{x^2-\sqrt{2}x+1} + \dfrac{1}{2\sqrt{2}}\arctan(\sqrt{2}x+1) + \dfrac{1}{2\sqrt{2}}\arctan(\sqrt{2}x-1) + C$
+			\item $\dfrac{1}{10\sqrt{3}}\ln\left|\dfrac{x-\sqrt{3}}{x+\sqrt{3}}\right| - \dfrac{1}{5\sqrt{2}}\arctan\dfrac{x}{\sqrt{2}} + C$
+			\item $\dfrac{1}{99(1-x)^{99}} - \dfrac{1}{49(1-x)^{98}} + \dfrac{1}{97(1-x)^{97}} + C$
+			\item $\dfrac{1}{3}(x+1)^{3/2} - \dfrac{1}{3}(x-1)^{3/2} + C$
+			\item $\dfrac{1}{2\sqrt{B^2-AC}}\ln\left|\dfrac{Ax+B-\sqrt{B^2-AC}}{Ax+B+\sqrt{B^2-AC}}\right| + C$
+			\item $-\dfrac{1}{96(x-1)^{96}} - \dfrac{3}{97(x-1)^{97}} - \dfrac{3}{98(x-1)^{98}} - \dfrac{1}{99(x-1)^{99}} + C$
+			\item $\dfrac{1}{10}\left[ \ln\dfrac{x^{10}}{x^{10}+1} + \dfrac{1}{x^{10}+1} \right] + C$
+			\item $\dfrac{1}{\sqrt{3}}\arctan\dfrac{x^2-1}{\sqrt{3}x} + C$
+			\item $\dfrac{1}{\sqrt{5}}\ln\left|\dfrac{2x^2+(1-\sqrt{5})x+2}{2x^2+(1+\sqrt{5})x+2}\right| + C$
+			\item $\arctan x + \dfrac{1}{3}\arctan(x^3) + C$
 		\end{enumerate}
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
 			\item $x\ln^2 x - 2x\ln x + 2x + C$
-			\item $\frac{x}{2}(\cos\ln x + \sin\ln x) + C$
+			\item $\dfrac{x}{2}(\cos\ln x + \sin\ln x) + C$
 			\item $-x\cot x + \ln|\sin x| + C$
 			\item $x(\arccos x)^2 - 2\sqrt{1-x^2}\arccos x - 2x + C$
-			\item $\frac{x^2}{4} + \frac{1}{4}x\sin 2x + \frac{1}{8}\cos 2x + C$
-			\item $\frac{(x-1)^2}{2}\ln(x-1) - \frac{(x-1)^2}{4} + (x-1)\ln(x-1) - (x-1) + C$
+			\item $\dfrac{x^2}{4} + \dfrac{1}{4}x\sin 2x + \dfrac{1}{8}\cos 2x + C$
+			\item $\dfrac{(x-1)^2}{2}\ln(x-1) - \dfrac{(x-1)^2}{4} + (x-1)\ln(x-1) - (x-1) + C$
 			\item $x\ln(x+\sqrt{1+x^2}) - \sqrt{1+x^2} + C$
-			\item $(\frac{x^2+1}{2}\arctan x - \frac{x}{2})\ln(1+x^2) - \frac{x^2+1}{2}\arctan x + \frac{3x}{2} + C$
-			\item $\frac{x}{\sqrt{1+x^2}}\ln(x+\sqrt{1+x^2}) - \frac{1}{2}\ln(1+x^2) + C$
-			\item $\frac{e^x}{2} - \frac{e^x}{10}(\cos 2x + 2\sin 2x) + C$
+			\item $(\dfrac{x^2+1}{2}\arctan x - \dfrac{x}{2})\ln(1+x^2) - \dfrac{x^2+1}{2}\arctan x + \dfrac{3x}{2} + C$
+			\item $\dfrac{x}{\sqrt{1+x^2}}\ln(x+\sqrt{1+x^2}) - \dfrac{1}{2}\ln(1+x^2) + C$
+			\item $\dfrac{e^x}{2} - \dfrac{e^x}{10}(\cos 2x + 2\sin 2x) + C$
 		\end{enumerate}
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $\arctan x + \frac{5}{6}\ln\frac{x^2+1}{x^2+4} + C$
-			\item $\frac{1}{3}\arctan x^3 + \frac{1}{12}\ln\frac{(x^2+1)^2}{x^4-x^2+1} + \frac{1}{2\sqrt{3}}\arctan\frac{2x^2-1}{\sqrt{3}} + C$
-			\item $\frac{1}{4\sqrt{2}}\ln\left|\frac{x^2+1/x^2-\sqrt{2}}{x^2+1/x^2+\sqrt{2}}\right| + C$
-			\item $\frac{2}{5}x^{5/2} + \frac{2}{3}x^{3/2} - \frac{2}{5}(x+1)^{5/2} + \frac{2}{3}(x+1)^{3/2} + C$
-			\item $-4a\sqrt[4]{a-x} + \frac{4}{5}(a-x)^{5/4} + C$
-			\item $\frac{1}{4}(x^2+1)\sqrt{x^4+2x^2-1} - \frac{1}{2}\ln|x^2+1+\sqrt{x^4+2x^2-1}| + C$
-			\item $\frac{5}{8}\arcsin\frac{2x-1}{\sqrt{5}} - \frac{2x+3}{4}\sqrt{1+x-x^2} + C$
-			\item $\frac{1}{8}\left[\frac{5}{2}x - 2\sin 2x + \frac{3}{8}\sin 4x + \frac{1}{6}\sin^3 2x\right] + C$
-			\item $\frac{1}{8}\left[\frac{x}{2} - \frac{\sin 4x}{8} + \frac{\sin^3 2x}{6}\right] + C$
-			\item $-\frac{1}{2}\csc x \cot x - \frac{3}{2}\ln|\csc x - \cot x| - \cos x + C$
-			\item $-\frac{1}{2\tan^2 x} + 3\ln|\tan x| + \frac{3}{2}\tan^2 x + \frac{1}{4}\tan^4 x + C$
-			\item $-\frac{1}{12}\cos 6x - \frac{1}{8}\cos 4x + C$
-			\item $-\frac{1}{a(a\tan x + b)} + C$
-			\item $x - \ln(1+e^x) + \frac{1}{1+e^x} + C$
-			\item $\frac{x}{\sqrt{1+x^2}}\ln x - \ln(x+\sqrt{1+x^2}) + C$
-			\item $-\sqrt{1-x^2}\arccos x + \frac{x^3}{3} + C$ (利用换元 $t=\arccos x$)
+			\item $\arctan x + \dfrac{5}{6}\ln\dfrac{x^2+1}{x^2+4} + C$
+			\item $\dfrac{1}{3}\arctan x^3 + \dfrac{1}{12}\ln\dfrac{(x^2+1)^2}{x^4-x^2+1} + \dfrac{1}{2\sqrt{3}}\arctan\dfrac{2x^2-1}{\sqrt{3}} + C$
+			\item $\dfrac{1}{4\sqrt{2}}\ln\left|\dfrac{x^2+1/x^2-\sqrt{2}}{x^2+1/x^2+\sqrt{2}}\right| + C$
+			\item $\dfrac{2}{5}x^{5/2} + \dfrac{2}{3}x^{3/2} - \dfrac{2}{5}(x+1)^{5/2} + \dfrac{2}{3}(x+1)^{3/2} + C$
+			\item $-4a\sqrt[4]{a-x} + \dfrac{4}{5}(a-x)^{5/4} + C$
+			\item $\dfrac{1}{4}(x^2+1)\sqrt{x^4+2x^2-1} - \dfrac{1}{2}\ln|x^2+1+\sqrt{x^4+2x^2-1}| + C$
+			\item $\dfrac{5}{8}\arcsin\dfrac{2x-1}{\sqrt{5}} - \dfrac{2x+3}{4}\sqrt{1+x-x^2} + C$
+			\item $\dfrac{1}{8}\left[\dfrac{5}{2}x - 2\sin 2x + \dfrac{3}{8}\sin 4x + \dfrac{1}{6}\sin^3 2x\right] + C$
+			\item $\dfrac{1}{8}\left[\dfrac{x}{2} - \dfrac{\sin 4x}{8} + \dfrac{\sin^3 2x}{6}\right] + C$
+			\item $-\dfrac{1}{2}\csc x \cot x - \dfrac{3}{2}\ln|\csc x - \cot x| - \cos x + C$
+			\item $-\dfrac{1}{2\tan^2 x} + 3\ln|\tan x| + \dfrac{3}{2}\tan^2 x + \dfrac{1}{4}\tan^4 x + C$
+			\item $-\dfrac{1}{12}\cos 6x - \dfrac{1}{8}\cos 4x + C$
+			\item $-\dfrac{1}{a(a\tan x + b)} + C$
+			\item $x - \ln(1+e^x) + \dfrac{1}{1+e^x} + C$
+			\item $\dfrac{x}{\sqrt{1+x^2}}\ln x - \ln(x+\sqrt{1+x^2}) + C$
+			\item $-\sqrt{1-x^2}\arccos x + \dfrac{x^3}{3} + C$
 			\item $-\csc x - \sin x - \cot x + C$
-			\item $\frac{1}{\ln a}\arctan(a^x) + C$
+			\item $\dfrac{1}{\ln a}\arctan(a^x) + C$
 			\item $2(\sqrt{x}-1)e^{\sqrt{x}} + C$
-			\item $\frac{1}{2}x|x| + C$
+			\item $\dfrac{1}{2}x|x| + C$
 		\end{enumerate}
-		\item $f(x) = e^x$ 或 $f(x) = e^{-x}$。
+		\item $f(x) = e^{\pm x}$
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item $\frac{56}{15} - 4\ln 2$
-			\item $\frac{\pi}{2\sqrt{2}}$
-			\item $\frac{1}{6600}$
-			\item $\frac{1}{25}\left( \frac{4}{3}(3\sqrt{3}-1) - \frac{2}{5}(9\sqrt{3}-1) \right)$
-			\item $\frac{1}{2}\left[ \frac{1}{m+n} + \frac{1}{m-n} - \frac{\cos(m+n)\pi/2}{m+n} - \frac{\cos(m-n)\pi/2}{m-n} \right]$ (或分奇偶讨论)
-			\item $\frac{1}{4}(1-\ln 2)$
-			\item $\frac{\pi}{4} - \frac{1}{2}$
+			\item $\dfrac{56}{15} - 4\ln 2$
+			\item $\dfrac{\pi}{2\sqrt{2}}$
+			\item $\dfrac{1}{6600}$
+			\item $\dfrac{1}{25}\left( \dfrac{4}{3}(3\sqrt{3}-1) - \dfrac{2}{5}(9\sqrt{3}-1) \right)$
+			\item $\dfrac{1}{2}\left[ \dfrac{1}{m+n} + \dfrac{1}{m-n} - \dfrac{\cos(m+n)\pi/2}{m+n} - \dfrac{\cos(m-n)\pi/2}{m-n} \right]$
+			\item $\dfrac{1}{4}(1-\ln 2)$
+			\item $\dfrac{\pi}{4} - \dfrac{1}{2}$
 			\item $\pi^2$
-			\item $\frac{\pi}{8} - \frac{1}{4}$
-			\item $\frac{\pi a^4}{16}$
-			\item $\frac{1}{8}e^{\pi/2}$
-			\item $\frac{1}{2} + \ln\frac{2}{1+e} + \frac{1}{1+e}$
+			\item $\dfrac{\pi}{8} - \dfrac{1}{4}$
+			\item $\dfrac{\pi a^4}{16}$
+			\item $\dfrac{1}{8}e^{\pi/2}$
+			\item $\dfrac{1}{2} + \ln\dfrac{2}{1+e} + \dfrac{1}{1+e}$
 		\end{enumerate}
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
 			\item 
 			\begin{proof}
-				令 $x = \frac{\pi}{2} - t$，则 $\mathrm{d}x = -\mathrm{d}t$，积分限由 $[0, \frac{\pi}{2}]$ 变为 $[\frac{\pi}{2}, 0]$。$\int_0^{\pi/2} f(\sin x)\mathrm{d}x = \int_{\pi/2}^0 f(\sin(\frac{\pi}{2}-t))(-\mathrm{d}t) = \int_0^{\pi/2} f(\cos t)\mathrm{d}t$。
+				令 $x = \dfrac{\pi}{2} - t$，则 $\mathrm{d}x = -\mathrm{d}t$，积分限由 $[0, \dfrac{\pi}{2}]$ 变为 $[\dfrac{\pi}{2}, 0]$\\
+				$\int_0^{\pi/2} f(\sin x)\mathrm{d}x = \int_{\pi/2}^0 f(\sin(\dfrac{\pi}{2}-t))(-\mathrm{d}t) = \int_0^{\pi/2} f(\cos t)\mathrm{d}t$
 			\end{proof}
 			\item 
 			\begin{proof}
-				令 $x = \pi - t$，同理可得 $\int_0^\pi x f(\sin x)\mathrm{d}x = \int_0^\pi (\pi-t)f(\sin t)\mathrm{d}t = \pi\int_0^\pi f(\sin x)\mathrm{d}x - \int_0^\pi x f(\sin x)\mathrm{d}x$，移项即得。原积分 $=\frac{\pi}{2}\int_0^\pi \frac{\sin x}{1+\cos^2 x}\mathrm{d}x = \frac{\pi^2}{4}$。
+				令 $x = \pi - t$，同理可得 $\int_0^\pi x f(\sin x)\mathrm{d}x = \int_0^\pi (\pi-t)f(\sin t)\mathrm{d}t = \pi\int_0^\pi f(\sin x)\mathrm{d}x - \int_0^\pi x f(\sin x)\mathrm{d}x$，移项即得\\
+				原积分 $=\dfrac{\pi}{2}\int_0^\pi \dfrac{\sin x}{1+\cos^2 x}\mathrm{d}x = \dfrac{\pi^2}{4}$。
 			\end{proof}
 		\end{enumerate}
 		\item 
 		\begin{proof}
-			设 $f(x)$ 为奇函数，$F(x) = \int_0^x f(t)\mathrm{d}t$，则 $F(-x) = \int_0^{-x} f(t)\mathrm{d}t$。令 $u=-t$，得 $F(-x) = \int_0^x f(-u)(-\mathrm{d}u) = \int_0^x f(u)\mathrm{d}u = F(x)$，即 $F(x)$ 为偶函数。任意原函数 $F(x)+C$ 也是偶函数。若 $f(x)$ 为偶函数，则 $F(x) = \int_0^x f(t)\mathrm{d}t$ 满足 $F(-x) = -F(x)$，是奇函数（此时原函数中仅 $C=0$ 的那个是奇函数）。
+			设 $f(x)$ 为奇函数，$F(x) = \int_0^x f(t)\mathrm{d}t$，则 $F(-x) = \int_0^{-x} f(t)\mathrm{d}t$\\
+			令 $u=-t$，得 $F(-x) = \int_0^x f(-u)(-\mathrm{d}u) = \int_0^x f(u)\mathrm{d}u = F(x)$，即 $F(x)$ 为偶函数，$F(x)+C$ 也是偶函数\\
+			若 $f(x)$ 为偶函数，则 $F(x) = \int_0^x f(t)\mathrm{d}t$ 满足 $F(-x) = -F(x)$，是奇函数
 		\end{proof}
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
 			\item 
 			\begin{proof}
-				$f(x) = \frac{x}{x^2+1}$ 在 $[1,2]$ 上递减，故 $f(2) \le f(x) \le f(1)$，即 $\frac{2}{5} \le f(x) \le \frac{1}{2}$。积分得 $\frac{2}{5} = \int_1^2 \frac{2}{5} \mathrm{d}x < \int_1^2 f(x)\mathrm{d}x < \int_1^2 \frac{1}{2} \mathrm{d}x = \frac{1}{2}$。
+				$f(x) = \dfrac{x}{x^2+1}$ 在 $[1,2]$ 上递减，故 $f(2) \le f(x) \le f(1)$，即 $\dfrac{2}{5} \le f(x) \le \dfrac{1}{2}$\\
+				积分得 $\dfrac{2}{5} = \int_1^2 \dfrac{2}{5} \mathrm{d}x < \int_1^2 f(x)\mathrm{d}x < \int_1^2 \dfrac{1}{2} \mathrm{d}x = \dfrac{1}{2}$
 			\end{proof}
 			\item 
 			\begin{proof}
-				在 $(0,1)$ 上 $1 < e^{x^2} < e$，积分得 $1 < \int_0^1 e^{x^2}\mathrm{d}x < e$。
+				在 $(0,1)$ 上 $1 < e^{x^2} < e$，积分得 $1 < \int_0^1 e^{x^2}\mathrm{d}x < e$
 			\end{proof}
 			\item 
 			\begin{proof}
-				在 $(0, \frac{\pi}{2})$ 上，$\sin x < x$，故 $\frac{\sin x}{x} < 1$。又 $f(x) = \frac{\sin x}{x}$ 单调递减，故 $f(x) > f(\frac{\pi}{2}) = \frac{2}{\pi}$。积分得 $1 = \int_0^{\pi/2} \frac{2}{\pi} \mathrm{d}x < \int_0^{\pi/2} \frac{\sin x}{x} \mathrm{d}x < \int_0^{\pi/2} 1 \mathrm{d}x = \frac{\pi}{2}$。
+				在 $(0, \dfrac{\pi}{2})$ 上，$\sin x < x$，故 $\dfrac{\sin x}{x} < 1$。又 $f(x) = \dfrac{\sin x}{x}$ 单调递减，故 $f(x) > f(\dfrac{\pi}{2}) = \dfrac{2}{\pi}$\\
+				积分得 $1 = \int_0^{\pi/2} \dfrac{2}{\pi} \mathrm{d}x < \int_0^{\pi/2} \dfrac{\sin x}{x} \mathrm{d}x < \int_0^{\pi/2} 1 \mathrm{d}x = \dfrac{\pi}{2}$
 			\end{proof}
 		\end{enumerate}
 		\item 
 		\begin{proof}
-			令 $u = nx^2$，$\mathrm{d}u = 2nx\mathrm{d}x$。积分变为 $\frac{1}{2}\int_0^n \frac{1}{1+u^2} \mathrm{d}u = \frac{1}{2}\arctan n$。当 $n\to\infty$ 时，极限为 $\frac{1}{2} \cdot \frac{\pi}{2} = \frac{\pi}{4}$。
+			令 $u = nx^2$，$\mathrm{d}u = 2nx\mathrm{d}x$，积分变为 $\dfrac{1}{2}\int_0^n \dfrac{1}{1+u^2} \mathrm{d}u = \dfrac{1}{2}\arctan n$\\
+			当 $n\to\infty$ 时，极限为 $\dfrac{1}{2} \cdot \dfrac{\pi}{2} = \dfrac{\pi}{4}$
 		\end{proof}
 		\item 
 		\begin{proof}
-			利用分部积分法，$\int_a^b x^k \cos px \mathrm{d}x = \frac{x^k \sin px}{p}\Big|_a^b - \frac{k}{p}\int_a^b x^{k-1}\sin px \mathrm{d}x$。当 $p\to\infty$ 时，第一项趋于0，第二项可反复应用分部积分，每次降阶并产生 $1/p$ 因子，最终各项均趋于0。同理可证正弦情形（或利用黎曼-勒贝格引理）。
+			利用分部积分法，$\int_a^b x^k \cos px \mathrm{d}x = \dfrac{x^k \sin px}{p}\Big|_a^b - \dfrac{k}{p}\int_a^b x^{k-1}\sin px \mathrm{d}x$\\
+			当 $p\to\infty$ 时，第一项趋于0，第二项可反复应用分部积分，每次降阶并产生 $1/p$ 因子，最终各项均趋于0。同理可证正弦情形
 		\end{proof}
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
 			\item 
 			\begin{proof}
-				记 $I_n = \int_0^\pi \frac{\sin nx}{\sin x}\mathrm{d}x$。由于 $\sin nx - \sin(n-2)x = 2\cos(n-1)x\sin x$，得 $I_n - I_{n-2} = \int_0^\pi 2\cos(n-1)x\mathrm{d}x = 0$。故 $I_n = I_{n-2}$。又 $I_1 = \pi$，$I_2 = 0$。故 $n$ 为偶数时 $I_n=0$，$n$ 为奇数时 $I_n=\pi$。
+				记 $I_n = \int_0^\pi \dfrac{\sin nx}{\sin x}\mathrm{d}x$。由于 $\sin nx - \sin(n-2)x = 2\cos(n-1)x\sin x$，得 $I_n - I_{n-2} = \int_0^\pi 2\cos(n-1)x\mathrm{d}x = 0$\\
+				故 $I_n = I_{n-2}$，又 $I_1 = \pi$，$I_2 = 0$，故 $n$ 为偶数时 $I_n=0$，$n$ 为奇数时 $I_n=\pi$
 			\end{proof}
 			\item 
 			\begin{proof}
-				原极限可写为 $\lim_{n\to\infty} \sum_{i=1}^n \frac{1}{1+(i/n)^2} \frac{1}{n}$。此即定积分 $\int_0^1 \frac{1}{1+x^2}\mathrm{d}x = \arctan 1 - \arctan 0 = \frac{\pi}{4}$。
+				原极限可写为 $\lim_{n\to\infty} \sum_{i=1}^n \dfrac{1}{1+(i/n)^2} \dfrac{1}{n}$，此即定积分 $\int_0^1 \dfrac{1}{1+x^2}\mathrm{d}x = \arctan 1 - \arctan 0 = \dfrac{\pi}{4}$。
 			\end{proof}
 			\item 
 			\begin{proof}
-				取对数得 $\lim_{n\to\infty} \left( \frac{1}{n}\sum_{i=1}^n \ln\frac{i}{n} \right)$。由定积分定义，这等于 $\int_0^1 \ln x \mathrm{d}x = -1$。故原极限为 $e^{-1} = \frac{1}{e}$。
+				取对数得 $\lim_{n\to\infty} \left( \dfrac{1}{n}\sum_{i=1}^n \ln\dfrac{i}{n} \right)$\\
+				由定积分定义，这等于 $\int_0^1 \ln x \mathrm{d}x = -1$，故原极限为 $e^{-1} = \dfrac{1}{e}$
 			\end{proof}
 		\end{enumerate}
 	\end{enumerate}	
+	\newpage
+	前面的区域，以后再来探索吧~
 	\section{积分学的应用}%7
 	\subsection{在几何学中的应用}%7.1
 	\subsubsection{平面图形的面积(P281习题一)}%7.1.1
@@ -3056,6 +3076,7 @@
 	\subsection{补充题(P304)}
 	\section{附录三习题(P315)}
 	\section{附录四习题(P328)}
+	\newpage
 	\section{补充题}
 	\begin{enumerate}
 		\item 令$F_1=F_2=1,\ F_{n+2}=F_{n+1}+F_n,\ b_n=\dfrac{F_{n+1}}{F_n}$求$\lim_{n\rightarrow \infty}b_n$
