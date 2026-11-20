@@ -2391,143 +2391,99 @@
 	\begin{enumerate}
 		\item 
 		\begin{proof}
-			记 $u=\dfrac1x$，则 $f'(x)=f(x)\left[\ln(1+u)-\dfrac{u}{1+u}\right]$。由于当 $u>-1,u\ne0$ 时 $\ln(1+u)-\dfrac{u}{1+u}>0$，故 $f'(x)>0$，从而 $f(x)$ 在 $(-\infty,-1)$ 及 $(0,+\infty)$ 内单调递增。
+			记 $u=\dfrac1x$，则 $f'(x)=f(x)\left[\ln(1+u)-\dfrac{u}{1+u}\right]$\\
+			由于当 $u>-1,u\ne0$ 时 $\ln(1+u)-\dfrac{u}{1+u}>0$，故 $f'(x)>0$\\
+			从而 $f(x)$ 在 $(-\infty,-1)$ 及 $(0,+\infty)$ 内单调递增。
 		\end{proof}
 		
-		\item 不一定。例如 $f(x)=x+\sin x$ 在 $\mathbb{R}$ 上严格单调递增，但 $f'(x)=1+\cos x$ 不是单调函数。
+		\item 不一定，例如 $f(x)=x+\sin x$ 在 $R$ 上单增，但 $f'(x)=1+\cos x$ 不是单调函数
 		
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item 设 $F(x)=\dfrac{\sin x}{x}$，则 $F'(x)<0$，故 $\dfrac{\sin x}{x}>\dfrac{2}{\pi}$；又 $x-\sin x>0$，得 $\dfrac{2}{\pi}x<\sin x<x$。
-			\item 令 $t=-x>0$，由 $\sin t<t$ 及 $\sin t>t-\dfrac{t^3}{6}$ 即得 $x<\sin x<x-\dfrac{x^3}{6}$。
-			\item 设 $f(x)=\ln(1+x)-x+\dfrac{x^2}{2}$，则 $f'(x)=\dfrac{x^2}{1+x}>0$，$f(0)=0$；再设 $g(x)=x-\ln(1+x)$，则 $g'(x)>0$，$g(0)=0$。故 $x-\dfrac{x^2}{2}<\ln(1+x)<x$。
-			\item 设 $f(x)=\tan x-x-\dfrac{x^3}{3}$，则 $f'(x)=\tan^2x-x^2>0$，且 $f(0)=0$，故 $\tan x>x+\dfrac{x^3}{3}$。
-			\item 由 $0\le x\le1,p>1$ 得 $x^p\le x$、$(1-x)^p\le1-x$，故 $x^p+(1-x)^p\le1$。又令 $\varphi(x)=x^p+(1-x)^p$，求导可知最小值在 $x=\dfrac12$ 处取得，最小值为 $2^{1-p}=\dfrac1{2^{p-1}}$，故 $\dfrac1{2^{p-1}}\le x^p+(1-x)^p\le1$。
+			\item 设 $F(x)=\dfrac{\sin x}{x}$，则 $F'(x)<0$，故 $\dfrac{\sin x}{x}>\dfrac{2}{\pi}$；又 $x-\sin x>0$，得 $\dfrac{2}{\pi}x<\sin x<x$
+			\item 令 $t=-x>0$，由 $\sin t<t$ 及 $\sin t>t-\dfrac{t^3}{6}$ 即得 $x<\sin x<x-\dfrac{x^3}{6}$
+			\item 设 $f(x)=\ln(1+x)-x+\dfrac{x^2}{2}$，则 $f'(x)=\dfrac{x^2}{1+x}>0$，$f(0)=0$；再设 $g(x)=x-\ln(1+x)$，则 $g'(x)>0$，$g(0)=0$。故 $x-\dfrac{x^2}{2}<\ln(1+x)<x$
+			\item 设 $f(x)=\tan x-x-\dfrac{x^3}{3}$，则 $f'(x)=\tan^2x-x^2>0$，且 $f(0)=0$，故 $\tan x>x+\dfrac{x^3}{3}$
+			\item 由 $0\le x\le1,p>1$ 得 $x^p\le x$、$(1-x)^p\le1-x$，故 $x^p+(1-x)^p\le1$。又令 $\varphi(x)=x^p+(1-x)^p$，求导可知最小值在 $x=\dfrac12$ 处取得，最小值为 $2^{1-p}=\dfrac1{2^{p-1}}$，故 $\dfrac1{2^{p-1}}\le x^p+(1-x)^p\le1$
 		\end{enumerate}
 		
 		\item 
 		\begin{enumerate}[label=(\arabic*)]
-			\item 最大值 $132$，最小值 $0$；上确界 $132$，下确界 $0$。
-			\item 最大值 $e^8$，最小值 $1$；上确界 $e^8$，下确界 $1$。
-			\item 无最大值和最小值；上确界为 $1$，下确界为 $\dfrac{2}{\pi}$。
+			\item 最大值 $132$，最小值 $0$；上确界 $132$，下确界 $0$
+			\item 最大值 $e^8$，最小值 $1$；上确界 $e^8$，下确界 $1$
+			\item 无最大最小值；上确界为 $1$，下确界为 $\dfrac{2}{\pi}$
 		\end{enumerate}
 		
 		\item 
 		\begin{proof}
-			由 $f'(x)>k>0$ 知 $f(x)$ 在 $[a,+\infty)$ 上严格递增，故至多有一个实根。又$f\left(a-\dfrac{f(a)}k\right)>f(a)+k\left(-\dfrac{f(a)}k\right)=0$，而 $f(a)<0$，由零点定理，在 $\left(a,a-\dfrac{f(a)}k\right)$ 内存在唯一实根。
+			由 $f'(x)>k>0$ 知 $f(x)$ 在 $[a,+\infty)$ 上严格递增，故至多有一个实根\\
+			又$f\left(a-\dfrac{f(a)}k\right)>f(a)+k\left(-\dfrac{f(a)}k\right)=0$，而 $f(a)<0$\\
+			由零点定理，在 $\left(a,a-\dfrac{f(a)}k\right)$ 内存在唯一实根
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			令 $h(x)=g(x)-f(x)$，则 $h'(x)=g'(x)-f'(x)\ge0$，故 $h(x)$ 在 $[a,b]$ 上单调递增，于是 $h(a)\le h(b)$，即 $f(b)-f(a)\le g(b)-g(a)$。
+			令 $h(x)=g(x)-f(x)$，则 $h'(x)=g'(x)-f'(x)\ge0$，故 $h(x)$ 在 $[a,b]$ 上单调递增，于是 $h(a)\le h(b)$，即 $f(b)-f(a)\le g(b)-g(a)$
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			因为 $f'(0)=1>0$，所以 $f(x)$ 在点 $x=0$ 处增大。又
-			\[
-			f'(x)=1+2x\sin\dfrac1x-\cos\dfrac1x,
-			\]
-			取 $x_n=\dfrac1{2n\pi-\alpha_n}$，其中 $0<\alpha_n<\dfrac{1}{4n\pi}$，可使 $f'(x_n)<0$，且 $x_n\to0$。故在含 $0$ 的任意区间内存在导数为负的点，从而 $f(x)$ 在该区间内并非单调递增。
+			因为 $f'(0)=1>0$，所以 $f(x)$ 在点 $x=0$ 处增大\\
+			又$	f'(x)=1+2x\sin\dfrac1x-\cos\dfrac1x$，取 $x_n=\dfrac1{2n\pi-\alpha_n}$，其中 $0<\alpha_n<\dfrac{1}{4n\pi}$，可使 $f'(x_n)<0$，且 $x_n\to0$\\
+			故在含 $0$ 的任意区间内存在导数为负的点，从而 $f(x)$ 在该区间内并非单调递增。
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			令 $g(x)=f(x)-f'(\xi)x$，则 $g'(\xi)=0$，$g''(\xi)=f''(\xi)\ne0$。不妨设 $g''(\xi)>0$，则 $\xi$ 为 $g$ 的严格极小值点，故在 $\xi$ 两侧可取 $x_1<\xi<x_2$ 使 $g(x_1)=g(x_2)$，即
-			\[
-			\dfrac{f(x_2)-f(x_1)}{x_2-x_1}=f'(\xi).
-			\]
-			$g''(\xi)<0$ 时同理。
+			令 $g(x)=f(x)-f'(\xi)x$，则 $g'(\xi)=0$，$g''(\xi)=f''(\xi)\ne0$\\
+			不妨设 $g''(\xi)>0$，则 $\xi$ 为 $g$ 的严格极小值点，故在 $\xi$ 两侧可取 $x_1<\xi<x_2$ 使 $g(x_1)=g(x_2)$，即$\dfrac{f(x_2)-f(x_1)}{x_2-x_1}=f'(\xi)$\\
+			$g''(\xi)<0$ 时同理
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			反证。若在 $(x_0,+\infty)$ 内 $f''(x)\ne0$，由 $f''$ 连续知 $f''$ 恒正或恒负。若 $f''>0$，则 $f'$ 严格递增，于是 $f'$ 的极限只能为 $0$，从而 $f'<0$，$f$ 严格递减；又 $\lim_{x\to x_0+}f(x)=0$，故 $f(x)<0$ 且递减，不可能再有 $\lim_{x\to+\infty}f(x)=0$，矛盾。$f''<0$ 同理。故至少存在一点 $\xi$ 使 $f''(\xi)=0$。
+			若在 $(x_0,+\infty)$ 内 $f''(x)\ne0$，由 $f''$ 连续知 $f''$ 恒正或恒负\\
+			若 $f''>0$，则 $f'$ 严格递增，于是 $f'$ 的极限只能为 $0$，从而 $f'<0$，$f$ 严格递减；\\
+			又 $\lim_{x\to x_0+}f(x)=0$，故 $f(x)<0$ 且递减，不可能再有 $\lim_{x\to+\infty}f(x)=0$，矛盾\\
+			$f''<0$ 同理，故至少存在一点 $\xi$ 使 $f''(\xi)=0$
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			令 $F(x)=e^x f(x)$，则 $F'(x)=e^x[f(x)+f'(x)]$。由洛必达法则，
-			\[
-			\lim_{x\to+\infty}f(x)=\lim_{x\to+\infty}\dfrac{F(x)}{e^x}
-			=\lim_{x\to+\infty}\dfrac{F'(x)}{e^x}
-			=\lim_{x\to+\infty}[f(x)+f'(x)]=A.
-			\]
-			当 $A$ 为无穷时，使用推广的洛必达法则，结论仍成立。
+			令 $F(x)=e^x f(x)$，则 $F'(x)=e^x[f(x)+f'(x)]$\\
+			由洛必达法则，\\
+			$
+			\begin{aligned}
+			\lim_{x\to+\infty}f(x)&=\lim_{x\to+\infty}\dfrac{F(x)}{e^x}\\
+			&=\lim_{x\to+\infty}\dfrac{F'(x)}{e^x}\\
+			&=\lim_{x\to+\infty}[f(x)+f'(x)]=A\\
+			\end{aligned}$\\
+			当 $A$ 为无穷时，使用推广的洛必达法则，结论仍成立
 		\end{proof}
 		
-		\item 设内接矩形的一边在底边上，长为 $x$，高为 $y$，则 $\dfrac yh=\dfrac{a-x}{a}$。面积
-		\[
-		S=xy=hx\left(1-\dfrac xa\right),
-		\]
-		当 $x=\dfrac a2$ 时取得最大值，最大面积为 $\dfrac{ah}{4}$。
+		\item $x=\dfrac a2$ 时取得最大值，为 $\dfrac{ah}{4}$
 		
-		\item 设抛物线上点为 $\left(\dfrac{t^2}{2p},t\right)$，距离平方为
-		\[
-		D(t)=\left(\dfrac{t^2}{2p}-p\right)^2+(t-p)^2.
-		\]
-		由 $D'(t)=0$ 得 $t=p\sqrt[3]{2}$，故最短距离为
-		\[
-		d_{\min}=p\sqrt{2-\dfrac32\sqrt[3]{2}}
-		=\dfrac p2\sqrt{8-6\sqrt[3]{2}},
-		\]
-		对应点为 $\left(\dfrac p2\sqrt[3]{4},p\sqrt[3]{2}\right)$。
+		\item 最短距离为$d_{\min}=p\sqrt{2-\dfrac32\sqrt[3]{2}}
+		=\dfrac p2\sqrt{8-6\sqrt[3]{2}}$，
+		对应点为 $\left(\dfrac p2\sqrt[3]{4},p\sqrt[3]{2}\right)$
 		
-		\item 设正午后 $t$ 小时，两船距离平方为
-		\[
-		D^2=(20t)^2+(82-16t)^2.
-		\]
-		求导得 $t=2$。故正午后 $2$ 小时（即 $14{:}00$）两船距离最近，最近距离为 $10\sqrt{41}$ 海里。
+		\item 下午两点距离最近，为 $10\sqrt{41}$ 海里
 		
-		\item 设长方体底面正方形边长为 $2x$，高为 $h$，则
-		\[
-		2x^2+h^2=R^2,\qquad V=4x^2h.
-		\]
-		由 $V^2=16x^4(R^2-2x^2)$ 求导得 $x^2=\dfrac{R^2}{3}$。故底面边长为 $\dfrac{2R}{\sqrt3}$，高为 $\dfrac{R}{\sqrt3}$。
+		\item 故底面边长为 $\dfrac{2R}{\sqrt3}$，高为 $\dfrac{R}{\sqrt3}$
 		
-		\item 设圆柱底面半径为 $r$，高为 $h$，则 $r^2+\dfrac{h^2}{4}=R^2$，体积
-		\[
-		V=\pi r^2h=\pi\left(R^2-\dfrac{h^2}{4}\right)h.
-		\]
-		当 $h=\dfrac{2R}{\sqrt3}$ 时体积最大，最大体积为
-		\[
-		V_{\max}=\dfrac{4\pi R^3}{3\sqrt3}=\dfrac{4\sqrt3\pi R^3}{9}.
-		\]
+		\item $h=\dfrac{2R}{\sqrt3}$ 时体积最大，为$V_{\max}=\dfrac{4\sqrt3\pi R^3}{9}$
 		
-		\item 设圆柱底面半径为 $r$，高为 $h$，则 $r^2+\dfrac{h^2}{4}=R^2$，表面积
-		\[
-		S=2\pi rh+2\pi r^2.
-		\]
-		当 $r=R\sqrt{\dfrac{5+\sqrt5}{10}}$、$h=2R\sqrt{\dfrac{5-\sqrt5}{10}}$ 时表面积最大，最大表面积为
-		\[
-		S_{\max}=\pi(1+\sqrt5)R^2.
-		\]
+		\item $r=R\sqrt{\dfrac{5+\sqrt5}{10}}$、$h=2R\sqrt{\dfrac{5-\sqrt5}{10}}$ 时表面积最大，为$S_{\max}=\pi(1+\sqrt5)R^2$
 		
-		\item 设圆锥高为 $h$，底面半径为 $r$，则 $r^2+h^2=l^2$，体积
-		\[
-		V=\dfrac{\pi}{3}r^2h=\dfrac{\pi}{3}(l^2-h^2)h.
-		\]
-		当 $h=\dfrac{l}{\sqrt3}$ 时体积最大，最大体积为
-		\[
-		V_{\max}=\dfrac{2\sqrt3\pi l^3}{27}.
-		\]
+		\item $h=\dfrac{l}{\sqrt3}$ 时体积最大，为$V_{\max}=\dfrac{2\sqrt3\pi l^3}{27}$
 		
-		\item 设船与河岸的夹角为 $\theta$，则船长为
-		\[
-		L(\theta)=a\csc\theta+b\sec\theta.
-		\]
-		令 $L'(\theta)=0$ 得 $\tan^3\theta=\dfrac ab$。故船的最大长度为
-		\[
-		L_{\max}=\left(a^{\dfrac23}+b^{\dfrac23}\right)^{\dfrac32}\text{ m}.
-		\]
+		\item 最大长度为$L_{\max}=\left(a^{\dfrac23}+b^{\dfrac23}\right)^{\dfrac32}m$
 		
 		\item 
 		\begin{proof}
-			由泰勒公式，
-			\[
-			f(x)-f(x_0)=\dfrac{f^{(n)}(x_0)}{n!}(x-x_0)^n+o((x-x_0)^n).
-			\]
-			当 $n$ 为奇数时，$(x-x_0)^n$ 在 $x_0$ 两侧异号，故 $f(x)-f(x_0)$ 在两侧异号，$f(x_0)$ 不是极值。当 $n$ 为偶数且 $f^{(n)}(x_0)>0$ 时，$f(x)-f(x_0)\ge0$，$f(x_0)$ 为极小值；当 $f^{(n)}(x_0)<0$ 时，$f(x)-f(x_0)\le0$，$f(x_0)$ 为极大值。
+			由泰勒公式，$	f(x)-f(x_0)=\dfrac{f^{(n)}(x_0)}{n!}(x-x_0)^n+o((x-x_0)^n)$\\
+			当 $n$ 为奇数时，$(x-x_0)^n$ 在 $x_0$ 两侧异号，故 $f(x)-f(x_0)$在两侧异号，$f(x_0)$ 不是极值\\
+			当 $n$ 为偶数且 $f^{(n)}(x_0)>0$ 时，$f(x)-f(x_0)\ge0$，$f(x_0)$ 为极小值；当 $f^{(n)}(x_0)<0$ 时，$f(x)-f(x_0)\le0$，$f(x_0)$ 为极大值
 		\end{proof}
 		
 		\item 
