@@ -3106,15 +3106,19 @@
 		\end{aligned}$
 		\item 
 		\begin{proof}
-			设$\lim\limits_{x\to+\infty}\dfrac{f'(x)}{g'(x)}=a,\quad\lim\limits_{x\to+\infty}g(x)=+\infty$\\
-			对任意$x>x_0$，由柯西中值定理，存在$\xi_x\in(x_0,x)$，使$\dfrac{f(x)-f(x_0)}{g(x)-g(x_0)}\to a$\\
+			设$\lim\limits_{x\to+\infty}\dfrac{f'(x)}{g'(x)}=a$，$\lim\limits_{x\to+\infty}g(x)=+\infty$\\
+			对任意$x>x_0$，由柯西中值定理，存在$\xi_x\in(x_0,x)$，使$\dfrac{f(x)-f(x_0)}{g(x)-g(x_0)}=\dfrac{f'(\xi_x)}{g'(\xi_x)}$\\
 			又因为\\
 			$
 			\begin{aligned}
 				\dfrac{f(x)-f(x_0)}{g(x)-g(x_0)}&=\dfrac{f(x)}{g(x)-g(x_0)}-\dfrac{f(x_0)}{g(x)-g(x_0)}\\
 				&=\left(\dfrac{f(x)}{g(x)}-\dfrac{f(x_0)}{g(x)}\right)\cdot\dfrac{g(x)}{g(x)-g(x_0)}
 			\end{aligned}
-			$
+			$\\
+			所以有
+			$\dfrac{f(x)}{g(x)}=\dfrac{f(x)-f(x_0)}{g(x)-g(x_0)}\cdot\left(1-\dfrac{g(x_0)}{g(x)}\right)+\dfrac{f(x_0)}{g(x)}$\\
+			因为$\lim\limits_{x\to+\infty}g(x)=+\infty$，故有$1-\dfrac{g(x_0)}{g(x)}\to1$，$1-\dfrac{f(x_0)}{f(x)}\to0$
+			因此$\lim\limits_{x\to+\infty}\dfrac{f(x)}{g(x)}=a$
 		\end{proof}
 	\end{enumerate}
 \end{document}
