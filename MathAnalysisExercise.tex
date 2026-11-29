@@ -11,10 +11,42 @@
 \author{zyc}
 
 \begin{document}
-	\maketitle
-	\newpage
-	\tableofcontents
-	\newpage
 	
-	
+	\begin{enumerate}[start=3194]
+		\item \(u=\frac{1}{\sqrt{x^2+y^2}}.\)
+		
+		解 \quad 函数 \(u=\frac{1}{\sqrt{x^2+y^2}}\) 在点 \((0,0)\) 无定义,故原点 \((0,0)\) 为此函数的不连续点. 以下各题类似情况,不再说明.
+		
+		\item \(u=\frac{xy}{x+y}.\)
+		
+		解 \quad 直线 \(x+y=0\) 上的一切点均为 \(u=\frac{xy}{x+y}\) 的不连续点.
+		
+		\item \(u=\frac{x+y}{x^3+y^3}.\)
+		
+		解 \quad 对于任意不等于零的实数 \(a\),有
+		\[
+		\lim_{\substack{x\to a \\ y\to -a}} \frac{x+y}{x^3+y^3} = \lim_{\substack{x\to a \\ y\to -a}} \frac{1}{x^2-xy+y^2} = \frac{1}{3a^2}.
+		\]
+		于是,对于直线 \(x+y=0\) 上除去原点 \(O\) 外的一切点均为可移去的不连续点. 而原点 \(O(0,0)\) 为无穷型不连续点.
+		
+		\item \(u=\sin\frac{1}{xy}.\)
+		
+		解 \quad \(xy=0\) 上的一切点即两坐标轴上的诸点均为 \(u=\sin\frac{1}{xy}\) 的不连续点.
+		
+		\item \(u=\frac{1}{\sin x\sin y}.\)
+		
+		解 \quad 直线 \(x=m\pi\) 及 \(y=n\pi\ (m,n=0,\pm1,\pm2,\cdots)\) 上的各点均为 \(u=\frac{1}{\sin x\sin y}\) 的不连续点.
+		
+		\item \(u=\ln(1-x^2-y^2).\)
+		
+		解 \quad 圆周 \(x^2+y^2=1\) 上各点是 \(u=\ln(1-x^2-y^2)\) 的不连续点.
+		
+		\item \(u=\frac{1}{xyz}.\)
+		
+		解 \quad 坐标面 \(x=0,\ y=0,\ z=0\) 上各点均为 \(u=\frac{1}{xyz}\) 的不连续点.
+		
+		\item \(u=\ln\frac{1}{\sqrt{(x-a)^2+(y-b)^2+(z-c)^2}}.\)
+		
+		解 \quad 点 \((a,b,c)\) 为 \(u=\ln\frac{1}{\sqrt{(x-a)^2+(y-b)^2+(z-c)^2}}\) 的不连续点.
+	\end{enumerate}
 \end{document}
