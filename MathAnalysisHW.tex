@@ -3107,7 +3107,14 @@
 		\item 
 		\begin{proof}
 			设$\lim\limits_{x\to+\infty}\dfrac{f'(x)}{g'(x)}=a,\quad\lim\limits_{x\to+\infty}g(x)=+\infty$\\
-			对任意$x>x_0$，由柯西中值定理，存在$\psi$
+			对任意$x>x_0$，由柯西中值定理，存在$\xi_x\in(x_0,x)$，使$\dfrac{f(x)-f(x_0)}{g(x)-g(x_0)}\to a$\\
+			又因为\\
+			$
+			\begin{aligned}
+				\dfrac{f(x)-f(x_0)}{g(x)-g(x_0)}&=\dfrac{f(x)}{g(x)-g(x_0)}-\dfrac{f(x_0)}{g(x)-g(x_0)}\\
+				&=\left(\dfrac{f(x)}{g(x)}-\dfrac{f(x_0)}{g(x)}\right)\cdot\dfrac{g(x)}{g(x)-g(x_0)}
+			\end{aligned}
+			$
 		\end{proof}
 	\end{enumerate}
 \end{document}
