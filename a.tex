@@ -1,0 +1,122 @@
+\documentclass{article}
+\usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsmath,pgfornament,shapepar,hyperref,amsthm}
+\usepgfplotslibrary{polar,colormaps,colorbrewer}
+\pgfplotsset{compat=1.16}
+\newsavebox{\bbox}
+\usetikzlibrary{calc,decorations.markings,positioning,intersections,arrows,shapes.geometric,through,decorations.pathmorphing,arrows.meta,quotes,mindmap,shapes.symbols,shapes.arrows,automata,angles,3d,trees,shadows,automata,arrows,shapes.callouts,patterns,scopes,math}
+\usepackage[a4paper, left=25mm, right=25mm, top=30mm, bottom=30mm]{geometry}
+
+\title{标题}
+\date{\today}
+\author{zyc}
+
+\begin{document}
+	\documentclass[12pt]{ctexart}
+	\usepackage{amsmath, amssymb, amsthm}
+	\usepackage{enumitem}
+	\usepackage{geometry}
+	\geometry{a4paper, margin=1in}
+	
+	% 将 proof 环境的默认名称修改为“证明”，并取消末尾的 QED 符号
+	\renewcommand{\proofname}{\textbf{证明}}
+	\renewcommand{\qedsymbol}{}
+	
+	\begin{document}
+		
+		\begin{enumerate}[label=【\arabic*】, start=80, leftmargin=*]
+			
+			\item 证明：\(\lim_{n \to \infty} \frac{n^k}{a^n} = 0 \ (a > 1)\)。\\
+			\textbf{提示} \quad \(a^n > \frac{n^2(a-1)^2}{4} \ (n > 2)\)。分别就 \(k \le 0\), \(k = 1\) 及 \(k > 0\) 且 \(k \neq 1\) 三种情形加以证明。
+			\begin{proof}
+				\textbf{情形一：\(k \le 0\)。} \\
+				由于 \(n \ge 1\)，有 \(n^k \le 1\)。又因为 \(a > 1\)，所以 \(a^n \to \infty\)。
+				因此 \(0 \le \frac{n^k}{a^n} \le \frac{1}{a^n}\)。由夹逼定理可知，\(\lim_{n \to \infty} \frac{n^k}{a^n} = 0\)。
+				
+				\textbf{情形二：\(k = 1\)。} \\
+				根据提示，当 \(n > 2\) 时，\(a^n > \frac{n^2(a-1)^2}{4}\)。
+				因此 \(0 < \frac{n}{a^n} < \frac{n}{\frac{n^2(a-1)^2}{4}} = \frac{4}{n(a-1)^2}\)。
+				由于 \(\lim_{n \to \infty} \frac{4}{n(a-1)^2} = 0\)，由夹逼定理可知，\(\lim_{n \to \infty} \frac{n}{a^n} = 0\)。
+				
+				\textbf{情形三：\(k > 0\) 且 \(k \neq 1\)。} \\
+				若 \(0 < k < 1\)，则对于 \(n \ge 1\)，有 \(n^k < n\)。
+				由情形二可知，\(0 < \frac{n^k}{a^n} < \frac{n}{a^n} \to 0\)，故极限为 \(0\)。
+				
+				若 \(k > 1\)，取正整数 \(m\) 使得 \(m > k\)。令 \(a = 1 + h \ (h > 0)\)。由二项式定理，当 \(n > m\) 时，
+				\[
+				a^n = (1+h)^n > \binom{n}{m}h^m = \frac{n(n-1)\cdots(n-m+1)}{m!}h^m
+				\]
+				当 \(n > 2m\) 时，\(n-j > \frac{n}{2} \ (0 \le j \le m-1)\)，于是
+				\[
+				a^n > \frac{(n/2)^m}{m!}h^m = \frac{h^m}{2^m m!} n^m
+				\]
+				令 \(C = \frac{h^m}{2^m m!} > 0\)，则 \(0 < \frac{n^k}{a^n} < \frac{n^k}{C n^m} = \frac{1}{C n^{m-k}}\)。
+				因为 \(m > k\)，所以 \(m-k > 0\)，从而 \(\lim_{n \to \infty} \frac{1}{C n^{m-k}} = 0\)。
+				由夹逼定理可知，\(\lim_{n \to \infty} \frac{n^k}{a^n} = 0\)。
+			\end{proof}
+			
+			\item 证明：\(\lim_{n \to \infty} \frac{a^n}{n!} = 0\)。\\
+			\textbf{提示} \quad 令 \(k\) 表示任一大于 \(|a|\) 的正整数，则当 \(n > k\) 时，有 \(0 < \left| \frac{a^n}{n!} \right| < \frac{|a|^{k+1}}{n}\)。
+			\begin{proof}
+				设 \(k\) 为一大于 \(|a|\) 的正整数。当 \(n > k\) 时，
+				\[
+				\left| \frac{a^n}{n!} \right| = \frac{|a|^n}{1 \cdot 2 \cdots k \cdot (k+1) \cdots n} = \frac{|a|^k}{k!} \cdot \frac{|a|}{k+1} \cdot \frac{|a|}{k+2} \cdots \frac{|a|}{n}
+				\]
+				由于 \(k > |a|\)，对于所有的 \(j \ge 1\)，均有 \(\frac{|a|}{k+j} < 1\)。故
+				\[
+				\left| \frac{a^n}{n!} \right| = \frac{|a|^k}{k!} \cdot \frac{|a|}{n} \cdot \prod_{j=1}^{n-k-1} \frac{|a|}{k+j} < \frac{|a|^k}{k!} \cdot \frac{|a|}{n}
+				\]
+				由于 \(k! \ge 1\)，因此 \(\frac{|a|^k}{k!} \cdot \frac{|a|}{n} \le \frac{|a|^{k+1}}{n}\)。于是
+				\[
+				0 < \left| \frac{a^n}{n!} \right| < \frac{|a|^{k+1}}{n}
+				\]
+				因为 \(a\) 和 \(k\) 都是固定的常数，所以 \(\lim_{n \to \infty} \frac{|a|^{k+1}}{n} = 0\)。
+				由夹逼定理可知，\(\lim_{n \to \infty} \frac{a^n}{n!} = 0\)。
+			\end{proof}
+			
+			\item 证明：\(\lim_{n \to \infty} n q^n = 0 \ (|q| < 1)\)。\\
+			\textbf{提示} \quad 分别就 \(0 < q < 1\), \(-1 < q < 0\) 及 \(q = 0\) 三种情形加以证明。
+			\begin{proof}
+				\textbf{情形一：\(q = 0\)。} \\
+				显然 \(n q^n = 0\) 对所有 \(n\) 成立，故 \(\lim_{n \to \infty} n q^n = 0\)。
+				
+				\textbf{情形二：\(0 < q < 1\)。} \\
+				令 \(q = \frac{1}{1+h}\)，其中 \(h = \frac{1}{q} - 1 > 0\)。由二项式定理，当 \(n \ge 2\) 时，
+				\[
+				(1+h)^n = 1 + nh + \frac{n(n-1)}{2}h^2 + \cdots > \frac{n(n-1)}{2}h^2
+				\]
+				因此
+				\[
+				0 < n q^n = \frac{n}{(1+h)^n} < \frac{n}{\frac{n(n-1)}{2}h^2} = \frac{2}{(n-1)h^2}
+				\]
+				由于 \(\lim_{n \to \infty} \frac{2}{(n-1)h^2} = 0\)，由夹逼定理可知，\(\lim_{n \to \infty} n q^n = 0\)。
+				
+				\textbf{情形三：\(-1 < q < 0\)。} \\
+				令 \(p = -q\)，则 \(0 < p < 1\)。由于 \(|n q^n| = n |q|^n = n p^n\)，由情形二可知 \(\lim_{n \to \infty} n p^n = 0\)。
+				因此 \(\lim_{n \to \infty} |n q^n| = 0\)，从而 \(\lim_{n \to \infty} n q^n = 0\)。
+			\end{proof}
+			
+			\item 证明：\(\lim_{n \to \infty} \sqrt[n]{a} = 1 \ (a > 0)\)。\\
+			\textbf{提示} \quad 分别就 \(a = 1\), \(a > 1\) 及 \(0 < a < 1\) 三种情形加以证明。
+			\begin{proof}
+				\textbf{情形一：\(a = 1\)。} \\
+				此时 \(\sqrt[n]{a} = \sqrt[n]{1} = 1\)，故极限为 \(1\)。
+				
+				\textbf{情形二：\(a > 1\)。} \\
+				令 \(x_n = \sqrt[n]{a} - 1\)，则 \(x_n > 0\)。由伯努利不等式（或二项式定理），
+				\[
+				a = (1+x_n)^n \ge 1 + n x_n > n x_n
+				\]
+				因此 \(0 < x_n < \frac{a}{n}\)。由于 \(\lim_{n \to \infty} \frac{a}{n} = 0\)，由夹逼定理可知 \(\lim_{n \to \infty} x_n = 0\)。
+				从而 \(\lim_{n \to \infty} \sqrt[n]{a} = \lim_{n \to \infty} (x_n + 1) = 1\)。
+				
+				\textbf{情形三：\(0 < a < 1\)。} \\
+				令 \(b = \frac{1}{a} > 1\)。由情形二可知 \(\lim_{n \to \infty} \sqrt[n]{b} = 1\)。因此
+				\[
+				\lim_{n \to \infty} \sqrt[n]{a} = \lim_{n \to \infty} \frac{1}{\sqrt[n]{b}} = \frac{1}{1} = 1
+				\]
+			\end{proof}
+			
+		\end{enumerate}
+		
+	\end{document}
+\end{document}
