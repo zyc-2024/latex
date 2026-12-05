@@ -20,129 +20,128 @@
 		
 		\item 
 		\begin{proof}
-			利用柯西准则。\\
-			对于任意正整数 \(n > m\)，考虑两式的差的绝对值：
-			\[
+			利用柯西准则\\
+			对于任意正整数 \(n > m\)，考虑两式的差的绝对值
+			\(
 			|x_n - x_m| = |a_{m+1}q^{m+1} + a_{m+2}q^{m+2} + \cdots + a_n q^n|
-			\]\\
-			由于 \(|a_k| < M\)，由三角不等式可得：
-			\[
-			|x_n - x_m| \le M (|q|^{m+1} + |q|^{m+2} + \cdots + |q|^n) = M |q|^{m+1} \frac{1 - |q|^{n-m}}{1 - |q|}
-			\]\\
-			因为 \(|q| < 1\)，所以 \(1 - |q|^{n-m} < 1\)，从而：
-			\[
-			|x_n - x_m| < \frac{M}{1 - |q|} |q|^{m+1}
-			\]\\
-			对于任意给定的 \(\varepsilon > 0\)，由于 \(\lim_{m \to \infty} |q|^{m+1} = 0\)，存在正整数 \(N\)，使得当 \(m > N\) 时，有 \(\frac{M}{1 - |q|} |q|^{m+1} < \varepsilon\)。\\
-			于是，当 \(n > m > N\) 时，恒有 \(|x_n - x_m| < \varepsilon\)。
-			由柯西收敛准则可知，数列 \(\{x_n\}\) 收敛。
+			\)\\
+			由于 \(|a_k| < M\)，由三角不等式可得
+			\(
+			|x_n - x_m| \le M (|q|^{m+1} + |q|^{m+2} + \cdots + |q|^n) = M |q|^{m+1} \dfrac{1 - |q|^{n-m}}{1 - |q|}
+			\)\\
+			因为 \(|q| < 1\)，所以 \(1 - |q|^{n-m} < 1\)，从而
+			\(
+			|x_n - x_m| < \dfrac{M}{1 - |q|} |q|^{m+1}
+			\)\\
+			对于任意给定的 \(\varepsilon > 0\)，由于 \(\lim_{m \to \infty} |q|^{m+1} = 0\)，存在正整数 \(N\)，使得当 \(m > N\) 时，有 \(\dfrac{M}{1 - |q|} |q|^{m+1} < \varepsilon\)\\
+			于是，当 \(n > m > N\) 时，恒有 \(|x_n - x_m| < \varepsilon\)
+			由柯西收敛准则可知，数列 \(\{x_n\}\) 收敛
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			利用柯西准则。对于任意正整数 \(n > m\)，有：
-			\[
-			|x_n - x_m| = \left| \sum_{k=m+1}^n \frac{\sin k}{2^k} \right| \le \sum_{k=m+1}^n \left| \frac{\sin k}{2^k} \right| \le \sum_{k=m+1}^n \frac{1}{2^k}
-			\]\\
-			这是一个等比数列的部分和：
-			\[
-			\sum_{k=m+1}^n \frac{1}{2^k} = \frac{1}{2^{m+1}} \frac{1 - (1/2)^{n-m}}{1 - 1/2} < \frac{1}{2^{m+1}} \cdot 2 = \frac{1}{2^m}
-			\]\\
-			对于任意给定的 \(\varepsilon > 0\)，由于 \(\lim_{m \to \infty} \frac{1}{2^m} = 0\)，存在正整数 \(N\)，当 \(m > N\) 时，有 \(\frac{1}{2^m} < \varepsilon\)。\\
-			于是当 \(n > m > N\) 时，有 \(|x_n - x_m| < \varepsilon\)。
-			由柯西收敛准则可知，数列 \(\{x_n\}\) 收敛。
+			利用柯西准则对于任意正整数 \(n > m\)，有
+			\(
+			|x_n - x_m| = \left| \sum_{k=m+1}^n \dfrac{\sin k}{2^k} \right| \le \sum_{k=m+1}^n \left| \dfrac{\sin k}{2^k} \right| \le \sum_{k=m+1}^n \dfrac{1}{2^k}
+			\)\\
+			这是一个等比数列的部分和
+			\(
+			\sum_{k=m+1}^n \dfrac{1}{2^k} = \dfrac{1}{2^{m+1}} \dfrac{1 - (1/2)^{n-m}}{1 - 1/2} < \dfrac{1}{2^{m+1}} \cdot 2 = \dfrac{1}{2^m}
+			\)\\
+			对于任意给定的 \(\varepsilon > 0\)，由于 \(\lim_{m \to \infty} \dfrac{1}{2^m} = 0\)，存在正整数 \(N\)，当 \(m > N\) 时，有 \(\dfrac{1}{2^m} < \varepsilon\)\\
+			于是当 \(n > m > N\) 时，有 \(|x_n - x_m| < \varepsilon\)
+			由柯西收敛准则可知，数列 \(\{x_n\}\) 收敛
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			同样利用柯西准则。对于 \(n > m\)，有：
-			\[
-			|x_n - x_m| \le \sum_{k=m+1}^n \left| \frac{\cos k!}{k(k+1)} \right| \le \sum_{k=m+1}^n \frac{1}{k(k+1)}
-			\]\\
-			利用裂项相消法：
-			\[
-			\sum_{k=m+1}^n \frac{1}{k(k+1)} = \sum_{k=m+1}^n \left( \frac{1}{k} - \frac{1}{k+1} \right) = \frac{1}{m+1} - \frac{1}{n+1} < \frac{1}{m+1}
-			\]\\
-			对于任意给定的 \(\varepsilon > 0\)，存在正整数 \(N = \lfloor \frac{1}{\varepsilon} \rfloor\)，当 \(m > N\) 时，有 \(\frac{1}{m+1} < \varepsilon\)。\\
-			因此，当 \(n > m > N\) 时，\(|x_n - x_m| < \varepsilon\)。
-			由柯西收敛准则可知，数列 \(\{x_n\}\) 收敛。
+			同样利用柯西准则对于 \(n > m\)，有
+			\(
+			|x_n - x_m| \le \sum_{k=m+1}^n \left| \dfrac{\cos k!}{k(k+1)} \right| \le \sum_{k=m+1}^n \dfrac{1}{k(k+1)}
+			\)\\
+			利用裂项相消法
+			\(
+			\sum_{k=m+1}^n \dfrac{1}{k(k+1)} = \sum_{k=m+1}^n \left( \dfrac{1}{k} - \dfrac{1}{k+1} \right) = \dfrac{1}{m+1} - \dfrac{1}{n+1} < \dfrac{1}{m+1}
+			\)\\
+			对于任意给定的 \(\varepsilon > 0\)，存在正整数 \(N = \lfloor \dfrac{1}{\varepsilon} \rfloor\)，当 \(m > N\) 时，有 \(\dfrac{1}{m+1} < \varepsilon\)\\
+			因此，当 \(n > m > N\) 时，\(|x_n - x_m| < \varepsilon\)
+			由柯西收敛准则可知，数列 \(\{x_n\}\) 收敛
 		\end{proof}
 		
 		\item 
 		\begin{proof}
 			利用单调有界原理，
-			显然，对于任意 \(n \ge 1\)，\(x_{n+1} - x_n = \frac{1}{(n+1)^2} > 0\)，故数列 \(\{x_n\}\) 是单调递增的。\\
-			又因为当 \(k \ge 2\) 时，\(\frac{1}{k^2} < \frac{1}{k(k-1)} = \frac{1}{k-1} - \frac{1}{k}\)，\\所以：
-			\[
-			x_n = 1 + \sum_{k=2}^n \frac{1}{k^2} < 1 + \sum_{k=2}^n \left( \frac{1}{k-1} - \frac{1}{k} \right) = 1 + \left( 1 - \frac{1}{n} \right) = 2 - \frac{1}{n} < 2
-			\]\\
-			这说明数列 \(\{x_n\}\) 有上界 \(2\)。\\
-			由单调有界定理可知，数列 \(\{x_n\}\) 收敛。
+			显然，对于任意 \(n \ge 1\)，\(x_{n+1} - x_n = \dfrac{1}{(n+1)^2} > 0\)，故数列 \(\{x_n\}\) 是单调递增的\\
+			又因为当 \(k \ge 2\) 时，\(\dfrac{1}{k^2} < \dfrac{1}{k(k-1)} = \dfrac{1}{k-1} - \dfrac{1}{k}\)，\\所以
+			\(
+			x_n = 1 + \sum_{k=2}^n \dfrac{1}{k^2} < 1 + \sum_{k=2}^n \left( \dfrac{1}{k-1} - \dfrac{1}{k} \right) = 1 + \left( 1 - \dfrac{1}{n} \right) = 2 - \dfrac{1}{n} < 2
+			\)\\
+			这说明数列 \(\{x_n\}\) 有上界 \(2\)\\
+			由单调有界定理可知，数列 \(\{x_n\}\) 收敛
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			令 \(S_n = \sum_{k=2}^n |x_k - x_{k-1}| \ (n \ge 2)\)。由题意知 \(S_n < C\)，即数列 \(\{S_n\}\) 有上界。\\
-			且 \(S_{n+1} - S_n = |x_{n+1} - x_n| \ge 0\)，说明 \(\{S_n\}\) 是单调递增数列。\\
-			由单调有界定理可知，\(\{S_n\}\) 收敛。\\
-			对于任意 \(n > m \ge 2\)，由三角不等式得：
-			\[
+			令 \(S_n = \sum_{k=2}^n |x_k - x_{k-1}| \ (n \ge 2)\)由题意知 \(S_n < C\)，即数列 \(\{S_n\}\) 有上界\\
+			且 \(S_{n+1} - S_n = |x_{n+1} - x_n| \ge 0\)，说明 \(\{S_n\}\) 是单调递增数列\\
+			由单调有界定理可知，\(\{S_n\}\) 收敛\\
+			对于任意 \(n > m \ge 2\)，由三角不等式得
+			\(
 			|x_n - x_m| = \left| \sum_{k=m+1}^n (x_k - x_{k-1}) \right| \le \sum_{k=m+1}^n |x_k - x_{k-1}| = S_n - S_m
-			\]\\
-			因为 \(\{S_n\}\) 收敛，所以它是柯西列。即对于任意 \(\varepsilon > 0\)，存在 \(N\)，当 \(n > m > N\) 时，\(S_n - S_m < \varepsilon\)，从而 \(|x_n - x_m| < \varepsilon\)。\\
-			因此 \(\{x_n\}\) 是柯西列，必定收敛。\\
+			\)\\
+			因为 \(\{S_n\}\) 收敛，所以它是柯西列即对于任意 \(\varepsilon > 0\)，存在 \(N\)，当 \(n > m > N\) 时，\(S_n - S_m < \varepsilon\)，从而 \(|x_n - x_m| < \varepsilon\)\\
+			因此 \(\{x_n\}\) 是柯西列，必定收敛\\
 			
-			考虑收敛数列 \(x_n = \sum_{k=1}^n \frac{(-1)^{k-1}}{k} = 1 - \frac{1}{2} + \frac{1}{3} - \cdots + \frac{(-1)^{n-1}}{n}\)。\\
-			由莱布尼茨交错级数判别法知，该数列收敛。\\
-			但对于其变差和：
-			\[
-			\sum_{k=2}^n |x_k - x_{k-1}| = \sum_{k=2}^n \left| \frac{(-1)^{k-1}}{k} \right| = \sum_{k=2}^n \frac{1}{k}
-			\]\\
-			由于调和级数发散，所以该变差和趋于无穷大，无上界。\\
-			因此 \(\{x_n\}\) 是一个收敛但非有界变差的数列。
+			考虑收敛数列 \(x_n = \sum_{k=1}^n \dfrac{(-1)^{k-1}}{k} = 1 - \dfrac{1}{2} + \dfrac{1}{3} - \cdots + \dfrac{(-1)^{n-1}}{n}\)\\
+			由莱布尼茨交错级数判别法知，该数列收敛\\
+			但对于其变差和
+			\(
+			\sum_{k=2}^n |x_k - x_{k-1}| = \sum_{k=2}^n \left| \dfrac{(-1)^{k-1}}{k} \right| = \sum_{k=2}^n \dfrac{1}{k}
+			\)\\
+			由于调和级数发散，所以该变差和趋于无穷大，无上界\\
+			因此 \(\{x_n\}\) 是一个收敛但非有界变差的数列
 		\end{proof}
 		
 		\item
 		\begin{proof}[解]
-			柯西准则的内容为：数列 \(\{x_n\}\) 收敛 \(\iff \forall \varepsilon > 0, \exists N \in \mathbb{N}, \forall n, m > N\)，有 \(|x_n - x_m| < \varepsilon\)。\\
-			因此，“数列 \(\{x_n\}\) 不满足柯西准则”的含义是对上述命题的否定：\\
-			\(\exists \varepsilon_0 > 0, \forall N \in \mathbb{N}, \exists n_0, m_0 > N\)，使得 \(|x_{n_0} - x_{m_0}| \ge \varepsilon_0\)。
-		\end{proof}
-		
-		\item 。
-		\begin{proof}
-			取 \(\varepsilon_0 = \frac{1}{2}\)。对于任意给定的正整数 \(N\)，取 \(m = N+1\) 以及 \(n = 2m = 2N+2\)。显然 \(n > m > N\)。\\
-			考察这两项的距离：
-			\[
-			|x_n - x_m| = x_{2m} - x_m = \frac{1}{m+1} + \frac{1}{m+2} + \cdots + \frac{1}{2m}
-			\]\\
-			该式共有 \(m\) 项，且每一项都大于或等于最后一项 \(\frac{1}{2m}\)，因此：
-			\[
-			|x_n - x_m| \ge m \cdot \frac{1}{2m} = \frac{1}{2} = \varepsilon_0
-			\]\\
-			这说明存在 \(\varepsilon_0 = \frac{1}{2} > 0\)，对任意的 \(N\)，都能找到 \(n, m > N\)，使得 \(|x_n - x_m| \ge \varepsilon_0\)。\\
-			因此数列 \(\{x_n\}\) 不满足柯西准则，故数列发散。
+			柯西准则的内容为数列 \(\{x_n\}\) 收敛 \(\iff \forall \varepsilon > 0, \exists N \in \mathbb{N}, \forall n, m > N\)，有 \(|x_n - x_m| < \varepsilon\)\\
+			因此，“数列 \(\{x_n\}\) 不满足柯西准则”的含义是对上述命题的否定\\
+			\(\exists \varepsilon_0 > 0, \forall N \in \mathbb{N}, \exists n_0, m_0 > N\)，使得 \(|x_{n_0} - x_{m_0}| \ge \varepsilon_0\)
 		\end{proof}
 		
 		\item 
 		\begin{proof}
-			令原数列为 \(S_n = \frac{1}{n} \sum_{k=1}^n (-1)^{k-1} k\)\\
-			先计算和式 \(A_n = \sum_{k=1}^n (-1)^{k-1} k\)。\\
-			当 \(n\) 为偶数时，设 \(n = 2m\)，则：
-			\[
-			A_{2m} = (1-2) + (3-4) + \cdots + (2m-1-2m) = \underbrace{(-1) + (-1) + \cdots + (-1)}_{m\text{项}} = -m
-			\]\\
-			当 \(n\) 为奇数时，设 \(n = 2m-1\)，则：
-			\[
+			取 \(\varepsilon_0 = \dfrac{1}{2}\)对于任意给定的正整数 \(N\)，取 \(m = N+1\) 以及 \(n = 2m = 2N+2\)显然 \(n > m > N\)\\
+			考察这两项的距离
+			\(
+			|x_n - x_m| = x_{2m} - x_m = \dfrac{1}{m+1} + \dfrac{1}{m+2} + \cdots + \dfrac{1}{2m}
+			\)\\
+			该式共有 \(m\) 项，且每一项都大于或等于最后一项 \(\dfrac{1}{2m}\)，因此
+			\(
+			|x_n - x_m| \ge m \cdot \dfrac{1}{2m} = \dfrac{1}{2} = \varepsilon_0
+			\)\\
+			这说明存在 \(\varepsilon_0 = \dfrac{1}{2} > 0\)，对任意的 \(N\)，都能找到 \(n, m > N\)，使得 \(|x_n - x_m| \ge \varepsilon_0\)\\
+			因此数列 \(\{x_n\}\) 不满足柯西准则，故数列发散
+		\end{proof}
+		
+		\item 
+		\begin{proof}
+			令原数列为 \(S_n = \dfrac{1}{n} \sum_{k=1}^n (-1)^{k-1} k\)\\
+			先计算和式 \(A_n = \sum_{k=1}^n (-1)^{k-1} k\)\\
+			当 \(n\) 为偶数时，设 \(n = 2m\)，则
+			\(
+			A_{2m} = (1-2) + (3-4) + \cdots + (2m-1-2m) = \underbrace{(-1) + (-1) + \cdots + (-1)}_{m\text{}} = -m
+			\)\\
+			当 \(n\) 为奇数时，设 \(n = 2m-1\)，则
+			\(
 			A_{2m-1} = A_{2m-2} + (2m-1) = -(m-1) + 2m - 1 = m
-			\]
+			\)\\
 			
-			接下来考察原数列的偶子列和奇子列：
 			\begin{itemize}
-				\item 偶子列：\(S_{2m} = \frac{A_{2m}}{2m} = \frac{-m}{2m} = -\frac{1}{2}\)，其极限为 \(\lim_{m \to \infty} S_{2m} = -\frac{1}{2}\)。
-				\item 奇子列：\(S_{2m-1} = \frac{A_{2m-1}}{2m-1} = \frac{m}{2m-1}\)，其极限为 \(\lim_{m \to \infty} S_{2m-1} = \frac{1}{2}\)。
+				\item 偶子列\(S_{2m} = \dfrac{A_{2m}}{2m} = \dfrac{-m}{2m} = -\dfrac{1}{2}\)，其极限为 \(\lim_{m \to \infty} S_{2m} = -\dfrac{1}{2}\)
+				\item 奇子列\(S_{2m-1} = \dfrac{A_{2m-1}}{2m-1} = \dfrac{m}{2m-1}\)，其极限为 \(\lim_{m \to \infty} S_{2m-1} = \dfrac{1}{2}\)
 			\end{itemize}
-			由于偶子列和奇子列收敛到不同的极限，所以原数列 \(\{S_n\}\) 的极限不存在（发散）。
+			由于偶子列和奇子列收敛到不同的极限，所以原数列 \(\{S_n\}\) 的极限不存在（发散）
 		\end{proof}
 		
 	\end{enumerate}
