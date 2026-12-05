@@ -3092,10 +3092,13 @@
 		\item $ $\\
 		$
 		\begin{aligned}
-			S&=\dfrac{1}{2}\oint xdy-ydx
-			S&=\int_{-2}^{4}\left(\dfrac{y+2}{2}-\dfrac{y^2-4}{4}\right)dy\\
-			&=\dfrac{1}{4}\int_{-2}^{4}\left(-y^2+2y+8\right)dy\\
-			&=9
+			S&=\dfrac{1}{2}\oint xdy-ydx\\
+			&=\dfrac{1}{2}\oint\left((a\cos t)(b\cos t)-(b\sin t)(-a\sin t)\right)\\
+			&=\dfrac{1}{2}\oint\left(ab(\cos^2t+\sin^2t)\right)\\
+			&=\dfrac{1}{2}\oint ab\\
+			&=\dfrac{1}{2}\int_{0}^{2\pi}abdt
+			&=\dfrac{1}{2}ab\cdot2\pi
+			&=\pi ab
 		\end{aligned}
 		$
 	\end{enumerate}
