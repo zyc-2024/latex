@@ -67,9 +67,9 @@
 		\item 
 		\begin{proof} $ $ \\
 			\textbf{①\(q = 0\)} \\
-			显然 \(n q^n = 0\) 对所有 \(n\) 成立，故 \(\lim_{n \to \infty} n q^n = 0\)（？\\
+			显然 \(n q^n = 0\) 对所有 \(n\) 成立，故 \(\lim_{n \to \infty} n q^n = 0\)（？
 			
-			\textbf{②\(0 < q < 1\)} 
+			\textbf{②\(0 < q < 1\)} \\
 			令 \(q = \frac{1}{1+h}\)，其中 \(h = \frac{1}{q} - 1 > 0\)\\
 			由二项式定理，当 \(n \ge 2\) 时，
 			\(
@@ -79,9 +79,9 @@
 			\(
 			0 < n q^n = \frac{n}{(1+h)^n} < \frac{n}{\frac{n(n-1)}{2}h^2} = \frac{2}{(n-1)h^2}
 			\)\\
-			由于 \(\lim_{n \to \infty} \frac{2}{(n-1)h^2} = 0\)，由夹逼定理可知，\(\lim_{n \to \infty} n q^n = 0\)\\
+			由于 \(\lim_{n \to \infty} \frac{2}{(n-1)h^2} = 0\)，由夹逼定理可知，\(\lim_{n \to \infty} n q^n = 0\)
 			
-			\textbf{③\(-1 < q < 0\)} 
+			\textbf{③\(-1 < q < 0\)} \\
 			令 \(p = -q\)，则 \(0 < p < 1\)\\
 			由于 \(|n q^n| = n |q|^n = n p^n\)，由情形二可知 \(\lim_{n \to \infty} n p^n = 0\)\\
 			因此 \(\lim_{n \to \infty} |n q^n| = 0\)，从而 \(\lim_{n \to \infty} n q^n = 0\)
@@ -89,8 +89,8 @@
 		
 		\item 
 		\begin{proof} $ $ \\
-			\textbf{①\(a = 1\)} 
-			此时 \(\sqrt[n]{a} = \sqrt[n]{1} = 1\)，故极限为 \(1\)\\
+			\textbf{①\(a = 1\)} \\
+			此时 \(\sqrt[n]{a} = \sqrt[n]{1} = 1\)，故极限为 \(1\)
 			
 			\textbf{②\(a > 1\)} \\
 			令 \(x_n = \sqrt[n]{a} - 1\)，则 \(x_n > 0\)\\
@@ -100,7 +100,7 @@
 			\)\\
 			因此 \(0 < x_n < \frac{a}{n}\)\\
 			由于 \(\lim_{n \to \infty} \frac{a}{n} = 0\)，由夹逼定理可知 \(\lim_{n \to \infty} x_n = 0\)\\
-			从而 \(\lim_{n \to \infty} \sqrt[n]{a} = \lim_{n \to \infty} (x_n + 1) = 1\)\\
+			从而 \(\lim_{n \to \infty} \sqrt[n]{a} = \lim_{n \to \infty} (x_n + 1) = 1\)
 			
 			\textbf{③\(0 < a < 1\)} \\
 			令 \(b = \frac{1}{a} > 1\)\\
