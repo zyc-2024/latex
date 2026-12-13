@@ -3637,5 +3637,46 @@
 			因此$\lim\limits_{x\to+\infty}\dfrac{f(x)}{g(x)}=a$
 		\end{proof}
 		\item 
+		\begin{proof}
+			若 $f(b) = 0$，由于 $f(x)$ 在 $[a,b]$ 上非负且递增，故 $f(x) \equiv 0$\\
+			此时等式两边均为 $0$，定理对任意 $\xi \in [a,b]$ 均成立\\
+			\\
+			不妨设 $f(b) > 0$（$f(b)<0$同理），令 $G(x) = \int_x^b g(t)dt$\\
+			由于 $g(x)$ 在 $[a,b]$ 上可积，$G(x)$ 在 $[a,b]$ 上连续\\
+			由闭区间上连续函数的性质，$G(x)$ 在 $[a,b]$ 上必有最大值 $M$ 和最小值 $m$，即 $m \le G(x) \le M, \forall x \in [a,b]$\\
+			于是有 $\int_a^b f(x)g(x)dx$ 满足$m f(b) \le \int_a^b f(x)g(x)dx \le M f(b)$\\
+			（1）不妨设 $f(x)$ 为阶梯函数\\
+			设 $[a,b]$ 的一个分割为 $a = x_0 < x_1 < \dots < x_n = b$，且在每个小区间 $[x_{k-1}, x_k)$ 上 $f(x) = c_k$\\
+			因为 $f(x)$ 非负且递增，所以有 $0 \le c_1 \le c_2 \le \dots \le c_n = f(b)$\\
+			此时 $\int_a^b f(x)g(x)dx = \sum_{k=1}^n c_k \int_{x_{k-1}}^{x_k} g(x)dx$\\
+			因为 $\int_{x_{k-1}}^{x_k} g(x)dx = G(x_{k-1}) - G(x_k)$，代入上式并利用阿贝尔变换展开得$\sum_{k=1}^n c_k (G(x_{k-1}) - G(x_k)) = c_1 G(x_0) + (c_2 - c_1)G(x_1) + \dots + (c_n - c_{n-1})G(x_{n-1}) - c_n G(x_n)  = c_1 G(x_0) + \sum_{k=2}^n (c_k - c_{k-1})G(x_{k-1})$\\
+			注意到 $x_0 = a, x_n = b$ 且 $G(b) = \int_b^b g(t)dt = 0$\\
+			因为 $c_k \ge c_{k-1}$，所以各项系数 $(c_k - c_{k-1}) \ge 0$ 且 $c_1 \ge 0$\\
+			利用 $m \le G(x) \le M$，可以放缩得\\
+			$
+			\begin{aligned} 
+				c_1 G(x_0) + \sum_{k=2}^n (c_k - c_{k-1})G(x_{k-1}) &\ge c_1 m + \sum_{k=2}^n (c_k - c_{k-1})m \\ 
+				&= \left(c_1 + \sum_{k=2}^n (c_k - c_{k-1})\right)m \\ 
+				&= c_n m = f(b)m 
+			\end{aligned}
+			$\\
+			以及 \\
+			$
+			\begin{aligned} 
+				c_1 G(x_0) + \sum_{k=2}^n (c_k - c_{k-1})G(x_{k-1}) &\le c_1 M + \sum_{k=2}^n (c_k - c_{k-1})M \\ 
+				&= \left(c_1 + \sum_{k=2}^n (c_k - c_{k-1})\right)M \\ 
+				&= c_n M = f(b)M 
+			\end{aligned}
+			$\\
+			因此，当 $f$ 为阶梯函数时，不等式成立\\
+			（2）推广到一般可积的单调函数 $f(x)$\\
+			由于 $f(x)$ 是 $[a,b]$ 上的单调递增函数，它必然黎曼可积\\
+			构造两列阶梯函数 $f_1(x)$ 和 $f_2(x)$，使得对于任意 $x \in [a,b]$，有 $0 \le f_1(x) \le f(x) \le f_2(x)$，且 $\int_a^b f_1(x)dx$ 与 $\int_a^b f_2(x)dx$ 均逼近 $\int_a^b f(x)dx$\\
+			对阶梯函数 $f_1$ 和 $f_2$ 应用上述结论：$m f_1(b) \le \int_a^b f_1(x)g(x)dx \le \int_a^b f(x)g(x)dx \le \int_a^b f_2(x)g(x)dx \le M f_2(b)$\\
+			令逼近过程取极限，由于 $f_1(b) \to f(b)$ 和 $f_2(b) \to f(b)$，即证 $m f(b) \le \int_a^b f(x)g(x)dx \le M f(b)$ 对一般情形也成立\\
+			由上述不等式得$m \le \frac{1}{f(b)} \int_a^b f(x)g(x)dx \le M$\\
+			因为 $G(x) = \int_x^b g(t)dt$ 在闭区间 $[a,b]$ 上连续，根据连续函数的介值定理，必定存在一点 $\xi \in [a,b]$，使得 $G(\xi) = \frac{1}{f(b)} \int_a^b f(x)g(x)dx$\\
+			即 $\int_a^b f(x)g(x)dx = f(b) G(\xi) = f(b)\int_\xi^b g(x)dx$\\
+		\end{proof}
 	\end{enumerate}
 \end{document}
