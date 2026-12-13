@@ -3351,6 +3351,40 @@
 	\end{enumerate}
 	\subsubsection{功}%7.2.3
 	\subsubsection{运动、变化规律的建立(P303习题五)}%7.2.4
+	\begin{enumerate}
+		\item $ $\\
+		$
+		\begin{aligned} 
+			W &= \int_R^{R+h} G\dfrac{Mm}{x^2} dx \\
+			&= \int_R^{R+h} \dfrac{mgR^2}{x^2} dx \\ 
+			&= mgR^2 \left[ -\dfrac{1}{x} \right]_R^{R+h} \\
+			&= mgR^2 \left( \dfrac{1}{R} - \dfrac{1}{R+h} \right) \\
+			&= mgR \dfrac{h}{R+h} \\
+			&\approx 173 \times 9.8 \times 6.371 \times 10^6 \times \dfrac{6.3 \times 10^5}{6.371 \times 10^6 + 6.3 \times 10^5} \\
+			&\approx 1.08 \times 10^9 J\\
+		\end{aligned}
+		$
+		\item $ $\\
+		$
+		\begin{aligned} 
+			E &= \int_{-l}^l \dfrac{\rho a}{4\pi\varepsilon_0 (x^2+a^2)^{3/2}} dx \\
+			&= \dfrac{\rho a}{4\pi\varepsilon_0} \left[ \dfrac{x}{a^2\sqrt{x^2+a^2}} \right]_{-l}^l \\ 
+			&= \dfrac{\rho a}{4\pi\varepsilon_0} \cdot \dfrac{2l}{a^2\sqrt{l^2+a^2}} \\
+			&= \dfrac{\rho l}{2\pi\varepsilon_0 a \sqrt{l^2+a^2}} \\
+		\end{aligned}$
+		\item $W = \dfrac{1}{4}\pi \rho g r^4$
+		\item $W \approx 1.026 \times 10^6 J$
+		\item $W = \dfrac{q}{4\pi\varepsilon_0} \left( \dfrac{1}{a} - \dfrac{1}{b} \right)$
+		\item 略
+		\item 略
+		\item 
+		由题意，衰变速度与当前含量成正比，即$\dfrac{dQ}{dt} = -\lambda Q $\\
+		分离变量并积分，得$\dfrac{dQ}{Q} = -\lambda dt \implies \int = \int -\lambda dt$\\
+		于是有$ \ln Q &= -\lambda t + C$\\
+		代入 $t=0$ 时 $Q = Q_0$得 $C = \ln Q_0$\\
+		所以 即 $\ln\dfrac{Q}{Q_0} = -\lambda t$\\
+		故衰变规律为 $Q(t) = Q_0 e^{-\lambda t}$
+	\end{enumerate}
 	\subsection{补充题(P304)}
 	\section{附录三习题(P315)}
 	\section{附录四习题(P328)}
