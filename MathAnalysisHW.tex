@@ -3521,9 +3521,36 @@
 		$W_2 = \int_0^3 \rho g (5-y) \pi(25-y^2) dy = \approx 7.32 \times 10^6J$
 	\end{enumerate}
 	\section{附录三习题(P315)}
+	\begin{enumerate}
+		\item 略
+		\item 略
+		\item 
+		\begin{proof}
+			由 $|x-2| \le 1$ 可知 $-1 \le x-2 \le 1$，即 $1 \le x \le 3$\\
+			从而 $3 \le x+2 \le 5$，因此 $|x+2| \le 5$\\
+			所以 $|x^2-4| = |x-2||x+2| \le 5|x-2| $
+		\end{proof}
+		\item 
+		\begin{proof}
+			由三角形不等式 $|x+y| \le |x| + |y|$得$|a-b| = |(a-c) + (c-b)| \le |a-c| + |c-b| = |a-c| + |b-c|$
+		\end{proof}
+		\item 
+		\begin{proof}
+			由三角形不等式得$|x-b| = |(x-a) + (a-b)| \le |x-a| + |a-b|< c + |a-b|$
+		\end{proof}
+		\item 
+		\begin{proof}
+			由于 $a = (a-b) + b$，由三角形不等式得 $|a| = |(a-b) + b| \le |a-b| + |b|$，移项得 $|a| - |b| \le |a-b|$\\
+			同理，由于 $b = (b-a) + a$，得 $-|a-b| \le |a| - |b|$\\
+			综上得$-|a-b| \le |a| - |b| \le |a-b|$
+		\end{proof}
+		\item 
+		\begin{proof}
+			由性质(6)的结论 $-|a-b| \le |a| - |b| \le |a-b|$ 知$|a| - |b|$ 的绝对值不超过 $|a-b|$，即 $||a| - |b|| \le |a-b|$，即 $|a-b| \ge ||a| - |b||$
+		\end{proof}
+	\end{enumerate}
 	\section{附录四习题(P328)}
-	\newpage
-	\section{补充题}
+	\section{课上补充题}
 	\begin{enumerate}
 		\item 令$F_1=F_2=1,\ F_{n+2}=F_{n+1}+F_n,\ b_n=\dfrac{F_{n+1}}{F_n}$求$\lim_{n\rightarrow \infty}b_n$
 		\begin{proof}
