@@ -3140,6 +3140,114 @@
 	\newpage
 	前面的区域，以后再来探索吧～\\
 	\subsubsection{曲线的弧长(P286习题二)}%7.1.2
+	\begin{enumerate}
+		\item 
+		由方程可知，曲线关于 $x$ 轴对称，且定义域为 $x \in [0, 3]$，叶型部分的总弧长为第一象限部分弧长的两倍\\
+		取第一象限部分，有 $y = \dfrac{1}{3}(3-x)\sqrt{x} = \dfrac{1}{3}(3x^{1/2} - x^{3/2})$\\
+		求导得$y' = \dfrac{1}{3}\left(\dfrac{3}{2}x^{-1/2} - \dfrac{3}{2}x^{1/2}\right) = \dfrac{1}{2}(x^{-1/2} - x^{1/2})$\\
+		于是弧长微元为\\
+		$
+		\begin{aligned}
+			ds &= \sqrt{1 + (y')^2} dx \\
+			&= \sqrt{1 + \dfrac{1}{4}(x^{-1} - 2 + x)} dx \\
+			&= \sqrt{\dfrac{4x + 1 - 2x + x^2}{4x}} dx \\
+			&= \sqrt{\dfrac{(x+1)^2}{4x}} dx \\
+			&= \dfrac{x+1}{2\sqrt{x}} dx\\
+		\end{aligned}
+		$
+		因此，上半部分的弧长为：\\
+		$
+		\begin{aligned}
+			L_{\text{上}} &= \int_0^3 \dfrac{x+1}{2\sqrt{x}} dx \\
+			&= \dfrac{1}{2} \int_0^3 \left(x^{1/2} + x^{-1/2}\right) dx \\
+			&= \dfrac{1}{2} \left[ \dfrac{2}{3}x^{3/2} + 2x^{1/2} \right]_0^3 \\
+			&= \left[ \dfrac{1}{3}x^{3/2} + x^{1/2} \right]_0^3\\
+			&= \dfrac{1}{3}(3\sqrt{3}) + \sqrt{3} \\
+			&= 2\sqrt{3}\\
+		\end{aligned}
+		$
+		所以叶片部分的总弧长为 $L = 2 L_{\text{上}} = 4\sqrt{3}$
+		
+		\item 
+		已知 $y = a \cosh\left(\dfrac{x}{a}\right)$，求导得：
+		$y' = \sinh\left(\dfrac{x}{a}\right)$
+		弧长微元为：
+		$
+		\begin{aligned}
+			ds &= \sqrt{1 + (y')^2} dx \\
+			&= \sqrt{1 + \sinh^2\left(\dfrac{x}{a}\right)} dx \\
+			&= \cosh\left(\dfrac{x}{a}\right) dx\\
+		\end{aligned}
+		$
+		积分求弧长\\
+		$
+		\begin{aligned}
+			L &= \int_0^a \cosh\left(\dfrac{x}{a}\right) dx \\
+			&= \left[ a \sinh\left(\dfrac{x}{a}\right) \right]_0^a \\
+			&= a \sinh(1) \\
+			&= \dfrac{a}{2}(e - e^{-1})\\
+		\end{aligned}
+		$
+		
+		\item 
+		由$\dfrac{dx}{dt} = a(1 - \cos t), \quad \dfrac{dy}{dt} = a \sin t$可知弧长微元为
+		$
+		\begin{aligned}
+			ds &= \sqrt{\left(\dfrac{dx}{dt}\right)^2 + \left(\dfrac{dy}{dt}\right)^2} dt \\
+			&= \sqrt{a^2(1 - \cos t)^2 + a^2 \sin^2 t} dt\\
+			&= a \sqrt{1 - 2\cos t + \cos^2 t + \sin^2 t} dt \\
+			&= a \sqrt{2 - 2\cos t} dt \\
+			&= a \sqrt{4\sin^2\left(\dfrac{t}{2}\right)} dt \\
+			&= 2a \sin\left(\dfrac{t}{2}\right) dt \quad (0 \le t \le 2\pi)\\
+		\end{aligned}
+		$
+		于是积分得一拱的弧长$L = \int_0^{2\pi} 2a \sin\left(\dfrac{t}{2}\right) dt = 8a$
+		
+		\item 
+		极坐标下弧长微元公式为 $ds = \sqrt{r^2 + (r')^2} d\theta$，已知 $r = a(1 + \cos \theta)$，求导得 $r' = -a \sin \theta$\\
+		于是有\\
+		$\begin{aligned}
+			r^2 + (r')^2 &= a^2(1 + \cos \theta)^2 + a^2 \sin^2 \theta \\
+			&= a^2(1 + 2\cos \theta + \cos^2 \theta + \sin^2 \theta) \\
+			&= 2a^2(1 + \cos \theta) \\
+			&= 4a^2 \cos^2\left(\dfrac{\theta}{2}\right)\\
+		\end{aligned}
+		$
+		因此$ds = \sqrt{4a^2 \cos^2\left(\dfrac{\theta}{2}\right)} d\theta = 2a \left| \cos\left(\dfrac{\theta}{2}\right) \right| d\theta$
+		由于心形线关于极轴对称，总长度为 $[0, \pi]$ 区间长度的两倍，因此有$L = 2 \int_0^\pi 2a \cos\left(\dfrac{\theta}{2}\right) d\theta = 8a$
+		
+		\item 
+		将椭圆方程化为标准形式 $\dfrac{x^2}{1/2} + \dfrac{y^2}{1} = 1$，其参数方程可设为：
+		$
+		\begin{cases}
+			x = \dfrac{1}{\sqrt{2}} \cos t \\
+			y = \sin t
+		\end{cases} \quad (0 \le t \le 2\pi)
+		$
+		弧长微元$ds = \sqrt{(x')^2 + (y')^2} dt = \sqrt{\dfrac{1}{2}\sin^2 t + \cos^2 t} dt = \sqrt{1 - \dfrac{1}{2}\sin^2 t} dt$\\
+		由对称性，椭圆总弧长 $L = 4 \int_0^{\pi/2} \sqrt{1 - \dfrac{1}{2}\sin^2 t} dt$，\\
+		设 $f(t) = \sqrt{1 - \dfrac{1}{2}\sin^2 t}$，有
+		\begin{align*}
+			f(0) &= 1 \\
+			f\left(\dfrac{\pi}{12}\right) &\approx 0.9830 \\
+			f\left(\dfrac{\pi}{6}\right) &\approx 0.9354 \\
+			f\left(\dfrac{\pi}{4}\right) &\approx 0.8660 \\
+			f\left(\dfrac{\pi}{3}\right) &\approx 0.7906 \\
+			f\left(\dfrac{5\pi}{12}\right) &\approx 0.7300 \\
+			f\left(\dfrac{\pi}{2}\right) &\approx 0.7071
+		\end{align*}
+		利用辛普森公式近似计算得\\
+		$
+		\begin{aligned}
+			\int_0^{\pi/2} f(t) dt &\approx \dfrac{h}{3} \left[ f(t_0) + 4f(t_1) + 2f(t_2) + 4f(t_3) + 2f(t_4) + 4f(t_5) + f(t_6) \right]\\
+			&\approx \dfrac{\pi/12}{3} \left[ 1 + 4(0.9830) + 2(0.9354) + 4(0.8660) + 2(0.7906) + 4(0.7300) + 0.7071 \right]\\
+			&\approx \dfrac{\pi}{36} [ 1 + 3.9320 + 1.8708 + 3.4640 + 1.5812 + 2.9200 + 0.7071 ] \\
+			&\approx \dfrac{\pi}{36} [15.4751] \\
+			&\approx 1.3505\\
+		\end{aligned}
+		$
+		因此，椭圆的总弧长近似值$L \approx 5.402$
+	\end{enumerate}
 	\subsubsection{旋转体的体积和侧面积(P290习题三)}%7.1.3
 	\subsection{在物理学中的应用}%7.2
 	\subsubsection{平均值和有效值}%7.2.1
