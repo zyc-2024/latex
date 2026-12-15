@@ -111,7 +111,7 @@
 		\end{enumerate}
 	\end{enumerate}
 	\begin{enumerate}
-		\item \textbf{习题一}
+		\item
 		\begin{enumerate}
 			\item 实数集 $\mathbf R$ 上，$a*b=|a|\cdot b$，$+$ 为通常加法。封闭性均成立。$+$ 满足交换律、结合律、有单位元 $0$、每个元素有加法逆元、满足消去律，无零元，幂等律不普遍成立。$*$ 满足结合律：$(a*b)*c=||a|b|c=|a||b|c=a*(b*c)$；不满足交换律，例如 $1*(-1)=-1$，而 $(-1)*1=1$；有零元 $0$，因为 $a*0=0* a=0$；无单位元，若 $e$ 为单位元，由 $1*e=1$ 得 $e=1$，由 $(-1)*e=-1$ 得 $e=-1$，矛盾；因无单位元，故无逆元；幂等律不普遍成立；消去律不成立，例如 $0*1=0*2$ 但 $1\ne2$。分配律方面，$*$ 对 $+$ 的左分配成立：$a*(b+c)=a*b+a*c$；右分配不成立，例如 $(1+(-1))*1=0$，而 $1*1+(-1)*1=2$。$+$ 对 $*$ 不满足分配律。
 			\item 在 $A=\{1,2,3,4\}$ 上取 $a*b=\max\{a,b\}$。运算表为：
@@ -147,13 +147,13 @@
 					4 & 0 & 4 & 3 & 2 & 1
 				\end{tabular}
 			\end{center}
-			\item 实数减法不满足交换律，也不满足结合律。
+			\item 
 			\begin{proof}
 				交换律不成立：$1-2=-1$，$2-1=1$，二者不等。结合律不成立：$(1-2)-3=-4$，而 $1-(2-3)=2$，二者不等。
 			\end{proof}
 		\end{enumerate}
 		
-		\item \textbf{习题二}
+		\item 
 		\begin{enumerate}
 			\item 在 $A=\{1,2,3,4\}$ 上定义 $a*b=\max\{a,b\}$，则 $1$ 是单位元，因为 $a*1=1*a=a$ 对所有 $a\in A$ 成立。
 			\item $\langle\mathbf Q,+,\cdot\rangle$ 是有理数域：加法和乘法均交换、结合，乘法对加法分配，有加法单位元 $0$ 和乘法单位元 $1$，每个元素有加法逆元，每个非零元素有乘法逆元，无零因子，满足消去律。$\langle\mathbf Z,+,\cdot\rangle$ 是整环：除“每个非零元素有乘法逆元”外，上述性质基本成立，例如 $2$ 在 $\mathbf Z$ 中无乘法逆元。$\langle\mathbf N,+,\cdot\rangle$ 中加法和乘法交换、结合、有单位元 $0,1$，乘法对加法分配，无零因子；但非零元素一般无加法逆元，例如 $1$ 在 $\mathbf N$ 中无加法逆元，且非零元素一般无乘法逆元，例如 $2$ 无自然数乘法逆元。
@@ -162,24 +162,24 @@
 			\begin{proof}
 				设 $e_1,e_2$ 是两个不同的左单位元，即对任意 $a\in A$ 有 $e_1*a=a$，$e_2*a=a$。若存在右单位元 $r$，则对任意 $a\in A$ 有 $a*r=a$。由 $e_1$ 是左单位元，得 $e_1*r=r$；由 $r$ 是右单位元，得 $e_1*r=e_1$，故 $r=e_1$。同理，$e_2*r=r$ 且 $e_2*r=e_2$，故 $r=e_2$。于是 $e_1=e_2$，与 $e_1\ne e_2$ 矛盾。因此 $\langle A,*\rangle$ 中无右单位元。
 			\end{proof}
-			\item 定理 $2$（单位元唯一性）：若代数系统有单位元，则单位元唯一。
+			\item 
 			\begin{proof}
 				设 $e,e'$ 均为单位元，则 $e*e'=e'$（因 $e$ 是左单位元）且 $e*e'=e$（因 $e'$ 是右单位元），故 $e=e'$。
 			\end{proof}
 		\end{enumerate}
 		
-		\item \textbf{习题三}
+		\item 
 		\begin{enumerate}
 			\item 设 $\langle A,+,\cdot\rangle$ 和 $\langle B,\oplus,\odot\rangle$ 为两个代数系统。映射 $\varphi:A\to B$ 称为 $A$ 到 $B$ 的同态，如果对所有 $a,b\in A$ 有 $\varphi(a+b)=\varphi(a)\oplus\varphi(b)$，且 $\varphi(a\cdot b)=\varphi(a)\odot\varphi(b)$。若 $\varphi$ 为满射，称为满同态；若为双射，称为同构。
-			\item 按教材此处 $\sim$ 表示同态（满同态）。定义符号函数 $\operatorname{sgn}:\mathbf Z\to\{-1,0,1\}$：$\operatorname{sgn}(0)=0$，$n>0$ 时 $\operatorname{sgn}(n)=1$，$n<0$ 时 $\operatorname{sgn}(n)=-1$。
+			\item 
 			\begin{proof}
 				对任意 $m,n\in\mathbf Z$，有 $\operatorname{sgn}(mn)=\operatorname{sgn}(m)\operatorname{sgn}(n)$，故 $\operatorname{sgn}$ 是 $\langle\mathbf Z,\cdot\rangle$ 到 $\langle\{-1,0,1\},\cdot\rangle$ 的同态。又 $\operatorname{sgn}(-1)=-1$，$\operatorname{sgn}(0)=0$，$\operatorname{sgn}(1)=1$，故为满射。因此 $\langle\mathbf Z,\cdot\rangle\sim\langle\{-1,0,1\},\cdot\rangle$。
 			\end{proof}
-			\item 定义 $\varphi:\mathbf N\to\{0,1\}$：$\varphi(0)=0$，$n>0$ 时 $\varphi(n)=1$。
+			\item 
 			\begin{proof}
 				对任意 $m,n\in\mathbf N$，若 $m,n$ 中至少一个为正，则 $m+n>0$，故 $\varphi(m+n)=1=\varphi(m)\vee\varphi(n)$；若 $m=n=0$，则 $\varphi(0+0)=0=0\vee0$。故 $\varphi$ 保运算。又 $\varphi(0)=0$，$\varphi(1)=1$，故为满射。因此 $\langle\mathbf N,+\rangle\sim\langle\{0,1\},\vee\rangle$。
 			\end{proof}
-			\item $\langle\mathbf Z_3,+_3\rangle$ 的自同构共有两个：$\varphi_1(x)=x$ 和 $\varphi_2(x)=2x\pmod 3$。
+			\item
 			\begin{proof}
 				自同构必保加法单位元 $0$，且由 $\varphi(1)$ 决定。因为 $1$ 是生成元，$\varphi(1)$ 也必须是生成元，故 $\varphi(1)=1$ 或 $2$。若 $\varphi(1)=1$，则 $\varphi(x)=x$；若 $\varphi(1)=2$，则 $\varphi(x)=2x\pmod3$。二者均为双射同态。
 			\end{proof}
@@ -199,7 +199,7 @@
 			\end{proof}
 		\end{enumerate}
 		
-		\item \textbf{习题四}
+		\item 
 		\begin{enumerate}
 			\item 
 			\begin{proof}
