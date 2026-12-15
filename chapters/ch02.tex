@@ -1,1 +1,712 @@
-﻿% 待补：第二章
+\section{第二章 关系}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item $R_1=\{\langle x^2,x\rangle\mid x\in\mathbb R\}$，故
+	\[
+		\operatorname{dom}R_1=\{x^2\mid x\in\mathbb R\}=[0,+\infty),\qquad
+		\operatorname{ran}R_1=\mathbb R.
+	\]
+	$R_2=\{\langle x,x^2\rangle\mid x\in\mathbb R\}$，故
+	\[
+		\operatorname{dom}R_2=\mathbb R,\qquad
+		\operatorname{ran}R_2=[0,+\infty).
+	\]
+	
+	\item $A\times A$ 共有 $n^2$ 个元素，$A$ 上的关系是 $A\times A$ 的子集，故共有 $2^{n^2}$ 个不同的关系。
+	
+	\item $S$ 是关系。因为 $S\subseteq(\mathbb N\times\mathbb N)\times(\mathbb N\times\mathbb N)$，所以 $S$ 是从 $\mathbb N\times\mathbb N$ 到 $\mathbb N\times\mathbb N$ 的关系。
+	
+	\item 以 $A=\{a,b,c\}$ 的元素为行、$B=\{a,b,c,d,e\}$ 的元素为列，$S$ 的关系矩阵为
+	\[
+		M_S=
+		\begin{pmatrix}
+			1&1&0&0&0\\
+			0&0&0&1&0\\
+			0&0&0&1&0
+		\end{pmatrix}.
+	\]
+	关系图如下（右边为集合 $B$ 中的元素）：
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth,->,node distance=1.2cm,every node/.style={circle,draw,inner sep=1.5pt,font=\small}]
+			\node (a) at (0,1.5) {$a$};
+			\node (b) at (0,0.5) {$b$};
+			\node (c) at (0,-0.5) {$c$};
+			\node (ap) at (4,1.5) {$a'$};
+			\node (bp) at (4,0.8) {$b'$};
+			\node (cp) at (4,0.1) {$c'$};
+			\node (dp) at (4,-0.6) {$d'$};
+			\node (ep) at (4,-1.3) {$e'$};
+			\draw (a)--(ap);
+			\draw (a)--(bp);
+			\draw (c)--(dp);
+			\draw (b)--(dp);
+		\end{tikzpicture}
+	\end{center}
+	
+	\item 以 $A$ 的元素为行、列，$S$ 的关系矩阵为
+	\[
+		M_S=
+		\begin{pmatrix}
+			1&1&0&0&0\\
+			0&0&0&1&0\\
+			0&0&0&1&0\\
+			0&0&0&0&0\\
+			0&0&0&0&0
+		\end{pmatrix}.
+	\]
+	关系图为
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth,->,every node/.style={circle,draw,inner sep=1.5pt,font=\small}]
+			\node (a) at (0,1.8) {$a$};
+			\node (b) at (2,0.8) {$b$};
+			\node (c) at (1,-1.2) {$c$};
+			\node (d) at (-1.2,-1.2) {$d$};
+			\node (e) at (-1.8,0.8) {$e$};
+			\draw (a) edge[loop above] (a);
+			\draw (a)--(b);
+			\draw (b)--(d);
+			\draw (c)--(d);
+		\end{tikzpicture}
+	\end{center}
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item $A=\{1,2,3,4\}$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $R=\{\langle1,1\rangle,\langle2,2\rangle\}$：对称、反对称、传递；既不是自反的，也不是反自反的。
+		\item $R=\{\langle1,2\rangle,\langle2,1\rangle,\langle1,1\rangle,\langle3,1\rangle,\langle1,3\rangle\}$：是对称关系；不是自反的、反自反的、反对称的，也不是传递的。
+		\item $R=\{\langle1,2\rangle,\langle3,4\rangle\}$：是反自反的、反对称的、传递的。
+		\item $R=\{\langle1,2\rangle,\langle2,1\rangle,\langle1,1\rangle,\langle2,2\rangle,\langle3,3\rangle,\langle4,4\rangle\}$：是自反的、对称的、传递的。
+	\end{enumerate}
+	
+	\item 例如：
+	\begin{enumerate}[label=(\arabic*)]
+		\item $R=\{\langle1,1\rangle\}$，它既对称又反对称。
+		\item $R=\{\langle1,2\rangle,\langle2,1\rangle,\langle1,3\rangle\}$，它既不是对称的，也不是反对称的。
+		\item $R=\{\langle1,2\rangle,\langle2,3\rangle,\langle1,3\rangle\}$，它是传递的。
+		\item $R=\{\langle1,1\rangle\}$，它既不是自反的，也不是反自反的。
+	\end{enumerate}
+	
+	\item 四个关系图对应的性质分别为：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 图中有四个自环且无其他边，故 $R=I_A$：自反、对称、反对称、传递。
+		\item 图中有四个自环，$1$ 与 $2$ 之间有双向边，$4$ 到 $3$ 有一条边，故
+		\[
+			R=\{\langle1,1\rangle,\langle2,2\rangle,\langle3,3\rangle,\langle4,4\rangle,
+			\langle1,2\rangle,\langle2,1\rangle,\langle4,3\rangle\}.
+		\]
+		$R$ 是自反的、传递的；不是反自反的、对称的、反对称的。
+		\item 图中有四个自环，且 $1,2,3$ 两两之间均有双向边，$4$ 只与自身相关，故
+		\[
+			R=\{1,2,3\}\times\{1,2,3\}\cup\{\langle4,4\rangle\}.
+		\]
+		$R$ 是自反的、对称的、传递的；不是反自反的、反对称的。
+		\item 图中为一个有向四边形
+		\[
+			R=\{\langle1,2\rangle,\langle2,4\rangle,\langle4,3\rangle,\langle3,1\rangle\},
+		\]
+		故 $R$ 是反自反的、反对称的；不是自反的、对称的、传递的。
+	\end{enumerate}
+	
+	\item 设 $R$ 非空，取 $\langle a,b\rangle\in R$。若 $R$ 对称，则 $\langle b,a\rangle\in R$。若 $R$ 传递，则由 $\langle a,b\rangle,\langle b,a\rangle\in R$ 得 $\langle a,a\rangle\in R$，这与 $R$ 反自反矛盾。故 $R$ 必不是传递的。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 若 $R=\varnothing$，则 $R^2=\varnothing=R$。若 $R=A\times A$，则对任意 $\langle a,b\rangle\in A\times A$，任取 $c\in A$，有 $\langle a,c\rangle,\langle c,b\rangle\in R$，故 $\langle a,b\rangle\in R^2$，于是 $R^2=A\times A=R$。
+	
+	\item 若 $R$ 传递，且 $\langle a,b\rangle\in R^2$，则存在 $c\in A$ 使 $\langle a,c\rangle,\langle c,b\rangle\in R$，由传递性得 $\langle a,b\rangle\in R$，故 $R^2\subseteq R$。反之，若 $R^2\subseteq R$，且 $\langle a,b\rangle,\langle b,c\rangle\in R$，则 $\langle a,c\rangle\in R^2\subseteq R$，故 $R$ 传递。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			\begin{aligned}
+				\langle a,c\rangle\in R_1\circ(R_2\cup R_3)
+				&\iff \exists b\in B,\ \langle a,b\rangle\in R_1,\ \langle b,c\rangle\in R_2\cup R_3\\
+				&\iff \exists b\in B,\ \langle a,b\rangle\in R_1,\ 
+				\bigl(\langle b,c\rangle\in R_2\ \text{或}\ \langle b,c\rangle\in R_3\bigr)\\
+				&\iff \langle a,c\rangle\in R_1\circ R_2\ \text{或}\ \langle a,c\rangle\in R_1\circ R_3\\
+				&\iff \langle a,c\rangle\in(R_1\circ R_2)\cup(R_1\circ R_3).
+			\end{aligned}
+		\]
+		\item 若 $\langle a,c\rangle\in R_1\circ(R_2\cap R_3)$，则存在 $b\in B$，使 $\langle a,b\rangle\in R_1$ 且 $\langle b,c\rangle\in R_2\cap R_3$，从而 $\langle b,c\rangle\in R_2$ 且 $\langle b,c\rangle\in R_3$，故 $\langle a,c\rangle\in(R_1\circ R_2)\cap(R_1\circ R_3)$。
+	\end{enumerate}
+	
+	\item $A$ 上共有 $2^{n^2}$ 个不同的关系，故 $R^0,R^1,\ldots,R^{2^{n^2}}$ 这 $2^{n^2}+1$ 个关系中必有两个相同，即存在 $0\le s<t\le2^{n^2}$ 使 $R^s=R^t$。
+	
+	\item 由 $S$ 自反，$I_A\subseteq S$。对任意 $\langle x,y\rangle\in S$，有 $\langle x,x\rangle\in S$，故 $\langle x,y\rangle\in S\circ S$，即 $S\subseteq S\circ S$。又 $S$ 传递等价于 $S^2\subseteq S$，故 $S\circ S\subseteq S$。因此 $S\circ S=S$。
+	
+	\item 定理 2 的内容为：对 $A$ 上的关系 $R$，
+	\[
+		R^m\circ R^n=R^{m+n},\qquad (R^m)^n=R^{mn}\qquad(m,n\in\mathbb N).
+	\]
+	对 $n$ 用数学归纳法。$n=0$ 时，$R^m\circ R^0=R^m\circ I_A=R^m=R^{m+0}$，$(R^m)^0=I_A=R^0$。设 $n=k$ 时成立，则
+	\[
+		R^m\circ R^{k+1}=R^m\circ(R^k\circ R)=(R^m\circ R^k)\circ R=R^{m+k}\circ R=R^{m+k+1},
+	\]
+	\[
+		(R^m)^{k+1}=(R^m)^k\circ R^m=R^{mk}\circ R^m=R^{m(k+1)}.
+	\]
+	故结论对一切 $m,n\in\mathbb N$ 成立。
+	
+	\item 定理 4 中关于逆关系的基本性质为
+	\[
+		(R^{-1})^{-1}=R,\qquad (R\circ S)^{-1}=S^{-1}\circ R^{-1}.
+	\]
+	第一式：$\langle x,y\rangle\in(R^{-1})^{-1}\iff\langle y,x\rangle\in R^{-1}\iff\langle x,y\rangle\in R$。
+	
+	第二式：设 $R$ 是 $A$ 到 $B$ 的关系，$S$ 是 $B$ 到 $C$ 的关系，则
+	\[
+		\begin{aligned}
+			\langle c,a\rangle\in(R\circ S)^{-1}
+			&\iff \langle a,c\rangle\in R\circ S\\
+			&\iff \exists b\in B,\ \langle a,b\rangle\in R,\ \langle b,c\rangle\in S\\
+			&\iff \exists b\in B,\ \langle b,a\rangle\in R^{-1},\ \langle c,b\rangle\in S^{-1}\\
+			&\iff \langle c,a\rangle\in S^{-1}\circ R^{-1}.
+		\end{aligned}
+		\]
+	
+	\item $A=\{a,b,c,d\}$，$R=\{\langle a,b\rangle,\langle a,c\rangle,\langle b,c\rangle,\langle c,b\rangle\}$。$R^0=I_A$，$R^1=R$。逐次复合得
+	\[
+		R^2=\{\langle a,b\rangle,\langle a,c\rangle,\langle b,b\rangle,\langle c,c\rangle\},
+	\]
+	\[
+		R^3=\{\langle a,b\rangle,\langle a,c\rangle,\langle b,c\rangle,\langle c,b\rangle\}=R.
+	\]
+	于是对 $k\ge1$，
+	\[
+		R^{2k}=R^2,\qquad R^{2k+1}=R,
+	\]
+	且 $R^0=I_A$。
+\end{enumerate}
+
+\subsection{习题四}
+
+设 $I_A$ 为 $A$ 上的恒等关系。
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item $r(R_1)=R_1\cup I_A\subseteq R_2\cup I_A=r(R_2)$。
+		\item $s(R_1)=R_1\cup R_1^{-1}$。由 $R_1\subseteq R_2$ 得 $R_1^{-1}\subseteq R_2^{-1}$，故 $s(R_1)\subseteq s(R_2)$。
+		\item 由 $R_1\subseteq R_2$，归纳可得 $R_1^n\subseteq R_2^n$，故
+		\[
+			t(R_1)=\bigcup_{n=1}^{\infty}R_1^n\subseteq\bigcup_{n=1}^{\infty}R_2^n=t(R_2).
+		\]
+	\end{enumerate}
+	
+	\item 定理 5：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $R$ 自反，则 $I_A\subseteq R\subseteq s(R)$ 且 $I_A\subseteq R\subseteq t(R)$，故 $s(R)$ 和 $t(R)$ 都自反。
+		\item 若 $R$ 对称，则 $R^{-1}=R$。由于 $I_A^{-1}=I_A$，
+		\[
+			(r(R))^{-1}=(R\cup I_A)^{-1}=R^{-1}\cup I_A=R\cup I_A=r(R),
+		\]
+		故 $r(R)$ 对称。又对任意 $n\ge1$，若 $\langle x,y\rangle\in R^n$，则存在 $x_1,\ldots,x_{n-1}$ 使
+		\[
+			xRx_1,\ x_1Rx_2,\ \ldots,\ x_{n-1}Ry.
+		\]
+		由 $R$ 对称得 $yRx_{n-1},\ldots,x_2Rx_1,x_1Rx$，故 $\langle y,x\rangle\in R^n$。因此每个 $R^n$ 对称，从而 $t(R)=\bigcup_{n\ge1}R^n$ 对称。
+		\item 若 $R$ 传递，则 $r(R)=R\cup I_A$ 传递。事实上，若 $\langle x,y\rangle,\langle y,z\rangle\in R\cup I_A$，当二者都属于 $R$ 时由 $R$ 传递得 $\langle x,z\rangle\in R$；当其中一个属于 $I_A$ 时，$\langle x,z\rangle$ 等于另一个关系中的元素，仍属于 $R\cup I_A$。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			r(R_1\cup R_2)=R_1\cup R_2\cup I_A=(R_1\cup I_A)\cup(R_2\cup I_A)=r(R_1)\cup r(R_2).
+		\]
+		\item
+		\[
+			s(R_1\cup R_2)=(R_1\cup R_2)\cup(R_1\cup R_2)^{-1}
+			=R_1\cup R_2\cup R_1^{-1}\cup R_2^{-1}=s(R_1)\cup s(R_2).
+		\]
+		\item 由 $R_1,R_2\subseteq R_1\cup R_2$ 及第 1 题，
+		\[
+			t(R_1)\cup t(R_2)\subseteq t(R_1\cup R_2).
+		\]
+		取 $A=\{1,2,3\}$，$R_1=\{\langle1,2\rangle\}$，$R_2=\{\langle2,3\rangle\}$。则
+		\[
+			t(R_1)\cup t(R_2)=\{\langle1,2\rangle,\langle2,3\rangle\},
+		\]
+		而 $\langle1,3\rangle\in t(R_1\cup R_2)$，故一般 $t(R_1\cup R_2)\ne t(R_1)\cup t(R_2)$。
+	\end{enumerate}
+	
+	\item $R=\{\langle a,b\rangle,\langle b,a\rangle,\langle b,c\rangle,\langle c,d\rangle\}$。
+	\[
+		r(R)=R\cup\{\langle a,a\rangle,\langle b,b\rangle,\langle c,c\rangle,\langle d,d\rangle\},
+	\]
+	\[
+		s(R)=\{\langle a,b\rangle,\langle b,a\rangle,\langle b,c\rangle,\langle c,b\rangle,
+		\langle c,d\rangle,\langle d,c\rangle\}.
+	\]
+	计算 $R^2=\{\langle a,a\rangle,\langle a,c\rangle,\langle b,b\rangle,\langle b,d\rangle\}$，
+	$R^3=\{\langle a,b\rangle,\langle a,d\rangle,\langle b,a\rangle,\langle b,c\rangle\}$，
+	$R^4=R^2$，故
+	\[
+		t(R)=R\cup R^2\cup R^3
+		=\{\langle a,b\rangle,\langle b,a\rangle,\langle b,c\rangle,\langle c,d\rangle,
+		\langle a,a\rangle,\langle a,c\rangle,\langle b,b\rangle,\langle b,d\rangle,
+		\langle a,d\rangle\}.
+	\]
+\end{enumerate}
+
+\subsection{习题五}
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item $R_1\cap R_2$ 自反：$\langle a,a\rangle\in R_1$ 且 $\langle a,a\rangle\in R_2$；对称：若 $\langle a,b\rangle\in R_1\cap R_2$，则 $\langle b,a\rangle\in R_1$ 且 $\langle b,a\rangle\in R_2$；传递同理。故 $R_1\cap R_2$ 是等价关系。
+		\item $R_1\cup R_2$ 自反、对称是显然的。取 $A=\{1,2,3\}$，
+		\[
+			R_1=I_A\cup\{\langle1,2\rangle,\langle2,1\rangle\},\qquad
+			R_2=I_A\cup\{\langle2,3\rangle,\langle3,2\rangle\}.
+		\]
+		则 $R_1,R_2$ 都是等价关系，但 $\langle1,2\rangle,\langle2,3\rangle\in R_1\cup R_2$，而 $\langle1,3\rangle\notin R_1\cup R_2$，故 $R_1\cup R_2$ 不是传递的，因而不是等价关系。
+	\end{enumerate}
+	
+	\item $T$ 自反：对任意 $a\in A$，由 $R$ 自反得 $\langle a,a\rangle\in R$，故 $\langle a,a\rangle\in T$。$T$ 对称由定义显然。若 $\langle a,b\rangle,\langle b,c\rangle\in T$，则
+	\[
+		\langle a,b\rangle,\langle b,a\rangle,\langle b,c\rangle,\langle c,b\rangle\in R.
+	\]
+	由 $R$ 传递，$\langle a,b\rangle,\langle b,c\rangle\in R$ 得 $\langle a,c\rangle\in R$；$\langle c,b\rangle,\langle b,a\rangle\in R$ 得 $\langle c,a\rangle\in R$。故 $\langle a,c\rangle\in T$。因此 $T$ 是等价关系。
+	
+	\item 自反：$\langle a,b\rangle R\langle a,b\rangle$ 因为 $ab=ba$。对称：$a/c=b/d\Rightarrow ad=bc\Rightarrow cb=da\Rightarrow c/a=d/b$。传递：若
+	\[
+		\langle a,b\rangle R\langle c,d\rangle,\quad \langle c,d\rangle R\langle e,f\rangle,
+	\]
+	则 $ad=bc$，$cf=de$。两式相乘得 $acdf=bcde$，由于 $c,d\ne0$，约去 $cd$ 得 $af=be$，即 $\langle a,b\rangle R\langle e,f\rangle$。故 $R$ 是等价关系。
+	
+	\item 设 $R$ 自反。
+	
+	若 $R$ 是等价关系，且 $\langle a,b\rangle,\langle a,c\rangle\in R$，由对称性 $\langle b,a\rangle\in R$，再由传递性得 $\langle b,c\rangle\in R$。
+	
+	反之，设对任意 $a,b,c$，
+	\[
+		\langle a,b\rangle,\langle a,c\rangle\in R\Rightarrow\langle b,c\rangle\in R.
+	\]
+	若 $\langle a,b\rangle\in R$，由自反性 $\langle a,a\rangle\in R$，取 $b'=b,c'=a$ 得 $\langle b,a\rangle\in R$，故 $R$ 对称。若 $\langle a,b\rangle,\langle b,c\rangle\in R$，由对称性 $\langle b,a\rangle\in R$，再由 $\langle b,a\rangle,\langle b,c\rangle\in R$ 得 $\langle a,c\rangle\in R$，故 $R$ 传递。因此 $R$ 是等价关系。
+	
+	\item
+	\[
+		\mathbb Z/R_3=\{[0],[1],[2]\}=\{3\mathbb Z,1+3\mathbb Z,2+3\mathbb Z\},
+	\]
+	\[
+		\mathbb Z/R_5=\{[0],[1],[2],[3],[4]\},\qquad
+		\mathbb Z/R_6=\{[0],[1],[2],[3],[4],[5]\}.
+	\]
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			M_{R_1}=
+			\begin{pmatrix}
+				1&1&0\\
+				1&1&0\\
+				0&0&1
+			\end{pmatrix},
+			\qquad
+			M_{R_2}=
+			\begin{pmatrix}
+				1&0&0\\
+				0&1&1\\
+				0&1&1
+			\end{pmatrix}.
+		\]
+		故
+		\[
+			R_1=\{\langle1,1\rangle,\langle1,2\rangle,\langle2,1\rangle,\langle2,2\rangle,\langle3,3\rangle\},
+		\]
+		\[
+			R_2=\{\langle1,1\rangle,\langle2,2\rangle,\langle2,3\rangle,\langle3,2\rangle,\langle3,3\rangle\}.
+		\]
+		$R_1$ 的等价类为 $\{1,2\},\{3\}$，$R_2$ 的等价类为 $\{1\},\{2,3\}$，所以 $R_1,R_2$ 都是 $A$ 上的等价关系。复合关系的矩阵为
+		\[
+			M_{R_1\circ R_2}=
+			\begin{pmatrix}
+				1&1&1\\
+				1&1&1\\
+				0&1&1
+			\end{pmatrix}.
+		\]
+		它不对称（$(1,3)$ 位置为 $1$，$(3,1)$ 位置为 $0$），故 $R_1\circ R_2$ 不是等价关系。
+		\item 取 $B=\{1,2,3,4\}$，
+		\[
+			S_1=I_B\cup\{\langle1,2\rangle,\langle2,1\rangle\},\qquad
+			S_2=I_B\cup\{\langle2,3\rangle,\langle3,2\rangle\}.
+		\]
+		二者都是等价关系。但 $\langle1,2\rangle\in S_1$、$\langle2,3\rangle\in S_2$，故 $\langle1,3\rangle\in S_1\circ S_2$；而 $\langle3,1\rangle\notin S_1\circ S_2$，所以 $S_1\circ S_2$ 不对称，不是等价关系。
+	\end{enumerate}
+	
+	\item $A=\{1,2,3\}$ 上的等价关系与 $A$ 的划分一一对应。$A$ 的划分共有 $B_3=5$ 个：
+	\[
+		\{\{1\},\{2\},\{3\}\},\quad
+		\{\{1,2\},\{3\}\},\quad
+		\{\{1,3\},\{2\}\},\quad
+		\{\{2,3\},\{1\}\},\quad
+		\{\{1,2,3\}\}.
+	\]
+	故共有 $5$ 个等价关系。
+	
+	\item 划分 $C=\{\{1,2\},\{3,4,5\},\{6\}\}$ 对应的等价关系为
+	\[
+		R=\{1,2\}\times\{1,2\}\cup\{3,4,5\}\times\{3,4,5\}\cup\{\langle6,6\rangle\}.
+	\]
+	关系图由两个完全有向图（含各自的自环）和一个孤立自环组成：
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth,->,every node/.style={circle,draw,inner sep=1.5pt,font=\small}]
+			\node (n1) at (0,1) {$1$};
+			\node (n2) at (0,0) {$2$};
+			\node (n3) at (4,1.5) {$3$};
+			\node (n4) at (3,0) {$4$};
+			\node (n5) at (5,0) {$5$};
+			\node (n6) at (8,0.5) {$6$};
+			\draw (n1) edge[loop above] (n1);
+			\draw (n2) edge[loop below] (n2);
+			\draw (n1) edge[bend left=25] (n2);
+			\draw (n2) edge[bend left=25] (n1);
+			\draw (n3) edge[loop above] (n3);
+			\draw (n4) edge[loop below] (n4);
+			\draw (n5) edge[loop below] (n5);
+			\draw (n3) edge[bend left=20] (n4);
+			\draw (n4) edge[bend left=20] (n3);
+			\draw (n3) edge[bend left=20] (n5);
+			\draw (n5) edge[bend left=20] (n3);
+			\draw (n4) edge[bend left=20] (n5);
+			\draw (n5) edge[bend left=20] (n4);
+			\draw (n6) edge[loop above] (n6);
+		\end{tikzpicture}
+	\end{center}
+	
+	\item $R$ 是等价关系。等价类为
+	\[
+		[a_1]_R=[a_3]_R=[a_5]_R=\{a_1,a_3,a_5\},
+	\]
+	\[
+		[a_2]_R=[a_6]_R=\{a_2,a_6\},\qquad [a_4]_R=\{a_4\}.
+	\]
+	故
+	\[
+		A/R=\bigl\{\{a_1,a_3,a_5\},\{a_2,a_6\},\{a_4\}\bigr\}.
+	\]
+\end{enumerate}
+
+\subsection{习题六}
+
+\begin{enumerate}
+	\item 显然 $\ge$ 是自反的。若 $a\ge b$ 且 $b\ge a$，则 $b\le a$ 且 $a\le b$，由 $\le$ 反对称得 $a=b$。若 $a\ge b$ 且 $b\ge c$，则 $b\le a$、$c\le b$，由 $\le$ 传递得 $c\le a$，即 $a\ge c$。故 $\ge$ 是偏序关系。
+	
+	\item 若 $a$ 不是最小元，则存在 $b\in P$ 使 $a\nleq b$。由于 $P$ 有限，从 $b$ 出发不断取严格更小的元素，可得一个极小元 $c\le b$。由 $a$ 是唯一极小元得 $a=c\le b$，矛盾。故 $a$ 是最小元。
+	
+	\item 设 $A\subseteq P$。$a\in A$ 称为 $A$ 的最大元，如果对任意 $x\in A$ 都有 $x\le a$；$a\in A$ 称为 $A$ 的最小元，如果对任意 $x\in A$ 都有 $a\le x$。
+	
+	\item 设 $u,v$ 都是 $A$ 的最大下界，则 $u\le v$（因为 $v$ 是下界而 $u$ 是最大下界）且 $v\le u$（因为 $u$ 是下界而 $v$ 是最大下界），由反对称性 $u=v$。最小上界同理。
+	
+	\item 各偏序集的 Hasse 图如下。
+	\begin{center}
+		\textbf{(1) $\{1,2,3,4,6,8,12,14\}$}\\[4pt]
+		\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.9]
+			\node (n1) at (0,0) {$1$};
+			\node (n2) at (-1.5,1) {$2$};
+			\node (n3) at (1,1) {$3$};
+			\node (n4) at (-2.5,2) {$4$};
+			\node (n6) at (-0.5,2) {$6$};
+			\node (n14) at (-1.5,2.8) {$14$};
+			\node (n8) at (-2.5,3.4) {$8$};
+			\node (n12) at (-0.5,3.4) {$12$};
+			\draw (n1)--(n2); \draw (n1)--(n3);
+			\draw (n2)--(n4); \draw (n2)--(n6); \draw (n2)--(n14);
+			\draw (n3)--(n6);
+			\draw (n4)--(n8); \draw (n4)--(n12); \draw (n6)--(n12);
+		\end{tikzpicture}
+	\end{center}
+	不是全序集（$2$ 与 $3$ 不可比较）；最小元为 $1$，无最大元；极小元为 $1$，极大元为 $8,12,14$。
+	
+	\begin{center}
+		\textbf{(2) $\{1,2,\ldots,12\}$}\\[4pt]
+		\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.9]
+			\node (n1) at (0,0) {$1$};
+			\node (n2) at (-4,1.2) {$2$};
+			\node (n3) at (-2.3,1.2) {$3$};
+			\node (n5) at (-0.6,1.2) {$5$};
+			\node (n7) at (1.1,1.2) {$7$};
+			\node (n11) at (2.8,1.2) {$11$};
+			\node (n4) at (-4,2.4) {$4$};
+			\node (n6) at (-2.3,2.4) {$6$};
+			\node (n9) at (-0.6,2.4) {$9$};
+			\node (n10) at (1.1,2.4) {$10$};
+			\node (n8) at (-4,3.6) {$8$};
+			\node (n12) at (-2.3,3.6) {$12$};
+			\draw (n1)--(n2); \draw (n1)--(n3); \draw (n1)--(n5); \draw (n1)--(n7); \draw (n1)--(n11);
+			\draw (n2)--(n4); \draw (n2)--(n6); \draw (n2)--(n10);
+			\draw (n3)--(n6); \draw (n3)--(n9);
+			\draw (n5)--(n10);
+			\draw (n4)--(n8); \draw (n4)--(n12); \draw (n6)--(n12);
+		\end{tikzpicture}
+	\end{center}
+	不是全序集（如 $2$ 与 $3$ 不可比较）；最小元为 $1$，无最大元；极小元为 $1$，极大元为 $7,8,9,10,11,12$。
+	
+	\begin{center}
+		\textbf{(3) $\{2,4,8,16\}$}\\[4pt]
+		\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.9]
+			\node (n2) at (0,0) {$2$};
+			\node (n4) at (0,1) {$4$};
+			\node (n8) at (0,2) {$8$};
+			\node (n16) at (0,3) {$16$};
+			\draw (n2)--(n4); \draw (n4)--(n8); \draw (n8)--(n16);
+		\end{tikzpicture}
+	\end{center}
+	是全序集；最小元为 $2$，最大元为 $16$；极小元为 $2$，极大元为 $16$。
+	
+	\begin{center}
+		\textbf{(4) $\{1,3,5,9,15,45\}$}\\[4pt]
+		\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.9]
+			\node (n1) at (0,0) {$1$};
+			\node (n3) at (-1,1) {$3$};
+			\node (n5) at (1,1) {$5$};
+			\node (n9) at (-1.5,2) {$9$};
+			\node (n15) at (0,2) {$15$};
+			\node (n45) at (0,3) {$45$};
+			\draw (n1)--(n3); \draw (n1)--(n5);
+			\draw (n3)--(n9); \draw (n3)--(n15);
+			\draw (n5)--(n15);
+			\draw (n9)--(n45); \draw (n15)--(n45);
+		\end{tikzpicture}
+	\end{center}
+	不是全序集（$3$ 与 $5$ 不可比较）；最小元为 $1$，最大元为 $45$；极小元为 $1$，极大元为 $45$。
+	
+	\item 设 $a,b$ 是两个极大元。若 $a\le b$，由 $a$ 极大知 $a=b$；若 $b\le a$，同理 $a=b$。故不同的极大元不可比较。极小元的情形同理。
+	
+	\item 任取 $a\in A$。若 $a$ 不是极大元，则存在 $a_1\in A$ 使 $a<a_1$。如此继续，得到严格上升链
+	\[
+		a<a_1<a_2<\cdots.
+	\]
+	由于 $A$ 有限，该链必终止，终止处即为一个极大元。对偶地，可得到极小元。
+	
+	\item 显然 $R$ 自反。若 $\langle a_1,b_1\rangle R\langle a_2,b_2\rangle$ 且 $\langle a_2,b_2\rangle R\langle a_1,b_1\rangle$，则
+	\[
+		a_1R_1a_2,\ a_2R_1a_1,\ b_1R_2b_2,\ b_2R_2b_1,
+	\]
+	由 $R_1,R_2$ 反对称得 $a_1=a_2$，$b_1=b_2$。传递性由两个分量的传递性直接得到。故 $R$ 是偏序关系。
+	
+	\item 按子集的大小分层，$\mathcal P(A)$ 的 Hasse 图是一个四维立方体。下图中 $ab$ 表示 $\{a,b\}$，上、下两个立方体分别对应不含 $d$ 与含 $d$ 的子集。
+	\begin{center}
+		\begin{tikzpicture}[every node/.style={rectangle,draw,rounded corners=1pt,inner sep=1pt,font=\scriptsize},scale=0.85]
+			\node (l0) at (0,0) {$\varnothing$};
+			\node (la) at (-3,1.3) {$a$};
+			\node (lb) at (0,1.3) {$b$};
+			\node (lc) at (3,1.3) {$c$};
+			\node (lab) at (-3,2.6) {$ab$};
+			\node (lac) at (0,2.6) {$ac$};
+			\node (lbc) at (3,2.6) {$bc$};
+			\node (labc) at (0,3.9) {$abc$};
+			\node (u0) at (0,5.2) {$d$};
+			\node (ua) at (-3,6.5) {$ad$};
+			\node (ub) at (0,6.5) {$bd$};
+			\node (uc) at (3,6.5) {$cd$};
+			\node (uab) at (-3,7.8) {$abd$};
+			\node (uac) at (0,7.8) {$acd$};
+			\node (ubc) at (3,7.8) {$bcd$};
+			\node (uabc) at (0,9.1) {$abcd$};
+			\draw (l0)--(la); \draw (l0)--(lb); \draw (l0)--(lc);
+			\draw (la)--(lab); \draw (la)--(lac);
+			\draw (lb)--(lab); \draw (lb)--(lbc);
+			\draw (lc)--(lac); \draw (lc)--(lbc);
+			\draw (lab)--(labc); \draw (lac)--(labc); \draw (lbc)--(labc);
+			\draw (u0)--(ua); \draw (u0)--(ub); \draw (u0)--(uc);
+			\draw (ua)--(uab); \draw (ua)--(uac);
+			\draw (ub)--(uab); \draw (ub)--(ubc);
+			\draw (uc)--(uac); \draw (uc)--(ubc);
+			\draw (uab)--(uabc); \draw (uac)--(uabc); \draw (ubc)--(uabc);
+			\draw (l0)--(u0); \draw (la)--(ua); \draw (lb)--(ub); \draw (lc)--(uc);
+			\draw (lab)--(uab); \draw (lac)--(uac); \draw (lbc)--(ubc); \draw (labc)--(uabc);
+		\end{tikzpicture}
+	\end{center}
+	
+	\item
+	\begin{center}
+		\textbf{$\langle S_8,\mid\rangle$}\\[4pt]
+		\begin{tikzpicture}[every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.8]
+			\node (a) at (0,0) {$1$};
+			\node (b) at (0,1) {$2$};
+			\node (c) at (0,2) {$4$};
+			\node (d) at (0,3) {$8$};
+			\draw (a)--(b); \draw (b)--(c); \draw (c)--(d);
+		\end{tikzpicture}
+	\end{center}
+	\begin{center}
+		\textbf{$\langle S_{12},\mid\rangle$}\\[4pt]
+		\begin{tikzpicture}[every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.8]
+			\node (a) at (0,0) {$1$};
+			\node (b) at (-1,1) {$2$};
+			\node (c) at (1,1) {$3$};
+			\node (d) at (-1.5,2) {$4$};
+			\node (e) at (0,2) {$6$};
+			\node (f) at (0,3) {$12$};
+			\draw (a)--(b); \draw (a)--(c);
+			\draw (b)--(d); \draw (b)--(e); \draw (c)--(e);
+			\draw (d)--(f); \draw (e)--(f);
+		\end{tikzpicture}
+	\end{center}
+	\begin{center}
+		\textbf{$\langle S_{105},\mid\rangle$}\\[4pt]
+		\begin{tikzpicture}[every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.8]
+			\node (a) at (0,0) {$1$};
+			\node (b) at (-2,1.3) {$3$};
+			\node (c) at (0,1.3) {$5$};
+			\node (d) at (2,1.3) {$7$};
+			\node (e) at (-2,2.6) {$15$};
+			\node (f) at (0,2.6) {$21$};
+			\node (g) at (2,2.6) {$35$};
+			\node (h) at (0,3.9) {$105$};
+			\draw (a)--(b); \draw (a)--(c); \draw (a)--(d);
+			\draw (b)--(e); \draw (b)--(f);
+			\draw (c)--(e); \draw (c)--(g);
+			\draw (d)--(f); \draw (d)--(g);
+			\draw (e)--(h); \draw (f)--(h); \draw (g)--(h);
+		\end{tikzpicture}
+	\end{center}
+	\begin{center}
+		\textbf{$\langle S_{210},\mid\rangle$}\\[4pt]
+		\begin{tikzpicture}[every node/.style={rectangle,draw,rounded corners=1pt,inner sep=1pt,font=\scriptsize},scale=0.85]
+			\node (l0) at (0,0) {$1$};
+			\node (la) at (-3,1.3) {$2$};
+			\node (lb) at (0,1.3) {$3$};
+			\node (lc) at (3,1.3) {$5$};
+			\node (lab) at (-3,2.6) {$6$};
+			\node (lac) at (0,2.6) {$10$};
+			\node (lbc) at (3,2.6) {$15$};
+			\node (labc) at (0,3.9) {$30$};
+			\node (u0) at (0,5.2) {$7$};
+			\node (ua) at (-3,6.5) {$14$};
+			\node (ub) at (0,6.5) {$21$};
+			\node (uc) at (3,6.5) {$35$};
+			\node (uab) at (-3,7.8) {$42$};
+			\node (uac) at (0,7.8) {$70$};
+			\node (ubc) at (3,7.8) {$105$};
+			\node (uabc) at (0,9.1) {$210$};
+			\draw (l0)--(la); \draw (l0)--(lb); \draw (l0)--(lc);
+			\draw (la)--(lab); \draw (la)--(lac);
+			\draw (lb)--(lab); \draw (lb)--(lbc);
+			\draw (lc)--(lac); \draw (lc)--(lbc);
+			\draw (lab)--(labc); \draw (lac)--(labc); \draw (lbc)--(labc);
+			\draw (u0)--(ua); \draw (u0)--(ub); \draw (u0)--(uc);
+			\draw (ua)--(uab); \draw (ua)--(uac);
+			\draw (ub)--(uab); \draw (ub)--(ubc);
+			\draw (uc)--(uac); \draw (uc)--(ubc);
+			\draw (uab)--(uabc); \draw (uac)--(uabc); \draw (ubc)--(uabc);
+			\draw (l0)--(u0); \draw (la)--(ua); \draw (lb)--(ub); \draw (lc)--(uc);
+			\draw (lab)--(uab); \draw (lac)--(uac); \draw (lbc)--(ubc); \draw (labc)--(uabc);
+		\end{tikzpicture}
+	\end{center}
+\end{enumerate}
+
+\subsection{习题七}
+
+\begin{enumerate}
+	\item 对每个 $a\in\mathbb Z$，存在唯一的 $r\in\{0,1,\ldots,m-1\}$ 使 $a\equiv r\pmod m$，故 $f$ 是 $\mathbb Z$ 到 $\mathbb Z$ 的函数。$f$ 的值域为 $\{0,1,\ldots,m-1\}$，不是整个 $\mathbb Z$，故不是满射；又 $f(a)=f(a+m)$ 而 $a\ne a+m$，故不是单射。
+	
+	\item $A=\{a,b,c\}$，$B=\{1,0\}$，从 $A$ 到 $B$ 的函数共有 $2^3=8$ 个，可由三元组 $(f(a),f(b),f(c))$ 表示为
+	\[
+		\begin{gathered}
+			(1,1,1),(1,1,0),(1,0,1),(0,1,1),\\
+			(1,0,0),(0,1,0),(0,0,1),(0,0,0).
+		\end{gathered}
+	\]
+	其中含 $1$ 和 $0$ 各至少一次的 $6$ 个是满射；没有单射，也没有双射（因为 $|A|>|B|$）。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 不是函数。例如 $x_1=0$ 时，$x_2=0,1,\ldots,9$ 都满足条件。
+		\item 是函数。对每个 $y_1\in\mathbb R$，$y_2=y_1^3$ 唯一确定。
+		\item 不是函数。例如 $y_1=1$ 时，$y_2=1$ 与 $y_2=-1$ 都满足 $y_2^4=y_1$；且 $y_1<0$ 时无对应的 $y_2$。
+		\item 是函数。对每个 $x_1\in\mathbb N$，小于 $x_1$ 的质数个数唯一确定。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item $f(n)=n^2+2$：是单射（严格递增）；不是满射（$0,1$ 不在值域中）；不是双射。
+		\item $f(n)=n\bmod3$：不是单射（$f(0)=f(3)=0$）；不是满射（值域为 $\{0,1,2\}$）；不是双射。
+		\item $f(n)=1$（$n$ 奇），$f(n)=0$（$n$ 偶）：不是单射；不是满射（值域为 $\{0,1\}$）；不是双射。
+		\item $f:\mathbb N\to\{0,1\}$，$f(n)=0$（$n$ 奇），$f(n)=1$（$n$ 偶）：是满射（$0,1$ 都能取到）；不是单射；不是双射。
+	\end{enumerate}
+	
+	\item $f\langle x,y\rangle=x+y$：对任意 $n\in\mathbb N$，$f\langle n,0\rangle=n$，故 $f$ 满射；但 $f\langle0,1\rangle=f\langle1,0\rangle=1$，故 $f$ 不是单射。$g\langle x,y\rangle=xy$：对任意 $n\in\mathbb N$，$g\langle n,1\rangle=n$，故 $g$ 满射；但 $g\langle0,2\rangle=g\langle0,3\rangle=0$，故 $g$ 不是单射。
+	
+	\item $f$ 的定义域为 $[0,+\infty)$，$f(x)=x$。$g(x)=|x|$ 在 $[0,+\infty)$ 上与 $f$ 一致，且定义域为 $\mathbb R$，是 $f$ 的扩张；$h(x)=I_{\mathbb R}(x)=x$ 在 $[0,+\infty)$ 上与 $f$ 一致，也是扩张；$k(x)=x$ 的定义域为 $[-1,1]$，不包含 $[0,+\infty)$，不是 $f$ 的扩张。故选 (1)、(2)。
+	
+	\item 对任意 $\langle a,b\rangle$，
+	\[
+		\langle a,b\rangle\in f|_{A_1}
+		\iff a\in A_1\ \text{且}\ \langle a,b\rangle\in f
+		\iff \langle a,b\rangle\in f\cap(A_1\times B).
+	\]
+	故 $f|_{A_1}=f\cap(A_1\times B)$。
+	
+	\item 设 $|A|=m$，$|B|=n$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $m=n$，单射、满射、双射的个数都为 $n!$。
+		\item 若 $m<n$，单射的个数为 $n(n-1)\cdots(n-m+1)=\dfrac{n!}{(n-m)!}$；满射与双射的个数都为 $0$。
+	\end{enumerate}
+	
+	\item 设 $|A|=m$，$|B|=n$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若存在单射 $f:A\to B$，则 $|f(A)|=|A|$ 且 $f(A)\subseteq B$，故 $|A|\le|B|$。反之，若 $|A|\le|B|$，可把 $A$ 的 $m$ 个元素分别映到 $B$ 中 $m$ 个不同元素，得到单射。
+		\item 若存在满射 $A\to B$，则 $|B|\le|A|$。反之，若 $B\ne\varnothing$ 且 $|A|\ge|B|$，取 $B$ 的每个元素至少一个原像，其余元素任取原像，可构造满射。当 $B=\varnothing$ 时，存在满射当且仅当 $A=\varnothing$（空映射）。因此通常只就 $B\ne\varnothing$ 表述为：存在满射当且仅当 $|A|\ge|B|$。
+		\item 由 (1)、(2) 及双射既是单射又是满射，得存在双射当且仅当 $|A|=|B|$。
+	\end{enumerate}
+	
+	\item 设 $|A|=|B|=n$。若 $f:A\to B$ 是单射，则 $|f(A)|=|A|=n$，而 $f(A)\subseteq B$ 且 $|B|=n$，故 $f(A)=B$，即 $f$ 是满射。反之，若 $f$ 是满射，则每个 $b\in B$ 的原像集非空；这些原像集两两不交，其并集为 $A$，共有 $n$ 个非空集合，而 $|A|=n$，故每个原像集恰有一个元素，即 $f$ 是单射。
+	
+	\item 记 $\varphi_A$ 为 $A$ 的特征函数。
+	\begin{enumerate}[label=(\arabic*)]
+		\item 对任意 $x$，$\varphi_A(x)=\varphi_B(x)$ 当且仅当 $x\in A\iff x\in B$，故 $\varphi_A=\varphi_B\iff A=B$。
+		\item 若 $A\subseteq B$，则 $x\in A\Rightarrow x\in B$，从而 $\varphi_A(x)\le\varphi_B(x)$。反之，若 $\varphi_A(x)\le\varphi_B(x)$ 对一切 $x$ 成立，取 $x\in A$，则 $\varphi_A(x)=1$，故 $\varphi_B(x)=1$，即 $x\in B$，所以 $A\subseteq B$。
+		\item 逐点验证：$x\in A\cap B$ 当且仅当 $x\in A$ 且 $x\in B$，此时两边都为 $1$；否则两边都为 $0$。故 $\varphi_{A\cap B}=\varphi_A\varphi_B$。
+		\item 逐点验证：$x\in A\cup B$ 时 $\varphi_A+\varphi_B$ 为 $1$ 或 $2$，减去 $\varphi_A\varphi_B$ 后，恰有一个集合包含 $x$ 时为 $1$，两个都包含 $x$ 时为 $2-1=1$；$x\notin A\cup B$ 时两边为 $0$。故
+		\[
+			\varphi_{A\cup B}=\varphi_A+\varphi_B-\varphi_A\varphi_B.
+		\]
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题八}
+
+\begin{enumerate}
+	\item
+	\[
+		(g\circ f)(x)=
+		\begin{cases}
+			1-x^2, & 0\le x\le1,\\
+			0, & x>1,\\
+			2, & x<0.
+		\end{cases}
+	\]
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $g\circ f$ 满射，则对任意 $c\in C$，存在 $a\in A$ 使 $g(f(a))=c$。令 $b=f(a)\in B$，则 $g(b)=c$，故 $g$ 满射。
+		\item 若 $g\circ f$ 单射，且 $f(a_1)=f(a_2)$，则 $g(f(a_1))=g(f(a_2))$，由 $g\circ f$ 单射得 $a_1=a_2$，故 $f$ 单射。
+		\item 若 $g\circ f$ 双射，则由 (1) $g$ 满射，由 (2) $f$ 单射。
+	\end{enumerate}
+	
+	\item $f(x)=\sin x$ 是 $\mathbb R$ 到 $\mathbb R$ 的函数，但它不是单射（如 $\sin0=\sin\pi=0$），也不是满射（值域为 $[-1,1]$），故 $f$ 不是双射，不可逆。
+	
+	\item 定义映射
+	\[
+		\Phi:\mathcal P(A)\to B,\qquad \Phi(S)=\chi_S,
+	\]
+	其中 $\chi_S$ 是 $S$ 的特征函数。若 $\Phi(S)=\Phi(T)$，则对一切 $x\in A$，$\chi_S(x)=\chi_T(x)$，故 $S=T$，$\Phi$ 单射。对任意 $\chi\in B$，令 $S=\{a\in A\mid\chi(a)=1\}$，则 $\chi=\chi_S=\Phi(S)$，故 $\Phi$ 满射。因此 $\Phi$ 是双射。
+	
+	\item 因为 $f:A\to A$ 可逆，存在 $f^{-1}:A\to A$ 满足 $f(f^{-1}(y))=y$ 与 $f^{-1}(f(x))=x$ 对一切 $x,y\in A$ 成立。这正是
+	\[
+		f\circ f^{-1}=f^{-1}\circ f=I_A.
+	\]
+\end{enumerate}
