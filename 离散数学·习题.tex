@@ -232,4 +232,131 @@
 			\end{tabular}
 		\end{center}
 	\end{enumerate}
+	\begin{enumerate}
+		\item \textbf{习题一}
+		\begin{enumerate}
+			\item 
+			\begin{proof}
+				取 $f,g\in S^S$ 分别为常值函数 $f(x)=a$，$g(x)=b$。则 $f\circ g$ 是常值 $a$，$g\circ f$ 是常值 $b$，二者不相等。函数复合满足结合律，故 $\langle S^S,\circ\rangle$ 是半群，但不满足交换律，因此不是可交换半群。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				两个自同态的复合仍保持运算，故 $M$ 对复合封闭；函数复合满足结合律；恒等映射 $\operatorname{id}_A$ 是自同态，且为复合运算的单位元。因此 $\langle M,\circ\rangle$ 是幺半群。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				必要性：若 $S$ 可交换，则 $(ab)^2=abab=aabb=a^2b^2$。
+				
+				充分性：设对任意 $a,b\in S$ 有 $(ab)^2=a^2b^2$，即 $abab=aabb$。由左消去律消去左端的 $a$，得 $bab=abb$；再由右消去律消去右端的 $b$，得 $ba=ab$。故 $S$ 可交换。
+			\end{proof}
+		\end{enumerate}
+		
+		\item \textbf{习题二}
+		\begin{enumerate}
+			\item 
+			\begin{proof}
+				设 $A\subseteq\mathbf R$ 且 $\langle A,\cdot\rangle$ 为有限群。若 $A=\{0\}$，则它确为群。若 $A$ 含非零元素，则 $A$ 中不能含 $0$，否则 $0$ 无逆元；此时乘法单位元为 $1$，故 $1\in A$。有限群中每个元素 $x$ 的阶有限，设 $x^m=1$。由 $x\in\mathbf R$ 得 $|x|^m=1$，故 $|x|=1$，即 $x=\pm1$。于是 $A\subseteq\{1,-1\}$，且 $1\in A$，所以 $A=\{1\}$ 或 $A=\{1,-1\}$。三者均为群，故有限实数乘法群只有 $\langle\{0\},\cdot\rangle$、$\langle\{1\},\cdot\rangle$、$\langle\{1,-1\},\cdot\rangle$。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				设幺半群 $\langle S,*\rangle$ 的单位元为 $e$。若 $a,b\in S_1$，则 $a^{-1},b^{-1}\in S$，且 $(ab)^{-1}=b^{-1}a^{-1}\in S$，故 $ab\in S_1$，即 $S_1$ 对运算封闭。结合律由 $S$ 继承。$e$ 可逆，故 $e\in S_1$。若 $a\in S_1$，则 $a^{-1}\in S$，且 $(a^{-1})^{-1}=a\in S$，故 $a^{-1}\in S_1$。因此 $\langle S_1,*\rangle$ 是群。
+			\end{proof}
+			
+			\item 取 $\langle\mathbf N,+\rangle$，其中 $\mathbf N=\{0,1,2,\dots\}$。它是无穷半群，加法满足消去律，但不是群，因为 $1$ 没有加法逆元。
+			
+			\item 
+			\begin{proof}
+				若 $\langle S,*\rangle$ 是群，设 $a\in S$ 为幂等元，即 $a*a=a$。左乘 $a^{-1}$ 得 $a=e$。因此群中幂等元只能是单位元，至多一个。题设有两个不同幂等元，故 $\langle S,*\rangle$ 不能构成群。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				对任意 $a,b\in G$，有 $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$，故 $G$ 为 Abel 群。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				对任意 $x,y\in G$，有 $f(xy)=a(xy)a^{-1}=(axa^{-1})(aya^{-1})=f(x)f(y)$，故 $f$ 为同态。又 $f^{-1}(x)=a^{-1}xa$ 是 $f$ 的逆映射，故 $f$ 为双射。因此 $f$ 是 $G$ 的自同构。
+			\end{proof}
+		\end{enumerate}
+		
+		\item \textbf{习题三}
+		\begin{enumerate}
+			\item 
+			\begin{proof}
+				因 $G$ 有限，序列 $a,a^2,a^3,\dots$ 中必有重复，设 $a^i=a^j$ 且 $i<j$，则 $a^{j-i}=e$。故 $a$ 的周期为有限数。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				设 $\{H_i\}_{i\in I}$ 为 $G$ 的一族子群。其交非空，因为 $e\in H_i$ 对所有 $i$ 成立。若 $a,b\in\bigcap H_i$，则 $a,b\in H_i$ 对所有 $i$ 成立，故 $ab\in H_i$ 对所有 $i$ 成立，从而 $ab\in\bigcap H_i$；又 $a^{-1}\in H_i$ 对所有 $i$ 成立，故 $a^{-1}\in\bigcap H_i$。因此子群的交仍为子群。
+				
+				子群的并一般不是子群。例如在 $\langle\mathbf Z,+\rangle$ 中，$2\mathbf Z$ 与 $3\mathbf Z$ 都是子群，但 $2\mathbf Z\cup3\mathbf Z$ 不是子群，因为 $2,3$ 属于该并，而 $2+3=5$ 不属于该并。两个子群的并为子群当且仅当其中一个包含另一个。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				由 $|a|=2$ 得 $a^2=e$，即 $a*a=e$，故 $a^{-1}=a$。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				对任意正整数 $n$，有 $a^n=e$ 当且仅当 $(a^{-1})^n=(a^n)^{-1}=e$。故 $a$ 与 $a^{-1}$ 的最小正周期相同，即 $|a|=|a^{-1}|$。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				将周期大于 $2$ 的元素按 $a$ 与 $a^{-1}$ 配对。若 $a=a^{-1}$，则 $a^2=e$，从而 $|a|\le2$，矛盾。因此周期大于 $2$ 的元素满足 $a\ne a^{-1}$，且 $|a|=|a^{-1}|$。每个配对含两个不同元素，故这类元素的个数为偶数。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				注意到 $ba=a^{-1}(ab)a$，且对任意正整数 $n$ 有 $(ba)^n=a^{-1}(ab)^na$。于是 $(ba)^n=e$ 当且仅当 $(ab)^n=e$，故 $|ab|=|ba|$。
+			\end{proof}
+			
+			\item $0$ 的周期为 $1$；$1,5$ 的周期为 $6$；$2,4$ 的周期为 $3$；$3$ 的周期为 $2$。
+			
+			\item 
+			\begin{proof}
+				若 $a^n=e$，则 $f(a)^n=f(a^n)=f(e)=e$；反之，若 $f(a)^n=e$，则 $f(a^n)=e$，由 $f$ 单射得 $a^n=e$。故 $a$ 与 $f(a)$ 的最小正周期相同，即 $|a|=|f(a)|$。
+			\end{proof}
+		\end{enumerate}
+		
+		\item \textbf{习题四}
+		\begin{enumerate}
+			\item 
+			\begin{proof}
+				设 $G=\langle a\rangle$。任取 $x,y\in G$，可写 $x=a^m$，$y=a^n$，则 $xy=a^{m+n}=a^{n+m}=yx$，故循环群为 Abel 群。
+			\end{proof}
+			
+			\item $\langle\mathbf Z_5,+_5\rangle$ 的所有生成元为 $1,2,3,4$。所有子群为 $\{0\}$ 和 $\mathbf Z_5$。
+			
+			\item 
+			\begin{proof}
+				设 $H=\langle h\rangle$ 为任意循环群。定义 $f:\mathbf Z\to H$ 为 $f(n)=h^n$。则 $f(m+n)=h^{m+n}=h^mh^n=f(m)f(n)$，故 $f$ 为同态；又 $H$ 中每个元素均为 $h^n$，故 $f$ 为满射。因无限循环群 $G\cong\mathbf Z$，故存在从 $G$ 到 $H$ 的满同态。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				设无限循环群 $G=\langle a\rangle$，$H$ 为 $G$ 的子群。若 $H\ne\{e\}$，取 $a^k\in H$ 且 $k\ne0$。由于 $a$ 为无限阶元素，$a^k$ 也为无限阶元素，故 $\langle a^k\rangle$ 是无限子群且包含于 $H$。因此 $H$ 必为无限群。
+			\end{proof}
+		\end{enumerate}
+		
+		\item \textbf{习题五}
+		以下置换乘法按从右向左复合理解。
+		\begin{enumerate}
+			\item $\varphi_1\varphi_2=(1\,3\,2\,4)$，$\varphi_2\varphi_1=(1\,4\,2\,3)$，$(\varphi_2)^{-1}\varphi_3=(1\,4\,2)$。方程 $\varphi_3x=\varphi_1$ 的解为 $x=(2\,3)$。
+			
+			\item 设正方形顶点按顺时针依次为 $1,2,3,4$，则
+			$D_4=\{e,(1\,2\,3\,4),(1\,3)(2\,4),(1\,4\,3\,2),(2\,4),(1\,3),(1\,2)(3\,4),(1\,4)(2\,3)\}$。
+			\begin{proof}
+				这些变换正是正方形的 $4$ 个旋转与 $4$ 个反射。任取其中两个变换复合，仍为正方形的对称变换，故 $D_4$ 对复合封闭；置换复合满足结合律；恒等变换 $e$ 是单位元；旋转的逆仍为旋转，反射的逆为其自身，故每个元素有逆元。因此 $\langle D_4,\circ\rangle$ 为群。
+			\end{proof}
+			
+			\item $4$ 阶群只有循环群 $C_4$ 与 Klein 四元群 $V_4$ 两种。若 $G\cong C_4$，则 $G$ 同构于 $\langle(1\,2\,3\,4)\rangle$；若 $G\cong V_4$，则 $G$ 同构于 $\{e,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}$。
+		\end{enumerate}
+	\end{enumerate}
 \end{document}
