@@ -1,15 +1,927 @@
 \documentclass{article}
-\usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsmath,pgfornament,shapepar,hyperref,amsthm}
+\usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsthm}
 \usepgfplotslibrary{polar,colormaps,colorbrewer}
 \pgfplotsset{compat=1.16}
 \newsavebox{\bbox}
 \usetikzlibrary{calc,decorations.markings,positioning,intersections,arrows,shapes.geometric,through,decorations.pathmorphing,arrows.meta,quotes,mindmap,shapes.symbols,shapes.arrows,automata,angles,3d,trees,shadows,automata,arrows,shapes.callouts,patterns,scopes,math}
 \usepackage[a4paper, left=25mm, right=25mm, top=30mm, bottom=30mm]{geometry}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\allowdisplaybreaks
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{2}
 
+\title{离散数学教程习题解答}
+\date{\today}
+\author{zyc}
 
 \begin{document}
-	\begin{enumerate}
+\maketitle
+\tableofcontents
+\newpage
+
+% Generated completely by Deepseek V4.1 Fash 1215
+
+% ===== 第1部分 =====
+\section{第一章 基本概念}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 判断下列事物全体能否构成集合：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 不能。“聪明的人”没有确定的标准，不满足集合元素的确定性。
+		\item 能。“白兔子”是确定的对象全体。
+		\item 能。某教室里的桌椅是确定的对象全体。
+		\item 能。给定函数是否为 $(0,1)$ 上的连续函数可以判定。
+		\item 不能。若所有有限集构成集合 $\mathcal F$，则对任意集合 $X$，单元素集 $\{X\}$ 是有限集，从而 $\{X\}\in\mathcal F$，于是 $X\in\bigcup\mathcal F$。这说明 $\bigcup\mathcal F$ 包含所有集合，将导致全集不存在及罗素悖论。因此所有有限集的全体不是集合。
+	\end{enumerate}
+	
+	\item 将下列集合表达为另一形式：
+	\begin{enumerate}[label=(\arabic*)]
+		\item $A=\{0,1,2,\ldots,50\}$。
+		\item $A=\{2\}$。
+		\item $A=\{6,11,16,21,\ldots\}=\{5n+6\mid n\in\mathbb N\}$。
+		\item $A=\varnothing=\{x\mid x\ne x\}$。
+		\item $E=\{x\in\mathbb R\mid x\ge0\}=[0,+\infty)$。
+		\item $E=\{2n\mid n\in\mathbb N\}=\{0,2,4,6,\ldots\}$。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 判断正误：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 真。空集是任何集合的子集。
+		\item 真。$\{\varnothing\}$ 的唯一元素是 $\varnothing$。
+		\item 假。$b\notin\{\{a,b\},c\}$，故 $\{b,c\}\nsubseteq\{\{a,b\},c\}$。
+		\item 假。$b$ 不等于 $\{a\}$、$\{b\}$、$\{b,c\}$ 中的任何一个。
+	\end{enumerate}
+	
+	\item 判断下列命题正误，并证明：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 真。若 $A\in B$ 且 $B\subseteq C$，则 $B$ 的每个元素都是 $C$ 的元素，故 $A\in C$。
+		\item 假。取 $A=\{1\}$，$B=\{\{1\}\}$，$C=B$。则 $A\in B$，$B\subseteq C$，但 $A\not\subseteq C$。
+		\item 假。取 $A=\varnothing$，$B=\{1\}$，$C=\{\{1\}\}$。则 $A\subseteq B$，$B\in C$，但 $A\notin C$。
+		\item 假。取 $A=\{2\}$，$B=\{1,2\}$，$C=\{\{1,2\}\}$。则 $A\subseteq B$，$B\in C$，但 $2\notin C$，故 $A\not\subseteq C$。
+		\item 假。取 $A=\varnothing$，$B=\{\varnothing,\{\varnothing\}\}$，$C=\{\varnothing\}$。则 $A\in B$，$B\nsubseteq C$，但 $A\in C$。
+		\item 假。取 $A=B=\varnothing$，$C=\{\varnothing\}$。则 $A\subseteq B$，$B\in C$，且 $A\in C$。
+	\end{enumerate}
+	
+	\item $\mathcal P(\varnothing)=\{\varnothing\}$，故
+	\[
+		\mathcal P(\mathcal P(\varnothing))=\{\varnothing,\{\varnothing\}\},
+	\]
+	\[
+		\mathcal P(\mathcal P(\mathcal P(\varnothing)))
+		=\{\varnothing,\{\varnothing\},\{\{\varnothing\}\},\{\varnothing,\{\varnothing\}\}\}.
+	\]
+	
+	\item $A=\{a,\{a\}\}$，故
+	\[
+		\mathcal P(A)=\{\varnothing,\{a\},\{\{a\}\},\{a,\{a\}\}\}.
+	\]
+	\begin{enumerate}[label=(\arabic*)]
+		\item 真，因为 $\{a\}\subseteq A$。
+		\item 假，因为 $a\in\{a\}$ 但 $a\notin\mathcal P(A)$。
+		\item 真，因为 $\{a\}\in A$，即 $\{\{a\}\}\subseteq A$。
+		\item 真，因为 $\{a\}\in\mathcal P(A)$，即 $\{\{a\}\}\subseteq\mathcal P(A)$。
+	\end{enumerate}
+	
+	\item 能同时成立。例如取 $A=\varnothing$，$B=\{\varnothing\}$，则 $A\subseteq B$ 且 $A\in B$。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 因为
+	\[
+		B=(A\cap B)\cup(A^c\cap B),\qquad C=(A\cap C)\cup(A^c\cap C),
+	\]
+	由题设 $A\cap B=A\cap C$，$A^c\cap B=A^c\cap C$，故 $B=C$。
+	
+	\item $A=\{a,b,\{a,b\},\varnothing\}$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $A-\{a,b\}=\{\{a,b\},\varnothing\}$。
+		\item $A-\varnothing=A$。
+		\item $A-\{\varnothing\}=\{a,b,\{a,b\}\}$。
+		\item $\{\{a,b\}\}-A=\varnothing$。
+		\item $\varnothing-A=\varnothing$。
+		\item $\{\varnothing\}-A=\varnothing$。
+	\end{enumerate}
+	
+	\item 设 $A^c=U-A$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $(A-B)-C=(A\cap B^c)\cap C^c=A\cap(B\cup C)^c=A-(B\cup C)$。
+		\item $(A-B)-C=A\cap B^c\cap C^c=A\cap C^c\cap B^c=(A-C)-B$。
+		\item 左端为 $A\cap B^c\cap C^c$。右端为
+		\[
+			(A-C)-(B-C)=(A\cap C^c)\cap(B\cap C^c)^c
+			=A\cap C^c\cap(B^c\cup C)
+			=A\cap B^c\cap C^c,
+		\]
+		故两边相等。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 由 $A-B=B$ 知 $B=A-B$，故 $B\subseteq A$ 且 $B\cap(A-B)=\varnothing$。但 $A-B=B$，所以 $B\cap B=\varnothing$，即 $B=\varnothing$。再由 $A-\varnothing=A=B$ 得 $A=\varnothing$。故 $A=B=\varnothing$。
+		\item 若 $A-B=B-A$，记其为 $S$。由 $S\subseteq A$ 且 $S\subseteq B$，同时 $S=A-B$ 与 $B$ 不交，故 $S=S\cap B=\varnothing$。因此 $A-B=B-A=\varnothing$，即 $A\subseteq B$ 且 $B\subseteq A$，所以 $A=B$。
+	\end{enumerate}
+	
+	\item 由并集的定义直接验证：
+	\[
+		x\in\bigcup_{i=1}^{n}A_i
+		\iff \exists i\in\{1,\ldots,n\},\ x\in A_i
+		\iff x\in\Bigl(\bigcup_{i=1}^{n-1}A_i\Bigr)\cup A_n.
+	\]
+	故 $\displaystyle\bigcup_{i=1}^{n}A_i=\Bigl(\bigcup_{i=1}^{n-1}A_i\Bigr)\cup A_n$。
+	
+	\item 定理 3 为
+	\[
+		A\triangle B=(A\cap B^c)\cup(A^c\cap B)=(A\cup B)-(A\cap B).
+	\]
+	对任意 $x$，
+	\[
+		x\in(A\cap B^c)\cup(A^c\cap B)
+		\iff (x\in A,\ x\notin B)\ \text{或}\ (x\notin A,\ x\in B),
+	\]
+	即 $x$ 恰属于 $A,B$ 中的一个。而
+	\[
+		x\in(A\cup B)-(A\cap B)
+		\iff x\in A\cup B\ \text{且}\ x\notin A\cap B,
+	\]
+	同样表示 $x$ 恰属于 $A,B$ 中的一个。故两个表达式都等于 $A\triangle B$。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $A\subseteq B$，则对任意 $x$，$x\in A\cup B$ 当且仅当 $x\in B$（$A$ 的部分已包含于 $B$），故 $A\cup B=B$；同理 $A\cap B=A$。
+		\item 设 $x\in B^c$，即 $x\notin B$。若 $x\in A$，则由 $A\subseteq B$ 得 $x\in B$，矛盾，故 $x\notin A$，即 $x\in A^c$。因此 $B^c\subseteq A^c$。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item $A=\{0,1\}$，$B=\{1,2\}$，故
+	\[
+		A\times B=\{(0,1),(0,2),(1,1),(1,2)\},
+	\]
+	\[
+		B\times A=\{(1,0),(1,1),(2,0),(2,1)\},
+	\]
+	而 $\varnothing\times A=A\times\varnothing=\varnothing$。
+	
+	\item $\mathcal P(A)=\{\varnothing,\{a\},\{b\},\{a,b\}\}$，所以
+	\[
+		\mathcal P(A)\times A
+		=\{(\varnothing,a),(\varnothing,b),(\{a\},a),(\{a\},b),
+		(\{b\},a),(\{b\},b),(\{a,b\},a),(\{a,b\},b)\}.
+	\]
+	
+	\item 若 $A\ne\varnothing$ 且 $B\ne\varnothing$，取 $a\in A$，$b\in B$，则 $(a,b)\in A\times B$，与 $A\times B=\varnothing$ 矛盾。反之，若 $A=\varnothing$ 或 $B=\varnothing$，则不存在有序对 $(a,b)$ 同时满足 $a\in A$、$b\in B$，故 $A\times B=\varnothing$。
+	
+	\item 不一定。例如取 $A=\varnothing$，$B=\{1\}$，$C=\{1\}$，$D=\varnothing$，则
+	\[
+		A\times B=\varnothing=C\times D,
+	\]
+	但 $A\ne C$。若 $B,D$ 均非空，则等式 $A\times B=C\times D$ 可以推出 $A=C$ 且 $B=D$。
+\end{enumerate}
+
+\subsection{习题五}
+
+设 $A=\{\infty\cdot a,4\cdot b,c,2\cdot d\}$，$B=\{3\cdot a,2\cdot b,4\cdot c,d\}$。多重集的并、交按重数取最大值、最小值，差按重数作非负差，和按重数相加，于是
+\[
+	A\cup B=\{\infty\cdot a,4\cdot b,4\cdot c,2\cdot d\},
+\]
+\[
+	A\cap B=\{3\cdot a,2\cdot b,c,d\},
+\]
+\[
+	A-B=\{\infty\cdot a,2\cdot b,d\},
+\]
+\[
+	A+B=\{\infty\cdot a,6\cdot b,5\cdot c,3\cdot d\}.
+\]
+
+% ===== 第2部分 =====
+\section{第二章 关系}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item $R_1=\{\langle x^2,x\rangle\mid x\in\mathbb R\}$，故
+	\[
+		\operatorname{dom}R_1=\{x^2\mid x\in\mathbb R\}=[0,+\infty),\qquad
+		\operatorname{ran}R_1=\mathbb R.
+	\]
+	$R_2=\{\langle x,x^2\rangle\mid x\in\mathbb R\}$，故
+	\[
+		\operatorname{dom}R_2=\mathbb R,\qquad
+		\operatorname{ran}R_2=[0,+\infty).
+	\]
+	
+	\item $A\times A$ 共有 $n^2$ 个元素，$A$ 上的关系是 $A\times A$ 的子集，故共有 $2^{n^2}$ 个不同的关系。
+	
+	\item $S$ 是关系。因为 $S\subseteq(\mathbb N\times\mathbb N)\times(\mathbb N\times\mathbb N)$，所以 $S$ 是从 $\mathbb N\times\mathbb N$ 到 $\mathbb N\times\mathbb N$ 的关系。
+	
+	\item 以 $A=\{a,b,c\}$ 的元素为行、$B=\{a,b,c,d,e\}$ 的元素为列，$S$ 的关系矩阵为
+	\[
+		M_S=
+		\begin{pmatrix}
+			1&1&0&0&0\\
+			0&0&0&1&0\\
+			0&0&0&1&0
+		\end{pmatrix}.
+	\]
+	关系图如下（右边为集合 $B$ 中的元素）：
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth,->,node distance=1.2cm,every node/.style={circle,draw,inner sep=1.5pt,font=\small}]
+			\node (a) at (0,1.5) {$a$};
+			\node (b) at (0,0.5) {$b$};
+			\node (c) at (0,-0.5) {$c$};
+			\node (ap) at (4,1.5) {$a'$};
+			\node (bp) at (4,0.8) {$b'$};
+			\node (cp) at (4,0.1) {$c'$};
+			\node (dp) at (4,-0.6) {$d'$};
+			\node (ep) at (4,-1.3) {$e'$};
+			\draw (a)--(ap);
+			\draw (a)--(bp);
+			\draw (c)--(dp);
+			\draw (b)--(dp);
+		\end{tikzpicture}
+	\end{center}
+	
+	\item 以 $A$ 的元素为行、列，$S$ 的关系矩阵为
+	\[
+		M_S=
+		\begin{pmatrix}
+			1&1&0&0&0\\
+			0&0&0&1&0\\
+			0&0&0&1&0\\
+			0&0&0&0&0\\
+			0&0&0&0&0
+		\end{pmatrix}.
+	\]
+	关系图为
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth,->,every node/.style={circle,draw,inner sep=1.5pt,font=\small}]
+			\node (a) at (0,1.8) {$a$};
+			\node (b) at (2,0.8) {$b$};
+			\node (c) at (1,-1.2) {$c$};
+			\node (d) at (-1.2,-1.2) {$d$};
+			\node (e) at (-1.8,0.8) {$e$};
+			\draw (a) edge[loop above] (a);
+			\draw (a)--(b);
+			\draw (b)--(d);
+			\draw (c)--(d);
+		\end{tikzpicture}
+	\end{center}
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item $A=\{1,2,3,4\}$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $R=\{\langle1,1\rangle,\langle2,2\rangle\}$：对称、反对称、传递；既不是自反的，也不是反自反的。
+		\item $R=\{\langle1,2\rangle,\langle2,1\rangle,\langle1,1\rangle,\langle3,1\rangle,\langle1,3\rangle\}$：是对称关系；不是自反的、反自反的、反对称的，也不是传递的。
+		\item $R=\{\langle1,2\rangle,\langle3,4\rangle\}$：是反自反的、反对称的、传递的。
+		\item $R=\{\langle1,2\rangle,\langle2,1\rangle,\langle1,1\rangle,\langle2,2\rangle,\langle3,3\rangle,\langle4,4\rangle\}$：是自反的、对称的、传递的。
+	\end{enumerate}
+	
+	\item 例如：
+	\begin{enumerate}[label=(\arabic*)]
+		\item $R=\{\langle1,1\rangle\}$，它既对称又反对称。
+		\item $R=\{\langle1,2\rangle,\langle2,1\rangle,\langle1,3\rangle\}$，它既不是对称的，也不是反对称的。
+		\item $R=\{\langle1,2\rangle,\langle2,3\rangle,\langle1,3\rangle\}$，它是传递的。
+		\item $R=\{\langle1,1\rangle\}$，它既不是自反的，也不是反自反的。
+	\end{enumerate}
+	
+	\item 四个关系图对应的性质分别为：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 图中有四个自环且无其他边，故 $R=I_A$：自反、对称、反对称、传递。
+		\item 图中有四个自环，$1$ 与 $2$ 之间有双向边，$4$ 到 $3$ 有一条边，故
+		\[
+			R=\{\langle1,1\rangle,\langle2,2\rangle,\langle3,3\rangle,\langle4,4\rangle,
+			\langle1,2\rangle,\langle2,1\rangle,\langle4,3\rangle\}.
+		\]
+		$R$ 是自反的、传递的；不是反自反的、对称的、反对称的。
+		\item 图中有四个自环，且 $1,2,3$ 两两之间均有双向边，$4$ 只与自身相关，故
+		\[
+			R=\{1,2,3\}\times\{1,2,3\}\cup\{\langle4,4\rangle\}.
+		\]
+		$R$ 是自反的、对称的、传递的；不是反自反的、反对称的。
+		\item 图中为一个有向四边形
+		\[
+			R=\{\langle1,2\rangle,\langle2,4\rangle,\langle4,3\rangle,\langle3,1\rangle\},
+		\]
+		故 $R$ 是反自反的、反对称的；不是自反的、对称的、传递的。
+	\end{enumerate}
+	
+	\item 设 $R$ 非空，取 $\langle a,b\rangle\in R$。若 $R$ 对称，则 $\langle b,a\rangle\in R$。若 $R$ 传递，则由 $\langle a,b\rangle,\langle b,a\rangle\in R$ 得 $\langle a,a\rangle\in R$，这与 $R$ 反自反矛盾。故 $R$ 必不是传递的。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 若 $R=\varnothing$，则 $R^2=\varnothing=R$。若 $R=A\times A$，则对任意 $\langle a,b\rangle\in A\times A$，任取 $c\in A$，有 $\langle a,c\rangle,\langle c,b\rangle\in R$，故 $\langle a,b\rangle\in R^2$，于是 $R^2=A\times A=R$。
+	
+	\item 若 $R$ 传递，且 $\langle a,b\rangle\in R^2$，则存在 $c\in A$ 使 $\langle a,c\rangle,\langle c,b\rangle\in R$，由传递性得 $\langle a,b\rangle\in R$，故 $R^2\subseteq R$。反之，若 $R^2\subseteq R$，且 $\langle a,b\rangle,\langle b,c\rangle\in R$，则 $\langle a,c\rangle\in R^2\subseteq R$，故 $R$ 传递。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
 		\item
+		\[
+			\begin{aligned}
+				\langle a,c\rangle\in R_1\circ(R_2\cup R_3)
+				&\iff \exists b\in B,\ \langle a,b\rangle\in R_1,\ \langle b,c\rangle\in R_2\cup R_3\\
+				&\iff \exists b\in B,\ \langle a,b\rangle\in R_1,\ 
+				\bigl(\langle b,c\rangle\in R_2\ \text{或}\ \langle b,c\rangle\in R_3\bigr)\\
+				&\iff \langle a,c\rangle\in R_1\circ R_2\ \text{或}\ \langle a,c\rangle\in R_1\circ R_3\\
+				&\iff \langle a,c\rangle\in(R_1\circ R_2)\cup(R_1\circ R_3).
+			\end{aligned}
+		\]
+		\item 若 $\langle a,c\rangle\in R_1\circ(R_2\cap R_3)$，则存在 $b\in B$，使 $\langle a,b\rangle\in R_1$ 且 $\langle b,c\rangle\in R_2\cap R_3$，从而 $\langle b,c\rangle\in R_2$ 且 $\langle b,c\rangle\in R_3$，故 $\langle a,c\rangle\in(R_1\circ R_2)\cap(R_1\circ R_3)$。
+	\end{enumerate}
+	
+	\item $A$ 上共有 $2^{n^2}$ 个不同的关系，故 $R^0,R^1,\ldots,R^{2^{n^2}}$ 这 $2^{n^2}+1$ 个关系中必有两个相同，即存在 $0\le s<t\le2^{n^2}$ 使 $R^s=R^t$。
+	
+	\item 由 $S$ 自反，$I_A\subseteq S$。对任意 $\langle x,y\rangle\in S$，有 $\langle x,x\rangle\in S$，故 $\langle x,y\rangle\in S\circ S$，即 $S\subseteq S\circ S$。又 $S$ 传递等价于 $S^2\subseteq S$，故 $S\circ S\subseteq S$。因此 $S\circ S=S$。
+	
+	\item 定理 2 的内容为：对 $A$ 上的关系 $R$，
+	\[
+		R^m\circ R^n=R^{m+n},\qquad (R^m)^n=R^{mn}\qquad(m,n\in\mathbb N).
+	\]
+	对 $n$ 用数学归纳法。$n=0$ 时，$R^m\circ R^0=R^m\circ I_A=R^m=R^{m+0}$，$(R^m)^0=I_A=R^0$。设 $n=k$ 时成立，则
+	\[
+		R^m\circ R^{k+1}=R^m\circ(R^k\circ R)=(R^m\circ R^k)\circ R=R^{m+k}\circ R=R^{m+k+1},
+	\]
+	\[
+		(R^m)^{k+1}=(R^m)^k\circ R^m=R^{mk}\circ R^m=R^{m(k+1)}.
+	\]
+	故结论对一切 $m,n\in\mathbb N$ 成立。
+	
+	\item 定理 4 中关于逆关系的基本性质为
+	\[
+		(R^{-1})^{-1}=R,\qquad (R\circ S)^{-1}=S^{-1}\circ R^{-1}.
+	\]
+	第一式：$\langle x,y\rangle\in(R^{-1})^{-1}\iff\langle y,x\rangle\in R^{-1}\iff\langle x,y\rangle\in R$。
+	
+	第二式：设 $R$ 是 $A$ 到 $B$ 的关系，$S$ 是 $B$ 到 $C$ 的关系，则
+	\[
+		\begin{aligned}
+			\langle c,a\rangle\in(R\circ S)^{-1}
+			&\iff \langle a,c\rangle\in R\circ S\\
+			&\iff \exists b\in B,\ \langle a,b\rangle\in R,\ \langle b,c\rangle\in S\\
+			&\iff \exists b\in B,\ \langle b,a\rangle\in R^{-1},\ \langle c,b\rangle\in S^{-1}\\
+			&\iff \langle c,a\rangle\in S^{-1}\circ R^{-1}.
+		\end{aligned}
+		\]
+	
+	\item $A=\{a,b,c,d\}$，$R=\{\langle a,b\rangle,\langle a,c\rangle,\langle b,c\rangle,\langle c,b\rangle\}$。$R^0=I_A$，$R^1=R$。逐次复合得
+	\[
+		R^2=\{\langle a,b\rangle,\langle a,c\rangle,\langle b,b\rangle,\langle c,c\rangle\},
+	\]
+	\[
+		R^3=\{\langle a,b\rangle,\langle a,c\rangle,\langle b,c\rangle,\langle c,b\rangle\}=R.
+	\]
+	于是对 $k\ge1$，
+	\[
+		R^{2k}=R^2,\qquad R^{2k+1}=R,
+	\]
+	且 $R^0=I_A$。
+\end{enumerate}
+
+\subsection{习题四}
+
+设 $I_A$ 为 $A$ 上的恒等关系。
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item $r(R_1)=R_1\cup I_A\subseteq R_2\cup I_A=r(R_2)$。
+		\item $s(R_1)=R_1\cup R_1^{-1}$。由 $R_1\subseteq R_2$ 得 $R_1^{-1}\subseteq R_2^{-1}$，故 $s(R_1)\subseteq s(R_2)$。
+		\item 由 $R_1\subseteq R_2$，归纳可得 $R_1^n\subseteq R_2^n$，故
+		\[
+			t(R_1)=\bigcup_{n=1}^{\infty}R_1^n\subseteq\bigcup_{n=1}^{\infty}R_2^n=t(R_2).
+		\]
+	\end{enumerate}
+	
+	\item 定理 5：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $R$ 自反，则 $I_A\subseteq R\subseteq s(R)$ 且 $I_A\subseteq R\subseteq t(R)$，故 $s(R)$ 和 $t(R)$ 都自反。
+		\item 若 $R$ 对称，则 $R^{-1}=R$。由于 $I_A^{-1}=I_A$，
+		\[
+			(r(R))^{-1}=(R\cup I_A)^{-1}=R^{-1}\cup I_A=R\cup I_A=r(R),
+		\]
+		故 $r(R)$ 对称。又对任意 $n\ge1$，若 $\langle x,y\rangle\in R^n$，则存在 $x_1,\ldots,x_{n-1}$ 使
+		\[
+			xRx_1,\ x_1Rx_2,\ \ldots,\ x_{n-1}Ry.
+		\]
+		由 $R$ 对称得 $yRx_{n-1},\ldots,x_2Rx_1,x_1Rx$，故 $\langle y,x\rangle\in R^n$。因此每个 $R^n$ 对称，从而 $t(R)=\bigcup_{n\ge1}R^n$ 对称。
+		\item 若 $R$ 传递，则 $r(R)=R\cup I_A$ 传递。事实上，若 $\langle x,y\rangle,\langle y,z\rangle\in R\cup I_A$，当二者都属于 $R$ 时由 $R$ 传递得 $\langle x,z\rangle\in R$；当其中一个属于 $I_A$ 时，$\langle x,z\rangle$ 等于另一个关系中的元素，仍属于 $R\cup I_A$。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			r(R_1\cup R_2)=R_1\cup R_2\cup I_A=(R_1\cup I_A)\cup(R_2\cup I_A)=r(R_1)\cup r(R_2).
+		\]
+		\item
+		\[
+			s(R_1\cup R_2)=(R_1\cup R_2)\cup(R_1\cup R_2)^{-1}
+			=R_1\cup R_2\cup R_1^{-1}\cup R_2^{-1}=s(R_1)\cup s(R_2).
+		\]
+		\item 由 $R_1,R_2\subseteq R_1\cup R_2$ 及第 1 题，
+		\[
+			t(R_1)\cup t(R_2)\subseteq t(R_1\cup R_2).
+		\]
+		取 $A=\{1,2,3\}$，$R_1=\{\langle1,2\rangle\}$，$R_2=\{\langle2,3\rangle\}$。则
+		\[
+			t(R_1)\cup t(R_2)=\{\langle1,2\rangle,\langle2,3\rangle\},
+		\]
+		而 $\langle1,3\rangle\in t(R_1\cup R_2)$，故一般 $t(R_1\cup R_2)\ne t(R_1)\cup t(R_2)$。
+	\end{enumerate}
+	
+	\item $R=\{\langle a,b\rangle,\langle b,a\rangle,\langle b,c\rangle,\langle c,d\rangle\}$。
+	\[
+		r(R)=R\cup\{\langle a,a\rangle,\langle b,b\rangle,\langle c,c\rangle,\langle d,d\rangle\},
+	\]
+	\[
+		s(R)=\{\langle a,b\rangle,\langle b,a\rangle,\langle b,c\rangle,\langle c,b\rangle,
+		\langle c,d\rangle,\langle d,c\rangle\}.
+	\]
+	计算 $R^2=\{\langle a,a\rangle,\langle a,c\rangle,\langle b,b\rangle,\langle b,d\rangle\}$，
+	$R^3=\{\langle a,b\rangle,\langle a,d\rangle,\langle b,a\rangle,\langle b,c\rangle\}$，
+	$R^4=R^2$，故
+	\[
+		t(R)=R\cup R^2\cup R^3
+		=\{\langle a,b\rangle,\langle b,a\rangle,\langle b,c\rangle,\langle c,d\rangle,
+		\langle a,a\rangle,\langle a,c\rangle,\langle b,b\rangle,\langle b,d\rangle,
+		\langle a,d\rangle\}.
+	\]
+\end{enumerate}
+
+\subsection{习题五}
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item $R_1\cap R_2$ 自反：$\langle a,a\rangle\in R_1$ 且 $\langle a,a\rangle\in R_2$；对称：若 $\langle a,b\rangle\in R_1\cap R_2$，则 $\langle b,a\rangle\in R_1$ 且 $\langle b,a\rangle\in R_2$；传递同理。故 $R_1\cap R_2$ 是等价关系。
+		\item $R_1\cup R_2$ 自反、对称是显然的。取 $A=\{1,2,3\}$，
+		\[
+			R_1=I_A\cup\{\langle1,2\rangle,\langle2,1\rangle\},\qquad
+			R_2=I_A\cup\{\langle2,3\rangle,\langle3,2\rangle\}.
+		\]
+		则 $R_1,R_2$ 都是等价关系，但 $\langle1,2\rangle,\langle2,3\rangle\in R_1\cup R_2$，而 $\langle1,3\rangle\notin R_1\cup R_2$，故 $R_1\cup R_2$ 不是传递的，因而不是等价关系。
+	\end{enumerate}
+	
+	\item $T$ 自反：对任意 $a\in A$，由 $R$ 自反得 $\langle a,a\rangle\in R$，故 $\langle a,a\rangle\in T$。$T$ 对称由定义显然。若 $\langle a,b\rangle,\langle b,c\rangle\in T$，则
+	\[
+		\langle a,b\rangle,\langle b,a\rangle,\langle b,c\rangle,\langle c,b\rangle\in R.
+	\]
+	由 $R$ 传递，$\langle a,b\rangle,\langle b,c\rangle\in R$ 得 $\langle a,c\rangle\in R$；$\langle c,b\rangle,\langle b,a\rangle\in R$ 得 $\langle c,a\rangle\in R$。故 $\langle a,c\rangle\in T$。因此 $T$ 是等价关系。
+	
+	\item 自反：$\langle a,b\rangle R\langle a,b\rangle$ 因为 $ab=ba$。对称：$a/c=b/d\Rightarrow ad=bc\Rightarrow cb=da\Rightarrow c/a=d/b$。传递：若
+	\[
+		\langle a,b\rangle R\langle c,d\rangle,\quad \langle c,d\rangle R\langle e,f\rangle,
+	\]
+	则 $ad=bc$，$cf=de$。两式相乘得 $acdf=bcde$，由于 $c,d\ne0$，约去 $cd$ 得 $af=be$，即 $\langle a,b\rangle R\langle e,f\rangle$。故 $R$ 是等价关系。
+	
+	\item 设 $R$ 自反。
+	
+	若 $R$ 是等价关系，且 $\langle a,b\rangle,\langle a,c\rangle\in R$，由对称性 $\langle b,a\rangle\in R$，再由传递性得 $\langle b,c\rangle\in R$。
+	
+	反之，设对任意 $a,b,c$，
+	\[
+		\langle a,b\rangle,\langle a,c\rangle\in R\Rightarrow\langle b,c\rangle\in R.
+	\]
+	若 $\langle a,b\rangle\in R$，由自反性 $\langle a,a\rangle\in R$，取 $b'=b,c'=a$ 得 $\langle b,a\rangle\in R$，故 $R$ 对称。若 $\langle a,b\rangle,\langle b,c\rangle\in R$，由对称性 $\langle b,a\rangle\in R$，再由 $\langle b,a\rangle,\langle b,c\rangle\in R$ 得 $\langle a,c\rangle\in R$，故 $R$ 传递。因此 $R$ 是等价关系。
+	
+	\item
+	\[
+		\mathbb Z/R_3=\{[0],[1],[2]\}=\{3\mathbb Z,1+3\mathbb Z,2+3\mathbb Z\},
+	\]
+	\[
+		\mathbb Z/R_5=\{[0],[1],[2],[3],[4]\},\qquad
+		\mathbb Z/R_6=\{[0],[1],[2],[3],[4],[5]\}.
+	\]
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			M_{R_1}=
+			\begin{pmatrix}
+				1&1&0\\
+				1&1&0\\
+				0&0&1
+			\end{pmatrix},
+			\qquad
+			M_{R_2}=
+			\begin{pmatrix}
+				1&0&0\\
+				0&1&1\\
+				0&1&1
+			\end{pmatrix}.
+		\]
+		故
+		\[
+			R_1=\{\langle1,1\rangle,\langle1,2\rangle,\langle2,1\rangle,\langle2,2\rangle,\langle3,3\rangle\},
+		\]
+		\[
+			R_2=\{\langle1,1\rangle,\langle2,2\rangle,\langle2,3\rangle,\langle3,2\rangle,\langle3,3\rangle\}.
+		\]
+		$R_1$ 的等价类为 $\{1,2\},\{3\}$，$R_2$ 的等价类为 $\{1\},\{2,3\}$，所以 $R_1,R_2$ 都是 $A$ 上的等价关系。复合关系的矩阵为
+		\[
+			M_{R_1\circ R_2}=
+			\begin{pmatrix}
+				1&1&1\\
+				1&1&1\\
+				0&1&1
+			\end{pmatrix}.
+		\]
+		它不对称（$(1,3)$ 位置为 $1$，$(3,1)$ 位置为 $0$），故 $R_1\circ R_2$ 不是等价关系。
+		\item 取 $B=\{1,2,3,4\}$，
+		\[
+			S_1=I_B\cup\{\langle1,2\rangle,\langle2,1\rangle\},\qquad
+			S_2=I_B\cup\{\langle2,3\rangle,\langle3,2\rangle\}.
+		\]
+		二者都是等价关系。但 $\langle1,2\rangle\in S_1$、$\langle2,3\rangle\in S_2$，故 $\langle1,3\rangle\in S_1\circ S_2$；而 $\langle3,1\rangle\notin S_1\circ S_2$，所以 $S_1\circ S_2$ 不对称，不是等价关系。
+	\end{enumerate}
+	
+	\item $A=\{1,2,3\}$ 上的等价关系与 $A$ 的划分一一对应。$A$ 的划分共有 $B_3=5$ 个：
+	\[
+		\{\{1\},\{2\},\{3\}\},\quad
+		\{\{1,2\},\{3\}\},\quad
+		\{\{1,3\},\{2\}\},\quad
+		\{\{2,3\},\{1\}\},\quad
+		\{\{1,2,3\}\}.
+	\]
+	故共有 $5$ 个等价关系。
+	
+	\item 划分 $C=\{\{1,2\},\{3,4,5\},\{6\}\}$ 对应的等价关系为
+	\[
+		R=\{1,2\}\times\{1,2\}\cup\{3,4,5\}\times\{3,4,5\}\cup\{\langle6,6\rangle\}.
+	\]
+	关系图由两个完全有向图（含各自的自环）和一个孤立自环组成：
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth,->,every node/.style={circle,draw,inner sep=1.5pt,font=\small}]
+			\node (n1) at (0,1) {$1$};
+			\node (n2) at (0,0) {$2$};
+			\node (n3) at (4,1.5) {$3$};
+			\node (n4) at (3,0) {$4$};
+			\node (n5) at (5,0) {$5$};
+			\node (n6) at (8,0.5) {$6$};
+			\draw (n1) edge[loop above] (n1);
+			\draw (n2) edge[loop below] (n2);
+			\draw (n1) edge[bend left=25] (n2);
+			\draw (n2) edge[bend left=25] (n1);
+			\draw (n3) edge[loop above] (n3);
+			\draw (n4) edge[loop below] (n4);
+			\draw (n5) edge[loop below] (n5);
+			\draw (n3) edge[bend left=20] (n4);
+			\draw (n4) edge[bend left=20] (n3);
+			\draw (n3) edge[bend left=20] (n5);
+			\draw (n5) edge[bend left=20] (n3);
+			\draw (n4) edge[bend left=20] (n5);
+			\draw (n5) edge[bend left=20] (n4);
+			\draw (n6) edge[loop above] (n6);
+		\end{tikzpicture}
+	\end{center}
+	
+	\item $R$ 是等价关系。等价类为
+	\[
+		[a_1]_R=[a_3]_R=[a_5]_R=\{a_1,a_3,a_5\},
+	\]
+	\[
+		[a_2]_R=[a_6]_R=\{a_2,a_6\},\qquad [a_4]_R=\{a_4\}.
+	\]
+	故
+	\[
+		A/R=\bigl\{\{a_1,a_3,a_5\},\{a_2,a_6\},\{a_4\}\bigr\}.
+	\]
+\end{enumerate}
+
+\subsection{习题六}
+
+\begin{enumerate}
+	\item 显然 $\ge$ 是自反的。若 $a\ge b$ 且 $b\ge a$，则 $b\le a$ 且 $a\le b$，由 $\le$ 反对称得 $a=b$。若 $a\ge b$ 且 $b\ge c$，则 $b\le a$、$c\le b$，由 $\le$ 传递得 $c\le a$，即 $a\ge c$。故 $\ge$ 是偏序关系。
+	
+	\item 若 $a$ 不是最小元，则存在 $b\in P$ 使 $a\nleq b$。由于 $P$ 有限，从 $b$ 出发不断取严格更小的元素，可得一个极小元 $c\le b$。由 $a$ 是唯一极小元得 $a=c\le b$，矛盾。故 $a$ 是最小元。
+	
+	\item 设 $A\subseteq P$。$a\in A$ 称为 $A$ 的最大元，如果对任意 $x\in A$ 都有 $x\le a$；$a\in A$ 称为 $A$ 的最小元，如果对任意 $x\in A$ 都有 $a\le x$。
+	
+	\item 设 $u,v$ 都是 $A$ 的最大下界，则 $u\le v$（因为 $v$ 是下界而 $u$ 是最大下界）且 $v\le u$（因为 $u$ 是下界而 $v$ 是最大下界），由反对称性 $u=v$。最小上界同理。
+	
+	\item 各偏序集的 Hasse 图如下。
+	\begin{center}
+		\textbf{(1) $\{1,2,3,4,6,8,12,14\}$}\\[4pt]
+		\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.9]
+			\node (n1) at (0,0) {$1$};
+			\node (n2) at (-1.5,1) {$2$};
+			\node (n3) at (1,1) {$3$};
+			\node (n4) at (-2.5,2) {$4$};
+			\node (n6) at (-0.5,2) {$6$};
+			\node (n14) at (-1.5,2.8) {$14$};
+			\node (n8) at (-2.5,3.4) {$8$};
+			\node (n12) at (-0.5,3.4) {$12$};
+			\draw (n1)--(n2); \draw (n1)--(n3);
+			\draw (n2)--(n4); \draw (n2)--(n6); \draw (n2)--(n14);
+			\draw (n3)--(n6);
+			\draw (n4)--(n8); \draw (n4)--(n12); \draw (n6)--(n12);
+		\end{tikzpicture}
+	\end{center}
+	不是全序集（$2$ 与 $3$ 不可比较）；最小元为 $1$，无最大元；极小元为 $1$，极大元为 $8,12,14$。
+	
+	\begin{center}
+		\textbf{(2) $\{1,2,\ldots,12\}$}\\[4pt]
+		\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.9]
+			\node (n1) at (0,0) {$1$};
+			\node (n2) at (-4,1.2) {$2$};
+			\node (n3) at (-2.3,1.2) {$3$};
+			\node (n5) at (-0.6,1.2) {$5$};
+			\node (n7) at (1.1,1.2) {$7$};
+			\node (n11) at (2.8,1.2) {$11$};
+			\node (n4) at (-4,2.4) {$4$};
+			\node (n6) at (-2.3,2.4) {$6$};
+			\node (n9) at (-0.6,2.4) {$9$};
+			\node (n10) at (1.1,2.4) {$10$};
+			\node (n8) at (-4,3.6) {$8$};
+			\node (n12) at (-2.3,3.6) {$12$};
+			\draw (n1)--(n2); \draw (n1)--(n3); \draw (n1)--(n5); \draw (n1)--(n7); \draw (n1)--(n11);
+			\draw (n2)--(n4); \draw (n2)--(n6); \draw (n2)--(n10);
+			\draw (n3)--(n6); \draw (n3)--(n9);
+			\draw (n5)--(n10);
+			\draw (n4)--(n8); \draw (n4)--(n12); \draw (n6)--(n12);
+		\end{tikzpicture}
+	\end{center}
+	不是全序集（如 $2$ 与 $3$ 不可比较）；最小元为 $1$，无最大元；极小元为 $1$，极大元为 $7,8,9,10,11,12$。
+	
+	\begin{center}
+		\textbf{(3) $\{2,4,8,16\}$}\\[4pt]
+		\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.9]
+			\node (n2) at (0,0) {$2$};
+			\node (n4) at (0,1) {$4$};
+			\node (n8) at (0,2) {$8$};
+			\node (n16) at (0,3) {$16$};
+			\draw (n2)--(n4); \draw (n4)--(n8); \draw (n8)--(n16);
+		\end{tikzpicture}
+	\end{center}
+	是全序集；最小元为 $2$，最大元为 $16$；极小元为 $2$，极大元为 $16$。
+	
+	\begin{center}
+		\textbf{(4) $\{1,3,5,9,15,45\}$}\\[4pt]
+		\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.9]
+			\node (n1) at (0,0) {$1$};
+			\node (n3) at (-1,1) {$3$};
+			\node (n5) at (1,1) {$5$};
+			\node (n9) at (-1.5,2) {$9$};
+			\node (n15) at (0,2) {$15$};
+			\node (n45) at (0,3) {$45$};
+			\draw (n1)--(n3); \draw (n1)--(n5);
+			\draw (n3)--(n9); \draw (n3)--(n15);
+			\draw (n5)--(n15);
+			\draw (n9)--(n45); \draw (n15)--(n45);
+		\end{tikzpicture}
+	\end{center}
+	不是全序集（$3$ 与 $5$ 不可比较）；最小元为 $1$，最大元为 $45$；极小元为 $1$，极大元为 $45$。
+	
+	\item 设 $a,b$ 是两个极大元。若 $a\le b$，由 $a$ 极大知 $a=b$；若 $b\le a$，同理 $a=b$。故不同的极大元不可比较。极小元的情形同理。
+	
+	\item 任取 $a\in A$。若 $a$ 不是极大元，则存在 $a_1\in A$ 使 $a<a_1$。如此继续，得到严格上升链
+	\[
+		a<a_1<a_2<\cdots.
+	\]
+	由于 $A$ 有限，该链必终止，终止处即为一个极大元。对偶地，可得到极小元。
+	
+	\item 显然 $R$ 自反。若 $\langle a_1,b_1\rangle R\langle a_2,b_2\rangle$ 且 $\langle a_2,b_2\rangle R\langle a_1,b_1\rangle$，则
+	\[
+		a_1R_1a_2,\ a_2R_1a_1,\ b_1R_2b_2,\ b_2R_2b_1,
+	\]
+	由 $R_1,R_2$ 反对称得 $a_1=a_2$，$b_1=b_2$。传递性由两个分量的传递性直接得到。故 $R$ 是偏序关系。
+	
+	\item 按子集的大小分层，$\mathcal P(A)$ 的 Hasse 图是一个四维立方体。下图中 $ab$ 表示 $\{a,b\}$，上、下两个立方体分别对应不含 $d$ 与含 $d$ 的子集。
+	\begin{center}
+		\begin{tikzpicture}[every node/.style={rectangle,draw,rounded corners=1pt,inner sep=1pt,font=\scriptsize},scale=0.85]
+			\node (l0) at (0,0) {$\varnothing$};
+			\node (la) at (-3,1.3) {$a$};
+			\node (lb) at (0,1.3) {$b$};
+			\node (lc) at (3,1.3) {$c$};
+			\node (lab) at (-3,2.6) {$ab$};
+			\node (lac) at (0,2.6) {$ac$};
+			\node (lbc) at (3,2.6) {$bc$};
+			\node (labc) at (0,3.9) {$abc$};
+			\node (u0) at (0,5.2) {$d$};
+			\node (ua) at (-3,6.5) {$ad$};
+			\node (ub) at (0,6.5) {$bd$};
+			\node (uc) at (3,6.5) {$cd$};
+			\node (uab) at (-3,7.8) {$abd$};
+			\node (uac) at (0,7.8) {$acd$};
+			\node (ubc) at (3,7.8) {$bcd$};
+			\node (uabc) at (0,9.1) {$abcd$};
+			\draw (l0)--(la); \draw (l0)--(lb); \draw (l0)--(lc);
+			\draw (la)--(lab); \draw (la)--(lac);
+			\draw (lb)--(lab); \draw (lb)--(lbc);
+			\draw (lc)--(lac); \draw (lc)--(lbc);
+			\draw (lab)--(labc); \draw (lac)--(labc); \draw (lbc)--(labc);
+			\draw (u0)--(ua); \draw (u0)--(ub); \draw (u0)--(uc);
+			\draw (ua)--(uab); \draw (ua)--(uac);
+			\draw (ub)--(uab); \draw (ub)--(ubc);
+			\draw (uc)--(uac); \draw (uc)--(ubc);
+			\draw (uab)--(uabc); \draw (uac)--(uabc); \draw (ubc)--(uabc);
+			\draw (l0)--(u0); \draw (la)--(ua); \draw (lb)--(ub); \draw (lc)--(uc);
+			\draw (lab)--(uab); \draw (lac)--(uac); \draw (lbc)--(ubc); \draw (labc)--(uabc);
+		\end{tikzpicture}
+	\end{center}
+	
+	\item
+	\begin{center}
+		\textbf{$\langle S_8,\mid\rangle$}\\[4pt]
+		\begin{tikzpicture}[every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.8]
+			\node (a) at (0,0) {$1$};
+			\node (b) at (0,1) {$2$};
+			\node (c) at (0,2) {$4$};
+			\node (d) at (0,3) {$8$};
+			\draw (a)--(b); \draw (b)--(c); \draw (c)--(d);
+		\end{tikzpicture}
+	\end{center}
+	\begin{center}
+		\textbf{$\langle S_{12},\mid\rangle$}\\[4pt]
+		\begin{tikzpicture}[every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.8]
+			\node (a) at (0,0) {$1$};
+			\node (b) at (-1,1) {$2$};
+			\node (c) at (1,1) {$3$};
+			\node (d) at (-1.5,2) {$4$};
+			\node (e) at (0,2) {$6$};
+			\node (f) at (0,3) {$12$};
+			\draw (a)--(b); \draw (a)--(c);
+			\draw (b)--(d); \draw (b)--(e); \draw (c)--(e);
+			\draw (d)--(f); \draw (e)--(f);
+		\end{tikzpicture}
+	\end{center}
+	\begin{center}
+		\textbf{$\langle S_{105},\mid\rangle$}\\[4pt]
+		\begin{tikzpicture}[every node/.style={circle,draw,inner sep=1.2pt,font=\small},scale=0.8]
+			\node (a) at (0,0) {$1$};
+			\node (b) at (-2,1.3) {$3$};
+			\node (c) at (0,1.3) {$5$};
+			\node (d) at (2,1.3) {$7$};
+			\node (e) at (-2,2.6) {$15$};
+			\node (f) at (0,2.6) {$21$};
+			\node (g) at (2,2.6) {$35$};
+			\node (h) at (0,3.9) {$105$};
+			\draw (a)--(b); \draw (a)--(c); \draw (a)--(d);
+			\draw (b)--(e); \draw (b)--(f);
+			\draw (c)--(e); \draw (c)--(g);
+			\draw (d)--(f); \draw (d)--(g);
+			\draw (e)--(h); \draw (f)--(h); \draw (g)--(h);
+		\end{tikzpicture}
+	\end{center}
+	\begin{center}
+		\textbf{$\langle S_{210},\mid\rangle$}\\[4pt]
+		\begin{tikzpicture}[every node/.style={rectangle,draw,rounded corners=1pt,inner sep=1pt,font=\scriptsize},scale=0.85]
+			\node (l0) at (0,0) {$1$};
+			\node (la) at (-3,1.3) {$2$};
+			\node (lb) at (0,1.3) {$3$};
+			\node (lc) at (3,1.3) {$5$};
+			\node (lab) at (-3,2.6) {$6$};
+			\node (lac) at (0,2.6) {$10$};
+			\node (lbc) at (3,2.6) {$15$};
+			\node (labc) at (0,3.9) {$30$};
+			\node (u0) at (0,5.2) {$7$};
+			\node (ua) at (-3,6.5) {$14$};
+			\node (ub) at (0,6.5) {$21$};
+			\node (uc) at (3,6.5) {$35$};
+			\node (uab) at (-3,7.8) {$42$};
+			\node (uac) at (0,7.8) {$70$};
+			\node (ubc) at (3,7.8) {$105$};
+			\node (uabc) at (0,9.1) {$210$};
+			\draw (l0)--(la); \draw (l0)--(lb); \draw (l0)--(lc);
+			\draw (la)--(lab); \draw (la)--(lac);
+			\draw (lb)--(lab); \draw (lb)--(lbc);
+			\draw (lc)--(lac); \draw (lc)--(lbc);
+			\draw (lab)--(labc); \draw (lac)--(labc); \draw (lbc)--(labc);
+			\draw (u0)--(ua); \draw (u0)--(ub); \draw (u0)--(uc);
+			\draw (ua)--(uab); \draw (ua)--(uac);
+			\draw (ub)--(uab); \draw (ub)--(ubc);
+			\draw (uc)--(uac); \draw (uc)--(ubc);
+			\draw (uab)--(uabc); \draw (uac)--(uabc); \draw (ubc)--(uabc);
+			\draw (l0)--(u0); \draw (la)--(ua); \draw (lb)--(ub); \draw (lc)--(uc);
+			\draw (lab)--(uab); \draw (lac)--(uac); \draw (lbc)--(ubc); \draw (labc)--(uabc);
+		\end{tikzpicture}
+	\end{center}
+\end{enumerate}
+
+\subsection{习题七}
+
+\begin{enumerate}
+	\item 对每个 $a\in\mathbb Z$，存在唯一的 $r\in\{0,1,\ldots,m-1\}$ 使 $a\equiv r\pmod m$，故 $f$ 是 $\mathbb Z$ 到 $\mathbb Z$ 的函数。$f$ 的值域为 $\{0,1,\ldots,m-1\}$，不是整个 $\mathbb Z$，故不是满射；又 $f(a)=f(a+m)$ 而 $a\ne a+m$，故不是单射。
+	
+	\item $A=\{a,b,c\}$，$B=\{1,0\}$，从 $A$ 到 $B$ 的函数共有 $2^3=8$ 个，可由三元组 $(f(a),f(b),f(c))$ 表示为
+	\[
+		\begin{gathered}
+			(1,1,1),(1,1,0),(1,0,1),(0,1,1),\\
+			(1,0,0),(0,1,0),(0,0,1),(0,0,0).
+		\end{gathered}
+	\]
+	其中含 $1$ 和 $0$ 各至少一次的 $6$ 个是满射；没有单射，也没有双射（因为 $|A|>|B|$）。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 不是函数。例如 $x_1=0$ 时，$x_2=0,1,\ldots,9$ 都满足条件。
+		\item 是函数。对每个 $y_1\in\mathbb R$，$y_2=y_1^3$ 唯一确定。
+		\item 不是函数。例如 $y_1=1$ 时，$y_2=1$ 与 $y_2=-1$ 都满足 $y_2^4=y_1$；且 $y_1<0$ 时无对应的 $y_2$。
+		\item 是函数。对每个 $x_1\in\mathbb N$，小于 $x_1$ 的质数个数唯一确定。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item $f(n)=n^2+2$：是单射（严格递增）；不是满射（$0,1$ 不在值域中）；不是双射。
+		\item $f(n)=n\bmod3$：不是单射（$f(0)=f(3)=0$）；不是满射（值域为 $\{0,1,2\}$）；不是双射。
+		\item $f(n)=1$（$n$ 奇），$f(n)=0$（$n$ 偶）：不是单射；不是满射（值域为 $\{0,1\}$）；不是双射。
+		\item $f:\mathbb N\to\{0,1\}$，$f(n)=0$（$n$ 奇），$f(n)=1$（$n$ 偶）：是满射（$0,1$ 都能取到）；不是单射；不是双射。
+	\end{enumerate}
+	
+	\item $f\langle x,y\rangle=x+y$：对任意 $n\in\mathbb N$，$f\langle n,0\rangle=n$，故 $f$ 满射；但 $f\langle0,1\rangle=f\langle1,0\rangle=1$，故 $f$ 不是单射。$g\langle x,y\rangle=xy$：对任意 $n\in\mathbb N$，$g\langle n,1\rangle=n$，故 $g$ 满射；但 $g\langle0,2\rangle=g\langle0,3\rangle=0$，故 $g$ 不是单射。
+	
+	\item $f$ 的定义域为 $[0,+\infty)$，$f(x)=x$。$g(x)=|x|$ 在 $[0,+\infty)$ 上与 $f$ 一致，且定义域为 $\mathbb R$，是 $f$ 的扩张；$h(x)=I_{\mathbb R}(x)=x$ 在 $[0,+\infty)$ 上与 $f$ 一致，也是扩张；$k(x)=x$ 的定义域为 $[-1,1]$，不包含 $[0,+\infty)$，不是 $f$ 的扩张。故选 (1)、(2)。
+	
+	\item 对任意 $\langle a,b\rangle$，
+	\[
+		\langle a,b\rangle\in f|_{A_1}
+		\iff a\in A_1\ \text{且}\ \langle a,b\rangle\in f
+		\iff \langle a,b\rangle\in f\cap(A_1\times B).
+	\]
+	故 $f|_{A_1}=f\cap(A_1\times B)$。
+	
+	\item 设 $|A|=m$，$|B|=n$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $m=n$，单射、满射、双射的个数都为 $n!$。
+		\item 若 $m<n$，单射的个数为 $n(n-1)\cdots(n-m+1)=\dfrac{n!}{(n-m)!}$；满射与双射的个数都为 $0$。
+	\end{enumerate}
+	
+	\item 设 $|A|=m$，$|B|=n$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若存在单射 $f:A\to B$，则 $|f(A)|=|A|$ 且 $f(A)\subseteq B$，故 $|A|\le|B|$。反之，若 $|A|\le|B|$，可把 $A$ 的 $m$ 个元素分别映到 $B$ 中 $m$ 个不同元素，得到单射。
+		\item 若存在满射 $A\to B$，则 $|B|\le|A|$。反之，若 $B\ne\varnothing$ 且 $|A|\ge|B|$，取 $B$ 的每个元素至少一个原像，其余元素任取原像，可构造满射。当 $B=\varnothing$ 时，存在满射当且仅当 $A=\varnothing$（空映射）。因此通常只就 $B\ne\varnothing$ 表述为：存在满射当且仅当 $|A|\ge|B|$。
+		\item 由 (1)、(2) 及双射既是单射又是满射，得存在双射当且仅当 $|A|=|B|$。
+	\end{enumerate}
+	
+	\item 设 $|A|=|B|=n$。若 $f:A\to B$ 是单射，则 $|f(A)|=|A|=n$，而 $f(A)\subseteq B$ 且 $|B|=n$，故 $f(A)=B$，即 $f$ 是满射。反之，若 $f$ 是满射，则每个 $b\in B$ 的原像集非空；这些原像集两两不交，其并集为 $A$，共有 $n$ 个非空集合，而 $|A|=n$，故每个原像集恰有一个元素，即 $f$ 是单射。
+	
+	\item 记 $\varphi_A$ 为 $A$ 的特征函数。
+	\begin{enumerate}[label=(\arabic*)]
+		\item 对任意 $x$，$\varphi_A(x)=\varphi_B(x)$ 当且仅当 $x\in A\iff x\in B$，故 $\varphi_A=\varphi_B\iff A=B$。
+		\item 若 $A\subseteq B$，则 $x\in A\Rightarrow x\in B$，从而 $\varphi_A(x)\le\varphi_B(x)$。反之，若 $\varphi_A(x)\le\varphi_B(x)$ 对一切 $x$ 成立，取 $x\in A$，则 $\varphi_A(x)=1$，故 $\varphi_B(x)=1$，即 $x\in B$，所以 $A\subseteq B$。
+		\item 逐点验证：$x\in A\cap B$ 当且仅当 $x\in A$ 且 $x\in B$，此时两边都为 $1$；否则两边都为 $0$。故 $\varphi_{A\cap B}=\varphi_A\varphi_B$。
+		\item 逐点验证：$x\in A\cup B$ 时 $\varphi_A+\varphi_B$ 为 $1$ 或 $2$，减去 $\varphi_A\varphi_B$ 后，恰有一个集合包含 $x$ 时为 $1$，两个都包含 $x$ 时为 $2-1=1$；$x\notin A\cup B$ 时两边为 $0$。故
+		\[
+			\varphi_{A\cup B}=\varphi_A+\varphi_B-\varphi_A\varphi_B.
+		\]
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题八}
+
+\begin{enumerate}
+	\item
+	\[
+		(g\circ f)(x)=
+		\begin{cases}
+			1-x^2, & 0\le x\le1,\\
+			0, & x>1,\\
+			2, & x<0.
+		\end{cases}
+	\]
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $g\circ f$ 满射，则对任意 $c\in C$，存在 $a\in A$ 使 $g(f(a))=c$。令 $b=f(a)\in B$，则 $g(b)=c$，故 $g$ 满射。
+		\item 若 $g\circ f$ 单射，且 $f(a_1)=f(a_2)$，则 $g(f(a_1))=g(f(a_2))$，由 $g\circ f$ 单射得 $a_1=a_2$，故 $f$ 单射。
+		\item 若 $g\circ f$ 双射，则由 (1) $g$ 满射，由 (2) $f$ 单射。
+	\end{enumerate}
+	
+	\item $f(x)=\sin x$ 是 $\mathbb R$ 到 $\mathbb R$ 的函数，但它不是单射（如 $\sin0=\sin\pi=0$），也不是满射（值域为 $[-1,1]$），故 $f$ 不是双射，不可逆。
+	
+	\item 定义映射
+	\[
+		\Phi:\mathcal P(A)\to B,\qquad \Phi(S)=\chi_S,
+	\]
+	其中 $\chi_S$ 是 $S$ 的特征函数。若 $\Phi(S)=\Phi(T)$，则对一切 $x\in A$，$\chi_S(x)=\chi_T(x)$，故 $S=T$，$\Phi$ 单射。对任意 $\chi\in B$，令 $S=\{a\in A\mid\chi(a)=1\}$，则 $\chi=\chi_S=\Phi(S)$，故 $\Phi$ 满射。因此 $\Phi$ 是双射。
+	
+	\item 因为 $f:A\to A$ 可逆，存在 $f^{-1}:A\to A$ 满足 $f(f^{-1}(y))=y$ 与 $f^{-1}(f(x))=x$ 对一切 $x,y\in A$ 成立。这正是
+	\[
+		f\circ f^{-1}=f^{-1}\circ f=I_A.
+	\]
+\end{enumerate}
+
+% ===== 第3部分 =====
+\section{第三章 无限集}
+\subsection{习题一}
 		\begin{enumerate}
 			\item
 			\begin{proof}
@@ -44,7 +956,7 @@
 			\end{proof}
 		\end{enumerate}
 		
-		\item
+\subsection{习题二}
 		\begin{enumerate}
 			\item
 			\begin{proof}
@@ -92,7 +1004,7 @@
 			\end{proof}
 		\end{enumerate}
 		
-		\item 
+\subsection{习题三}
 		\begin{enumerate}
 			\item 
 			\begin{proof}
@@ -109,9 +1021,10 @@
 				记连续势为 $\aleph$，则 $|(0,1)|=\aleph$。将 $\mathbb N$ 重排为 $1,2,3,\dots$，并把 $(0,1)$ 分割为 $I_1=(1/2,1)$，$I_n=(1/(n+1),1/n]$（$n\ge2$）。这些区间两两不交，且 $\bigcup_{n\ge1}I_n=(0,1)$。每个 $I_n$ 都是非退化区间，与 $(0,1)$ 等势，故存在双射 $\varphi_n:(0,1)\to I_n$。定义映射 $\Phi:\mathbb N\times(0,1)\to(0,1)$ 为 $\Phi(n,x)=\varphi_n(x)$（把 $\mathbb N$ 按重排后的 $n\ge1$ 理解）。由于各 $I_n$ 两两不交且并为 $(0,1)$，$\Phi$ 是双射。因此 $|\mathbb N\times(0,1)|=|(0,1)|=\aleph$，即 $\aleph\cdot\aleph_0=\aleph$。
 			\end{proof}
 		\end{enumerate}
-	\end{enumerate}
-	\begin{enumerate}
-		\item
+
+% ===== 第4部分 =====
+\section{第四章 代数系统}
+\subsection{习题一}
 		\begin{enumerate}
 			\item 实数集 $\mathbf R$ 上，$a*b=|a|\cdot b$，$+$ 为通常加法。封闭性均成立。$+$ 满足交换律、结合律、有单位元 $0$、每个元素有加法逆元、满足消去律，无零元，幂等律不普遍成立。$*$ 满足结合律：$(a*b)*c=||a|b|c=|a||b|c=a*(b*c)$；不满足交换律，例如 $1*(-1)=-1$，而 $(-1)*1=1$；有零元 $0$，因为 $a*0=0* a=0$；无单位元，若 $e$ 为单位元，由 $1*e=1$ 得 $e=1$，由 $(-1)*e=-1$ 得 $e=-1$，矛盾；因无单位元，故无逆元；幂等律不普遍成立；消去律不成立，例如 $0*1=0*2$ 但 $1\ne2$。分配律方面，$*$ 对 $+$ 的左分配成立：$a*(b+c)=a*b+a*c$；右分配不成立，例如 $(1+(-1))*1=0$，而 $1*1+(-1)*1=2$。$+$ 对 $*$ 不满足分配律。
 			\item 在 $A=\{1,2,3,4\}$ 上取 $a*b=\max\{a,b\}$。运算表为：
@@ -153,7 +1066,7 @@
 			\end{proof}
 		\end{enumerate}
 		
-		\item 
+\subsection{习题二}
 		\begin{enumerate}
 			\item 在 $A=\{1,2,3,4\}$ 上定义 $a*b=\max\{a,b\}$，则 $1$ 是单位元，因为 $a*1=1*a=a$ 对所有 $a\in A$ 成立。
 			\item $\langle\mathbf Q,+,\cdot\rangle$ 是有理数域：加法和乘法均交换、结合，乘法对加法分配，有加法单位元 $0$ 和乘法单位元 $1$，每个元素有加法逆元，每个非零元素有乘法逆元，无零因子，满足消去律。$\langle\mathbf Z,+,\cdot\rangle$ 是整环：除“每个非零元素有乘法逆元”外，上述性质基本成立，例如 $2$ 在 $\mathbf Z$ 中无乘法逆元。$\langle\mathbf N,+,\cdot\rangle$ 中加法和乘法交换、结合、有单位元 $0,1$，乘法对加法分配，无零因子；但非零元素一般无加法逆元，例如 $1$ 在 $\mathbf N$ 中无加法逆元，且非零元素一般无乘法逆元，例如 $2$ 无自然数乘法逆元。
@@ -168,7 +1081,7 @@
 			\end{proof}
 		\end{enumerate}
 		
-		\item 
+\subsection{习题三}
 		\begin{enumerate}
 			\item 设 $\langle A,+,\cdot\rangle$ 和 $\langle B,\oplus,\odot\rangle$ 为两个代数系统。映射 $\varphi:A\to B$ 称为 $A$ 到 $B$ 的同态，如果对所有 $a,b\in A$ 有 $\varphi(a+b)=\varphi(a)\oplus\varphi(b)$，且 $\varphi(a\cdot b)=\varphi(a)\odot\varphi(b)$。若 $\varphi$ 为满射，称为满同态；若为双射，称为同构。
 			\item 
@@ -199,7 +1112,7 @@
 			\end{proof}
 		\end{enumerate}
 		
-		\item 
+\subsection{习题四}
 		\begin{enumerate}
 			\item 
 			\begin{proof}
@@ -210,7 +1123,7 @@
 				取 $A=\{1,2,3\}$，定义运算 $a*b=b$（右投影）。此时任意等价关系都是同余关系：若 $aEb$ 且 $cEd$，则 $a*c=c$，$b*d=d$，由 $cEd$ 得 $a*c\,E\,b*d$。令 $E_1$ 为合并 $\{1,2\}$ 的等价关系，$E_2$ 为合并 $\{2,3\}$ 的等价关系，则 $E_1,E_2$ 均为同余关系。但 $(1,3)\in E_1\circ E_2$，因为 $1E_1 2$ 且 $2E_2 3$；而 $(3,1)\notin E_1\circ E_2$，因为 $3E_1 c$ 只能取 $c=3$，但 $3E_2 1$ 不成立。故 $E_1\circ E_2$ 不对称，不是等价关系，从而不是同余关系。因此 $E_1\circ E_2$ 不一定是同余关系。
 			\end{proof}
 		\end{enumerate}
-	\end{enumerate}
+\subsection{习题五}
 	\begin{enumerate}
 		\item 
 		\begin{proof}
@@ -232,223 +1145,2486 @@
 			\end{tabular}
 		\end{center}
 	\end{enumerate}
-	\begin{enumerate}
-		\item \textbf{习题一}
-		\begin{enumerate}
-			\item 
-			\begin{proof}
-				取 $f,g\in S^S$ 分别为常值函数 $f(x)=a$，$g(x)=b$。则 $f\circ g$ 是常值 $a$，$g\circ f$ 是常值 $b$，二者不相等。函数复合满足结合律，故 $\langle S^S,\circ\rangle$ 是半群，但不满足交换律，因此不是可交换半群。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				两个自同态的复合仍保持运算，故 $M$ 对复合封闭；函数复合满足结合律；恒等映射 $\operatorname{id}_A$ 是自同态，且为复合运算的单位元。因此 $\langle M,\circ\rangle$ 是幺半群。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				必要性：若 $S$ 可交换，则 $(ab)^2=abab=aabb=a^2b^2$。
-				
-				充分性：设对任意 $a,b\in S$ 有 $(ab)^2=a^2b^2$，即 $abab=aabb$。由左消去律消去左端的 $a$，得 $bab=abb$；再由右消去律消去右端的 $b$，得 $ba=ab$。故 $S$ 可交换。
-			\end{proof}
-		\end{enumerate}
-		
-		\item \textbf{习题二}
-		\begin{enumerate}
-			\item 
-			\begin{proof}
-				设 $A\subseteq\mathbf R$ 且 $\langle A,\cdot\rangle$ 为有限群。若 $A=\{0\}$，则它确为群。若 $A$ 含非零元素，则 $A$ 中不能含 $0$，否则 $0$ 无逆元；此时乘法单位元为 $1$，故 $1\in A$。有限群中每个元素 $x$ 的阶有限，设 $x^m=1$。由 $x\in\mathbf R$ 得 $|x|^m=1$，故 $|x|=1$，即 $x=\pm1$。于是 $A\subseteq\{1,-1\}$，且 $1\in A$，所以 $A=\{1\}$ 或 $A=\{1,-1\}$。三者均为群，故有限实数乘法群只有 $\langle\{0\},\cdot\rangle$、$\langle\{1\},\cdot\rangle$、$\langle\{1,-1\},\cdot\rangle$。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				设幺半群 $\langle S,*\rangle$ 的单位元为 $e$。若 $a,b\in S_1$，则 $a^{-1},b^{-1}\in S$，且 $(ab)^{-1}=b^{-1}a^{-1}\in S$，故 $ab\in S_1$，即 $S_1$ 对运算封闭。结合律由 $S$ 继承。$e$ 可逆，故 $e\in S_1$。若 $a\in S_1$，则 $a^{-1}\in S$，且 $(a^{-1})^{-1}=a\in S$，故 $a^{-1}\in S_1$。因此 $\langle S_1,*\rangle$ 是群。
-			\end{proof}
-			
-			\item 取 $\langle\mathbf N,+\rangle$，其中 $\mathbf N=\{0,1,2,\dots\}$。它是无穷半群，加法满足消去律，但不是群，因为 $1$ 没有加法逆元。
-			
-			\item 
-			\begin{proof}
-				若 $\langle S,*\rangle$ 是群，设 $a\in S$ 为幂等元，即 $a*a=a$。左乘 $a^{-1}$ 得 $a=e$。因此群中幂等元只能是单位元，至多一个。题设有两个不同幂等元，故 $\langle S,*\rangle$ 不能构成群。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				对任意 $a,b\in G$，有 $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$，故 $G$ 为 Abel 群。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				对任意 $x,y\in G$，有 $f(xy)=a(xy)a^{-1}=(axa^{-1})(aya^{-1})=f(x)f(y)$，故 $f$ 为同态。又 $f^{-1}(x)=a^{-1}xa$ 是 $f$ 的逆映射，故 $f$ 为双射。因此 $f$ 是 $G$ 的自同构。
-			\end{proof}
-		\end{enumerate}
-		
-		\item \textbf{习题三}
-		\begin{enumerate}
-			\item 
-			\begin{proof}
-				因 $G$ 有限，序列 $a,a^2,a^3,\dots$ 中必有重复，设 $a^i=a^j$ 且 $i<j$，则 $a^{j-i}=e$。故 $a$ 的周期为有限数。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				设 $\{H_i\}_{i\in I}$ 为 $G$ 的一族子群。其交非空，因为 $e\in H_i$ 对所有 $i$ 成立。若 $a,b\in\bigcap H_i$，则 $a,b\in H_i$ 对所有 $i$ 成立，故 $ab\in H_i$ 对所有 $i$ 成立，从而 $ab\in\bigcap H_i$；又 $a^{-1}\in H_i$ 对所有 $i$ 成立，故 $a^{-1}\in\bigcap H_i$。因此子群的交仍为子群。
-				
-				子群的并一般不是子群。例如在 $\langle\mathbf Z,+\rangle$ 中，$2\mathbf Z$ 与 $3\mathbf Z$ 都是子群，但 $2\mathbf Z\cup3\mathbf Z$ 不是子群，因为 $2,3$ 属于该并，而 $2+3=5$ 不属于该并。两个子群的并为子群当且仅当其中一个包含另一个。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				由 $|a|=2$ 得 $a^2=e$，即 $a*a=e$，故 $a^{-1}=a$。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				对任意正整数 $n$，有 $a^n=e$ 当且仅当 $(a^{-1})^n=(a^n)^{-1}=e$。故 $a$ 与 $a^{-1}$ 的最小正周期相同，即 $|a|=|a^{-1}|$。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				将周期大于 $2$ 的元素按 $a$ 与 $a^{-1}$ 配对。若 $a=a^{-1}$，则 $a^2=e$，从而 $|a|\le2$，矛盾。因此周期大于 $2$ 的元素满足 $a\ne a^{-1}$，且 $|a|=|a^{-1}|$。每个配对含两个不同元素，故这类元素的个数为偶数。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				注意到 $ba=a^{-1}(ab)a$，且对任意正整数 $n$ 有 $(ba)^n=a^{-1}(ab)^na$。于是 $(ba)^n=e$ 当且仅当 $(ab)^n=e$，故 $|ab|=|ba|$。
-			\end{proof}
-			
-			\item $0$ 的周期为 $1$；$1,5$ 的周期为 $6$；$2,4$ 的周期为 $3$；$3$ 的周期为 $2$。
-			
-			\item 
-			\begin{proof}
-				若 $a^n=e$，则 $f(a)^n=f(a^n)=f(e)=e$；反之，若 $f(a)^n=e$，则 $f(a^n)=e$，由 $f$ 单射得 $a^n=e$。故 $a$ 与 $f(a)$ 的最小正周期相同，即 $|a|=|f(a)|$。
-			\end{proof}
-		\end{enumerate}
-		
-		\item \textbf{习题四}
-		\begin{enumerate}
-			\item 
-			\begin{proof}
-				设 $G=\langle a\rangle$。任取 $x,y\in G$，可写 $x=a^m$，$y=a^n$，则 $xy=a^{m+n}=a^{n+m}=yx$，故循环群为 Abel 群。
-			\end{proof}
-			
-			\item $\langle\mathbf Z_5,+_5\rangle$ 的所有生成元为 $1,2,3,4$。所有子群为 $\{0\}$ 和 $\mathbf Z_5$。
-			
-			\item 
-			\begin{proof}
-				设 $H=\langle h\rangle$ 为任意循环群。定义 $f:\mathbf Z\to H$ 为 $f(n)=h^n$。则 $f(m+n)=h^{m+n}=h^mh^n=f(m)f(n)$，故 $f$ 为同态；又 $H$ 中每个元素均为 $h^n$，故 $f$ 为满射。因无限循环群 $G\cong\mathbf Z$，故存在从 $G$ 到 $H$ 的满同态。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				设无限循环群 $G=\langle a\rangle$，$H$ 为 $G$ 的子群。若 $H\ne\{e\}$，取 $a^k\in H$ 且 $k\ne0$。由于 $a$ 为无限阶元素，$a^k$ 也为无限阶元素，故 $\langle a^k\rangle$ 是无限子群且包含于 $H$。因此 $H$ 必为无限群。
-			\end{proof}
-		\end{enumerate}
-		
-		\item \textbf{习题五}
-		以下置换乘法按从右向左复合理解。
-		\begin{enumerate}
-			\item $\varphi_1\varphi_2=(1\,3\,2\,4)$，$\varphi_2\varphi_1=(1\,4\,2\,3)$，$(\varphi_2)^{-1}\varphi_3=(1\,4\,2)$。方程 $\varphi_3x=\varphi_1$ 的解为 $x=(2\,3)$。
-			
-			\item 设正方形顶点按顺时针依次为 $1,2,3,4$，则
-			$D_4=\{e,(1\,2\,3\,4),(1\,3)(2\,4),(1\,4\,3\,2),(2\,4),(1\,3),(1\,2)(3\,4),(1\,4)(2\,3)\}$。
-			\begin{proof}
-				这些变换正是正方形的 $4$ 个旋转与 $4$ 个反射。任取其中两个变换复合，仍为正方形的对称变换，故 $D_4$ 对复合封闭；置换复合满足结合律；恒等变换 $e$ 是单位元；旋转的逆仍为旋转，反射的逆为其自身，故每个元素有逆元。因此 $\langle D_4,\circ\rangle$ 为群。
-			\end{proof}
-			
-			\item $4$ 阶群只有循环群 $C_4$ 与 Klein 四元群 $V_4$ 两种。若 $G\cong C_4$，则 $G$ 同构于 $\langle(1\,2\,3\,4)\rangle$；若 $G\cong V_4$，则 $G$ 同构于 $\{e,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}$。
-		\end{enumerate}
+
+% ===== 第5部分 =====
+\section{第五章 群}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item $S=\{a,b\}$，$S^S$ 是 $S$ 到自身的所有函数构成的集合，函数的复合满足结合律，故 $\langle S^S,\circ\rangle$ 是半群。取常值函数 $c_a,c_b\in S^S$，其中 $c_a(x)=a$，$c_b(x)=b$。则
+	\[
+		(c_a\circ c_b)(x)=c_a(b)=a,\qquad (c_b\circ c_a)(x)=c_b(a)=b,
+	\]
+	故 $c_a\circ c_b\ne c_b\circ c_a$，所以 $\langle S^S,\circ\rangle$ 不是可交换半群。
+	
+	\item 设 $f,g\in M$，即 $f,g$ 都是 $\langle A,\circ\rangle$ 的自同态。则对任意 $x,y\in A$，
+	\[
+		(f\circ g)(x\circ y)=f(g(x\circ y))=f(g(x)\circ g(y))
+		=f(g(x))\circ f(g(y)),
+	\]
+	故 $f\circ g$ 是自同态，$M$ 对复合封闭；复合运算结合。恒等映射 $I_A$ 是自同态，且为 $M$ 的单位元。因此 $\langle M,\circ\rangle$ 是幺半群。
+	
+	\item 若 $S$ 可交换，则 $(ab)^2=abab=aabb=a^2b^2$。
+	
+	反之，设对任意 $a,b\in S$，$(ab)^2=a^2b^2$，即
+	\[
+		abab=aabb.
+	\]
+	由消去律，左消去 $a$ 得 $bab=abb$，再右消去 $b$ 得 $ba=ab$。故 $S$ 可交换。
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 按通常的实数乘法，有限实数乘法群只有 $\langle\{1\},\cdot\rangle$ 和 $\langle\{1,-1\},\cdot\rangle$。事实上，设 $A$ 是有限实数乘法群，则 $1\in A$。对任意 $a\in A$，$a$ 的周期有限，设 $a^n=1$。由于 $a\in\mathbb R$，若 $n$ 为奇数则 $a=1$；若 $n$ 为偶数则 $a=\pm1$。故 $A\subseteq\{1,-1\}$，从而 $A=\{1\}$ 或 $A=\{1,-1\}$，二者都是群。
+	
+	题目中 $\langle\{0\},\cdot\rangle$ 按实数乘法并不是群（$0$ 没有逆元），此处应为教材笔误。若把 $\{0\}$ 看作单元素平凡群，则其乘法只能规定为 $0\cdot0=0$，此时 $0$ 同时是单位元，但这已不是实数乘法的限制。
+	
+	\item 记幺半群 $\langle S,*\rangle$ 的单位元为 $e$。因为 $e^{-1}=e\in S$，故 $e\in S_1$。若 $a,b\in S_1$，则 $a^{-1},b^{-1}\in S$，且
+	\[
+		(ab)^{-1}=b^{-1}a^{-1}\in S,
+	\]
+	故 $ab\in S_1$，即 $S_1$ 对 $*$ 封闭。结合律由 $S$ 继承。对任意 $a\in S_1$，$a^{-1}\in S$，且 $(a^{-1})^{-1}=a\in S$，故 $a^{-1}\in S_1$。因此 $\langle S_1,*\rangle$ 是群。
+	
+	\item 取 $\langle\mathbb N^+,+\rangle$。它对加法封闭且满足结合律，是无穷半群；若 $a+b=a+c$，则 $b=c$，同样可右消去，故消去律成立。但 $\mathbb N^+$ 中没有加法单位元，因而不是群。
+	
+	\item 设 $a_1,a_2$ 是半群 $S$ 的两个不同幂等元，即 $a_1^2=a_1$，$a_2^2=a_2$。若 $S$ 是群，设单位元为 $e$。对任意幂等元 $a$，由 $a^2=a$ 两边左乘 $a^{-1}$ 得 $a=e$。于是 $a_1=a_2=e$，与 $a_1\ne a_2$ 矛盾。故 $S$ 不能构成群。
+	
+	\item 对任意 $a,b\in G$，由题设 $a=a^{-1}$，$b=b^{-1}$，且 $(ab)^{-1}=ab$。另一方面
+	\[
+		(ab)^{-1}=b^{-1}a^{-1}=ba.
+	\]
+	故 $ab=ba$，即 $G$ 是 Abel 群。
+	
+	\item 对任意 $x,y\in G$，
+	\[
+		f(xy)=a(xy)a^{-1}=(axa^{-1})(aya^{-1})=f(x)f(y),
+	\]
+	故 $f$ 是自同态。又 $f$ 有逆映射 $f^{-1}(x)=a^{-1}xa$：
+	\[
+		f(f^{-1}(x))=a(a^{-1}xa)a^{-1}=x,\qquad
+		f^{-1}(f(x))=a^{-1}(axa^{-1})a=x.
+	\]
+	故 $f$ 是双射，从而是 $G$ 的自同构。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 对任意 $a\in G$，考虑 $a,a^2,a^3,\ldots$。由于 $G$ 有限，必有 $i<j$ 使 $a^i=a^j$。两边消去 $a^i$ 得 $a^{j-i}=e$，故 $a$ 的周期有限。
+	
+	\item 设 $\{H_i\}_{i\in I}$ 是 $G$ 的一族子群。$e\in H_i$ 对所有 $i$ 成立，故 $e\in\bigcap_iH_i$。若 $a,b\in\bigcap_iH_i$，则 $a,b\in H_i$，故 $ab^{-1}\in H_i$ 对所有 $i$ 成立，于是 $ab^{-1}\in\bigcap_iH_i$。故交是子群。
+	
+	子群的并不一定是子群。例如 $G=\langle\mathbb Z,+\rangle$，$H_1=2\mathbb Z$，$H_2=3\mathbb Z$，则 $2\in H_1$，$3\in H_2$，但 $2+3=5\notin H_1\cup H_2$。
+	
+	\item 由 $|a|=2$ 知 $a^2=e$，故 $a\cdot a=e$，从而 $a^{-1}=a$。
+	
+	\item 对任意正整数 $n$，
+	\[
+		(a^{-1})^n=e\iff a^{-n}=e\iff a^n=e.
+	\]
+	故使两边等于 $e$ 的最小正整数相同，即 $|a|=|a^{-1}|$。
+	
+	\item 设 $G$ 有限，$a\in G$ 且 $|a|>2$。则 $a\ne a^{-1}$，否则 $a=a^{-1}$ 推出 $a^2=e$，与 $|a|>2$ 矛盾。又 $|a|=|a^{-1}|>2$。于是周期大于 $2$ 的元素可按 $\{a,a^{-1}\}$ 两两配对，每对含两个不同元素，故这样的元素有偶数个。
+	
+	\item 因为 $ba=a^{-1}(ab)a$，$ba$ 与 $ab$ 共轭，而共轭元素的周期相同，故 $|ab|=|ba|$。
+	
+	\item 在 $\langle\mathbb Z_6,+_6\rangle$ 中：
+	\[
+		|0|=1,\qquad |1|=|5|=6,\qquad |2|=|4|=3,\qquad |3|=2.
+	\]
+	
+	\item 设 $f:G_1\to G_2$ 是同构。对任意正整数 $n$，
+	\[
+		f(a)^n=e_2\iff f(a^n)=e_2\iff a^n=e_1,
+	\]
+	故 $a$ 与 $f(a)$ 的周期相同，即 $|a|=|f(a)|$。
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item 设 $G=\langle a\rangle$ 是循环群，则任意元素可写成 $a^m,a^n$，且
+	\[
+		a^ma^n=a^{m+n}=a^na^m.
+	\]
+	故 $G$ 是 Abel 群。
+	
+	\item 在 $\langle\mathbb Z_5,+_5\rangle$ 中，$1,2,3,4$ 都与 $5$ 互素，故它们都是生成元：
+	\[
+		\langle1\rangle=\langle2\rangle=\langle3\rangle=\langle4\rangle=\mathbb Z_5.
+	\]
+	由于 $5$ 是素数，子群只有
+	\[
+		\{0\},\qquad \mathbb Z_5.
+	\]
+	
+	\item 设 $G=\langle a\rangle$ 为无限循环群，$H=\langle b\rangle$ 为任意循环群（$b$ 的周期可能有限也可能无限）。定义
+	\[
+		f:G\to H,\qquad f(a^n)=b^n\quad(n\in\mathbb Z).
+	\]
+	因为 $a$ 的周期无限，$a^n$ 的表示唯一，所以 $f$ 定义合理。又
+	\[
+		f(a^ma^n)=f(a^{m+n})=b^{m+n}=b^mb^n=f(a^m)f(a^n),
+	\]
+	故 $f$ 是同态，且为满同态。
+	
+	\item 设 $G=\langle a\rangle$ 为无限循环群，$H\le G$ 且 $H\ne\{e\}$。取 $a^m\in H$，$m\ne0$。由于 $a$ 的周期无限，$a^m$ 的周期也无限，故 $\langle a^m\rangle$ 是无限子群，而 $\langle a^m\rangle\subseteq H$。因此 $H$ 是无限群。
+\end{enumerate}
+
+\subsection{习题五}
+
+以下置换的乘积按从右到左作用，即 $(\alpha\beta)(x)=\alpha(\beta(x))$。
+
+\begin{enumerate}
+	\item $\varphi_1=(1,2)$，$\varphi_2=(1,3)(2,4)$，$\varphi_3=(1,2,3)$。
+	\[
+		\varphi_1\varphi_2=(1,3,2,4),\qquad
+		\varphi_2\varphi_1=(1,4,2,3).
+	\]
+	因为 $\varphi_2^{-1}=\varphi_2$，
+	\[
+		\varphi_2^{-1}\varphi_3=(1,4,2).
+	\]
+	方程 $\varphi_3x=\varphi_1$ 的解为
+	\[
+		x=\varphi_3^{-1}\varphi_1=(2,3).
+	\]
+	
+	\item 设正方形顶点依次为 $1,2,3,4$，取旋转 $r=(1,2,3,4)$，反射 $s=(2,4)$，则
+	\[
+		D_4=\{e,r,r^2,r^3,s,sr,sr^2,sr^3\}
+	\]
+	即
+	\[
+		\begin{gathered}
+			e,\ (1,2,3,4),\ (1,3)(2,4),\ (1,4,3,2),\\
+			(2,4),\ (1,4)(2,3),\ (1,3),\ (1,2)(3,4).
+		\end{gathered}
+	\]
+	这些置换恰好是保持正方形相邻关系的全部双射，对复合封闭；复合运算满足结合律；$e$ 是单位元；每个元素的逆仍属于 $D_4$。故 $\langle D_4,\circ\rangle$ 是群。
+	
+	\item 若 $G$ 是 $4$ 阶循环群 $C_4$，则它与
+	\[
+		\langle(1,2,3,4)\rangle=\{e,(1,2,3,4),(1,3)(2,4),(1,4,3,2)\}
+	\]
+	同构。若 $G$ 是 Klein 四元群 $V_4$，则它与
+	\[
+		\{e,(1,2)(3,4),(1,3)(2,4),(1,4)(2,3)\}
+	\]
+	同构。$4$ 阶群只有这两类，故与 $G$ 同构的 $4$ 次置换群必为上述二者之一。
+\end{enumerate}
+
+\subsection{习题六}
+
+\begin{enumerate}
+	\item 定理 3：设 $H\le G$，则 $H$ 的左陪集与右陪集一一对应。定义
+	\[
+		\varphi:\{aH\mid a\in G\}\to\{Ha\mid a\in G\},\qquad \varphi(aH)=Ha^{-1}.
+	\]
+	若 $aH=bH$，则 $a^{-1}b\in H$，于是 $(a^{-1}b)^{-1}=b^{-1}a\in H$，从而 $Ha^{-1}=Hb^{-1}$，故 $\varphi$ 定义合理。类似地可验证 $\varphi$ 是双射，其逆映射为 $Ha\mapsto a^{-1}H$。因此左、右陪集数相等。
+	
+	\item 设 $|G|=n\le5$。$n=2,3,5$ 时，由拉格朗日定理，任意非单位元 $a$ 的周期整除素数 $n$，故 $|a|=n$，$G=\langle a\rangle$ 是循环群，从而是 Abel 群。$n=4$ 时，若 $G$ 有 $4$ 阶元则为循环群；否则所有非单位元的周期都为 $2$，于是对任意 $a,b\in G$，$a^2=b^2=(ab)^2=e$，从而 $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$，故 $G$ 是 Abel 群。$n=1$ 时 $G=\{e\}$。
+	
+	非交换的 $6$ 阶群例如三次对称群 $S_3$。
+	
+	\item 设 $S_3$ 为三次对称群，$H=\{\sigma_0,\sigma_2\}=\{(1),(1,3)\}$。左陪集为
+	\[
+		H=\{(1),(1,3)\},\quad
+		(1,2)H=\{(1,2),(1,3,2)\},\quad
+		(2,3)H=\{(2,3),(1,2,3)\}.
+	\]
+	右陪集为
+	\[
+		H=\{(1),(1,3)\},\quad
+		H(1,2)=\{(1,2),(1,2,3)\},\quad
+		H(2,3)=\{(2,3),(1,3,2)\}.
+	\]
+	故左商集为
+	\[
+		S_3/H=\bigl\{\{(1),(1,3)\},\{(1,2),(1,3,2)\},\{(2,3),(1,2,3)\}\bigr\},
+	\]
+	右商集为
+	\[
+		S_3\backslash H=\bigl\{\{(1),(1,3)\},\{(1,2),(1,2,3)\},\{(2,3),(1,3,2)\}\bigr\}.
+	\]
+	
+	\item $6+\mathbb Z=\{6+n\mid n\in\mathbb Z\}$。由于 $6\in\mathbb Z$，故 $6+\mathbb Z=\mathbb Z$。
+	
+	\item $G$ 为 $pq$ 阶 Abel 群。由 $|a|=p$、$|b|=q$ 及 $p\ne q$ 为素数，$\langle a\rangle\cap\langle b\rangle=\{e\}$。于是 $ab$ 的周期为 $pq$，故 $G=\langle ab\rangle$ 是循环群。
+	
+	\item 设 $aH$ 是 $G$ 的一个左陪集，且 $aH$ 是子群。则 $e\in aH$，故存在 $h\in H$ 使 $e=ah$，即 $a=h^{-1}\in H$，从而 $aH=H$。反之 $H$ 本身是子群，故所有左陪集中恰有一个是子群，即 $H$。
+	
+	\item $H\cap K$ 是 $H$ 的子群，也是 $K$ 的子群。由拉格朗日定理，$|H\cap K|\mid m$ 且 $|H\cap K|\mid n$，故 $|H\cap K|\mid(m,n)=1$，从而 $|H\cap K|=1$，即 $H\cap K=\{e\}$。
+	
+	\item 设 $|G|=p^m$。若 $m=0$ 无需证明，以下设 $m\ge1$。$p$-群的中心 $Z(G)$ 非平凡：由类方程
+	\[
+		|G|=|Z(G)|+\sum_i[G:C_G(x_i)],
+	\]
+	其中每个 $[G:C_G(x_i)]$ 都是 $p$ 的倍数，故 $p\mid|Z(G)|$，从而 $Z(G)\ne\{e\}$。取 $z\in Z(G)$，$z\ne e$，设 $|z|=p^k$，则 $z^{p^{k-1}}$ 的周期为 $p$，故 $\langle z^{p^{k-1}}\rangle$ 是 $G$ 的 $p$ 阶子群。
+\end{enumerate}
+
+\subsection{习题七}
+
+\begin{enumerate}
+	\item 设 $H,K$ 是 $G$ 的正规子群。对任意 $g\in G$，$x\in H\cap K$，有
+	\[
+		gxg^{-1}\in H,\qquad gxg^{-1}\in K,
+	\]
+	故 $gxg^{-1}\in H\cap K$，即 $H\cap K$ 是正规子群。
+	
+	\item 设 $H=\{e,h\}$ 是 $G$ 的 $2$ 阶正规子群。对任意 $g\in G$，$ghg^{-1}\in H$。若 $ghg^{-1}=e$，则 $h=e$，矛盾，故 $ghg^{-1}=h$，即 $gh=hg$。因此 $h$（以及 $e$）属于 $G$ 的中心，即 $H\subseteq Z(G)$。
+	
+	\item 设 $A,B\le G$ 且 $B\trianglelefteq G$。对任意 $a_1b_1,a_2b_2\in AB$，有
+	\[
+		a_1b_1a_2b_2=a_1a_2(a_2^{-1}b_1a_2)b_2\in AB,
+	\]
+	因为 $a_2^{-1}b_1a_2\in B$。又 $e=ee\in AB$，且
+	\[
+		(a b)^{-1}=b^{-1}a^{-1}=a^{-1}(a b^{-1}a^{-1})\in AB
+	\]
+	（因 $a b^{-1}a^{-1}\in B$）。故 $AB$ 是 $G$ 的子群。
+	
+	\item 由第 3 题，$AB$ 是子群。对任意 $g\in G$，$ab\in AB$，
+	\[
+		g(ab)g^{-1}=(gag^{-1})(gbg^{-1})\in AB,
+	\]
+	因为 $A,B$ 都是正规子群。故 $AB$ 是正规子群。
+	
+	\item 若 $H\subseteq Z(G)$，则对任意 $g\in G$，$h\in H$，$ghg^{-1}=h\in H$，故 $H\trianglelefteq G$。
+	
+	再设 $G/H$ 是循环群，设 $G/H=\langle aH\rangle$。则任意 $g\in G$ 可写成 $g=a^kh$（$k\in\mathbb Z$，$h\in H$）。任取 $g_1=a^mh_1$，$g_2=a^nh_2$，由于 $h_1,h_2\in H\subseteq Z(G)$ 与 $a$ 可交换，
+	\[
+		g_1g_2=a^{m+n}h_1h_2=a^{n+m}h_2h_1=g_2g_1.
+	\]
+	故 $G$ 是 Abel 群。
+	
+	\item $S_3$ 的非平凡正规子群只有 $A_3=\{(1),(1,2,3),(1,3,2)\}$。事实上，$S_3$ 的正规子群只有 $\{e\}$、$A_3$ 和 $S_3$；其中非平凡且真包含于 $S_3$ 的只有 $A_3$。
+	
+	\item 模 $H$ 的同余关系定义为：对 $a,b\in G$，
+	\[
+		a\equiv b\pmod H\iff ab^{-1}\in H.
+	\]
+	这是等价关系。若 $a\equiv b$，$c\equiv d$，则 $ab^{-1}\in H$，$cd^{-1}\in H$。由于 $H\trianglelefteq G$，
+	\[
+		(ac)(bd)^{-1}=acd^{-1}b^{-1}
+		=(a(cd^{-1})a^{-1})(ab^{-1})\in H,
+	\]
+	故 $ac\equiv bd\pmod H$。因此该等价关系与群运算相容，是 $G$ 上的同余关系。
+\end{enumerate}
+
+\subsection{习题八}
+
+\begin{enumerate}
+	\item 设 $G=\langle a\rangle$ 是 $n$ 阶循环群。定义
+	\[
+		\varphi:\mathbb Z\to G,\qquad \varphi(k)=a^k.
+	\]
+	则 $\varphi$ 是满同态，且
+	\[
+		\ker\varphi=\{k\in\mathbb Z\mid a^k=e\}=n\mathbb Z.
+	\]
+	由群同态基本定理，
+	\[
+		G\cong\mathbb Z/n\mathbb Z=\mathbb Z_n.
+	\]
+	
+	\item 设 $\varphi:G\to G'$ 是同态，$\ker\varphi=N$。则
+	\[
+		\varphi(a)=\varphi(b)
+		\iff \varphi(a)\varphi(b)^{-1}=e'
+		\iff \varphi(ab^{-1})=e'
+		\iff ab^{-1}\in N
+		\iff Na=Nb.
+	\]
+	若用左陪集，则等价地 $a^{-1}b\in N\iff aN=bN$。故 $G$ 中两个元素在 $G'$ 中有相同象，当且仅当它们属于 $N$ 的同一（右或左）陪集。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item $\mathbb Z_{12}$ 是循环群，其同态象（在同构意义下）恰为它的商群。$\mathbb Z_{12}$ 的子群对应 $12$ 的正因子，故所有同态象为
+		\[
+			\mathbb Z_1,\ \mathbb Z_2,\ \mathbb Z_3,\ \mathbb Z_4,\ \mathbb Z_6,\ \mathbb Z_{12}.
+		\]
+		它们分别由阶为 $1,2,3,4,6,12$ 的循环群给出。
+		\item $S_3$ 的正规子群只有 $\{e\}$、$A_3$、$S_3$。故 $S_3$ 的所有同态象（在同构意义下）为
+		\[
+			S_3/\{e\}\cong S_3,\qquad
+			S_3/A_3\cong\mathbb Z_2,\qquad
+			S_3/S_3\cong\{e\}.
+		\]
+		即 $S_3$、$\mathbb Z_2$ 和平凡群。
 	\end{enumerate}
-	\begin{enumerate}
-		\item \textbf{习题六}
-		\begin{enumerate}
-			\item 
-			\begin{proof}
-				（1）因为 $e\in H$，所以 $eH\subseteq H$；又对任意 $h\in H$，有 $h=eh\in eH$，故 $H\subseteq eH$，因此 $eH=H$。
-				
-				（2）若 $aH=bH$，则 $a=ae\in aH=bH$，故存在 $h\in H$ 使 $a=bh$，从而 $b^{-1}a=h\in H$。反之，若 $b^{-1}a=h\in H$，则 $a=bh$，于是 $aH=bhH=bH$。
-				
-				（3）若 $aH=H$，则 $a=ae\in aH=H$。反之，若 $a\in H$，则 $aH=H$。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				阶为 $1$ 的群显然为 Abel 群。阶为素数 $2,3,5$ 的群必为循环群，故为 Abel 群。阶为 $4$ 的群若含 $4$ 阶元，则为循环群；否则所有非单位元的阶均为 $2$，于是对任意 $a,b\in G$ 有 $(ab)^2=e$，从而 $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$，故仍为 Abel 群。因此 $1$ 至 $5$ 阶群必为 Abel 群。非交换的 $6$ 阶群可取三次对称群 $S_3$，例如 $(12)(23)\ne(23)(12)$。
-			\end{proof}
-			
-			\item 按常见记号取 $\sigma_0=e$，$\sigma_2=(13)$，则 $H=\{e,(13)\}$。左陪集为 $H=\{e,(13)\}$，$(12)H=\{(12),(132)\}$，$(23)H=\{(23),(123)\}$；左商集为 $\{H,(12)H,(23)H\}$。右陪集为 $H=\{e,(13)\}$，$H(12)=\{(12),(123)\}$，$H(23)=\{(23),(132)\}$；右商集为 $\{H,H(12),H(23)\}$。若教材中 $\sigma_2$ 记为其他换位，只需相应替换换位记号。
-			
-			\item $6+\mathbf Z$ 表示子群 $\mathbf Z$ 在加法群 $\mathbf Q$ 中的一个陪集，即 $6+\mathbf Z=\{6+n\mid n\in\mathbf Z\}$。由于 $6\in\mathbf Z$，故 $6+\mathbf Z=\mathbf Z$。
-			
-			\item 
-			\begin{proof}
-				因为 $G$ 为 Abel 群，$a,b$ 可交换。又 $|a|=p$，$|b|=q$，且 $p,q$ 为不同素数，故 $\langle a\rangle\cap\langle b\rangle=\{e\}$。若 $(ab)^k=e$，则 $a^k b^k=e$，从而 $a^k=b^{-k}\in\langle a\rangle\cap\langle b\rangle=\{e\}$，于是 $a^k=e$ 且 $b^k=e$，故 $p\mid k$ 且 $q\mid k$，从而 $pq\mid k$。因此 $|ab|=pq$，于是 $\langle ab\rangle$ 的阶为 $pq$，等于 $|G|$，故 $G=\langle ab\rangle$ 为循环群。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				$H$ 本身是 $G$ 的子群，且是 $H$ 的一个左陪集。若左陪集 $aH$ 是 $G$ 的子群，则其单位元为 $e$，故 $e\in aH$，从而 $aH=H$。因此 $H$ 的所有左陪集中恰有一个是 $G$ 的子群，即 $H$。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				$H\cap K$ 是 $H$ 与 $K$ 的子群，由拉格朗日定理，$|H\cap K|$ 整除 $|H|=m$，也整除 $|K|=n$。因 $(m,n)=1$，故 $|H\cap K|=1$。又 $e\in H\cap K$，所以 $H\cap K=\{e\}$。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				因 $|G|=p^m>1$，取 $a\in G$ 且 $a\ne e$。由拉格朗日定理，$|a|$ 整除 $p^m$，故 $|a|=p^k$，其中 $k\ge1$。于是 $a^{p^{k-1}}$ 的阶为 $p$，它所生成的子群阶为 $p$。因此 $G$ 中必有 $p$ 阶子群。
-			\end{proof}
-		\end{enumerate}
-		
-		\item \textbf{习题七}
-		\begin{enumerate}
-			\item 
-			\begin{proof}
-				设 $H,K$ 均为 $G$ 的正规子群。对任意 $g\in G$，有 $g(H\cap K)g^{-1}=gHg^{-1}\cap gKg^{-1}=H\cap K$，故 $H\cap K$ 为正规子群。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				设 $N=\{e,a\}$ 为 $G$ 的 $2$ 阶正规子群。对任意 $g\in G$，有 $gag^{-1}\in N$。由于共轭不改变元素阶，$gag^{-1}$ 仍为 $2$ 阶元，故不能等于 $e$，只能等于 $a$。于是 $gag^{-1}=a$，即 $ga=ag$。因此 $a\in Z(G)$，从而 $N\subseteq Z(G)$。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				因 $B$ 正规，对任意 $a\in A$ 有 $aB=Ba$，故 $AB=BA$。显然 $e\in AB$。若 $a_1b_1,a_2b_2\in AB$，则 $b_1a_2\in Ba_2=a_2B$，可写 $b_1a_2=a_2b'$，于是 $(a_1b_1)(a_2b_2)=a_1a_2b'b_2\in AB$。又 $(ab)^{-1}=b^{-1}a^{-1}\in BA=AB$。因此 $AB$ 为 $G$ 的子群。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				由第3题，$AB$ 为子群。对任意 $g\in G$ 及 $ab\in AB$，有 $g(ab)g^{-1}=(gag^{-1})(gbg^{-1})$。因 $A,B$ 均正规，$gag^{-1}\in A$，$gbg^{-1}\in B$，故 $g(ab)g^{-1}\in AB$。因此 $AB$ 为正规子群。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				因 $H\subseteq Z(G)$，对任意 $g\in G$ 有 $gHg^{-1}=H$，故 $H$ 正规。若 $G/H$ 为循环群，设其生成元为 $aH$。任取 $x,y\in G$，可写 $xH=a^mH$，$yH=a^nH$，于是 $x=a^mh_1$，$y=a^nh_2$，其中 $h_1,h_2\in H$。由于 $H\subseteq Z(G)$，$h_1,h_2$ 与 $G$ 中所有元素可交换，故 $xy=a^mh_1a^nh_2=a^na^mh_2h_1=yx$。因此 $G$ 为 Abel 群。
-			\end{proof}
-			
-			\item $S_3$ 的非平凡正规子群只有 $A_3=\{e,(123),(132)\}$。
-			
-			\item 
-			\begin{proof}
-				按模 $H$ 同余关系，$aR_Hb$ 当且仅当 $a^{-1}b\in H$。若 $aR_Hb$ 且 $cR_Hd$，则 $a^{-1}b\in H$，$c^{-1}d\in H$。于是 $(ac)^{-1}(bd)=c^{-1}a^{-1}bd=[c^{-1}(a^{-1}b)c](c^{-1}d)$。因 $H$ 正规，$c^{-1}(a^{-1}b)c\in H$，又 $c^{-1}d\in H$，故乘积属于 $H$，即 $acR_Hbd$。因此 $R_H$ 是 $G$ 上的同余关系。
-			\end{proof}
-		\end{enumerate}
-		
-		\item \textbf{习题八}
-		\begin{enumerate}
-			\item 
-			\begin{proof}
-				设 $G=\langle a\rangle$ 为 $n$ 阶循环群。定义 $\varphi:\mathbf Z\to G$ 为 $\varphi(k)=a^k$。则 $\varphi$ 是满同态，且 $\ker\varphi=n\mathbf Z$。由群同态基本定理，$G\cong \mathbf Z/n\mathbf Z\cong \langle\mathbf Z_n,+_n\rangle$。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				$\varphi(a)=\varphi(b)$ 当且仅当 $\varphi(a^{-1}b)=e'$，当且仅当 $a^{-1}b\in N$，当且仅当 $aN=bN$。故 $a,b$ 在 $G'$ 中有相同的象，当且仅当 $a,b$ 在核 $N$ 的同一陪集中。
-			\end{proof}
-			
-			\item $\langle\mathbf Z_{12},+_{12}\rangle$ 的所有同态象同构于其商群，故为循环群 $C_d$，其中 $d\mid12$，即平凡群、$C_2$、$C_3$、$C_4$、$C_6$、$C_{12}$。$S_3$ 的正规子群为 $\{e\}$、$A_3$、$S_3$，故其同态象同构类为 $S_3$、$C_2$ 与平凡群。
-		\end{enumerate}
+\end{enumerate}
+
+% ===== 第6部分 =====
+\section{第六章 环与域}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 在一般环 $R$ 中，
+	\[
+		(a+b)^3=a^3+a^2b+aba+ab^2+ba^2+bab+b^2a+b^3.
+	\]
+	若 $R$ 可交换，则
+	\[
+		(a+b)^3=a^3+3a^2b+3ab^2+b^3.
+	\]
+	
+	\item 只需验证 $\mathbb Z(\sqrt5)$ 对减法与乘法封闭。对任意 $a+b\sqrt5,c+d\sqrt5\in\mathbb Z(\sqrt5)$，
+	\[
+		(a+b\sqrt5)-(c+d\sqrt5)=(a-c)+(b-d)\sqrt5\in\mathbb Z(\sqrt5),
+	\]
+	\[
+		(a+b\sqrt5)(c+d\sqrt5)=(ac+5bd)+(ad+bc)\sqrt5\in\mathbb Z(\sqrt5).
+	\]
+	又 $0=0+0\sqrt5\in\mathbb Z(\sqrt5)$。结合律、交换律与分配律由实数运算继承，故 $\mathbb Z(\sqrt5)$ 关于通常加、乘法构成环。
+	
+	\item 不是环。取 $a=1$，$b=-2$，$c=1$，则
+	\[
+		(a+b)*c=(-1)*1=1,
+	\]
+	而
+	\[
+		a*c+b*c=1*1+(-2)*1=1+2=3.
+	\]
+	故乘法 $*$ 对加法不满足右分配律，$\langle\mathbb R,+,*\rangle$ 不是环。
+	
+	\item 设 $R$ 是有限实数集，且关于数的加法、乘法构成环，若 $R$ 含有非零元 $a$，则 $a,2a,3a,\ldots$ 都属于 $R$，且在实数中互不相同（因为 $a\ne0$，$ma=na\Rightarrow(m-n)a=0\Rightarrow m=n$），这与 $R$ 有限矛盾。故 $R$ 只能含一个元素 $0$。所以多于一个元素的有限实数集不能构成环。
+	
+	\item 由 $a$ 可逆，设其逆元为 $a^{-1}$。则
+	\[
+		(-a)(-a^{-1})=aa^{-1}=1,\qquad (-a^{-1})(-a)=a^{-1}a=1,
+	\]
+	故 $-a$ 可逆，且 $(-a)^{-1}=-a^{-1}$。
+	
+	\item 性质 (12)、(13) 为乘法对减法的分配律：
+	\[
+		a(b-c)=ab-ac,\qquad (b-c)a=ba-ca.
+	\]
+	证明第一式：
+	\[
+		a(b-c)=a\bigl(b+(-c)\bigr)=ab+a(-c)=ab-ac,
+	\]
+	这里用了 $a(-c)=-(ac)$。第二式同理：
+	\[
+		(b-c)a=\bigl(b+(-c)\bigr)a=ba+(-c)a=ba-ca.
+	\]
+	
+	\item 记原环的单位元为 $1$，原加法零元为 $0$。需逐一验证 $\langle R,\oplus,\otimes\rangle$ 满足环的公理。
+	
+	（1）$\langle R,\oplus\rangle$ 是 Abel 群：
+	\[
+		(a\oplus b)\oplus c=a+b+c-2=a\oplus(b\oplus c),
+	\]
+	$a\oplus b=b\oplus a$；单位元为 $1$，因为 $a\oplus1=a$；$a$ 的逆元为 $2-a$，因为 $a\oplus(2-a)=1$。
+	
+	（2）$\langle R,\otimes\rangle$ 是半群：
+	\[
+		(a\otimes b)\otimes c
+		=(a+b-ab)+c-(a+b-ab)c
+		=a+b+c-ab-ac-bc+abc,
+	\]
+	该式关于 $a,b,c$ 对称，故 $(a\otimes b)\otimes c=a\otimes(b\otimes c)$。
+	
+	（3）分配律：
+	\[
+		\begin{aligned}
+			a\otimes(b\oplus c)
+			&=a+(b+c-1)-a(b+c-1)\\
+			&=2a+b+c-1-ab-ac\\
+			&=(a+b-ab)+(a+c-ac)-1\\
+			&=(a\otimes b)\oplus(a\otimes c).
+		\end{aligned}
+		\]
+	同理 $(b\oplus c)\otimes a=(b\otimes a)\oplus(c\otimes a)$。
+	
+	综上，$\langle R,\oplus,\otimes\rangle$ 是环；$0$ 是新乘法的单位元：$a\otimes0=a=0\otimes a$。故它是有单位元的环。
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 设 $a$ 是 $R$ 中的可逆元，$ab=0$。两边左乘 $a^{-1}$ 得 $b=0$；若 $ba=0$，两边右乘 $a^{-1}$ 得 $b=0$。故可逆元不是零因子。
+	
+	\item 设 $a$ 是左零因子，则存在 $b\ne0$ 使 $ab=0$。于是对非零元 $b$，有 $a\ne0$ 使 $ab=0$，即 $b$ 是右零因子。反之，若 $c$ 是右零因子，存在 $d\ne0$ 使 $dc=0$，则 $d$ 是左零因子。故左、右零因子的存在性等价。
+	
+	\item 例 6 中的乘法规定为 $ab=0$（对一切 $a,b\in A$）。乘法结合律显然成立：
+	\[
+		(ab)c=0=a(bc).
+	\]
+	分配律：
+	\[
+		a(b+c)=0=0+0=ab+ac,\qquad (b+c)a=0=ba+ca.
+	\]
+	故 $\langle A,+,\cdot\rangle$ 是环。
+	
+	\item 设 $R$ 有限且 $0\ne a\in R$。若 $a$ 不是零因子，则映射
+	\[
+		L_a:R\to R,\qquad x\mapsto ax
+	\]
+	是单射：$ax=ay\Rightarrow a(x-y)=0\Rightarrow x-y=0$。由于 $R$ 有限，单射即双射，故存在 $b\in R$ 使 $ab=1$，即 $a$ 可逆。因此 $R$ 中每个非零元或为可逆元，或为零因子。
+	
+	\item 设 $a,b\in S$。若 $ab$ 是零因子，例如存在 $c\ne0$ 使 $(ab)c=0$，则 $a(bc)=0$。由 $a$ 不是零因子得 $bc=0$；再由 $b$ 不是零因子得 $c=0$，矛盾。同理若存在 $c\ne0$ 使 $c(ab)=0$，则 $(ca)b=0$，由 $b$ 不是零因子得 $ca=0$，再由 $a$ 不是零因子得 $c=0$，矛盾。故 $ab\in S$。因此 $S$ 对乘法封闭，$\langle S,\cdot\rangle$ 是 $\langle R,\cdot\rangle$ 的子半群。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 对任意 $\dfrac ab,\dfrac cd\in\mathbb Q_p$（$p\nmid b$，$p\nmid d$），有
+	\[
+		\frac ab-\frac cd=\frac{ad-bc}{bd},\qquad
+		\frac ab\cdot\frac cd=\frac{ac}{bd},
+	\]
+	且 $p\nmid bd$，故两式仍属于 $\mathbb Q_p$。又 $0=\dfrac01\in\mathbb Q_p$，运算律由 $\mathbb Q$ 继承，故 $\mathbb Q_p$ 是 $\mathbb Q$ 的子环。
+	
+	\item $\mathbb Z_6$ 的理想为
+	\[
+		(0)=\{0\},\qquad (2)=\{0,2,4\},\qquad (3)=\{0,3\},\qquad (1)=\mathbb Z_6.
+	\]
+	
+	\item 设 $N_1,N_2$ 是 $R$ 的理想。$0\in N_1\cap N_2$；若 $a,b\in N_1\cap N_2$，则 $a-b\in N_1$ 且 $a-b\in N_2$，故 $a-b\in N_1\cap N_2$。对任意 $r\in R$，$a\in N_1\cap N_2$，有 $ra,ar\in N_1$ 且 $ra,ar\in N_2$，故 $ra,ar\in N_1\cap N_2$。所以 $N_1\cap N_2$ 是理想。
+	
+	\item $N_1N_2$ 中的元素为有限和 $\sum a_ib_i$（$a_i\in N_1$，$b_i\in N_2$）。由于 $N_1$ 是理想，每个 $a_ib_i\in N_1$，其和也在 $N_1$；由于 $N_2$ 是理想，每个 $a_ib_i\in N_2$，其和也在 $N_2$。故 $N_1N_2\subseteq N_1\cap N_2$。
+	
+	\item 因为 $p,q$ 是不同的素数，$n\in(p)\cap(q)$ 当且仅当 $p\mid n$ 且 $q\mid n$，即 $pq\mid n$，故
+	\[
+		(p)\cap(q)=(pq).
+	\]
+	而 $(p)(q)$ 由所有 $p a\cdot q b=pqab$ 的有限和生成，故 $(p)(q)=(pq)$。两者都是 $\mathbb Z$ 中由 $pq$ 生成的主理想，即所有 $pq$ 的倍数构成的理想。
+	
+	\item 不一定。例如 $\mathbb Z$ 没有零因子，但 $\mathbb Z/(4)$ 中 $2+4\mathbb Z\ne0$，且
+	\[
+		(2+4\mathbb Z)(2+4\mathbb Z)=4+4\mathbb Z=0,
+	\]
+	故 $2+4\mathbb Z$ 是零因子。因此整环的剩余类环不一定是整环。
+	
+	\item 域 $F$ 的理想只有 $\{0\}$ 和 $F$。设 $I$ 是 $F$ 的非零理想，取 $0\ne a\in I$。由于 $F$ 是域，$a^{-1}\in F$，而 $I$ 是理想，故 $a^{-1}a=1\in I$。于是对任意 $x\in F$，$x=x\cdot1\in I$，即 $I=F$。
+	
+	\item 设 $I$ 是 $F[x]$ 的理想。若 $I=\{0\}$，则 $I=(0)$ 是主理想。若 $I\ne\{0\}$，取 $I$ 中次数最低的非零多项式 $g(x)$。对任意 $f(x)\in I$，由带余除法存在 $q(x),r(x)\in F[x]$ 使
+	\[
+		f(x)=q(x)g(x)+r(x),\qquad \deg r<\deg g,
+	\]
+	其中规定零多项式的次数为 $-\infty$。因为 $f,qg\in I$，故 $r=f-qg\in I$；由 $g$ 的次数最低，只能 $r=0$。于是 $f\in(g)$，故 $I\subseteq(g)$；另一方面 $g\in I$ 推出 $(g)\subseteq I$。因此 $I=(g)$，$F[x]$ 是主理想环。
+	
+	\item 商环中的元素加法为 $[a]+[b]=[a+b]$。将陪集视为 $R/N$ 的子集时，子集的和为
+	\[
+		[a]\oplus[b]=\{x+y\mid x\in[a],y\in[b]\}=\{[a+b]\}.
+	\]
+	因此在把元素与单元素子集自然等同的记号下，
+	\[
+		[a]+[b]=[a]\oplus[b].
+	\]
+	
+	关于最后一式，若按通常记号 $[A]=\{[a]\mid a\in A\}$，并把 $\otimes$ 与 $\cdot$ 都理解为 $R/N$ 中子集的逐元素乘积，则
+	\[
+		[A]\otimes[b]=\{[ab]\mid a\in A\}=[A]\cdot[b],
+	\]
+	两者恒相等。因此教材中“未必有”一句按此记号应视为笔误。
+	
+	\item 反设 $(x,y)$ 是主理想，设
+	\[
+		(x,y)=(f),\qquad f\in\mathbb R[x,y].
+	\]
+	则 $f\mid x$，$f\mid y$。若 $f$ 是非零常数，则 $(f)=\mathbb R[x,y]$，但 $1\notin(x,y)$（因为 $(x,y)$ 中每个多项式的常数项都为 $0$），矛盾。若 $f$ 不是常数，则 $f$ 是 $x$ 的非平凡因式；但 $x$ 在 $\mathbb R[x,y]$ 中是不可约的（作为一元多项式 $x$ 在 $\mathbb R[x]$ 中不可约，而在 $\mathbb R(y)[x]$ 中仍不可约），故 $f$ 与 $x$ 相伴，于是 $f\mid y$ 将推出 $x\mid y$，矛盾。故 $(x,y)$ 不是主理想，$\mathbb R[x,y]$ 不是主理想环。
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item 设 $\operatorname{char}F=p$。对任意 $a,b\in F$，
+	\[
+		(a+b)^p=\sum_{k=0}^p\binom pk a^kb^{p-k}=a^p+b^p,
+	\]
+	因为 $1\le k\le p-1$ 时 $\binom pk$ 是 $p$ 的倍数，在特征 $p$ 下为 $0$。又 $(ab)^p=a^pb^p$，$\varphi(1)=1$。故 $\varphi(a)=a^p$ 是 $F$ 的自同态。
+	
+	若 $\varphi(a)=\varphi(b)$，则 $a^p=b^p$，于是 $(a-b)^p=a^p-b^p=0$。在域中 $(a-b)^p=0$ 推出 $a-b=0$，即 $a=b$，故 $\varphi$ 单射。由于 $F$ 有限，单射的自同态是双射，从而 $\varphi$ 是自同构。
+	
+	\item 定理 5：若域 $F$ 的特征为 $0$，则 $F$ 含有与有理数域 $\mathbb Q$ 同构的子域。
+	
+	设 $e$ 为 $F$ 的单位元，令
+	\[
+		\mathbb Q'=\left\{\frac{me}{ne}\mid m,n\in\mathbb Z,\ n\ne0\right\},
+		\qquad
+		\varphi:\mathbb Q\to\mathbb Q',\quad \frac mn\mapsto\frac{me}{ne}.
+	\]
+	先验证定义合理。若 $\dfrac mn=\dfrac{m'}{n'}$，则 $mn'=m'n$，于是
+	\[
+		(mn')e=(m'n)e.
+	\]
+	又
+	\[
+		(me)(n'e)=(mn')e^2,\qquad (m'e)(ne)=(m'n)e^2,
+	\]
+	故 $(me)(n'e)=(m'e)(ne)$，即 $\dfrac{me}{ne}=\dfrac{m'e}{n'e}$。
+	
+	再验证 $\varphi$ 是双射。满射由 $\mathbb Q'$ 的定义即得。若 $\varphi\left(\dfrac mn\right)=\varphi\left(\dfrac{m'}{n'}\right)$，则
+	\[
+		(me)(n'e)=(m'e)(ne),
+	\]
+	即 $(mn'-m'n)e=0$。因为 $\operatorname{char}F=0$，故 $mn'-m'n=0$，从而 $\dfrac mn=\dfrac{m'}{n'}$，所以 $\varphi$ 单射。
+	
+	最后验证 $\varphi$ 保持运算。对任意 $\dfrac mn,\dfrac rs\in\mathbb Q$，
+	\[
+		\varphi\left(\frac mn+\frac rs\right)
+		=\varphi\left(\frac{ms+rn}{ns}\right)
+		=\frac{(ms+rn)e}{ns\,e}
+		=\frac{me}{ne}+\frac{re}{se}
+		=\varphi\left(\frac mn\right)+\varphi\left(\frac rs\right),
+	\]
+	\[
+		\varphi\left(\frac mn\cdot\frac rs\right)
+		=\varphi\left(\frac{mr}{ns}\right)
+		=\frac{mr\,e}{ns\,e}
+		=\frac{me}{ne}\cdot\frac{re}{se}
+		=\varphi\left(\frac mn\right)\varphi\left(\frac rs\right).
+	\]
+	因此 $\varphi$ 是域同构，$\mathbb Q'$ 是 $F$ 的子域且 $\mathbb Q'\cong\mathbb Q$。
+\end{enumerate}
+
+% ===== 第7部分 =====
+\section{第七章 格与布尔代数}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 图 1.4 中，(a)、(d) 不是格，(b)、(c) 是格。
+	
+	图 (a) 中，上方两个元素有公共下界 $c,d$，但 $c,d$ 不可比较，故不存在最大下界，不是格。
+	
+	图 (d) 中，左右两个中间元素有公共下界底左、底右两个元素，二者不可比较，故不存在最大下界；或者上方两元素有多个极大下界，故不是格。
+	
+	图 (b) 是两条长度为 $3$ 的链共用最小元与最大元，图 (c) 的元素两两都有最大下界和最小上界，故它们是格。
+	
+	\item 在整除关系下：
+	\begin{enumerate}[label=(\alph*)]
+		\item $L=\{1,2,3,4,6,12\}$。任意两个元素的 gcd、lcm 仍是 $12$ 的正因子，且属于 $L$，故它是格。
+		\item $L=\{1,2,3,4,6,8,12,14\}$。$6$ 与 $8$ 的 lcm 为 $24\notin L$，故它们没有最小上界，不是格。
+		\item $L=\{1,2,\ldots,12\}$。$5$ 与 $7$ 的 lcm 为 $35\notin L$，故不是格。
 	\end{enumerate}
+	只有 (a) 是格。
+	
+	\item 在格中，$a*b$ 是 $a,b$ 的最大下界。
+	
+	若 $a*b<b$ 且 $a*b<a$，则 $a*b\ne a$ 且 $a*b\ne b$。若 $a\le b$，则 $a$ 是 $a,b$ 的下界，从而 $a\le a*b$；结合 $a*b\le a$ 得 $a*b=a$，矛盾。同理 $b\not\le a$。故 $a,b$ 不可比较。
+	
+	反之，若 $a,b$ 不可比较，则 $a\not\le b$，故 $a*b\ne a$；又 $a*b\le a$，故 $a*b<a$。同理 $a*b<b$。
+	
+	\item 在 $\langle L,\ge\rangle$ 中，$\ge$ 是 $\le$ 的逆。对任意 $a,b\in L$，在 $\langle L,\le\rangle$ 中 $a,b$ 有最大下界 $a*b$ 和最小上界 $a\oplus b$。换序后，$a*b$ 是 $\{a,b\}$ 在 $\ge$ 下的最小上界，$a\oplus b$ 是 $\{a,b\}$ 在 $\ge$ 下的最大下界。故 $\langle L,\ge\rangle$ 也是格。
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 由吸收律
+	\[
+		a\oplus(a*b)=a,\qquad a*(a\oplus b)=a.
+	\]
+	取 $b=a$，有 $a*(a\oplus a)=a$。于是
+	\[
+		a\oplus a=a\oplus\bigl(a*(a\oplus a)\bigr)=a.
+	\]
+	又 $a\oplus(a*a)=a$，于是
+	\[
+		a*a=a*\bigl(a\oplus(a*a)\bigr)=a.
+	\]
+	故 $\oplus,*$ 都满足幂等律。
+	
+	\item 取 $L=\mathbb R$，令 $a\oplus b=\max\{a,b\}$，$a*b=\max\{a,b\}$。则两运算都幂等：
+	\[
+		a\oplus a=a,\qquad a*a=a.
+	\]
+	但吸收律不成立。取 $a=0,b=1$，则
+	\[
+		a\oplus(a*b)=0\oplus1=1\ne0.
+	\]
+	故仅满足幂等律未必满足吸收律。
+	
+	\item 对任意 $a,b\in A$，在通常序下
+	\[
+		a\oplus b=\max\{a,b\},\qquad a*b=\min\{a,b\}
+	\]
+	分别是 $a,b$ 的最小上界和最大下界，故 $\langle A,\oplus,*\rangle$ 是格，其诱导的偏序就是实数集上的通常大小关系 $\le$。
+	
+	若改为
+	\[
+		a\oplus b=\min\{a,b\},\qquad a*b=\max\{a,b\},
+	\]
+	则它仍然是格，但诱导的偏序是通常序的逆序 $\ge$：此时 $\min$ 是 $\ge$ 下的最小上界，$\max$ 是 $\ge$ 下的最大下界。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 不一定。例如取 $L=\mathcal P(\{1,2,3,4\})$，$a=\varnothing$，$b=\{1,2,3,4\}$，则
+	\[
+		A=\{X\mid \varnothing<X<\{1,2,3,4\}\}
+	\]
+	非空。取 $X=\{1,2\}\in A$，$Y=\{3,4\}\in A$，则
+	\[
+		X\cap Y=\varnothing=a\notin A,
+	\]
+	故 $A$ 对交不封闭，不是 $L$ 的子格。
+	
+	\item $D$ 是奇数集合，$\langle D,\le\rangle$ 中任意两个奇数 $m,n$ 的
+	\[
+		m\wedge n=\min\{m,n\},\qquad m\vee n=\max\{m,n\}
+	\]
+	仍为奇数，故属于 $D$。所以 $D$ 对交、并都封闭，$\langle D,\le\rangle$ 是 $\langle\mathbb N,\le\rangle$ 的子格。
+	
+	\item 设 $f:L_1\to L_2$ 是格同构。对任意 $x,y\in L_2$，令 $a=f^{-1}(x)$，$b=f^{-1}(y)$。由于 $f$ 保持并运算，
+	\[
+		f(a\vee b)=f(a)\vee f(b)=x\vee y.
+	\]
+	两边作用 $f^{-1}$ 得
+	\[
+		f^{-1}(x\vee y)=a\vee b=f^{-1}(x)\vee f^{-1}(y).
+	\]
+	同理 $f^{-1}(x\wedge y)=f^{-1}(x)\wedge f^{-1}(y)$。故 $f^{-1}:L_2\to L_1$ 是格同构。
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item 取 $L=\mathbb Q\cap[0,1]$，按通常大小关系构成格，最小元为 $0$，最大元为 $1$，故是有界格。但子集
+	\[
+		S=\{x\in L\mid x^2<\tfrac12\}
+	\]
+	在 $L$ 中没有最小上界（其在 $\mathbb R$ 中的最小上界为 $\sqrt{1/2}\notin L$）。故 $L$ 不是完全格。
+	
+	\item 按图 4.3 的实际连线，该图并不是格：元素 $a,b$ 有公共下界 $c,d$，但 $c,d$ 不可比较，故 $a\wedge b$ 不存在；类似地，某些其他元素对也没有唯一的最大下界。因此“图 4.3 所示为有界格”一句与图形不符，应为教材图形或文字笔误。若仅按补元的定义 $x\vee y=1$、$x\wedge y=0$ 检验，则 $a$ 与 $f$ 都没有补元，因此该偏序集也不是补格。
+	
+	\item 设格 $L$ 至少有两个元素，则 $0\ne1$。若某元素 $a$ 以自身为补元，则
+	\[
+		a\wedge a=0,\qquad a\vee a=1.
+	\]
+	由幂等律 $a\wedge a=a$，$a\vee a=a$，于是 $a=0$ 且 $a=1$，从而 $0=1$，矛盾。故不存在以自身为补元的元素。
+	
+	\item （1）若 $x\vee y=0$，则 $x\le x\vee y=0$，故 $x=0$；同理 $y=0$。反之若 $x=y=0$，则 $x\vee y=0$。
+	
+	（2）若 $x\wedge y=1$，则 $1=x\wedge y\le x$，故 $x=1$；同理 $y=1$。反之若 $x=y=1$，则 $x\wedge y=1$。
+\end{enumerate}
+
+\subsection{习题五}
+
+\begin{enumerate}
+	\item 分配格的例子：六元链
+	\[
+		L_1=\{0<a_1<a_2<a_3<a_4<1\}.
+	\]
+	链都是分配格。
+	
+	非分配格的例子：在五边形格 $N_5=\{0,a,b,c,1\}$（其中 $0<a<b<1$，$0<c<1$，$c$ 与 $a,b$ 不可比较）的上面再加一个新最大元 $2$，得到六元格
+	\[
+		L_2=\{0,a,b,c,1,2\}.
+	\]
+	它包含 $N_5$ 作为子格，故不是分配格。
+	
+	\item 图 5.5 中，(a)、(b) 是分配格，(c) 不是分配格。图 (a) 是 $B_2\times C_3$，图 (b) 是链与四元格的序和，二者均不含 $M_3$ 或 $N_5$ 子格；图 (c) 含有一个五边形子格，故不是分配格。
+	
+	\item 在 $\langle\mathbb Z,\max,\min\rangle$ 中，任意 $a,b,c\in\mathbb Z$ 可按大小关系分情况验证分配律。例如证明
+	\[
+		a*\bigl(b\oplus c\bigr)=(a*b)\oplus(a*c),
+	\]
+	即
+	\[
+		\min\bigl(a,\max\{b,c\}\bigr)=\max\bigl(\min\{a,b\},\min\{a,c\}\bigr).
+	\]
+	若 $b\le c$，则左边为 $\min(a,c)$，右边为 $\max(\min(a,b),\min(a,c))=\min(a,c)$；若 $c\le b$，同理。另一条分配律也成立。故它是分配格。
+	
+	\item 对 $n$ 用归纳法。$n=1$ 时等式显然。设
+	\[
+		a*(b_1\oplus\cdots\oplus b_n)=\bigoplus_{i=1}^n(a*b_i),
+	\]
+	则
+	\[
+		\begin{aligned}
+			a*(b_1\oplus\cdots\oplus b_n\oplus b_{n+1})
+			&=\bigl(a*(b_1\oplus\cdots\oplus b_n)\bigr)\oplus(a*b_{n+1})\\
+			&=\bigoplus_{i=1}^n(a*b_i)\oplus(a*b_{n+1})
+			=\bigoplus_{i=1}^{n+1}(a*b_i).
+		\end{aligned}
+	\]
+	由对偶原理，第二式
+	\[
+		a\oplus(b_1*\cdots*b_n)=\bigwedge_{i=1}^n(a\oplus b_i)
+	\]
+	也成立。
+	
+	\item 设 $x,y$ 分别盖住 $a$，且 $x\ne y$（若 $x=y$，结论显然不涉及“盖住自身”的退化情形）。先证 $x\oplus y$ 盖住 $x$。
+	
+	显然 $x\le x\oplus y$，且 $x\oplus y\ne x$（否则 $y\le x$，结合 $a<x$、$y$ 盖住 $a$ 得 $y=x$，矛盾）。若存在 $z$ 使
+	\[
+		x<z<x\oplus y,
+	\]
+	由模格性质（模律）
+	\[
+		z=x\oplus(z*y).
+	\]
+	因为 $y$ 盖住 $a$，而 $a<y$、$a<x<z$，故 $a\le z*y\le y$，于是 $z*y=a$ 或 $z*y=y$。
+	若 $z*y=a$，则 $z=x\oplus a=x$，矛盾；若 $z*y=y$，则 $y\le z$，从而 $x\oplus y\le z$，矛盾。故不存在这样的 $z$，即 $x\oplus y$ 盖住 $x$。同理它盖住 $y$。
+	
+	\item 设 $S$ 是分配格，$a\in S$。
+	
+	对 $f(x)=x\oplus a$：
+	\[
+		f(x\oplus y)=x\oplus y\oplus a=f(x)\oplus f(y),
+	\]
+	\[
+		f(x*y)=(x*y)\oplus a=(x\oplus a)*(y\oplus a)=f(x)*f(y)
+	\]
+	（第二步用了分配律）。故 $f$ 是 $S$ 的自同态。
+	
+	对 $g(x)=x*a$：
+	\[
+		g(x\oplus y)=(x\oplus y)*a=(x*a)\oplus(y*a)=g(x)\oplus g(y),
+	\]
+	\[
+		g(x*y)=x*y*a=g(x)*g(y).
+	\]
+	故 $g$ 也是 $S$ 的自同态。
+	
+	并且
+	\[
+		f(S)=\{x\oplus a\mid x\in S\}=\{y\in S\mid a\le y\},
+	\]
+	\[
+		g(S)=\{x*a\mid x\in S\}=\{y\in S\mid y\le a\}.
+	\]
+	即 $f(S)$ 是主滤子 $\uparrow a$，$g(S)$ 是主理想 $\downarrow a$。
+\end{enumerate}
+
+\subsection{习题六}
+
+\begin{enumerate}
+	\item 由德摩根律，
+	\[
+		(a\oplus b\oplus c)'=(a\oplus b)'*c'=(a'*b')*c'=a'*b'*c'.
+	\]
+	同理
+	\[
+		(a*b*c)'=a'\oplus(b*c)'=a'\oplus b'\oplus c'.
+	\]
+	
+	\item 因为 $a\le b'$ 不成立，而 $a\le b'\iff a*b=0$，故 $a*b\ne0$。令 $x=a*b$，则 $x\ne0$，且 $x\le a$，$x\le b$。
+\end{enumerate}
+
+\subsection{习题七}
+
+\begin{enumerate}
+	\item 定理 5：布尔同构关系是等价关系。
+	
+	（1）对任意布尔代数 $A$，恒等映射 $I_A:A\to A$ 是双射，且保持 $\oplus,*,'$，故 $A\cong A$。
+	
+	（2）若 $f:A\to B$ 是布尔同构，则 $f^{-1}:B\to A$ 是双射。对任意 $x,y\in B$，由 $f$ 保持运算可验证 $f^{-1}$ 也保持 $\oplus,*,'$，故 $f^{-1}$ 是布尔同构，即 $B\cong A$。
+	
+	（3）若 $f:A\to B$，$g:B\to C$ 都是布尔同构，则 $g\circ f:A\to C$ 是双射，且对任意 $a,b\in A$，
+	\[
+		(g\circ f)(a\oplus b)=g(f(a)\oplus f(b))=g(f(a))\oplus g(f(b)),
+	\]
+	交与补运算同理，故 $g\circ f$ 是布尔同构，即 $A\cong C$。
+	
+	\item 设 $f:B_1\to B_2$ 是布尔同态。对任意 $x,y\in f(B_1)$，取 $a,b\in B_1$ 使 $x=f(a)$，$y=f(b)$。则
+	\[
+		x\oplus y=f(a)\oplus f(b)=f(a\oplus b)\in f(B_1),
+	\]
+	\[
+		x*y=f(a)*f(b)=f(a*b)\in f(B_1),\qquad x'=f(a')'\in f(B_1).
+	\]
+	又 $f(0)=0$，$f(1)=1$，故 $0,1\in f(B_1)$。所以 $f(B_1)$ 是 $B_2$ 的子布尔代数。
+\end{enumerate}
+
+\subsection{习题八}
+
+\begin{enumerate}
+	\item 设有限布尔代数 $B$ 的原子集为 $M$，定理 7 中的映射为
+	\[
+		f:B\to\mathcal P(M),\qquad f(x)=\{a\in M\mid a\le x\}.
+	\]
+	对任意 $x,y\in B$，
+	\[
+		a\in f(x*y)\iff a\le x*y\iff a\le x\ \text{且}\ a\le y
+		\iff a\in f(x)\cap f(y).
+	\]
+	故 $f(x*y)=f(x)\cap f(y)$。
+	
+	\item $210=2\cdot3\cdot5\cdot7$，$S_{210}$ 是 $210$ 的全部正因子。其 Hasse 图如下（下层为不含因子 $7$ 的因子，上层为含因子 $7$ 的因子，竖线连接 $d$ 与 $7d$）：
+	
+	\begin{center}
+		\begin{tikzpicture}[every node/.style={rectangle,draw,rounded corners=1pt,inner sep=1pt,font=\scriptsize},scale=0.85]
+			\node (l0) at (0,0) {$1$};
+			\node (la) at (-3,1.3) {$2$};
+			\node (lb) at (0,1.3) {$3$};
+			\node (lc) at (3,1.3) {$5$};
+			\node (lab) at (-3,2.6) {$6$};
+			\node (lac) at (0,2.6) {$10$};
+			\node (lbc) at (3,2.6) {$15$};
+			\node (labc) at (0,3.9) {$30$};
+			\node (u0) at (0,5.2) {$7$};
+			\node (ua) at (-3,6.5) {$14$};
+			\node (ub) at (0,6.5) {$21$};
+			\node (uc) at (3,6.5) {$35$};
+			\node (uab) at (-3,7.8) {$42$};
+			\node (uac) at (0,7.8) {$70$};
+			\node (ubc) at (3,7.8) {$105$};
+			\node (uabc) at (0,9.1) {$210$};
+			\draw (l0)--(la); \draw (l0)--(lb); \draw (l0)--(lc);
+			\draw (la)--(lab); \draw (la)--(lac);
+			\draw (lb)--(lab); \draw (lb)--(lbc);
+			\draw (lc)--(lac); \draw (lc)--(lbc);
+			\draw (lab)--(labc); \draw (lac)--(labc); \draw (lbc)--(labc);
+			\draw (u0)--(ua); \draw (u0)--(ub); \draw (u0)--(uc);
+			\draw (ua)--(uab); \draw (ua)--(uac);
+			\draw (ub)--(uab); \draw (ub)--(ubc);
+			\draw (uc)--(uac); \draw (uc)--(ubc);
+			\draw (uab)--(uabc); \draw (uac)--(uabc); \draw (ubc)--(uabc);
+			\draw (l0)--(u0); \draw (la)--(ua); \draw (lb)--(ub); \draw (lc)--(uc);
+			\draw (lab)--(uab); \draw (lac)--(uac); \draw (lbc)--(ubc); \draw (labc)--(uabc);
+		\end{tikzpicture}
+	\end{center}
+\end{enumerate}
+
+\subsection{习题九}
+
+设 $B=\{0,\alpha,\beta,1\}$，其中 $\alpha'=\beta$，$\beta'=\alpha$，$\alpha,\beta$ 是两个原子。
+
+\begin{enumerate}
+	\item 先化简函数。由 $\alpha'=\beta$ 及德摩根律，
+	\[
+		(\alpha'xy)'=(\beta xy)'=\alpha\oplus x'\oplus y'.
+	\]
+	又有
+	\[
+		\bigl((z'\beta)'\oplus(xz)\bigr)'
+		=\bigl((z\oplus\alpha)\oplus xz\bigr)'.
+	\]
+	因为 $(z'\beta)'=z\oplus\alpha$，且 $xz\le z$，所以 $z\oplus\alpha\oplus xz=z\oplus\alpha$，其补为 $z'\beta$。于是
+	\[
+		f(x,y,z)=\alpha\oplus x'\oplus y'\oplus x'y'\beta\oplus z'\beta
+		=\alpha\oplus x'\oplus y'\oplus z'\beta.
+	\]
+	由于 $z'=z'\alpha\oplus z'\beta$，且 $z'\alpha\le\alpha$，故
+	\[
+		\alpha\oplus z'\beta=\alpha\oplus z'\beta\oplus z'\alpha
+		=\alpha\oplus z'.
+	\]
+	因此
+	\[
+		f(x,y,z)=\alpha\oplus x'\oplus y'\oplus z'.
+	\]
+	
+	记 $m_{ijk}$ 为极小项（$x^i y^j z^k$，取 $0$ 时为补元），则 $f$ 在 $8$ 个 $0,1$ 输入上的值为：除 $f(1,1,1)=\alpha$ 外，其余均为 $1$。故积和范式为
+	\[
+		f=m_{000}\oplus m_{001}\oplus m_{010}\oplus m_{011}
+		\oplus m_{100}\oplus m_{101}\oplus m_{110}\oplus(\alpha*m_{111}).
+	\]
+	即
+	\[
+		f=x'y'z'\oplus x'y'z\oplus x'yz'\oplus x'yz
+		\oplus xy'z'\oplus xy'z\oplus xyz'\oplus(\alpha*xyz).
+	\]
+	其和积范式为
+	\[
+		f=\bigl(\alpha\oplus x'\oplus y'\oplus z'\bigr)
+		\wedge\bigwedge_{i\ne111}\bigl(1\oplus M_i\bigr)
+		=\alpha\oplus x'\oplus y'\oplus z',
+	\]
+	其中 $M_i$ 为相应极大项；因为除 $i=111$ 外系数均为 $1$，其余因子都为 $1$。
+	
+	\item 由 $f$ 在四个 $0,1$ 输入上的值，布尔函数唯一确定为
+	\[
+		F(x,y)=xy\oplus(\beta*xy')\oplus(\alpha*x'y').
+	\]
+	于是
+	\[
+		F(\alpha,1)=\alpha.
+	\]
+	若要求 $f$ 不是布尔函数，则 $f(\alpha,1)$ 只能取 $\beta,0,1$，共有 $3$ 种方式。
+	
+	\item 布尔函数 $f(x,y)$ 由四个值 $f(0,0),f(0,1),f(1,0),f(1,1)\in B$ 唯一确定。固定 $f(0,0)=0$ 后，其余三个值各有 $4$ 种选择，故共有
+	\[
+		4^3=64
+	\]
+	个。
+	
+	\item 设 $n\ge1$，$|B|=m>2$。$B^n$ 到 $B$ 的函数总数为
+	\[
+		m^{m^n}.
+	\]
+	而布尔函数由其在 $\{0,1\}^n$ 上（共 $2^n$ 个点）的取值唯一确定，故布尔函数至多有
+	\[
+		m^{2^n}
+	\]
+	个。由于 $m>2$，有 $m^n>2^n$，从而
+	\[
+		m^{m^n}>m^{2^n}.
+	\]
+	因此必存在不是布尔函数的映射 $B^n\to B$。
+	
+	\item 由 $x$ 生成的一元布尔函数由 $f(0),f(1)\in B$ 唯一确定，共有
+	\[
+		4^2=16
+	\]
+	个，它们恰为
+	\[
+		f(x)=a*x'\oplus b*x\qquad(a,b\in B).
+	\]
+	具体地，按 $(f(0),f(1))$ 取遍 $B\times B$：
+	\[
+		(0,0),(0,\alpha),(0,\beta),(0,1),
+		(\alpha,0),(\alpha,\alpha),(\alpha,\beta),(\alpha,1),
+		\]
+	\[
+		(\beta,0),(\beta,\alpha),(\beta,\beta),(\beta,1),
+		(1,0),(1,\alpha),(1,\beta),(1,1).
+	\]
+	$B$ 到 $B$ 的函数共有 $4^4=256$ 个，其中布尔函数有 $16$ 个，故不是布尔函数的有
+	\[
+		256-16=240
+	\]
+	个。
+	
+	\item 固定 $y$，将 $f(x,y)$ 视为 $x$ 的布尔函数。由香农展开式，
+	\[
+		f(x,y)=\bigl(x*f(1,y)\bigr)\oplus\bigl(x'*f(0,y)\bigr).
+	\]
+	这是因为右边在 $x=0$ 时等于 $f(0,y)$，在 $x=1$ 时等于 $f(1,y)$；而布尔函数由在 $x=0,1$ 处的值唯一确定，故对一切 $x\in B$ 成立。
+	
+	再由分配律及 $x\oplus x'=1$，
+	\[
+		\begin{aligned}
+			\bigl(x\oplus f(0,y)\bigr)*\bigl(x'\oplus f(1,y)\bigr)
+			&=x*x'\oplus x*f(1,y)\oplus f(0,y)*x'\oplus f(0,y)*f(1,y)\\
+			&=x*f(1,y)\oplus x'*f(0,y),
+		\end{aligned}
+	\]
+	最后一步用了 $f(0,y)*f(1,y)\le x*f(1,y)\oplus x'*f(0,y)$（因为 $f(0,y)f(1,y)=x f(0)f(1)\oplus x'f(0)f(1)$）。故两式都成立。
+\end{enumerate}
+
+% ===== 第8部分 =====
+\section{第八章 图的基本概念}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 设握手次数为奇数的顶点集合为 $S$。由握手定理
+	\[
+		\sum_{v\in V(G)}d(v)=2|E(G)|
+	\]
+	为偶数；而 $\sum_{v\in S}d(v)$ 与 $|S|$ 奇偶性相同，故 $|S|$ 为偶数。即握过奇次手的人数为偶数。
+	
+	\item 设多面体有 $f$ 个面，第 $i$ 个面有 $n_i$ 条边，且 $f$、$n_i$ 均为奇数。每条边恰属于两个面，故
+	\[
+		\sum_{i=1}^f n_i=2|E|.
+	\]
+	左边为奇数个奇数之和，是奇数；右边为偶数，矛盾。故这样的多面体不存在。
+	
+	\item 例如“学生与所选课程”构成二分图：顶点集分成“学生”和“课程”两部分，若某学生选修某课程，就在二者之间连边。其二划分为（学生集，课程集）。
+	
+	\item 简单图的每条边对应一对不同的顶点，故边集到 $V$ 的二元子集有单射
+	\[
+		e=\{u,v\}\mapsto\{u,v\},
+	\]
+	所以
+	\[
+		\varepsilon\le \binom{v}{2}.
+	\]
+	
+	\item 图 1.12 中 $v_1,v_2,v_3$ 之间的边为 $e_4=v_1v_2$、$e_3=v_2v_3$、$e_7=v_1v_3$，故
+	\[
+		G(\{v_1,v_2,v_3\})
+	\]
+	是三角形 $K_3$。
+	
+	而 $e_1=v_3v_4$，$e_2=v_4v_6$，$e_3=v_2v_3$，故
+	\[
+		G(\{e_1,e_2,e_3\})
+	\]
+	是路
+	\[
+		v_2-e_3-v_3-e_1-v_4-e_2-v_6,
+	\]
+	有 $4$ 个顶点、$3$ 条边。
+	
+	\item 图 1.13(a) 的两个环分别位于顶点 $T$ 和左下顶点，二者距离为 $2$；图 1.13(b) 的两个环位于右上顶点和右下顶点，二者相邻，距离为 $1$。同构保持顶点间距离，故两图不同构。
+	
+	\item 同构映射是顶点集之间的双射，并把边集一一对应到边集，故 $v(G)=v(H)$、$\varepsilon(G)=\varepsilon(H)$。反之不然，例如 $P_4$ 与 $K_{1,3}$ 都有 $4$ 个顶点、$3$ 条边，但度序列分别为 $(2,2,1,1)$ 与 $(3,1,1,1)$，不同构。
+	
+	\item 设人群有 $n\ge2$ 人。每个人的朋友数取值于 $\{0,1,\ldots,n-1\}$。若有人有 $n-1$ 个朋友，则他不可能是 $0$ 个朋友的人的朋友，故无人有 $0$ 个朋友，此时所有人朋友数都在 $\{1,\ldots,n-1\}$ 中；若无人有 $n-1$ 个朋友，则所有人朋友数都在 $\{0,\ldots,n-2\}$ 中。两种情形下都只有 $n-1$ 个可能值，而人数为 $n$，由抽屉原理，必有两人的朋友数相同。
+	
+	\item 具有 $4$ 个顶点的非同构简单图共 $11$ 个，按边数分类如下：
+	\begin{itemize}
+		\item $\varepsilon=0$：空图；
+		\item $\varepsilon=1$：$K_2\cup 2K_1$；
+		\item $\varepsilon=2$：$2K_2$，$P_3\cup K_1$；
+		\item $\varepsilon=3$：$K_3\cup K_1$，$P_4$，$K_{1,3}$；
+		\item $\varepsilon=4$：$C_4$，以及 $K_3$ 加一条悬挂边；
+		\item $\varepsilon=5$：$K_4$ 去掉一条边；
+		\item $\varepsilon=6$：$K_4$。
+	\end{itemize}
+	共 $1+1+2+3+2+1+1=11$ 个。
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 反设图不连通。取一个顶点数最少的连通分支，其顶点数不超过 $n$。该分支中每个顶点只能与该分支内至多 $n-1$ 个顶点相邻，与每个顶点至少与 $n$ 个顶点有直通线路矛盾。故图连通，任意两台可通话。
+	
+	\item 考虑每个连通分支。由握手定理，每个分支中奇度顶点数为偶数。全图只有两个奇度顶点，若它们在不同分支，则每个分支各有一个奇度顶点，矛盾。故这两个奇度顶点在同一分支，因而连通。
+	
+	\item 设 $G$ 连通且每个顶点度为 $2$。从任一顶点出发沿不重复的边行走，由于每个顶点度为 $2$，不可能走到死路；有限图中必在某个顶点处首次重复，得到圈。该圈上每个顶点的两条关联边都已被使用；若还有圈外顶点，由于 $G$ 连通，可通过一条边从圈连到圈外，但圈上顶点度为 $2$，不能再有圈外边，矛盾。故该圈包含全部顶点，$G$ 是圈。
+	
+	\item 取 $G$ 的一条最长路 $P=v_0v_1\cdots v_l$。若 $v_0$ 有不在 $P$ 上的邻点，则可把该邻点接到 $P$ 前端得到更长的路，矛盾；故 $v_0$ 的全部邻点都在 $P$ 上。于是
+	\[
+		l=|E(P)|\ge \deg(v_0)\ge\delta,
+	\]
+	即最长路长度至少为 $\delta$。
+	
+	\item 若 $G$ 连通，则对任意非空划分 $\{V_1,V_2\}$，取 $u\in V_1$、$v\in V_2$，由连通性有一条 $u$ 到 $v$ 的路，路上必有一条边跨过 $V_1,V_2$。
+	
+	反之，若 $G$ 不连通，取一个连通分支的顶点集为 $V_1$，其余顶点为 $V_2$，则 $V_1,V_2$ 之间没有边，矛盾。
+	
+	\item 设 $G$ 有 $v$ 个顶点。若 $G$ 不连通，则至少有两个连通分支；边数最多时，其中一个分支含 $v-1$ 个顶点且为完全图，另一个顶点孤立，此时
+	\[
+		\varepsilon\le \binom{v-1}{2}.
+	\]
+	故若 $\varepsilon>\binom{v-1}{2}$，则 $G$ 必连通。
+	
+	边数恰为 $\binom{v-1}{2}$ 的不连通简单图例如
+	\[
+		K_{v-1}\cup K_1\qquad(v>1).
+	\]
+	
+	\item 设 $G$ 不连通。任取 $u,v$。
+	
+	若 $u,v$ 在不同连通分支，则 $uv\notin E(G)$，所以 $uv\in E(\overline G)$，它们在 $\overline G$ 中直接相邻。
+	
+	若 $u,v$ 在同一分支，取另一分支中的顶点 $w$。由于 $uw,vw\notin E(G)$，故 $uw,vw\in E(\overline G)$，于是 $u-w-v$ 是 $\overline G$ 中的路。故 $\overline G$ 连通。
+	
+	\item 去掉一条边 $e$ 只能使连通分支数不减小或最多增加 $1$：若 $e$ 是桥，则分支数增加 $1$；若 $e$ 在圈上，则分支数不变。故
+	\[
+		\omega(G)\le \omega(G-e)\le \omega(G)+1.
+	\]
+	
+	\item 设 $P,Q$ 是连通图 $G$ 的两条最长路，反设它们无公共顶点。由于 $G$ 连通，存在连接 $P$ 与 $Q$ 的最短路径，设其端点为 $x\in P$、$y\in Q$，内部顶点不在 $P\cup Q$ 上，长度为 $d\ge1$。
+	
+	$P$ 上从 $x$ 到两个端点的两段长度之和为 $|P|$，故至少一段长度 $\ge |P|/2$；$Q$ 上同理有长度 $\ge|Q|/2$ 的一段。将这两段经 $x$ 到 $y$ 的最短连接路拼接，得到一条长度至少为
+	\[
+		\frac{|P|}{2}+d+\frac{|Q|}{2}=|P|+d>|P|
+	\]
+	的路，与 $P$ 是最长路矛盾。故任意两条最长路必有公共顶点。
+	
+	\item 设 $e$ 在闭迹 $W$ 中。在所有含 $e$ 的闭迹中取边数最少的一条 $W'$。若 $W'$ 除起点终点外还有重复顶点，则可在该顶点处把 $W'$ 分成两个更短的闭迹，其中必有一个仍含 $e$，与 $W'$ 的最小性矛盾。故 $W'$ 的顶点不重复，是圈，且 $e$ 在该圈中。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 用 Floyd 算法（或对每个城市用 Dijkstra 算法）求得最廉票价表如下（行、列均为 $C_1,\ldots,C_6$）：
+	\[
+		\begin{pmatrix}
+			0&33&45&35&25&10\\
+			35&0&15&20&30&25\\
+			45&15&0&10&20&35\\
+			35&20&10&0&10&25\\
+			25&30&20&10&0&35\\
+			10&23&35&25&35&0
+		\end{pmatrix}.
+	\]
+	对应的最廉路线为（未列出的反向路线取相反方向即可）：
+	\[
+		\begin{array}{c|c@{\qquad}c|c}
+			\text{起止城市} & \text{最廉路线} & \text{起止城市} & \text{最廉路线}\\ \hline
+			C_1\to C_2 & C_1\to C_6\to C_2 & C_2\to C_3 & C_2\to C_3\\
+			C_1\to C_3 & C_1\to C_5\to C_3 & C_2\to C_4 & C_2\to C_4\\
+			C_1\to C_4 & C_1\to C_5\to C_4 & C_2\to C_5 & C_2\to C_4\to C_5\\
+			C_1\to C_5 & C_1\to C_5 & C_2\to C_6 & C_2\to C_6\\
+			C_1\to C_6 & C_1\to C_6 & C_3\to C_4 & C_3\to C_4\\
+			C_3\to C_5 & C_3\to C_5 & C_3\to C_6 & C_3\to C_4\to C_6\\
+			C_4\to C_5 & C_4\to C_5 & C_4\to C_6 & C_4\to C_6\\
+			C_5\to C_6 & C_5\to C_1\to C_6 & &
+		\end{array}
+	\]
+	
+	\item 记摆渡人、狼、山羊、卷心菜分别为 $P,W,G,C$，初始都在左岸。步骤如下：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 摆渡人带山羊过河；
+		\item 摆渡人独自返回；
+		\item 摆渡人带狼过河；
+		\item 摆渡人把山羊带回；
+		\item 摆渡人带卷心菜过河；
+		\item 摆渡人独自返回；
+		\item 摆渡人带山羊过河。
+	\end{enumerate}
+	共 $7$ 次渡河。
+	
+	\item 记三个壶中的酒量为 $(8,5,3)$ 壶的当前酒量。初始 $(8,0,0)$，步骤如下：
+	\[
+		\begin{aligned}
+			(8,0,0)&\to(3,5,0)\to(3,2,3)\to(6,2,0)\\
+			&\to(6,0,2)\to(1,5,2)\to(1,4,3)\to(4,4,0).
+		\end{aligned}
+	\]
+	共 $7$ 次倒酒，得到 $4$ 加仑与 $4$ 加仑。
+	
+	\item 在 Dijkstra 算法中增设数组 $\operatorname{prev}[\cdot]$。初始化 $\operatorname{prev}[v_0]=\text{nil}$。每次用边 $(u,v)$ 松弛时，若
+	\[
+		d(u)+w(u,v)<d(v),
+	\]
+	则令
+	\[
+		d(v)=d(u)+w(u,v),\qquad \operatorname{prev}[v]=u.
+	\]
+	算法结束后，从终点沿 $\operatorname{prev}$ 反向回溯到起点，即得到最短路；反向输出即可。
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item 简单图 $G$ 的每条边可独立选择两个方向之一，故共有
+	\[
+		2^{\varepsilon(G)}
+	\]
+	个定向图。
+	
+	\item 定理 1：$\sum_{v}d^-(v)=\sum_v d^+(v)=\varepsilon(D)$。每条弧恰有一个头和一个尾，对所有顶点求入度之和时每条弧被计算 $1$ 次，故等于弧数；出度同理。
+	
+	\item （a）设 $D$ 无有向圈。若每个顶点入度均大于 $0$，则从任意顶点出发沿一条入弧反向行走，因顶点有限，必重复某个顶点，从而得到有向圈，矛盾。故存在入度为 $0$ 的顶点，即 $\delta^-=0$。
+	
+	（b）当 $\nu=1$ 时显然。设 $\nu\ge2$。由（a），$D$ 有入度为 $0$ 的顶点，取其一为 $v_1$。删去 $v_1$ 及其关联弧，所得图仍无有向圈；对其重复上述过程，依次得到 $v_2,\ldots,v_\nu$。于是对每个 $i$，在删去 $v_1,\ldots,v_{i-1}$ 后，$v_i$ 的入度为 $0$，即 $D$ 中每条以 $v_i$ 为头的弧的尾都不在 $\{v_i,\ldots,v_\nu\}$ 中，只能属于 $\{v_1,\ldots,v_{i-1}\}$。
+	
+	\item 反设凝图 $\hat D$ 含有向圈
+	\[
+		w_1\to w_2\to\cdots\to w_k\to w_1.
+	\]
+	由定义，$D$ 中存在从 $D_i$ 到 $D_{i+1}$ 的弧，沿这些弧可从一个分支到达下一个分支，绕一圈后各分支互相可达。于是 $D_1,\ldots,D_k$ 属于同一个强连通分支，与它们互不相同矛盾。故 $\hat D$ 不含圈。
+\end{enumerate}
+
+\subsection{习题五}
+
+\begin{enumerate}
+	\item 图 5.3 的顶点为 $v_1,\ldots,v_6$，边为
+	\[
+		\begin{gathered}
+			e_1=v_1v_2,\ e_2=v_1v_4,\ e_3=v_2v_4,\\
+			e_4=v_4v_5,\ e_5=v_2v_5,\ e_6=v_2v_6,\\
+			e_7=v_3v_5,\ e_8=v_2v_3,\ e_9=v_5v_6.
+		\end{gathered}
+	\]
+	关联矩阵为
+	\[
+		A=\begin{pmatrix}
+			1&1&0&0&0&0&0&0&0\\
+			1&0&1&0&1&1&0&1&0\\
+			0&0&0&0&0&0&1&1&0\\
+			0&1&1&1&0&0&0&0&0\\
+			0&0&0&1&1&0&1&0&1\\
+			0&0&0&0&0&1&0&0&1
+		\end{pmatrix}.
+	\]
+	邻接矩阵为
+	\[
+		X=\begin{pmatrix}
+			0&1&0&1&0&0\\
+			1&0&1&1&1&1\\
+			0&1&0&0&1&0\\
+			1&1&0&0&1&0\\
+			0&1&1&1&0&1\\
+			0&1&0&0&1&0
+		\end{pmatrix}.
+	\]
+	
+	图 5.4 的弧为
+	\[
+		\begin{gathered}
+			e_1:v_2\to v_1,\quad e_2:v_1\to v_3,\quad e_3:v_3\to v_2,\\
+			e_4:v_3\to v_4,\quad e_5:v_3\to v_5,\quad e_6:v_6\to v_4,\\
+			e_7:v_6\to v_4,\quad e_8:v_5\to v_6,\quad e_9:v_5\to v_7,\quad e_{10}:v_7\to v_6.
+		\end{gathered}
+	\]
+	按“尾为 $1$、头为 $-1$”的规定，关联矩阵为
+	\[
+		A'=\begin{pmatrix}
+			-1&1&0&0&0&0&0&0&0&0\\
+			1&0&-1&0&0&0&0&0&0&0\\
+			0&-1&1&1&1&0&0&0&0&0\\
+			0&0&0&-1&0&-1&-1&0&0&0\\
+			0&0&0&0&-1&0&0&1&1&0\\
+			0&0&0&0&0&1&1&-1&0&-1\\
+			0&0&0&0&0&0&0&0&-1&1
+		\end{pmatrix}.
+	\]
+	邻接矩阵（$a_{ij}$ 为从 $v_i$ 到 $v_j$ 的弧数）为
+	\[
+		X'=\begin{pmatrix}
+			0&0&1&0&0&0&0\\
+			1&0&0&0&0&0&0\\
+			0&1&0&1&1&0&0\\
+			0&0&0&0&0&0&0\\
+			0&0&0&0&0&1&1\\
+			0&0&0&2&0&0&0\\
+			0&0&0&0&0&1&0
+		\end{pmatrix}.
+	\]
+	
+	\item 定理 1：设 $X^k=(x_{ij}^{(k)})$，则 $x_{ij}^{(k)}$ 等于从 $v_i$ 到 $v_j$ 长度为 $k$ 的途径数。对 $k$ 归纳。$k=1$ 时由邻接矩阵定义成立。设对 $k$ 成立，则
+	\[
+		x_{ij}^{(k+1)}=\sum_{l=1}^v x_{il}^{(k)}x_{lj}
+		=\sum_{l=1}^v x_{il}^{(k)}x_{lj}^{(1)}.
+	\]
+	从 $v_i$ 到 $v_j$ 的长度 $k+1$ 的途径，可唯一地按倒数第二个顶点 $v_l$ 分解为长度 $k$ 的 $v_i\to v_l$ 途径再接边 $v_lv_j$，故上式正是这样的途径数。归纳完成。
+	
+	\item （1）图 $G$ 的每一列对应一条边，该边的两个端点各贡献一个 $1$，故每列之和为 $2$。
+	
+	（2）$X$ 的第 $j$ 列之和为
+	\[
+		\sum_{i=1}^v x_{ij}=d(v_j),
+	\]
+	即第 $j$ 个顶点的度。
+	
+	\item 设二分图为 $(V_1,V_2;E)$，$|V_1|=r$，$|V_2|=s$。把顶点按 $V_1$ 在前、$V_2$ 在后排列。由于同一部分内没有边，邻接矩阵的左上 $r\times r$ 块与右下 $s\times s$ 块均为零，故
+	\[
+		X=\begin{pmatrix}0&X_{12}\\X_{21}&0\end{pmatrix}.
+	\]
+	又无向图邻接矩阵对称，故 $X_{21}=X_{12}^{\mathrm T}$。
+\end{enumerate}
+
+% ===== 第9部分 =====
+\section{第九章 Euler图与Hamilton图}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 图 1.1 中，(a)、(c) 可以一笔画成，(b) 不可以。
+	
+	图 (a) 的奇度顶点恰为竖直线的两个端点，共有 $2$ 个，故存在 Euler 迹，可一笔画成。
+	
+	图 (b) 中，竖直线段上端点、屋顶顶点以及矩形底边的两个端点都是奇度顶点，共 $4$ 个，故不存在 Euler 迹，不能一笔画成。
+	
+	图 (c) 的奇度顶点恰为内部两个格点，共 $2$ 个，故存在 Euler 迹，可一笔画成。
+	
+	\item 可以。取 $K_5$，它有 $5$ 个顶点、$10$ 条边，每个顶点度为 $4$。将其中任一条边细分（删去该边，加入一个新顶点并分别与原二端点相连），得到 $6$ 个顶点、$11$ 条边；所有顶点度仍为偶数，且图连通，故是 Euler 图。它满足顶点数偶、边数奇。
+	
+	\item 不可能。把棋盘上的 $64$ 个格点作为顶点，能一步跳到的两个格点连边，得到“马步图”。该图中有许多奇度顶点，例如 $(1,2),(2,1),(1,7),(2,8)$ 的度均为 $3$，因此奇度顶点数至少为 $4$，不满足 Euler 迹存在的条件（奇度顶点数为 $0$ 或 $2$）。故不能完成每个可能跳动恰好一次。
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 既是 Euler 图又是 Hamilton 图：圈 $C_n$（$n\ge3$）。
+		\item 是 Euler 图但不是 Hamilton 图：完全二分图 $K_{2,4}$。它的所有顶点度为偶数，故有 Euler 回路；但二分图两部顶点数不相等，没有 Hamilton 圈。
+		\item 是 Hamilton 图但不是 Euler 图：完全图 $K_4$。它有 Hamilton 圈；但每个顶点度为 $3$，为奇数，故无 Euler 回路。
+		\item 既不是 Euler 图也不是 Hamilton 图：星图 $K_{1,3}$。它有 $4$ 个奇度顶点，且没有圈，故既非 Euler 图，也非 Hamilton 图。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\alph*)]
+		\item 图 (a) 是 Petersen 图。它没有 Hamilton 圈（Petersen 图是经典的非 Hamilton 图），但含有 Hamilton 路，故是半 Hamilton 图。
+		\item 图 (b) 是二分图，按黑白染色可得两部顶点数分别为 $6$ 和 $5$，共 $11$ 个顶点。奇阶二分图无 Hamilton 圈；另一方面它有 Hamilton 路（例如可沿图中顶点的位置记顶为 $T$、左右外侧为 $L,R$、底为 $G$、上内左右为 $A,B$、中内左右为 $C,D$、中心为 $O$、下内左右为 $E,F$，则
+		\[
+			A-T-R-G-F-D-B-O-E-C-L
+		\]
+		是一条经过全部顶点的路），故它是半 Hamilton 图。
+		\item 图 (c) 不是 Hamilton 图，也不是半 Hamilton 图。删去左右两个外侧顶点 $L,R$ 后，剩下的图至少有 $4$ 个连通分支：上端、下端各成一个分支，内部上下两组顶点也分别构成分支。若存在 Hamilton 路，删去 $2$ 个顶点后至多留下 $2+1=3$ 个分支，矛盾；故不存在 Hamilton 路。当然更不存在 Hamilton 圈。
+	\end{enumerate}
+	
+	\item 若 $G$ 是二分图，则 $G$ 中每个圈的长度都是偶数。若 $G$ 含 Hamilton 圈，则该圈长度为 $v(G)$，故 $v(G)$ 必为偶数。因此有奇数个顶点的二分图没有 Hamilton 圈。
+	
+	图 2.8 的顶点可以黑白交替染色，是二分图；它共有 $13$ 个顶点（奇数），故由上述结论知它没有 Hamilton 圈。
+	
+	\item （1）设 $G$ 是 Euler 图，取一条 Euler 回路，把回路上每条边按行进方向定向。因为 Euler 回路经过所有边，也经过所有有边的顶点；从任一顶点出发沿回路方向走，可到达任一其他顶点，故所得到的有向图强连通。因此 Euler 图是可定向的。
+	
+	（2）设 $G$ 是 Hamilton 图，取一条 Hamilton 圈，把圈上的边按圈的一个方向定向；其余边任意定向。Hamilton 圈成为一个经过所有顶点的有向圈，任意两个顶点之间可沿该有向圈到达，故所得有向图强连通。因此 Hamilton 图是可定向的。
+\end{enumerate}
+
+% ===== 第10部分 =====
+\section{第十章 树}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 具有 $6$ 个顶点的非同构树共有 $6$ 棵：
+	\begin{center}
+		\begin{tikzpicture}[scale=0.72, every node/.style={circle,draw,minimum size=2.5pt,inner sep=0pt,fill=black}]
+			% (1) P6
+			\foreach \x in {0,...,5} \node (p\x) at (\x,0) {};
+			\foreach \x/\y in {0/1,1/2,2/3,3/4,4/5} \draw (p\x)--(p\y);
+			\node[draw=none,fill=none,minimum size=0pt] at (2.5,-0.8) {(1)};
+			% (2) star K1,5
+			\begin{scope}[xshift=8cm]
+				\node (s0) at (2.5,0.8) {};
+				\node (s1) at (0,0){}; \node (s2) at (1,1.5){}; \node (s3) at (2.5,1.7){}; \node (s4) at (4,1.5){}; \node (s5) at (5,0){};
+				\foreach \i in {1,...,5} \draw (s0)--(s\i);
+				\node[draw=none,fill=none] at (2.5,-0.8) {(2)};
+			\end{scope}
+			% (3) broom degree4
+			\begin{scope}[xshift=16cm]
+				\node (b0) at (2.5,0.8) {};
+				\node (b1) at (0,0.2){}; \node (b2) at (1,1.6){}; \node (b3) at (4,1.6){}; \node (b4) at (4.2,0.2){}; \node (b5) at (5.3,-0.6){};
+				\draw (b0)--(b1); \draw (b0)--(b2); \draw (b0)--(b3); \draw (b0)--(b4); \draw (b4)--(b5);
+				\node[draw=none,fill=none] at (2.5,-0.8) {(3)};
+			\end{scope}
+			% (4) double star
+			\begin{scope}[yshift=-5cm]
+				\node (d0) at (2,0.8) {}; \node (d1) at (4,0.8) {};
+				\node (d2) at (0,1.6){}; \node (d3) at (1,0){}; \node (d4) at (5,0){}; \node (d5) at (6,1.6){};
+				\draw (d0)--(d1); \draw (d0)--(d2); \draw (d0)--(d3); \draw (d1)--(d4); \draw (d1)--(d5);
+				\node[draw=none,fill=none] at (2.5,-0.8) {(4)};
+			\end{scope}
+			% (5) arms (3,1,1)
+			\begin{scope}[xshift=8cm,yshift=-5cm]
+				\node (e0) at (2,0.8) {}; \node (e1) at (0,1.6){}; \node (e2) at (1,0){};
+				\node (e3) at (3.5,0.8){}; \node (e4) at (4.5,0.8){}; \node (e5) at (5.5,0.8){};
+				\draw (e0)--(e1); \draw (e0)--(e2); \draw (e0)--(e3); \draw (e3)--(e4); \draw (e4)--(e5);
+				\node[draw=none,fill=none] at (2.5,-0.8) {(5)};
+			\end{scope}
+			% (6) arms (2,2,1)
+			\begin{scope}[xshift=16cm,yshift=-5cm]
+				\node (f0) at (2.5,0.8) {}; \node (f1) at (0,1.6){};
+				\node (f2) at (3.5,1.2){}; \node (f3) at (4.5,1.2){};
+				\node (f4) at (3.5,0.2){}; \node (f5) at (4.5,0.2){};
+				\draw (f0)--(f1); \draw (f0)--(f2); \draw (f2)--(f3); \draw (f0)--(f4); \draw (f4)--(f5);
+				\node[draw=none,fill=none] at (2.5,-0.8) {(6)};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+	
+	\item 设 $P=v_0v_1\cdots v_k$ 是非平凡树的一条最长路，$v_0$ 是端点。若 $d(v_0)>1$，则 $v_0$ 除 $v_1$ 外还有邻点 $u$。由于树无圈，$u$ 不在 $P$ 上；于是 $uv_0v_1\cdots v_k$ 是更长的一条路，矛盾。故 $d(v_0)=1$，$v_0$ 是树叶。同理 $v_k$ 也是树叶。
+	
+	\item 设树 $T$ 恰有两片树叶 $u,v$。若 $T$ 不是路，则存在顶点 $w$ 的度至少为 $3$（否则所有顶点度不超过 $2$，连通图只能是路或圈，而树无圈）。从 $w$ 去掉其每一条关联边，会得到 $d(w)\ge3$ 个分支，每个分支中取一个距 $w$ 最远的顶点，它必是 $T$ 的树叶，于是至少得到 $3$ 片树叶，矛盾。因此 $T$ 只能是路。
+	
+	\item （1）树有 $n$ 个顶点、$n-1$ 条边，由握手定理
+	\[
+		\sum_{v\in V(T)}d(v)=2|E(T)|=2(n-1)=2n-2.
+	\]
+	
+	（2）对 $n$ 归纳。$n=2$ 时 $d_1=d_2=1$，取 $K_2$ 即可。设结论对 $n-1$ 成立。对 $n\ge3$，由 $\sum d_i=2n-2$ 知不可能所有 $d_i$ 都为 $1$，故有某个 $d_i\ge2$；又因为
+	\[
+		\sum_{i=1}^{n}(d_i-1)=n-2<n-1,
+	\]
+	故至少有一个 $d_j=1$。删去顶点 $j$，并把 $d_i$ 改为 $d_i-1$，其余 $d_k$ 不变。所得 $n-1$ 个正整数之和为
+	\[
+		(2n-2)-1-1=2(n-1)-2,
+	\]
+	由归纳假设存在以这些数为度数的树 $T'$。再把顶点 $j$ 作为新叶连接到顶点 $i$ 上，即得度数为 $d_1,\ldots,d_n$ 的树。
+	
+	\item 设 $v$ 是树 $T$ 中度数 $\Delta\ge k$ 的顶点。删去 $v$ 后有 $\Delta$ 个连通分支；在每个分支中取一个距 $v$ 最远的顶点，该顶点在 $T$ 中必为树叶，且这些树叶分属不同分支，互不相同。因此 $T$ 至少有 $\Delta\ge k$ 片树叶。
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\alph*)]
+		\item 可以。把 Kruskal 算法的边按权从大到小排序，每次选择当前权最大的、且不与已选边构成圈的边，直到选够 $v-1$ 条边，得到的就是最大权生成树。
+		\item 可以。仍按边权从小到大排序，依次考察每条边；若两端点当前属于不同连通分支，则选入。算法进行到所有边考察完，最后每个连通分支各得到一棵最小生成树，合起来就是最小权生成林。
+	\end{enumerate}
+	
+	\item 设图 2.1 的顶点依次为左上 $u$、右上 $v$、左 $s$、右 $t$、中心 $w$、左下 $x$、右下 $y$。各边权为
+	\[
+		xy:1,\ w t:2,\ v t:2,\ y t:2,\ x w:3,\ w v:3,\ w y:4,
+	\]
+	\[
+		uv:6,\ us:6,\ uw:6,\ sw:7,\ sx:8.
+	\]
+	按 Kruskal 算法依次选入
+	\[
+		xy(1),\quad wt(2),\quad vt(2),\quad yt(2),\quad uv(6),\quad us(6).
+	\]
+	这 $6$ 条边连通全部 $7$ 个顶点且不含圈，故是最小生成树，其权和为
+	\[
+		1+2+2+2+6+6=19.
+	\]
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 表达式
+	\[
+		\left(\frac{(a+b)\cdot c}{d}+b(d+f)\right)^{-1}
+	\]
+	的二叉树表示如下（内部结点为运算符，叶子为运算对象）：
+	\begin{center}
+		\begin{tikzpicture}[scale=0.82,transform shape,
+			level distance=1.15cm,
+			level 1/.style={sibling distance=3.6cm},
+			level 2/.style={sibling distance=2.4cm},
+			level 3/.style={sibling distance=1.3cm},
+			every node/.style={circle,draw,minimum size=6mm,inner sep=1pt,font=\small}]
+			\node {$^{-1}$}
+			child { node {$+$}
+				child { node {$/$}
+					child { node {$\cdot$}
+						child { node {$+$} child { node {$a$} } child { node {$b$} } }
+						child { node {$c$} }
+					}
+					child { node {$d$} }
+				}
+				child { node {$\cdot$}
+					child { node {$b$} }
+					child { node {$+$} child { node {$d$} } child { node {$f$} } }
+				}
+			};
+		\end{tikzpicture}
+	\end{center}
+	
+	\item 定理 2：在正则 $m$ 叉树中，若分支点数为 $i$，树叶数为 $l$，则
+	\[
+		(m-1)i=l-1.
+	\]
+	对 $i$ 归纳。$i=0$ 时树只有一个顶点，$l=1$，等式成立。设 $i\ge1$，取一棵正则 $m$ 叉树，并取一个深度最大的分支点 $v$，则 $v$ 的 $m$ 个儿子全是树叶。删去这 $m$ 片树叶，同时把 $v$ 改为树叶，得到一棵新的正则 $m$ 叉树，其分支点数为 $i-1$，树叶数为 $l-m+1$。由归纳假设
+	\[
+		(m-1)(i-1)=(l-m+1)-1=l-m.
+	\]
+	于是
+	\[
+		(m-1)i=(m-1)(i-1)+(m-1)=l-m+m-1=l-1.
+	\]
+	
+	\item 设正则二叉树有 $n$ 个顶点、高度为 $h$（根到叶的最大边数）。由定理 2（$m=2$）知树叶数 $l=i+1$，故 $n=i+l=2i+1$，$i=(n-1)/2$。
+	
+	下界：高度为 $h$ 的二叉树至多有 $2^{h+1}-1$ 个顶点，故
+	\[
+		n\le 2^{h+1}-1,\qquad h\ge \lceil\log_2(n+1)\rceil-1.
+	\]
+	上界：正则二叉树中，根到任一树叶的路径上至少有 $h$ 个分支点，故 $i\ge h$，从而
+	\[
+		h\le i=\frac{n-1}{2}.
+	\]
+	当树为“梳子形”（每个分支点除一个叶子儿子外，另一个儿子仍为分支点）时取到该上界。因此
+	\[
+		\lceil\log_2(n+1)\rceil-1\le h\le \frac{n-1}{2}.
+	\]
+\end{enumerate}
+
+% ===== 第11部分 =====
+\section{第十一章 平面图与图的着色}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item （1）设 $K_5$ 的顶点为 $u,v,a,b,c$，删去边 $uv$。把 $a,b,c$ 画成一个三角形，把 $u,v$ 分别画在三角形内部和外部，并分别与 $a,b,c$ 相连，即得到 $K_5-uv$ 的平面嵌入，故 $K_5-e$ 是平面图。
+	
+	（2）设 $K_{3,3}$ 的两部为 $\{a,b,c\}$ 和 $\{x,y,z\}$，删去边 $ax$。把六边形
+	\[
+		a-y-b-x-c-z-a
+	\]
+	作为外边界，弦 $bz$ 画在六边形内部，弦 $cy$ 画在外部，即得到 $K_{3,3}-ax$ 的平面嵌入，故 $K_{3,3}-e$ 是平面图。
+	
+	\item 设 $G$ 有 $\omega$ 个连通分支。对每个连通分支 $G_i$ 应用连通平面图的 Euler 公式，得
+	\[
+		v_i-e_i+f_i=2.
+	\]
+	将 $\omega$ 个分支的边数、面数分别求和，并注意各分支共用一个外部面，故总面数为
+	\[
+		f=\sum_{i=1}^{\omega}f_i-(\omega-1)=\sum_{i=1}^{\omega}f_i-\omega+1.
+	\]
+	又 $v=\sum v_i$，$e=\sum e_i$，于是
+	\[
+		v-e+f=\sum_{i=1}^{\omega}(v_i-e_i+f_i)-\omega+1=2\omega-\omega+1=\omega+1.
+	\]
+	这也就是 $v-\varepsilon+f=\omega(G)+1$。
+	
+	\item 设连通平面图 $G$ 有 $f$ 个面。每个面至少由 $k$ 条边围成，而每条边至多被两个面计入边界，故
+	\[
+		2\varepsilon\ge kf.
+	\]
+	由 Euler 公式 $v-\varepsilon+f=2$ 得 $f=2-v+\varepsilon$，代入上式：
+	\[
+		2\varepsilon\ge k(2-v+\varepsilon)
+		\Longrightarrow 2\varepsilon-k\varepsilon\ge 2k-kv
+		\Longrightarrow (k-2)\varepsilon\le k(v-2).
+	\]
+	因 $k\ge3$，故
+	\[
+		\varepsilon\le \frac{k(v-2)}{k-2}.
+	\]
+	
+	\item 图 1.3 是 Petersen 图，有 $v=10$ 个顶点、$\varepsilon=15$ 条边，且围长为 $5$，即没有长度小于 $5$ 的圈，因此若它可平面嵌入，则每个面至少由 $5$ 条边围成。由第 3 题的结论（取 $k=5$）应有
+	\[
+		\varepsilon\le \frac{5(10-2)}{5-2}=\frac{40}{3}<15,
+	\]
+	矛盾。故该图不是平面图。
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 取两个顶点 $u,v$，在它们之间连三条内部不相交的路，长度分别为 $1,2,3$；再在 $u$ 上增加一条悬挂边 $uw$。这个图是平面图。三条 $u$-$v$ 路围成三个面，其对偶的三点构成一个三角形，三组平行边的重数分别为 $1,2,3$，故三个对偶顶点的度数分别为 $3,4,5$，彼此不等价。把悬挂边 $uw$ 分别画入三个不同的面中，它在对偶图中就成为加在三个不同顶点上的环。由于这三个对偶顶点度数不同，所得对偶图互不同构。因此同一平面图的不同平面嵌入可以有不同构的对偶图。
+	
+	\item （1）设 $G\cong G^*$。在 $G$ 的平面嵌入中，$G^*$ 的顶点数等于 $G$ 的面数，边数与 $G$ 相同。由同构知 $v(G)=v(G^*)=f(G)$，故由 Euler 公式
+	\[
+		v-\varepsilon+f=2
+	\]
+	得
+	\[
+		2v-\varepsilon=2,\qquad \varepsilon=2v-2.
+	\]
+	
+	（2）下面给出 $n\le4$ 时的自对偶平面图（允许重边）：
+	\begin{enumerate}[label=(\arabic*)]
+		\item $n=1$：一个孤立顶点 $K_1$。其嵌入只有一个面，对偶仍为一个孤立顶点。
+		\item $n=2$：两个顶点之间连两条平行边。它有两个面，对偶也是两个顶点之间连两条平行边。
+		\item $n=3$：在三角形的一条边上加一条平行边，得到 $3$ 个顶点、$4$ 条边的图。它的三个面（一个二边形和两个三角形）构成的对偶正是同构的图。
+		\item $n=4$：完全图 $K_4$。它的平面嵌入有 $4$ 个三角形面，对偶图仍为 $K_4$。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 图 (a) 的色数为 $2$。图 (a) 内部的 $3\times3$ 网格是二分图；按棋盘方式黑白染色后，四个角上的顶点同色。最外面的四个顶点各自只与同色的两个角点相邻，故可以把这四个顶点都染成另一种颜色，于是整个图是二分图。它显然不是空图，故 $\chi=2$。
+	
+	图 (b) 含有三角形（如内部的小三角形），故 $\chi\ge3$。另一方面，先给内部三角形的三个顶点分别染上 $1,2,3$ 色，再给外面上面的顶点染与内部三角形中它不相邻的顶点相同的颜色，即可得到 $3$-着色，故 $\chi=3$。
+	
+	\item 若 $G$ 是 $2$-可着色的，则二着色下每条边的两端颜色不同，故任一圈上的顶点颜色必交替出现，圈长为偶数，因此 $G$ 中无奇圈。
+	
+	反之，设 $G$ 无奇圈。对 $G$ 的每个连通分支，任取一个顶点 $u$，按与 $u$ 的距离的奇偶性将顶点染成两种颜色。若有一条边的两端距离 $u$ 的奇偶性相同，则这两点到 $u$ 的路再加上此边构成一个奇圈，矛盾。因此每条边的两端颜色不同，$G$ 是二分图，也就是 $2$-可着色的。
+	
+	\item 设 $G$ 是 $k$-临界图。若存在顶点 $v$ 使 $d(v)\le k-2$，则 $G-v$ 是 $G$ 的真子图，由临界性 $\chi(G-v)\le k-1$。用 $k-1$ 种颜色给 $G-v$ 作正常着色后，$v$ 的至多 $k-2$ 个邻点至多使用 $k-2$ 种颜色，故至少有一种颜色未被 $v$ 的邻点使用；把 $v$ 染成这种色，即得 $G$ 的 $(k-1)$-着色，与 $\chi(G)=k$ 矛盾。因此 $\delta(G)\ge k-1$。
+	
+	\item 设 $G$ 是 $k$-色图，取 $G$ 的一个极小的 $k$-色子图 $H$（即删去任何顶点或边后色数都小于 $k$）。则 $H$ 是 $k$-临界图。由第 3 题，$H$ 中每个顶点的度至少为 $k-1$，从而在 $G$ 中的度也至少为 $k-1$。又因 $\chi(H)=k$，$H$ 至少有 $k$ 个顶点。因此 $G$ 中至少有 $k$ 个度不小于 $k-1$ 的顶点。
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item 记图 4.4 中各面为：外部面 $f_0$；内部面 $f_1$（三角形）、$f_2$（三角形）、$f_3,f_4$（五边形）、$f_5$（四边形）。相邻关系为：
+	\[
+		f_0\text{ 与所有 }f_1,\ldots,f_5\text{ 相邻},
+	\]
+	且
+	\[
+		f_1f_2,\ f_1f_4,\ f_2f_3,\ f_3f_4,\ f_3f_5,\ f_4f_5
+	\]
+	也是相邻关系。于是 $f_1,f_2,f_3,f_5,f_4$ 构成一个五圈，而 $f_0$ 与这个五圈上的每个面都相邻。
+	
+	五圈需要 $3$ 种颜色，而 $f_0$ 与这 $3$ 种颜色所在的面都相邻，必须使用第 $4$ 种颜色。故
+	\[
+		\chi^*(G)=4.
+	\]
+	
+	\item 地图 $G$ 的两个面相邻，当且仅当在对偶图 $G^*$ 中对应的两个顶点相邻。因此给 $G$ 的面作正常着色，等价于给 $G^*$ 的顶点作正常着色，故
+	\[
+		\chi^*(G)=\chi(G^*).
+	\]
+	
+	\item 设 $G$ 是连通平面图。$G$ 的面可 $2$-着色，等价于对偶图 $G^*$ 是二分图。
+	
+	若 $G$ 是 Euler 图，则每个顶点的度都是偶数。对任意顶点集 $S$，割边数 $\delta(S)$ 满足
+	\[
+		|\delta(S)|\equiv\sum_{v\in S}d(v)\equiv0\pmod2,
+	\]
+	故每个割的边数都是偶数。$G^*$ 中任一圈对应于 $G$ 的一个割，故 $G^*$ 中所有圈的长度都是偶数，$G^*$ 是二分图，从而 $G$ 的面可 $2$-着色。
+	
+	反之，若 $G$ 的面可 $2$-着色，则 $G^*$ 是二分图。对 $G$ 的任一顶点 $v$，取 $S=\{v\}$，割 $\delta(\{v\})$ 的边数即 $d(v)$；而 $G^*$ 中的圈都对应于割，故 $|\delta(\{v\})|$ 为偶数，即 $d(v)$ 为偶数。于是 $G$ 的每个顶点度都是偶数，$G$ 是 Euler 图。
+\end{enumerate}
+
+% ===== 第12部分 =====
+\section{第十二章 网络、匹配与独立集}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 记 $f(S,T)=\sum_{u\in S,v\in T}f(u,v)$。对 $X\subseteq V$，有
+	\[
+		\sum_{v\in X}\bigl[f(v,V)-f(V,v)\bigr]
+		=\sum_{v\in X}\left(\sum_{u\in V}f(v,u)-\sum_{u\in V}f(u,v)\right).
+	\]
+	等式右端中，两个端点都在 $X$ 内的弧，其流出量在某一项中作正、在另一项中作负，相互抵消；只剩下一端在 $X$、另一端在 $V-X$ 的弧。于是
+	\[
+		\sum_{v\in X}\bigl[f(v,V)-f(V,v)\bigr]
+		=\sum_{\substack{u\in X\\w\in V-X}}f(u,w)-\sum_{\substack{u\in V-X\\w\in X}}f(u,w)
+		=f(X,V-X)-f(V-X,X).
+	\]
+	
+	\item 设网络中不存在有向 $x$-$y$ 路。令 $X$ 为从源点 $x$ 沿有向路可达的顶点集合，则 $y\notin X$。由 $X$ 的定义，不存在从 $X$ 指向 $V-X$ 的弧，否则该弧的终点也可从 $x$ 到达，应属于 $X$。故割 $(X,V-X)$ 的容量为
+	\[
+		c(X,V-X)=\sum_{\substack{u\in X\\v\in V-X}}c(u,v)=0.
+	\]
+	由最大流最小割定理，最大流的值等于最小割的容量，而任一割的容量非负，所以最大流的最小割容量均为 $0$，从而最大流的值也为 $0$。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 假设树 $T$ 有两个不同的完美匹配 $M,N$，则对称差 $M\triangle N$ 非空，且其中每个顶点度数都是 $0$ 或 $2$，故 $M\triangle N$ 含有圈。但 $T$ 是树，不含圈，矛盾。因此树至多有一个完美匹配。
+	
+	\item 记 $o(T-v)$ 为 $T-v$ 的奇数阶连通分支数。
+	
+	先设 $T$ 有完美匹配 $M$。任取 $v\in V(T)$，$v$ 在 $M$ 中恰有一个匹配邻点 $u$。删去 $v$ 后，$T-v$ 中含 $u$ 的那个分支，除 $u$ 外的顶点都被 $M$ 匹配，故该分支是奇数阶的；其余分支都被 $M$ 完美匹配，故都是偶数阶的。因此 $o(T-v)=1$。
+	
+	反之，设对任意 $v\in V(T)$ 都有 $o(T-v)=1$。对 $|V(T)|$ 归纳。由于 $o(T-v)=1$ 为奇数，而 $T-v$ 的阶为 $|V(T)|-1$，故 $|V(T)|$ 为偶数。$|V(T)|=2$ 时结论显然。设 $|V(T)|\ge4$，取 $T$ 的一片树叶 $\ell$，设其邻点为 $u$。在 $T-u$ 中，分支 $\{\ell\}$ 是奇数阶的；由 $o(T-u)=1$ 知，$T-\{\ell,u\}$ 的其余每个连通分支 $C$ 都是偶数阶的。
+	
+	对每个这样的分支 $C$ 及任意 $w\in C$，在 $T-w$ 中，包含 $u$ 和 $\ell$ 的那个分支的阶为 $|V(T)|-|C|$，与 $|C|$ 同为偶数；因此除该分支外，$T-w$ 的奇分支恰为 $C-w$ 的奇分支。由 $o(T-w)=1$ 得 $o(C-w)=1$。由归纳假设，每个 $C$ 都有完美匹配。把这些完美匹配与边 $\ell u$ 合在一起，即得 $T$ 的完美匹配。
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item （1）设 $M$ 是匹配，$K$ 是顶点覆盖。对 $M$ 中每条边，$K$ 至少包含它的一个端点。由于 $M$ 中各边互不相交，这些被选出的端点互不相同，故 $|M|\le|K|$。
+	
+	（2）若 $|M|=|K|$，则对任意匹配 $M'$，由（1）有 $|M'|\le|K|=|M|$，故 $M$ 是最大匹配；对任意顶点覆盖 $K'$，由（1）有 $|K'|\ge|M|=|K|$，故 $K$ 是最小覆盖。
+\end{enumerate}
+
+% ===== 第13部分 =====
+\section{第十三章 组合分析的基本原理}
+
+\subsection{习题}
+
+\begin{enumerate}
+	\item $10!$ 中因子 $5$ 的个数为 $\lfloor 10/5\rfloor=2$，故末尾有 $2$ 个零。$1000!$ 中因子 $5$ 的个数为
+	\[
+		\left\lfloor\frac{1000}{5}\right\rfloor+
+		\left\lfloor\frac{1000}{25}\right\rfloor+
+		\left\lfloor\frac{1000}{125}\right\rfloor+
+		\left\lfloor\frac{1000}{625}\right\rfloor
+		=200+40+8+1=249,
+	\]
+	故末尾有 $249$ 个零。
+	
+	\item 由组合数公式，
+	\[
+		n\binom{n-1}{r}
+		=n\cdot\frac{(n-1)!}{r!(n-1-r)!}
+		=\frac{n!}{r!(n-r-1)!},
+	\]
+	而
+	\[
+		(r+1)\binom{n}{r+1}
+		=(r+1)\cdot\frac{n!}{(r+1)!(n-r-1)!}
+		=\frac{n!}{r!(n-r-1)!}.
+	\]
+	故等式成立。
+	
+	\item 将 $n$ 个整数按从小到大排列为 $a_1<a_2<\cdots<a_n$。设第一组中最小的数为 $a_i$，第二组中最大的数为 $a_j$，则必须有 $j<i$。固定 $j<i$ 时：
+	\begin{itemize}
+		\item $a_j$ 属于第二组，$a_i$ 属于第一组；
+		\item $a_{j+1},\ldots,a_{i-1}$ 既不能属于第一组（否则第一组最小数小于 $a_i$），也不能属于第二组（否则第二组最大数大于 $a_j$），故都不选；
+		\item $a_1,\ldots,a_{j-1}$ 可各自属于第二组或不选，共 $2^{j-1}$ 种；
+		\item $a_{i+1},\ldots,a_n$ 可各自属于第一组或不选，共 $2^{n-i}$ 种。
+	\end{itemize}
+	方案总数为
+	\[
+		\sum_{1\le j<i\le n}2^{j-1}2^{n-i}
+		=\sum_{d=1}^{n-1}(n-d)2^{d-1}
+		=(n-2)2^{n-1}+1.
+	\]
+	
+	\item 设指定的起始引擎在第一排。点火次序必须两排交错，因此第 $1,3,5$ 个位置放第一排引擎，第 $2,4,6$ 个位置放第二排引擎。除已指定的起始引擎外，第一排其余 $2$ 个引擎可排列 $2!$ 种，第二排 $3$ 个引擎可排列 $3!$ 种，故共有
+	\[
+		2!\cdot3!=12
+	\]
+	种方案。
+	
+	\item 按位数统计 $1$ 到 $999999$ 中数字 $0$ 的个数：
+	\[
+		\begin{array}{c|c}
+			\text{位数} & \text{零的个数}\\ \hline
+			2 & 9\\
+			3 & 9\cdot(2\cdot10^2/10)=180\\
+			4 & 9\cdot(3\cdot10^3/10)=2700\\
+			5 & 9\cdot(4\cdot10^4/10)=36000\\
+			6 & 9\cdot(5\cdot10^5/10)=450000
+		\end{array}
+	\]
+	合计 $9+180+2700+36000+450000=488889$。而 $1000000$ 中还有 $6$ 个零，故总数为
+	\[
+		488889+6=488895.
+	\]
+	
+	\item 排成一排时，男女相间有两种模式：男-女-男-女-$\cdots$ 或女-男-女-男-$\cdots$。每种模式中男女各可排列 $n!$ 种，故有
+	\[
+		2(n!)^2
+	\]
+	种。
+	
+	围成圆桌就坐时，先固定一个男士的位置，其余 $n-1$ 个男士有 $(n-1)!$ 种排法；$n$ 个女士填入男士之间的 $n$ 个空隙，有 $n!$ 种填法，故有
+	\[
+		(n-1)!\,n!
+	\]
+	种。
+	
+	\item 设各盒中球数为 $x_1,\ldots,x_r$，则 $x_i\ge1$ 且 $\sum x_i=n$。令 $y_i=x_i-1$，则 $y_i\ge0$ 且
+	\[
+		\sum_{i=1}^r y_i=n-r.
+	\]
+	非负整数解的个数为
+	\[
+		\binom{(n-r)+r-1}{r-1}=\binom{n-1}{r-1}.
+	\]
+	
+	\item 被 $3$ 和 $5$ 整除，即被 $15$ 整除的数有 $\lfloor500/15\rfloor=33$ 个。其中同时被 $7$ 整除的数为 $105$ 的倍数，有 $\lfloor500/105\rfloor=4$ 个。故所求个数为
+	\[
+		33-4=29.
+	\]
+	
+	\item 用容斥原理。设 $A,B,C$ 分别表示不含字母 $a,b,c$ 的长度为 $n$ 的字符串集合，则所求为
+	\[
+		\begin{aligned}
+			4^n-|A\cup B\cup C|
+			&=4^n-\bigl(3\cdot3^n-3\cdot2^n+1\bigr)\\
+			&=4^n-3\cdot3^n+3\cdot2^n-1.
+		\end{aligned}
+	\]
+	
+	\item 任取一个顶点 $v$，它连向其余 $5$ 个顶点。这 $5$ 条边中至少有 $3$ 条同色，不妨设 $v$ 与 $a,b,c$ 的三条边都是红色。若 $ab,bc,ca$ 中有红边，则它与 $v$ 构成红色三角形；若三条都不是红边，则它们都是蓝边，$abc$ 是蓝色三角形。
+	
+	\item 若存在三个相互认识的人，结论成立。否则，任取一人 $v$，与他相识的人之间必互不认识（否则与 $v$ 构成三人相互认识）。因此 $v$ 若有不少于 $4$ 个熟人，这 $4$ 人便相互不认识，结论成立。否则 $v$ 至多有 $3$ 个熟人，于是其余 $9$ 人中至少有 $6$ 人与 $v$ 互不认识。由第 10 题的结论（任取 $6$ 人，其中必有三人相互认识或三人相互不认识），这 $6$ 人中若有三人相互认识，则已存在三人相互认识；否则有三人相互不认识，再加上 $v$，便得到四人相互不认识。
+	
+	\item 若每个盒子中的球数都不同，因为球数为非负整数，$m$ 个互不相同的非负整数之和至少为
+	\[
+		0+1+\cdots+(m-1)=\frac{m(m-1)}{2},
+	\]
+	与 $n<\frac{m(m-1)}{2}$ 矛盾。故必有两个盒子球数相同。
+	
+	\item 只需考察前 $3$ 周，共 $21$ 天。设这些天里每天下的盘数依次为 $a_1,\ldots,a_{21}$，其中 $a_i\in\{1,2\}$。由于每周不超过 $12$ 盘，三周总数
+	\[
+		S=a_1+\cdots+a_{21}\le 36.
+	\]
+	令
+	\[
+		s_0=0,\qquad s_k=a_1+\cdots+a_k\quad(1\le k\le21).
+	\]
+	共有 $22$ 个整数 $s_0,s_1,\ldots,s_{21}$，按模 $21$ 的余数分类，至多有 $21$ 个余数类。由抽屉原理，必有 $i<j$ 使
+	\[
+		s_i\equiv s_j\pmod{21}.
+	\]
+	于是 $s_j-s_i$ 是 $21$ 的正倍数。又因每天至少下一盘，$s_j>s_i$；且
+	\[
+		s_j-s_i\le s_{21}=S\le36<42,
+	\]
+	故只能有 $s_j-s_i=21$。也就是说，从第 $i+1$ 天到第 $j$ 天这连续若干天里，该棋师恰好下了 $21$ 盘棋。
+\end{enumerate}
+
+% ===== 第14部分 =====
+\section{第十四章 母函数与递推关系}
+
+\subsection{习题}
+
+\begin{enumerate}
+	\item 设 $G(x)=\sum_{n\ge1}a_nx^n$。由 $a_{n+1}=2a_n+1$（$n\ge1$），两边乘以 $x^{n+1}$ 后对 $n\ge1$ 求和：
+	\[
+		\sum_{n\ge1}a_{n+1}x^{n+1}
+		=2\sum_{n\ge1}a_nx^{n+1}+\sum_{n\ge1}x^{n+1}.
+	\]
+	即
+	\[
+		G(x)-a_1x=2xG(x)+\frac{x^2}{1-x}.
+	\]
+	代入 $a_1=1$，整理得
+	\[
+		G(x)=\frac{x}{(1-x)(1-2x)}.
+	\]
+	部分分式分解：
+	\[
+		\frac{1}{(1-x)(1-2x)}=\frac{-1}{1-x}+\frac{2}{1-2x}.
+	\]
+	故
+	\[
+		G(x)=\frac{2x}{1-2x}-\frac{x}{1-x}
+		=\sum_{n\ge1}2^nx^n-\sum_{n\ge1}x^n.
+	\]
+	比较系数得
+	\[
+		a_n=2^n-1\qquad(n\ge1).
+	\]
+	
+	\item 设 $n$ 位二进制串中不含相邻两个 $0$ 的个数为 $a_n$。按最后一位分类：
+	\begin{itemize}
+		\item 最后一位为 $1$：前面 $n-1$ 位是任一个合格的 $n-1$ 位串，有 $a_{n-1}$ 个；
+		\item 最后一位为 $0$：倒数第二位必须为 $1$，故前 $n-2$ 位是任一个合格的 $n-2$ 位串，有 $a_{n-2}$ 个。
+	\end{itemize}
+	因此
+	\[
+		a_n=a_{n-1}+a_{n-2}\qquad(n\ge3),
+	\]
+	初值为 $a_1=2$（$0,1$），$a_2=3$（$01,10,11$）。若记 Fibonacci 数列满足 $F_1=F_2=1$，$F_{m}=F_{m-1}+F_{m-2}$，则
+	\[
+		a_n=F_{n+2}.
+	\]
+	特别地，$a_0=1$ 也符合 $F_2=1$。
+	
+	\item 设 $a_k$ 为长度为 $k$、不含连续三个相同字母的排列数，字母表大小为 $n$。显然
+	\[
+		a_1=n,\qquad a_2=n^2.
+	\]
+	对 $k\ge3$，按第 $k$ 位与前一位是否相同分类：
+	\begin{itemize}
+		\item 第 $k$ 位与前一位不同：前 $k-1$ 位是任一个合格串，第 $k$ 位有 $n-1$ 种选择，共 $(n-1)a_{k-1}$ 个；
+		\item 第 $k$ 位与前一位相同：此时前 $k-1$ 位的最后一段同字母段长度必须为 $1$（否则第 $k$ 位会形成三个连续相同的字母）。这样的 $k-1$ 位串可由一个合格的 $k-2$ 位串在末尾换一个不同于最后一位的字母得到，共有 $(n-1)a_{k-2}$ 个，而第 $k$ 位只有 $1$ 种选择。
+	\end{itemize}
+	故
+	\[
+		a_k=(n-1)(a_{k-1}+a_{k-2})\qquad(k\ge3),
+	\]
+	初值仍为 $a_1=n,a_2=n^2$。
+	
+	等价地，由递推式 $a_k=(n-1)a_{k-1}+(n-1)a_{k-2}$，其特征方程为
+	\[
+		r^2-(n-1)r-(n-1)=0,
+	\]
+	两根为
+	\[
+		\alpha,\beta=\frac{n-1\pm\sqrt{(n-1)(n+3)}}{2}.
+	\]
+	因此
+	\[
+		a_k=A\alpha^k+B\beta^k,
+	\]
+	其中常数 $A,B$ 由 $a_1=n,a_2=n^2$ 确定（当 $n=1$ 时需单独理解：$k=1,2$ 时 $a_k=1$，$k\ge3$ 时 $a_k=0$）。
+\end{enumerate}
+
+% ===== 第15部分 =====
+\section{第十五章 命题逻辑}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 判断如下：
+	\begin{enumerate}[label=(\arabic*)]
+		\item “12是素数”是命题，且为假命题。
+		\item “$x+y=2$”含有自由变元，真值随 $x,y$ 而定，不是命题。
+		\item “如果 $f(x)$ 是连续的，则 $f(x)$ 是可导的”中 $f$ 未指定，真值不确定，不是命题。
+		\item “结果对吗？”是疑问句，不是命题。
+		\item “我在说假话”是悖论，不能一致地赋予真值，不是命题。
+		\item “这盆茉莉花真香！”是感叹句，不是命题。
+		\item “存在外星人”是陈述句，有确定的真值（虽目前未知），是命题。
+	\end{enumerate}
+	故是命题的有 (1)、(7)。
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 简单命题：$P$“这台机器很好”，$Q$“这台机器很贵”。联结词“但”表示合取，符号化为 $P\land Q$。
+		\item 简单命题：$P$“这座楼房高”，$Q$“这座楼房漂亮”。联结词“既……又……”表示合取，符号化为 $P\land Q$。
+		\item 简单命题：$P$“王平是三好学生”，$Q$“刘利是三好学生”。联结词“与……都”表示合取，符号化为 $P\land Q$。
+		\item 简单命题：$P$“你去”，$Q$“我去”。联结词为蕴涵，符号化为 $\neg P\to\neg Q$。
+		\item 简单命题：$P$“明天下雨”，$Q$“我来”。符号化为 $P\to\neg Q$。
+		\item 简单命题：$P$“我们同他一起干”，$Q$“我们成功”。“只有 $P$ 才 $Q$”表示 $Q\to P$，符号化为 $Q\to P$。
+	\end{enumerate}
+	
+	\item 设 $P$：这本书很有趣；$Q$：这些习题很难；$R$：这门课程使人喜欢。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $P\land Q$。
+		\item $(\neg P\land\neg Q)\to\neg R$。
+		\item $\neg P\land\neg Q\land\neg R$。
+		\item $P\leftrightarrow Q$。
+		\item $(P\lor Q)\land\neg(P\land Q)$。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 指派为 $P=1,\ Q=1,\ R=0,\ S=0$，于是 $\neg R=1,\ \neg S=1$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $(P\land(Q\land R))\lor\neg((P\lor Q)\land(R\lor S))
+		=0\lor\neg(1\land0)=1$。
+		\item 第一项 $\neg(P\land Q)\lor\neg R=0\lor1=1$，故整个析取式为 $1$。
+		\item 同理，第一项 $\neg(P\land Q)\lor\neg R=1$，故整个公式为 $1$。
+		\item $P=1$，故左端 $P\lor(Q\to(R\land\neg P))=1$；$Q=1$，故右端 $Q\lor\neg S=1$。所以双蕴涵为 $1$。
+	\end{enumerate}
+	四个公式的真值均为 $1$。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 题面右端为 $\lor$ 时该式不是永真式。反例：$P=1,Q=0,R=0$。此时
+		\[
+			((P\lor Q)\to R)=0,\qquad
+			((P\to R)\lor(Q\to R))=0\lor1=1,
+		\]
+		两者不等价。此处应为印刷错误，右端的 $\lor$ 应为 $\land$。修正后
+		\[
+			\begin{aligned}
+				(P\lor Q)\to R
+				&\equiv\neg(P\lor Q)\lor R
+				\equiv(\neg P\land\neg Q)\lor R\\
+				&\equiv(\neg P\lor R)\land(\neg Q\lor R)
+				\equiv(P\to R)\land(Q\to R).
+			\end{aligned}
+		\]
+		故修正后的公式为永真式。
+		\item $P\to(Q\lor R)\equiv\neg P\lor Q\lor R$，而
+		\[
+			\neg R\to(P\to Q)\equiv R\lor\neg P\lor Q,
+		\]
+		二者等价，故原式为永真式。
+		\item 若 $P\to Q$ 与 $R\to Q$ 都成立，且 $P\lor R$ 成立，则由 $P\lor R$ 分情况：若 $P$ 成立，由 $P\to Q$ 得 $Q$；若 $R$ 成立，由 $R\to Q$ 得 $Q$。故 $(P\lor R)\to Q$ 成立。因此
+		\[
+			(P\to Q)\to\bigl((R\to Q)\to((P\lor R)\to Q)\bigr)
+		\]
+		为永真式。
+		\item 两端均等价于 $\neg P\lor\neg Q\lor R$，故为永真式。
+		\item 若 $P\to(Q\to R)$ 与 $P\to Q$ 成立，再设 $P$ 成立，则由 $P\to Q$ 得 $Q$，由 $P\to(Q\to R)$ 得 $Q\to R$，从而得 $R$，所以 $P\to R$。故整个公式为永真式。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 注意
+		\[
+			\neg P\land\neg Q\lor Q\lor P=1
+		\]
+		（若 $P=1$ 或 $Q=1$ 显然；若 $P=Q=0$，则 $\neg P\land\neg Q=1$）。于是原式左端
+		\[
+			\begin{aligned}
+				&\bigl[(\neg P\land\neg Q\land R)\lor(Q\land R)\lor(P\land R)\bigr]
+				\lor(P\land\neg R)\lor(\neg P\land\neg R)\\
+				&=R\land(\neg P\land\neg Q\lor Q\lor P)\lor\neg R\land(P\lor\neg P)\\
+				&=R\land1\lor\neg R=1.
+			\end{aligned}
+		\]
+		\item
+		\[
+			P\to(Q\to P)\equiv\neg P\lor\neg Q\lor P=1,
+		\]
+		\[
+			\neg P\to(P\to Q)\equiv P\lor\neg P\lor Q=1.
+		\]
+		两端都恒为 $1$，故等价。
+		\item
+		\[
+			P\to(Q\lor R)\equiv\neg P\lor Q\lor R
+			\equiv(\neg P\lor Q)\lor(\neg P\lor R)
+			\equiv(P\to Q)\lor(P\to R).
+		\]
+		\item
+		\[
+			(P\to Q)\land(R\to Q)
+			\equiv(\neg P\lor Q)\land(\neg R\lor Q)
+			\equiv Q\lor(\neg P\land\neg R)
+			\equiv Q\lor\neg(P\lor R)
+			\equiv(P\lor R)\to Q.
+		\]
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 吸收律：
+		\[
+			P\lor(P\land Q)\equiv(P\land1)\lor(P\land Q)\equiv P\land(1\lor Q)\equiv P,
+		\]
+		\[
+			P\land(P\lor Q)\equiv(P\lor0)\land(P\lor Q)\equiv P\lor(0\land Q)\equiv P.
+		\]
+		\item 公式 13：
+		\[
+			P\to(Q\to R)\equiv\neg P\lor(\neg Q\lor R)
+			\equiv\neg(P\land Q)\lor R
+			\equiv(P\land Q)\to R.
+		\]
+		\item 公式 14：
+		\[
+			P\to(Q\to R)\equiv\neg P\lor\neg Q\lor R
+			\equiv\neg Q\lor\neg P\lor R
+			\equiv Q\to(P\to R).
+		\]
+		\item 公式 17：
+		\[
+			\begin{aligned}
+				P\leftrightarrow Q
+				&\equiv(P\to Q)\land(Q\to P)\\
+				&\equiv(\neg P\lor Q)\land(\neg Q\lor P)\\
+				&\equiv(\neg P\land\neg Q)\lor(P\land Q).
+			\end{aligned}
+		\]
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题五}
+
+\begin{enumerate}
+	\item 把 $\land,\lor$ 互换，$0,1$ 互换，即得对偶式：
+	\begin{enumerate}[label=(\arabic*)]
+		\item $\neg(P\land Q)\lor(R\land1)$。
+		\item $(P\land R)\land\bigl((\neg P\lor Q)\lor(Q\lor\neg R)\lor1\bigr)$。
+		\item $(P\land Q)\lor(\neg1\land0)$。
+	\end{enumerate}
+	
+	\item 定理 1 为：对任意公式 $A$，
+	\[
+		\neg(A^*)\equiv(\neg A)^*,\qquad
+		\neg(A^-)\equiv(\neg A)^-,
+	\]
+	其中 $A^-$ 是把 $A$ 中每个命题变元 $P_i$ 换成 $\neg P_i$ 所得公式。
+	
+	对 $A$ 中联结词个数归纳。无联结词时，$A$ 是 $P_i$、$0$ 或 $1$。若 $A=P_i$，则 $A^*=P_i$，$(\neg A)^*=\neg P_i$，$\neg(A^*)=\neg P_i$；又 $A^-=\neg P_i$，$(\neg A)^-=\neg(\neg P_i)=P_i$，故 $\neg(A^-)=P_i=(\neg A)^-$。$A=0,1$ 时直接验证。
+	
+	设命题对联结词个数不超过 $k$ 的公式成立，考虑联结词个数为 $k+1$ 的 $A$。只需考察 $A=\neg A_1$、$A=A_1\land A_2$、$A=A_1\lor A_2$ 三种情形。
+	\begin{itemize}
+		\item 若 $A=\neg A_1$，则 $A^*=\neg(A_1^*)$，故
+		\[
+			\neg(A^*)=\neg(\neg(A_1^*))=A_1^*
+			=(\neg A)^*.
+		\]
+		同理，由 $A^-=\neg(A_1^-)$ 得
+		\[
+			\neg(A^-)=\neg(\neg(A_1^-))=A_1^-=(\neg A)^-.
+		\]
+		\item 若 $A=A_1\land A_2$，则 $A^*=A_1^*\lor A_2^*$，故
+		\[
+			\neg(A^*)=\neg(A_1^*\lor A_2^*)
+			=\neg(A_1^*)\land\neg(A_2^*)
+			=(\neg A_1)^*\land(\neg A_2)^*
+			=(\neg A_1\lor\neg A_2)^*
+			=(\neg A)^*.
+		\]
+		同理
+		\[
+			\neg(A^-)=\neg(A_1^-\land A_2^-)
+			=\neg(A_1^-)\lor\neg(A_2^-)
+			=(\neg A_1)^-\lor(\neg A_2)^-
+			=(\neg A_1\lor\neg A_2)^-
+			=(\neg A)^-.
+		\]
+		\item 若 $A=A_1\lor A_2$，则 $A^*=A_1^*\land A_2^*$，与上面对称地可得
+		\[
+			\neg(A^*)=(\neg A)^*,\qquad \neg(A^-)=(\neg A)^-.
+		\]
+	\end{itemize}
+	由归纳原理定理 1 成立。
+	
+	\item 先证：对任意公式 $C$ 和任意指派 $v$（这里把它看作各命题变元真值的赋值），若 $\bar v$ 表示把所有命题变元的真值取反所得的指派，则
+	\[
+		C^*(\bar v)=\neg C(v).
+	\]
+	这也可对 $C$ 的结构归纳证明：$C=P_i$ 时，$C^*=P_i$，$\bar v(P_i)=\neg v(P_i)$；$C=\neg C_1$ 时保持取反，结论由归纳假设直接得到；$C=C_1\land C_2$ 时 $C^*=C_1^*\lor C_2^*$，于是
+	\[
+		C^*(\bar v)=\neg C_1(v)\lor\neg C_2(v)=\neg(C_1(v)\land C_2(v))=\neg C(v),
+	\]
+	对 $\lor$ 同理。
+	
+	（1）对任意指派 $v$，
+	\[
+		(B^*\to A^*)(v)
+		=\neg B^*(v)\lor A^*(v)
+		=B(\bar v)\lor\neg A(\bar v)
+		=(A\to B)(\bar v).
+	\]
+	由于 $v\mapsto\bar v$ 是全体指派上的双射，$A\to B$ 永真当且仅当 $B^*\to A^*$ 永真；$A\to B$ 可满足当且仅当 $B^*\to A^*$ 可满足。
+	
+	（2）同样，
+	\[
+		(A^*\leftrightarrow B^*)(v)
+		=\bigl(\neg A(\bar v)\leftrightarrow\neg B(\bar v)\bigr)
+		=(A\leftrightarrow B)(\bar v).
+	\]
+	故 $A\leftrightarrow B$ 与 $A^*\leftrightarrow B^*$ 同永真、同可满足。
+\end{enumerate}
+
+\subsection{习题六}
+
+\begin{enumerate}
+	\item 记 $X=Q\land R$。原式为
+	\[
+		(P\lor Q)\land\neg(\neg P\land(\neg Q\lor\neg R))\lor(\neg P\land\neg Q)\lor(\neg P\land\neg R).
+	\]
+	由德摩根律及分配律，
+	\[
+		\neg(\neg P\land(\neg Q\lor\neg R))
+		\equiv P\lor(Q\land R)=P\lor X.
+	\]
+	于是第一项
+	\[
+		(P\lor Q)\land(P\lor X)
+		\equiv P\lor(Q\land X)
+		\equiv P\lor(Q\land R)=P\lor X.
+	\]
+	后两项为
+	\[
+		\neg P\land(\neg Q\lor\neg R)\equiv\neg P\land\neg(Q\land R)=\neg P\land\neg X.
+	\]
+	故原式等价于
+	\[
+		(P\lor X)\lor(\neg P\land\neg X)
+		\equiv (P\lor X)\lor\neg(P\lor X)\equiv1.
+	\]
+	所以它是永真公式。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			P\land(P\to Q)\equiv P\land(\neg P\lor Q)
+			\equiv(P\land\neg P)\lor(P\land Q)\equiv P\land Q.
+		\]
+		故析取范式和合取范式均可取为 $P\land Q$。
+		\item
+		\[
+			\neg(P\lor Q)\leftrightarrow(\neg P\land Q)
+			\equiv(\neg P\land\neg Q)\leftrightarrow(\neg P\land Q).
+		\]
+		令 $A=\neg P\land\neg Q$，$B=\neg P\land Q$，则 $A\land B=0$，故
+		\[
+			A\leftrightarrow B\equiv(A\land B)\lor(\neg A\land\neg B)
+			\equiv\neg(A\lor B)
+			\equiv\neg(\neg P)=\neg(\neg P)=P.
+		\]
+		故原式等价于 $P$，析取范式和合取范式均可取为 $P$。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 先化简：
+		\[
+			\neg(\neg Q\lor\neg P)\equiv Q\land P,
+		\]
+		\[
+			(P\to Q)\land(Q\land P)\equiv(\neg P\lor Q)\land P\land Q
+			\equiv P\land Q.
+		\]
+		因此
+		\[
+			P\to(P\land Q)\equiv\neg P\lor(P\land Q)\equiv\neg P\lor Q.
+		\]
+		其主析取范式为
+		\[
+			(\neg P\land\neg Q)\lor(\neg P\land Q)\lor(P\land Q),
+		\]
+		主合取范式为
+		\[
+			\neg P\lor Q.
+		\]
+		\item
+		\[
+			\neg Q\to R\equiv Q\lor R,\quad
+			Q\lor(\neg Q\to R)\equiv Q\lor R,
+		\]
+		\[
+			\neg P\to(Q\lor(\neg Q\to R))
+			\equiv P\lor Q\lor R.
+		\]
+		故原式等价于 $P\lor Q\lor R$。其主合取范式为
+		\[
+			P\lor Q\lor R
+		\]
+		（只有一个极大项 $M_{000}$），主析取范式为除 $m_{000}$ 以外的所有 $7$ 个极小项之析取：
+		\[
+			m_{001}\lor m_{010}\lor m_{011}\lor m_{100}\lor m_{101}\lor m_{110}\lor m_{111}.
+		\]
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 公式为
+		\[
+			\bigl(P\to(Q\land R)\bigr)\land\bigl(\neg P\to(\neg Q\land\neg R)\bigr).
+		\]
+		取 $P=Q=R=1$ 时，$P\to(Q\land R)=1$，$\neg P\to(\neg Q\land\neg R)=0\to0=1$，故公式为真；取 $P=1,Q=1,R=0$ 时，$P\to(Q\land R)=0$，故公式为假。因此它可满足，但既不是永真式也不是永假式。
+		\item
+		\[
+			P\to\bigl(P\land(Q\to P)\bigr)
+			\equiv\neg P\lor\bigl(P\land(\neg Q\lor P)\bigr)
+			\equiv\neg P\lor P
+			\equiv1.
+		\]
+		故它是永真式，因而也是可满足的，不是永假式。
+	\end{enumerate}
+	
+	\item 设 $A$ 是关于变元 $P_1,\ldots,P_n$ 的公式，其主析取范式由若干极小项之析取组成。对任意指派 $\alpha\in\{0,1\}^n$，极小项 $m_\alpha$ 在该指派下为 $1$，而在其他指派下为 $0$。因此，$A$ 的主析取范式中出现 $m_\alpha$ 当且仅当 $A(\alpha)=1$。所以主析取范式所含的极小项集合完全由 $A$ 的真值表唯一确定，从而除极小项的排列次序外，主析取范式是唯一的。主合取范式的唯一性同理（极大项 $M_\alpha$ 出现当且仅当 $A(\alpha)=0$）。
+\end{enumerate}
+
+\subsection{习题七}
+
+\begin{enumerate}
+	\item 定理 1 中 (2) 为：若 $A\Rightarrow B$ 且 $B\Rightarrow A$，则 $A=B$。由蕴含的定义，$A\Rightarrow B$ 表示 $A\to B$ 永真，$B\Rightarrow A$ 表示 $B\to A$ 永真，故 $(A\to B)\land(B\to A)$ 永真，即 $A\leftrightarrow B$ 永真。由等价式定理，$A=B$。
+	
+	\item 设 $\Gamma=\{A_1,\ldots,A_n\}$。
+	
+	若 $\Gamma\vdash A$，则在 $\Gamma\cup\{\neg A\}$ 的演绎中可先依次引入 $\Gamma$ 中的公式，再按原演绎得到 $A$；又 $\neg A$ 是 $\Gamma\cup\{\neg A\}$ 的前提，故可引入 $\neg A$。由 $A$ 与 $\neg A$ 可推出 $A\land\neg A$，即推出 $R\land\neg R$（取 $R=A$）。
+	
+	反之，若 $\Gamma\cup\{\neg A\}\vdash R\land\neg R$，由附加条件规则（或演绎定理），有
+	\[
+		\Gamma\vdash\neg A\to(R\land\neg R).
+	\]
+	又 $(R\land\neg R)$ 为永假式，故
+	\[
+		\bigl(\neg A\to(R\land\neg R)\bigr)\to A
+	\]
+	是永真式。于是由分离规则，$\Gamma\vdash A$。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			\begin{array}{lll}
+				1.&C\lor D&P\\
+				2.&(C\lor D)\to\neg H&P\\
+				3.&\neg H&MP(1,2)\\
+				4.&\neg H\to(A\land\neg B)&P\\
+				5.&A\land\neg B&MP(3,4)\\
+				6.&(A\land\neg B)\to(R\lor S)&P\\
+				7.&R\lor S&MP(5,6)
+			\end{array}
+		\]
+		\item
+		\[
+			\begin{array}{lll}
+				1.&P\lor Q&P\\
+				2.&P\to M&P\\
+				3.&\neg M&P\\
+				4.&\neg P&M T(2,3)\\
+				5.&Q&DS(1,4)\\
+				6.&Q\to R&P\\
+				7.&R&MP(5,6)\\
+				8.&R\land(P\lor Q)&\text{合取}(7,1)
+			\end{array}
+		\]
+		其中 MT 为否定后件式，DS 为析取三段论，均为可引用的逻辑结果。
+		\item 使用附加条件规则，先附加前提 $P$，证明 $S$：
+		\[
+			\begin{array}{lll}
+				1.&P&\text{附加前提}\\
+				2.&\neg P\lor Q&P\\
+				3.&Q&DS(1,2)\\
+				4.&\neg Q\lor R&P\\
+				5.&R&DS(3,4)\\
+				6.&R\to S&P\\
+				7.&S&MP(5,6)
+			\end{array}
+		\]
+		由附加条件规则，原集合可演绎出 $P\to S$。
+	\end{enumerate}
+	
+	\item 取两个简单命题：
+	\[
+		P:\text{你是天使},\qquad Q:\text{左边的路通天堂}.
+	\]
+	向其中任意一个问：
+	\[
+		\text{“$P$ 当且仅当 $Q$，对吗？”}
+	\]
+	即问公式 $P\leftrightarrow Q$ 是否为真。
+	
+	若被问者是天使，则 $P=1$，他如实回答，回答“对”当且仅当 $Q=1$，即左边的路通天堂。
+	
+	若被问者是魔鬼，则 $P=0$，此时 $P\leftrightarrow Q\equiv\neg Q$。魔鬼永远说假话：当 $Q=1$ 时 $P\leftrightarrow Q$ 为假，魔鬼答“对”；当 $Q=0$ 时 $P\leftrightarrow Q$ 为真，魔鬼答“错”。因此魔鬼回答“对”当且仅当 $Q=1$。
+	
+	无论被问者是谁，回答“对”等价于左边的路通天堂；回答“错”则走右边的路。
+\end{enumerate}
+
+% ===== 第16部分 =====
+\section{第十六章 谓词逻辑}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 取论域为整数集 $\mathbb Z$，则：
+	\begin{enumerate}[label=(\arabic*)]
+		\item $5$ 是素数。
+		\item $2$ 是偶数且 $2$ 是素数。
+		\item 对任意整数 $x$，若 $2$ 整除 $x$，则 $x$ 是偶数。
+		\item 存在整数 $x$，使 $x$ 是偶数且 $x$ 整除 $6$。
+		\item 对任意整数 $x$，若 $x$ 不是偶数，则 $2$ 不整除 $x$。
+		\item 对任意整数 $x$，若 $x$ 是偶数，则对任意整数 $y$，若 $x$ 整除 $y$，则 $y$ 是偶数。
+		\item 对任意整数 $x$，若 $x$ 是素数，则存在偶数 $y$，使 $x$ 整除 $y$。
+	\end{enumerate}
+	
+	\item 取论域为实数集 $\mathbb R$：
+	\begin{enumerate}[label=(\arabic*)]
+		\item $\forall x\exists y(y>x)$。
+		\item $\exists x\exists y\exists z(x+y>xz)$。
+		\item $\forall x\forall y\forall z\bigl((x<y\land z<0)\to xz>yz\bigr)$。
+	\end{enumerate}
+	
+	\item 函数 $f$ 在点 $A$ 连续可符号化为
+	\[
+		\forall\varepsilon\Bigl(\varepsilon>0\to
+		\exists\delta\bigl(\delta>0\land
+		\forall x(|x-A|<\delta\to|f(x)-f(A)|<\varepsilon)\bigr)\Bigr).
+	\]
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 论域 $D=\{a,b\}$，且 $P(a,a)=P(b,b)=1$，$P(a,b)=P(b,a)=0$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $\forall x\exists yP(x,y)$ 为真：$x=a$ 时取 $y=a$，$x=b$ 时取 $y=b$。
+		\item $\forall x\forall yP(x,y)$ 为假，因为 $P(a,b)=0$。
+		\item $\exists x\forall yP(x,y)$ 为假：$a$ 不满足 $P(a,b)=0$，$b$ 不满足 $P(b,a)=0$。
+		\item $\exists y\neg P(a,y)$ 为真，取 $y=b$。
+		\item $\forall x\forall y(P(x,y)\to P(y,x))$ 为真，因为 $P$ 是对称的。
+		\item $\forall xP(x,x)$ 为真。
+	\end{enumerate}
+	
+	\item $A=\exists xP(x)\to\forall xP(x)$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若论域只有一个元素，则 $\exists xP(x)$ 与 $\forall xP(x)$ 真值相同，故 $A$ 的真值为真。
+		\item 取 $D=\{1,2\}$，规定 $P(1)=1,\ P(2)=0$。此时 $\exists xP(x)$ 为真而 $\forall xP(x)$ 为假，故 $A$ 为假。
+	\end{enumerate}
+	
+	\item $D=\{1,2,3,4\}$，$a=3,b=2$，$f(x)=x^2\bmod4+1$，$P(x,y)$ 表示 $x>y$。
+	\[
+		f(1)=2,\quad f(2)=1,\quad f(3)=2,\quad f(4)=1.
+	\]
+	\begin{enumerate}[label=(\arabic*)]
+		\item $P(a,f(a))\land P(b,f(b))$ 即 $3>2\land2>1$，为真。
+		\item 取 $x=3,y=1$。此时 $P(3,1)$ 为真（$3>1$），但 $f(3)=2,\ f(1)=2$，$P(f(3),f(1))$ 为假（$2>2$ 不成立）。故
+		\[
+			\forall x\forall y(P(x,y)\to P(f(x),f(y)))
+		\]
+		为假。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			\forall x\bigl(P(x)\to\exists yQ(x,y)\bigr)
+			\equiv\forall x\exists y\bigl(\neg P(x)\lor Q(x,y)\bigr)
+			\equiv\forall x\exists y\bigl(P(x)\to Q(x,y)\bigr).
+		\]
+		\item
+		\[
+			\begin{aligned}
+				&\exists x\Bigl(\bigl(\neg\exists yP(x,y)\bigr)\to\bigl(\exists zQ(z)\to R(x)\bigr)\Bigr)\\
+				&\equiv\exists x\Bigl(\forall y\neg P(x,y)\to\forall z\bigl(Q(z)\to R(x)\bigr)\Bigr)\\
+				&\equiv\exists x\Bigl(\exists yP(x,y)\lor\forall z\bigl(Q(z)\to R(x)\bigr)\Bigr)\\
+				&\equiv\exists x\forall z\exists y\bigl(P(x,y)\lor\neg Q(z)\lor R(x)\bigr).
+			\end{aligned}
+		\]
+		\item 原式为
+		\[
+			\forall x\forall y\Bigl(\bigl(\exists zP(x,y,z)\land\exists uQ(x,u)\bigr)\to\exists vQ(y,v)\Bigr).
+		\]
+		先消去蕴涵并否定前件：
+		\[
+			\begin{aligned}
+				&\bigl(\exists zP(x,y,z)\land\exists uQ(x,u)\bigr)\to\exists vQ(y,v)\\
+				&\equiv\forall z\neg P(x,y,z)\lor\forall u\neg Q(x,u)\lor\exists vQ(y,v)\\
+				&\equiv\forall z\forall u\exists v\bigl(\neg P(x,y,z)\lor\neg Q(x,u)\lor Q(y,v)\bigr).
+			\end{aligned}
+		\]
+		故前束范式为
+		\[
+			\forall x\forall y\forall z\forall u\exists v
+			\bigl(\neg P(x,y,z)\lor\neg Q(x,u)\lor Q(y,v)\bigr),
+		\]
+		也可写成
+		\[
+			\forall x\forall y\forall z\forall u\exists v
+			\bigl((P(x,y,z)\land Q(x,u))\to Q(y,v)\bigr).
+		\]
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			\neg\bigl(\forall xP(x)\to\exists y\forall zQ(y,z)\bigr)
+			\equiv\forall xP(x)\land\forall y\exists z\neg Q(y,z)
+			\equiv\forall x\forall y\exists z\bigl(P(x)\land\neg Q(y,z)\bigr).
+		\]
+		用 Skolem 函数 $f(x,y)$ 代替 $z$，得 Skolem 范式
+		\[
+			\forall x\forall y\bigl(P(x)\land\neg Q(y,f(x,y))\bigr).
+		\]
+		由于 $P(x)$ 与 $z$ 无关，也可取 $f$ 只依赖于 $y$，得到
+		\[
+			\forall x\forall y\bigl(P(x)\land\neg Q(y,f(y))\bigr).
+		\]
+		\item
+		\[
+			\begin{aligned}
+				&\forall x\Bigl(\neg E(x,0)\to
+				\exists y\bigl(E(y,g(x))\land\forall z(E(z,g(x))\to E(y,z))\bigr)\Bigr)\\
+				&\equiv\forall x\exists y\forall z
+				\Bigl(E(x,0)\lor\bigl(E(y,g(x))\land(E(z,g(x))\to E(y,z))\bigr)\Bigr).
+			\end{aligned}
+		\]
+		对 $\exists y$ 引入 Skolem 函数 $f(x)$，得 Skolem 范式
+		\[
+			\forall x\forall z\Bigl(E(x,0)\lor
+			\bigl(E(f(x),g(x))\land(E(z,g(x))\to E(f(x),z))\bigr)\Bigr).
+		\]
+		\item
+		\[
+			\neg\bigl(\exists xP(x)\to\forall yP(y)\bigr)
+			\equiv\exists xP(x)\land\exists y\neg P(y)
+			\equiv\exists x\exists y\bigl(P(x)\land\neg P(y)\bigr).
+		\]
+		用 Skolem 常量 $a,b$ 分别代替 $x,y$，得 Skolem 范式
+		\[
+			P(a)\land\neg P(b).
+		\]
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 第 (1) 组第二式：
+		\[
+			\exists x\bigl(A(x)\lor B\bigr)\equiv\exists xA(x)\lor B
+			\qquad(B\text{ 不含自由变元 }x).
+		\]
+		证明：若 $B$ 为真，则两端都为真；若 $B$ 为假，则 $\exists x(A(x)\lor B)\equiv\exists xA(x)$，而 $\exists xA(x)\lor B\equiv\exists xA(x)$，两端仍相等。
+		
+		第 (1) 组第三式：
+		\[
+			\forall x\bigl(A(x)\land B\bigr)\equiv\forall xA(x)\land B.
+		\]
+		若 $B$ 为真，则两端都等价于 $\forall xA(x)$；若 $B$ 为假，则两端都为假。
+		
+		\item 第 (2) 组第一式：
+		\[
+			\forall x\bigl(A(x)\land B(x)\bigr)\equiv\forall xA(x)\land\forall xB(x).
+		\]
+		若左端为真，则对任意 $x$，$A(x)$ 与 $B(x)$ 都成立，故右端为真；反之若右端为真，则对任意 $x$，$A(x)$ 与 $B(x)$ 都成立，故左端为真。
+		
+		第 (2) 组第四式：
+		\[
+			\exists x\exists y\bigl(A(x)\land B(y)\bigr)
+			\equiv\exists xA(x)\land\exists xB(x).
+		\]
+		若左端为真，则存在 $x_0,y_0$ 使 $A(x_0)$ 与 $B(y_0)$ 都成立，故 $\exists xA(x)$ 与 $\exists xB(x)$ 都成立；反之，若存在 $x_1$ 使 $A(x_1)$ 成立、存在 $x_2$ 使 $B(x_2)$ 成立，则取 $x=x_1,y=x_2$，得 $A(x_1)\land B(x_2)$，故左端为真。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 任取论域中的元素 $c$。由 $\forall x\neg B(x)$ 得 $\neg B(c)$；由 $\forall x(\neg A(x)\to B(x))$ 得 $\neg A(c)\to B(c)$。由否定后件得 $\neg\neg A(c)$，即 $A(c)$。于是由存在引入得 $\exists xA(x)$。
+		\item 任取 $c$，假设 $A(c)$。由存在引入得 $\exists xA(x)$，再由前提 $\exists xA(x)\to\forall xB(x)$ 得 $\forall xB(x)$，从而 $B(c)$。所以 $A(c)\to B(c)$。由于 $c$ 任意，得 $\forall x(A(x)\to B(x))$。
+		\item 任取 $c$，假设 $C(c)$。由 $\forall x(C(x)\to\neg B(x))$ 得 $\neg B(c)$；由 $\forall x(A(x)\to B(x))$ 得 $A(c)\to B(c)$。由否定后件得 $\neg A(c)$。所以 $C(c)\to\neg A(c)$，因 $c$ 任意，得 $\forall x(C(x)\to\neg A(x))$。
+		\item 任取 $c$。由 $\forall xC(x)$ 得 $C(c)$；由 $\forall x(B(x)\to\neg C(x))$ 得 $B(c)\to\neg C(c)$，否定后件得 $\neg B(c)$。又由 $\forall x(A(x)\lor B(x))$ 得 $A(c)\lor B(c)$，结合 $\neg B(c)$ 得 $A(c)$。因 $c$ 任意，得 $\forall xA(x)$。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 设 $R(x)$：$x$ 是实数；$Q(x)$：$x$ 是有理数；$I(x)$：$x$ 是整数。论断符号化为
+		\[
+			\forall x(Q(x)\to R(x)),\quad \exists x(Q(x)\land I(x))
+			\ \Rightarrow\ \exists x(R(x)\land I(x)).
+		\]
+		证明：由 $\exists x(Q(x)\land I(x))$ 取 $c$ 使 $Q(c)\land I(c)$。由 $\forall x(Q(x)\to R(x))$ 得 $R(c)$，故 $R(c)\land I(c)$，再由存在引入得 $\exists x(R(x)\land I(x))$。
+		\item 设 $W(x)$：$x$ 喜欢步行；$C(x)$：$x$ 喜欢乘车；$B(x)$：$x$ 喜欢骑自行车。论断符号化为
+		\[
+			\forall x(W(x)\to\neg C(x)),\quad
+			\forall x(C(x)\lor B(x)),\quad
+			\exists x\neg B(x)
+			\ \Rightarrow\ \exists x\neg W(x).
+		\]
+		证明：由 $\exists x\neg B(x)$ 取 $c$ 使 $\neg B(c)$。由 $\forall x(C(x)\lor B(x))$ 得 $C(c)\lor B(c)$，结合 $\neg B(c)$ 得 $C(c)$。由 $\forall x(W(x)\to\neg C(x))$ 的逆否命题得 $C(c)\to\neg W(c)$，故 $\neg W(c)$，从而 $\exists x\neg W(x)$。
+	\end{enumerate}
+	
+	\item 任取 $c$。由 $\forall x(P(x)\lor Q(x))$ 得 $P(c)\lor Q(c)$。由 $\neg\exists xQ(x)$ 得 $\forall x\neg Q(x)$，从而 $\neg Q(c)$。于是由析取三段论得 $P(c)$。因 $c$ 任意，得 $\forall xP(x)$。
+\end{enumerate}
+
 \end{document}
