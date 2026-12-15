@@ -1,1 +1,224 @@
-﻿% 待补：第六章
+\section{第六章 环与域}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 在一般环 $R$ 中，
+	\[
+		(a+b)^3=a^3+a^2b+aba+ab^2+ba^2+bab+b^2a+b^3.
+	\]
+	若 $R$ 可交换，则
+	\[
+		(a+b)^3=a^3+3a^2b+3ab^2+b^3.
+	\]
+	
+	\item 只需验证 $\mathbb Z(\sqrt5)$ 对减法与乘法封闭。对任意 $a+b\sqrt5,c+d\sqrt5\in\mathbb Z(\sqrt5)$，
+	\[
+		(a+b\sqrt5)-(c+d\sqrt5)=(a-c)+(b-d)\sqrt5\in\mathbb Z(\sqrt5),
+	\]
+	\[
+		(a+b\sqrt5)(c+d\sqrt5)=(ac+5bd)+(ad+bc)\sqrt5\in\mathbb Z(\sqrt5).
+	\]
+	又 $0=0+0\sqrt5\in\mathbb Z(\sqrt5)$。结合律、交换律与分配律由实数运算继承，故 $\mathbb Z(\sqrt5)$ 关于通常加、乘法构成环。
+	
+	\item 不是环。取 $a=1$，$b=-2$，$c=1$，则
+	\[
+		(a+b)*c=(-1)*1=1,
+	\]
+	而
+	\[
+		a*c+b*c=1*1+(-2)*1=1+2=3.
+	\]
+	故乘法 $*$ 对加法不满足右分配律，$\langle\mathbb R,+,*\rangle$ 不是环。
+	
+	\item 设 $R$ 是有限实数集，且关于数的加法、乘法构成环，若 $R$ 含有非零元 $a$，则 $a,2a,3a,\ldots$ 都属于 $R$，且在实数中互不相同（因为 $a\ne0$，$ma=na\Rightarrow(m-n)a=0\Rightarrow m=n$），这与 $R$ 有限矛盾。故 $R$ 只能含一个元素 $0$。所以多于一个元素的有限实数集不能构成环。
+	
+	\item 由 $a$ 可逆，设其逆元为 $a^{-1}$。则
+	\[
+		(-a)(-a^{-1})=aa^{-1}=1,\qquad (-a^{-1})(-a)=a^{-1}a=1,
+	\]
+	故 $-a$ 可逆，且 $(-a)^{-1}=-a^{-1}$。
+	
+	\item 性质 (12)、(13) 为乘法对减法的分配律：
+	\[
+		a(b-c)=ab-ac,\qquad (b-c)a=ba-ca.
+	\]
+	证明第一式：
+	\[
+		a(b-c)=a\bigl(b+(-c)\bigr)=ab+a(-c)=ab-ac,
+	\]
+	这里用了 $a(-c)=-(ac)$。第二式同理：
+	\[
+		(b-c)a=\bigl(b+(-c)\bigr)a=ba+(-c)a=ba-ca.
+	\]
+	
+	\item 记原环的单位元为 $1$，原加法零元为 $0$。需逐一验证 $\langle R,\oplus,\otimes\rangle$ 满足环的公理。
+	
+	（1）$\langle R,\oplus\rangle$ 是 Abel 群：
+	\[
+		(a\oplus b)\oplus c=a+b+c-2=a\oplus(b\oplus c),
+	\]
+	$a\oplus b=b\oplus a$；单位元为 $1$，因为 $a\oplus1=a$；$a$ 的逆元为 $2-a$，因为 $a\oplus(2-a)=1$。
+	
+	（2）$\langle R,\otimes\rangle$ 是半群：
+	\[
+		(a\otimes b)\otimes c
+		=(a+b-ab)+c-(a+b-ab)c
+		=a+b+c-ab-ac-bc+abc,
+	\]
+	该式关于 $a,b,c$ 对称，故 $(a\otimes b)\otimes c=a\otimes(b\otimes c)$。
+	
+	（3）分配律：
+	\[
+		\begin{aligned}
+			a\otimes(b\oplus c)
+			&=a+(b+c-1)-a(b+c-1)\\
+			&=2a+b+c-1-ab-ac\\
+			&=(a+b-ab)+(a+c-ac)-1\\
+			&=(a\otimes b)\oplus(a\otimes c).
+		\end{aligned}
+		\]
+	同理 $(b\oplus c)\otimes a=(b\otimes a)\oplus(c\otimes a)$。
+	
+	综上，$\langle R,\oplus,\otimes\rangle$ 是环；$0$ 是新乘法的单位元：$a\otimes0=a=0\otimes a$。故它是有单位元的环。
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 设 $a$ 是 $R$ 中的可逆元，$ab=0$。两边左乘 $a^{-1}$ 得 $b=0$；若 $ba=0$，两边右乘 $a^{-1}$ 得 $b=0$。故可逆元不是零因子。
+	
+	\item 设 $a$ 是左零因子，则存在 $b\ne0$ 使 $ab=0$。于是对非零元 $b$，有 $a\ne0$ 使 $ab=0$，即 $b$ 是右零因子。反之，若 $c$ 是右零因子，存在 $d\ne0$ 使 $dc=0$，则 $d$ 是左零因子。故左、右零因子的存在性等价。
+	
+	\item 例 6 中的乘法规定为 $ab=0$（对一切 $a,b\in A$）。乘法结合律显然成立：
+	\[
+		(ab)c=0=a(bc).
+	\]
+	分配律：
+	\[
+		a(b+c)=0=0+0=ab+ac,\qquad (b+c)a=0=ba+ca.
+	\]
+	故 $\langle A,+,\cdot\rangle$ 是环。
+	
+	\item 设 $R$ 有限且 $0\ne a\in R$。若 $a$ 不是零因子，则映射
+	\[
+		L_a:R\to R,\qquad x\mapsto ax
+	\]
+	是单射：$ax=ay\Rightarrow a(x-y)=0\Rightarrow x-y=0$。由于 $R$ 有限，单射即双射，故存在 $b\in R$ 使 $ab=1$，即 $a$ 可逆。因此 $R$ 中每个非零元或为可逆元，或为零因子。
+	
+	\item 设 $a,b\in S$。若 $ab$ 是零因子，例如存在 $c\ne0$ 使 $(ab)c=0$，则 $a(bc)=0$。由 $a$ 不是零因子得 $bc=0$；再由 $b$ 不是零因子得 $c=0$，矛盾。同理若存在 $c\ne0$ 使 $c(ab)=0$，则 $(ca)b=0$，由 $b$ 不是零因子得 $ca=0$，再由 $a$ 不是零因子得 $c=0$，矛盾。故 $ab\in S$。因此 $S$ 对乘法封闭，$\langle S,\cdot\rangle$ 是 $\langle R,\cdot\rangle$ 的子半群。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 对任意 $\dfrac ab,\dfrac cd\in\mathbb Q_p$（$p\nmid b$，$p\nmid d$），有
+	\[
+		\frac ab-\frac cd=\frac{ad-bc}{bd},\qquad
+		\frac ab\cdot\frac cd=\frac{ac}{bd},
+	\]
+	且 $p\nmid bd$，故两式仍属于 $\mathbb Q_p$。又 $0=\dfrac01\in\mathbb Q_p$，运算律由 $\mathbb Q$ 继承，故 $\mathbb Q_p$ 是 $\mathbb Q$ 的子环。
+	
+	\item $\mathbb Z_6$ 的理想为
+	\[
+		(0)=\{0\},\qquad (2)=\{0,2,4\},\qquad (3)=\{0,3\},\qquad (1)=\mathbb Z_6.
+	\]
+	
+	\item 设 $N_1,N_2$ 是 $R$ 的理想。$0\in N_1\cap N_2$；若 $a,b\in N_1\cap N_2$，则 $a-b\in N_1$ 且 $a-b\in N_2$，故 $a-b\in N_1\cap N_2$。对任意 $r\in R$，$a\in N_1\cap N_2$，有 $ra,ar\in N_1$ 且 $ra,ar\in N_2$，故 $ra,ar\in N_1\cap N_2$。所以 $N_1\cap N_2$ 是理想。
+	
+	\item $N_1N_2$ 中的元素为有限和 $\sum a_ib_i$（$a_i\in N_1$，$b_i\in N_2$）。由于 $N_1$ 是理想，每个 $a_ib_i\in N_1$，其和也在 $N_1$；由于 $N_2$ 是理想，每个 $a_ib_i\in N_2$，其和也在 $N_2$。故 $N_1N_2\subseteq N_1\cap N_2$。
+	
+	\item 因为 $p,q$ 是不同的素数，$n\in(p)\cap(q)$ 当且仅当 $p\mid n$ 且 $q\mid n$，即 $pq\mid n$，故
+	\[
+		(p)\cap(q)=(pq).
+	\]
+	而 $(p)(q)$ 由所有 $p a\cdot q b=pqab$ 的有限和生成，故 $(p)(q)=(pq)$。两者都是 $\mathbb Z$ 中由 $pq$ 生成的主理想，即所有 $pq$ 的倍数构成的理想。
+	
+	\item 不一定。例如 $\mathbb Z$ 没有零因子，但 $\mathbb Z/(4)$ 中 $2+4\mathbb Z\ne0$，且
+	\[
+		(2+4\mathbb Z)(2+4\mathbb Z)=4+4\mathbb Z=0,
+	\]
+	故 $2+4\mathbb Z$ 是零因子。因此整环的剩余类环不一定是整环。
+	
+	\item 域 $F$ 的理想只有 $\{0\}$ 和 $F$。设 $I$ 是 $F$ 的非零理想，取 $0\ne a\in I$。由于 $F$ 是域，$a^{-1}\in F$，而 $I$ 是理想，故 $a^{-1}a=1\in I$。于是对任意 $x\in F$，$x=x\cdot1\in I$，即 $I=F$。
+	
+	\item 设 $I$ 是 $F[x]$ 的理想。若 $I=\{0\}$，则 $I=(0)$ 是主理想。若 $I\ne\{0\}$，取 $I$ 中次数最低的非零多项式 $g(x)$。对任意 $f(x)\in I$，由带余除法存在 $q(x),r(x)\in F[x]$ 使
+	\[
+		f(x)=q(x)g(x)+r(x),\qquad \deg r<\deg g,
+	\]
+	其中规定零多项式的次数为 $-\infty$。因为 $f,qg\in I$，故 $r=f-qg\in I$；由 $g$ 的次数最低，只能 $r=0$。于是 $f\in(g)$，故 $I\subseteq(g)$；另一方面 $g\in I$ 推出 $(g)\subseteq I$。因此 $I=(g)$，$F[x]$ 是主理想环。
+	
+	\item 商环中的元素加法为 $[a]+[b]=[a+b]$。将陪集视为 $R/N$ 的子集时，子集的和为
+	\[
+		[a]\oplus[b]=\{x+y\mid x\in[a],y\in[b]\}=\{[a+b]\}.
+	\]
+	因此在把元素与单元素子集自然等同的记号下，
+	\[
+		[a]+[b]=[a]\oplus[b].
+	\]
+	
+	关于最后一式，若按通常记号 $[A]=\{[a]\mid a\in A\}$，并把 $\otimes$ 与 $\cdot$ 都理解为 $R/N$ 中子集的逐元素乘积，则
+	\[
+		[A]\otimes[b]=\{[ab]\mid a\in A\}=[A]\cdot[b],
+	\]
+	两者恒相等。因此教材中“未必有”一句按此记号应视为笔误。
+	
+	\item 反设 $(x,y)$ 是主理想，设
+	\[
+		(x,y)=(f),\qquad f\in\mathbb R[x,y].
+	\]
+	则 $f\mid x$，$f\mid y$。若 $f$ 是非零常数，则 $(f)=\mathbb R[x,y]$，但 $1\notin(x,y)$（因为 $(x,y)$ 中每个多项式的常数项都为 $0$），矛盾。若 $f$ 不是常数，则 $f$ 是 $x$ 的非平凡因式；但 $x$ 在 $\mathbb R[x,y]$ 中是不可约的（作为一元多项式 $x$ 在 $\mathbb R[x]$ 中不可约，而在 $\mathbb R(y)[x]$ 中仍不可约），故 $f$ 与 $x$ 相伴，于是 $f\mid y$ 将推出 $x\mid y$，矛盾。故 $(x,y)$ 不是主理想，$\mathbb R[x,y]$ 不是主理想环。
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item 设 $\operatorname{char}F=p$。对任意 $a,b\in F$，
+	\[
+		(a+b)^p=\sum_{k=0}^p\binom pk a^kb^{p-k}=a^p+b^p,
+	\]
+	因为 $1\le k\le p-1$ 时 $\binom pk$ 是 $p$ 的倍数，在特征 $p$ 下为 $0$。又 $(ab)^p=a^pb^p$，$\varphi(1)=1$。故 $\varphi(a)=a^p$ 是 $F$ 的自同态。
+	
+	若 $\varphi(a)=\varphi(b)$，则 $a^p=b^p$，于是 $(a-b)^p=a^p-b^p=0$。在域中 $(a-b)^p=0$ 推出 $a-b=0$，即 $a=b$，故 $\varphi$ 单射。由于 $F$ 有限，单射的自同态是双射，从而 $\varphi$ 是自同构。
+	
+	\item 定理 5：若域 $F$ 的特征为 $0$，则 $F$ 含有与有理数域 $\mathbb Q$ 同构的子域。
+	
+	设 $e$ 为 $F$ 的单位元，令
+	\[
+		\mathbb Q'=\left\{\frac{me}{ne}\mid m,n\in\mathbb Z,\ n\ne0\right\},
+		\qquad
+		\varphi:\mathbb Q\to\mathbb Q',\quad \frac mn\mapsto\frac{me}{ne}.
+	\]
+	先验证定义合理。若 $\dfrac mn=\dfrac{m'}{n'}$，则 $mn'=m'n$，于是
+	\[
+		(mn')e=(m'n)e.
+	\]
+	又
+	\[
+		(me)(n'e)=(mn')e^2,\qquad (m'e)(ne)=(m'n)e^2,
+	\]
+	故 $(me)(n'e)=(m'e)(ne)$，即 $\dfrac{me}{ne}=\dfrac{m'e}{n'e}$。
+	
+	再验证 $\varphi$ 是双射。满射由 $\mathbb Q'$ 的定义即得。若 $\varphi\left(\dfrac mn\right)=\varphi\left(\dfrac{m'}{n'}\right)$，则
+	\[
+		(me)(n'e)=(m'e)(ne),
+	\]
+	即 $(mn'-m'n)e=0$。因为 $\operatorname{char}F=0$，故 $mn'-m'n=0$，从而 $\dfrac mn=\dfrac{m'}{n'}$，所以 $\varphi$ 单射。
+	
+	最后验证 $\varphi$ 保持运算。对任意 $\dfrac mn,\dfrac rs\in\mathbb Q$，
+	\[
+		\varphi\left(\frac mn+\frac rs\right)
+		=\varphi\left(\frac{ms+rn}{ns}\right)
+		=\frac{(ms+rn)e}{ns\,e}
+		=\frac{me}{ne}+\frac{re}{se}
+		=\varphi\left(\frac mn\right)+\varphi\left(\frac rs\right),
+	\]
+	\[
+		\varphi\left(\frac mn\cdot\frac rs\right)
+		=\varphi\left(\frac{mr}{ns}\right)
+		=\frac{mr\,e}{ns\,e}
+		=\frac{me}{ne}\cdot\frac{re}{se}
+		=\varphi\left(\frac mn\right)\varphi\left(\frac rs\right).
+	\]
+	因此 $\varphi$ 是域同构，$\mathbb Q'$ 是 $F$ 的子域且 $\mathbb Q'\cong\mathbb Q$。
+\end{enumerate}
