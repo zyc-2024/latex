@@ -359,4 +359,96 @@
 			\item $4$ 阶群只有循环群 $C_4$ 与 Klein 四元群 $V_4$ 两种。若 $G\cong C_4$，则 $G$ 同构于 $\langle(1\,2\,3\,4)\rangle$；若 $G\cong V_4$，则 $G$ 同构于 $\{e,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}$。
 		\end{enumerate}
 	\end{enumerate}
+	\begin{enumerate}
+		\item \textbf{习题六}
+		\begin{enumerate}
+			\item 
+			\begin{proof}
+				（1）因为 $e\in H$，所以 $eH\subseteq H$；又对任意 $h\in H$，有 $h=eh\in eH$，故 $H\subseteq eH$，因此 $eH=H$。
+				
+				（2）若 $aH=bH$，则 $a=ae\in aH=bH$，故存在 $h\in H$ 使 $a=bh$，从而 $b^{-1}a=h\in H$。反之，若 $b^{-1}a=h\in H$，则 $a=bh$，于是 $aH=bhH=bH$。
+				
+				（3）若 $aH=H$，则 $a=ae\in aH=H$。反之，若 $a\in H$，则 $aH=H$。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				阶为 $1$ 的群显然为 Abel 群。阶为素数 $2,3,5$ 的群必为循环群，故为 Abel 群。阶为 $4$ 的群若含 $4$ 阶元，则为循环群；否则所有非单位元的阶均为 $2$，于是对任意 $a,b\in G$ 有 $(ab)^2=e$，从而 $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$，故仍为 Abel 群。因此 $1$ 至 $5$ 阶群必为 Abel 群。非交换的 $6$ 阶群可取三次对称群 $S_3$，例如 $(12)(23)\ne(23)(12)$。
+			\end{proof}
+			
+			\item 按常见记号取 $\sigma_0=e$，$\sigma_2=(13)$，则 $H=\{e,(13)\}$。左陪集为 $H=\{e,(13)\}$，$(12)H=\{(12),(132)\}$，$(23)H=\{(23),(123)\}$；左商集为 $\{H,(12)H,(23)H\}$。右陪集为 $H=\{e,(13)\}$，$H(12)=\{(12),(123)\}$，$H(23)=\{(23),(132)\}$；右商集为 $\{H,H(12),H(23)\}$。若教材中 $\sigma_2$ 记为其他换位，只需相应替换换位记号。
+			
+			\item $6+\mathbf Z$ 表示子群 $\mathbf Z$ 在加法群 $\mathbf Q$ 中的一个陪集，即 $6+\mathbf Z=\{6+n\mid n\in\mathbf Z\}$。由于 $6\in\mathbf Z$，故 $6+\mathbf Z=\mathbf Z$。
+			
+			\item 
+			\begin{proof}
+				因为 $G$ 为 Abel 群，$a,b$ 可交换。又 $|a|=p$，$|b|=q$，且 $p,q$ 为不同素数，故 $\langle a\rangle\cap\langle b\rangle=\{e\}$。若 $(ab)^k=e$，则 $a^k b^k=e$，从而 $a^k=b^{-k}\in\langle a\rangle\cap\langle b\rangle=\{e\}$，于是 $a^k=e$ 且 $b^k=e$，故 $p\mid k$ 且 $q\mid k$，从而 $pq\mid k$。因此 $|ab|=pq$，于是 $\langle ab\rangle$ 的阶为 $pq$，等于 $|G|$，故 $G=\langle ab\rangle$ 为循环群。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				$H$ 本身是 $G$ 的子群，且是 $H$ 的一个左陪集。若左陪集 $aH$ 是 $G$ 的子群，则其单位元为 $e$，故 $e\in aH$，从而 $aH=H$。因此 $H$ 的所有左陪集中恰有一个是 $G$ 的子群，即 $H$。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				$H\cap K$ 是 $H$ 与 $K$ 的子群，由拉格朗日定理，$|H\cap K|$ 整除 $|H|=m$，也整除 $|K|=n$。因 $(m,n)=1$，故 $|H\cap K|=1$。又 $e\in H\cap K$，所以 $H\cap K=\{e\}$。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				因 $|G|=p^m>1$，取 $a\in G$ 且 $a\ne e$。由拉格朗日定理，$|a|$ 整除 $p^m$，故 $|a|=p^k$，其中 $k\ge1$。于是 $a^{p^{k-1}}$ 的阶为 $p$，它所生成的子群阶为 $p$。因此 $G$ 中必有 $p$ 阶子群。
+			\end{proof}
+		\end{enumerate}
+		
+		\item \textbf{习题七}
+		\begin{enumerate}
+			\item 
+			\begin{proof}
+				设 $H,K$ 均为 $G$ 的正规子群。对任意 $g\in G$，有 $g(H\cap K)g^{-1}=gHg^{-1}\cap gKg^{-1}=H\cap K$，故 $H\cap K$ 为正规子群。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				设 $N=\{e,a\}$ 为 $G$ 的 $2$ 阶正规子群。对任意 $g\in G$，有 $gag^{-1}\in N$。由于共轭不改变元素阶，$gag^{-1}$ 仍为 $2$ 阶元，故不能等于 $e$，只能等于 $a$。于是 $gag^{-1}=a$，即 $ga=ag$。因此 $a\in Z(G)$，从而 $N\subseteq Z(G)$。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				因 $B$ 正规，对任意 $a\in A$ 有 $aB=Ba$，故 $AB=BA$。显然 $e\in AB$。若 $a_1b_1,a_2b_2\in AB$，则 $b_1a_2\in Ba_2=a_2B$，可写 $b_1a_2=a_2b'$，于是 $(a_1b_1)(a_2b_2)=a_1a_2b'b_2\in AB$。又 $(ab)^{-1}=b^{-1}a^{-1}\in BA=AB$。因此 $AB$ 为 $G$ 的子群。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				由第3题，$AB$ 为子群。对任意 $g\in G$ 及 $ab\in AB$，有 $g(ab)g^{-1}=(gag^{-1})(gbg^{-1})$。因 $A,B$ 均正规，$gag^{-1}\in A$，$gbg^{-1}\in B$，故 $g(ab)g^{-1}\in AB$。因此 $AB$ 为正规子群。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				因 $H\subseteq Z(G)$，对任意 $g\in G$ 有 $gHg^{-1}=H$，故 $H$ 正规。若 $G/H$ 为循环群，设其生成元为 $aH$。任取 $x,y\in G$，可写 $xH=a^mH$，$yH=a^nH$，于是 $x=a^mh_1$，$y=a^nh_2$，其中 $h_1,h_2\in H$。由于 $H\subseteq Z(G)$，$h_1,h_2$ 与 $G$ 中所有元素可交换，故 $xy=a^mh_1a^nh_2=a^na^mh_2h_1=yx$。因此 $G$ 为 Abel 群。
+			\end{proof}
+			
+			\item $S_3$ 的非平凡正规子群只有 $A_3=\{e,(123),(132)\}$。
+			
+			\item 
+			\begin{proof}
+				按模 $H$ 同余关系，$aR_Hb$ 当且仅当 $a^{-1}b\in H$。若 $aR_Hb$ 且 $cR_Hd$，则 $a^{-1}b\in H$，$c^{-1}d\in H$。于是 $(ac)^{-1}(bd)=c^{-1}a^{-1}bd=[c^{-1}(a^{-1}b)c](c^{-1}d)$。因 $H$ 正规，$c^{-1}(a^{-1}b)c\in H$，又 $c^{-1}d\in H$，故乘积属于 $H$，即 $acR_Hbd$。因此 $R_H$ 是 $G$ 上的同余关系。
+			\end{proof}
+		\end{enumerate}
+		
+		\item \textbf{习题八}
+		\begin{enumerate}
+			\item 
+			\begin{proof}
+				设 $G=\langle a\rangle$ 为 $n$ 阶循环群。定义 $\varphi:\mathbf Z\to G$ 为 $\varphi(k)=a^k$。则 $\varphi$ 是满同态，且 $\ker\varphi=n\mathbf Z$。由群同态基本定理，$G\cong \mathbf Z/n\mathbf Z\cong \langle\mathbf Z_n,+_n\rangle$。
+			\end{proof}
+			
+			\item 
+			\begin{proof}
+				$\varphi(a)=\varphi(b)$ 当且仅当 $\varphi(a^{-1}b)=e'$，当且仅当 $a^{-1}b\in N$，当且仅当 $aN=bN$。故 $a,b$ 在 $G'$ 中有相同的象，当且仅当 $a,b$ 在核 $N$ 的同一陪集中。
+			\end{proof}
+			
+			\item $\langle\mathbf Z_{12},+_{12}\rangle$ 的所有同态象同构于其商群，故为循环群 $C_d$，其中 $d\mid12$，即平凡群、$C_2$、$C_3$、$C_4$、$C_6$、$C_{12}$。$S_3$ 的正规子群为 $\{e\}$、$A_3$、$S_3$，故其同态象同构类为 $S_3$、$C_2$ 与平凡群。
+		\end{enumerate}
+	\end{enumerate}
 \end{document}
