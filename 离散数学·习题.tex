@@ -11,5 +11,106 @@
 \author{zyc}
 
 \begin{document}
-	
+	\begin{enumerate}
+		\item \textbf{习题一}
+		\begin{enumerate}
+			\item 证明等势关系是等价关系。
+			\begin{proof}
+				等势定义为：$A\sim B$ 当且仅当存在双射 $f:A\to B$。自反性：恒等映射 $\mathrm{id}_A:A\to A$ 是双射，故 $A\sim A$。对称性：若 $f:A\to B$ 是双射，则 $f^{-1}:B\to A$ 是双射，故 $B\sim A$。传递性：若 $f:A\to B$ 与 $g:B\to C$ 均为双射，则复合映射 $g\circ f:A\to C$ 是双射，故 $A\sim C$。因此等势关系是等价关系。
+			\end{proof}
+			
+			\item 证明：若 $|A|<|B|$，$|B|<|C|$，则 $|A|<|C|$。
+			\begin{proof}
+				由 $|A|<|B|$ 与 $|B|<|C|$ 可知存在单射 $f:A\to B$ 和单射 $g:B\to C$，于是 $g\circ f:A\to C$ 是单射，故 $|A|\le |C|$。若 $A\sim C$，则存在双射 $h:C\to A$，于是 $h\circ g:B\to A$ 是单射；又有单射 $f:A\to B$，由 Cantor--Bernstein 定理得 $A\sim B$，这与 $|A|<|B|$ 矛盾。因此 $A\not\sim C$，从而 $|A|<|C|$。
+			\end{proof}
+			
+			\item 设 $|A|=a$，$|B|=b$，且 $A\cap B=\varnothing$，则 $A\cup B$ 的势称为 $a,b$ 的和，记为 $a+b$。证明：若 $a,b,d$ 均为集合的势，则
+			\begin{enumerate}
+				\item 当 $a\le b$ 时，必有 $a+d\le b+d$。
+				\begin{proof}
+					取两两不交的代表集合 $A,B,D$，使得 $|A|=a$，$|B|=b$，$|D|=d$。由 $a\le b$ 知存在单射 $f:A\to B$。定义 $H:A\cup D\to B\cup D$ 为：当 $x\in A$ 时 $H(x)=f(x)$，当 $x\in D$ 时 $H(x)=x$。由于 $A,B,D$ 两两不交，$H$ 是单射，故 $|A\cup D|\le |B\cup D|$，即 $a+d\le b+d$。
+				\end{proof}
+				
+				\item 用反例说明，$a<b$ 推不出 $a+d<b+d$。
+				\begin{proof}
+					取 $a=0$，$b=1$，$d=\aleph_0$。显然 $0<1$。但 $0+\aleph_0=\aleph_0$，而 $1+\aleph_0=\aleph_0$，因为可数无限集加入一个元素仍为可数无限集。故 $a+d=b+d$，不能推出严格不等式 $a+d<b+d$。
+				\end{proof}
+			\end{enumerate}
+			
+			\item 仿照习题3定义集合势的积，并证明势的积也具有习题3指出的类似性质。
+			\begin{proof}
+				定义 $a\cdot b=|A\times B|$，其中 $|A|=a$，$|B|=b$。若 $A\sim A'$，$B\sim B'$，且 $f:A\to A'$，$g:B\to B'$ 为双射，则映射 $(x,y)\mapsto(f(x),g(y))$ 是 $A\times B\to A'\times B'$ 的双射，故该定义与代表集合的选取无关。
+				
+				类似性质为：若 $a\le b$，则 $a\cdot d\le b\cdot d$。取 $|A|=a$，$|B|=b$，$|D|=d$，并取单射 $f:A\to B$。定义 $F:A\times D\to B\times D$ 为 $F(x,z)=(f(x),z)$，则 $F$ 是单射，故 $|A\times D|\le |B\times D|$，即 $a\cdot d\le b\cdot d$。
+				
+				但 $a<b$ 推不出 $a\cdot d<b\cdot d$。例如取 $a=1$，$b=2$，$d=\aleph_0$。有 $1<2$，但 $1\cdot\aleph_0=\aleph_0$，$2\cdot\aleph_0=\aleph_0$，故乘积相等。
+			\end{proof}
+		\end{enumerate}
+		
+		\item \textbf{习题二}
+		\begin{enumerate}
+			\item 设 $A$ 为无限集，$B$ 为有限集，证明 $A\sim A\cup B$。
+			\begin{proof}
+				只需考虑 $D=B\setminus A$，则 $A\cup B=A\cup D$，且 $D$ 有限。若 $D=\varnothing$，结论显然。若 $D=\{d_1,\dots,d_k\}$，从无限集 $A$ 中取可数子集 $C=\{c_0,c_1,c_2,\dots\}$。定义 $h:A\cup D\to A$ 为 $h(d_i)=c_{i-1}$（$1\le i\le k$），$h(c_n)=c_{n+k}$（$n\ge0$），而对 $x\in A\setminus C$ 令 $h(x)=x$。该映射把 $D$ 与 $C$ 重新排列，且其余元素不动，容易验证 $h$ 是双射，故 $A\cup B\sim A$。
+			\end{proof}
+			
+			\item 证明定理2：在可数集中加入或删除有限个元素，仍为可数集。
+			\begin{proof}
+				设 $C$ 为可数无限集，$F$ 为有限集。删除情形：$C\setminus F$ 是 $C$ 的无限子集，而可数集的无限子集仍可数，故 $C\setminus F$ 可数。加入情形：$C\cup F=C\cup(F\setminus C)$，其中 $F\setminus C$ 有限；由习题二第1题，$C\cup(F\setminus C)\sim C$，故 $C\cup F$ 可数。若教材把有限集也归入可数集，则有限集加入或删除有限个元素后仍为有限集或可数无限集，结论同样成立。
+			\end{proof}
+			
+			\item 证明无理数集不是可数集。
+			\begin{proof}
+				有理数集 $\mathbb Q$ 可数，而实数集 $\mathbb R$ 不可数。若无理数集 $\mathbb R\setminus\mathbb Q$ 可数，则 $\mathbb R=\mathbb Q\cup(\mathbb R\setminus\mathbb Q)$ 是可数集与可数集的并，仍可数，矛盾。故无理数集不是可数集。
+			\end{proof}
+			
+			\item 证明 $\mathbb N$ 的所有有限子集构成的集合是可数集。
+			\begin{proof}
+				记有限子集全体为 $\mathrm{Fin}(\mathbb N)$。空集单独列出。对每个 $m\in\mathbb N$，令 $A_m$ 为最大元素等于 $m$ 的有限子集全体。每个 $S\in A_m$ 都包含 $m$，其余元素只能从 $\{0,1,\dots,m-1\}$ 中选取，故 $|A_m|\le 2^m$，为有限集。于是 $\mathrm{Fin}(\mathbb N)=\{\varnothing\}\cup\bigcup_{m\in\mathbb N}A_m$ 是可数个有限集之并，故可数。
+			\end{proof}
+			
+			\item 证明由实数轴上互不相交的有限开区间所成的集合是一个可数集。
+			\begin{proof}
+				每个非空有限开区间都含有有理数。固定 $\mathbb Q$ 的一个枚举 $q_0,q_1,\dots$，对每个区间 $I$ 取 $I$ 中编号最小的有理数 $q_{n(I)}$。由于区间互不相交，不同区间对应的有理数必不同，故 $I\mapsto n(I)$ 是从该区间族到 $\mathbb N$ 的单射。因此该区间族至多可数；若该族为无限族，则为可数无限集。
+			\end{proof}
+			
+			\item 对任意有限非空字母表 $\Sigma$，证明 $\Sigma$ 上所有有限长字符串构成的集合是可数集。
+			\begin{proof}
+				记空串为一个长度为 $0$ 的字符串。所有有限长字符串的集合为 $\Sigma^*=\bigcup_{n\ge0}\Sigma^n$。因为 $\Sigma$ 有限，所以每个 $\Sigma^n$ 都是有限集，且 $|\Sigma^n|=|\Sigma|^n$。可数个有限集之并仍可数，故 $\Sigma^*$ 可数。
+			\end{proof}
+			
+			\item 证明二进制有限小数所成的集合是可数集。
+			\begin{proof}
+				二进制有限小数都可写成 $m/2^k$ 的形式，其中 $m\in\mathbb Z$，$k\ge0$。于是该集合可表示为 $\bigcup_{k\ge0}\{m/2^k:m\in\mathbb Z\}$。对每个固定的 $k$，集合 $\{m/2^k:m\in\mathbb Z\}$ 与 $\mathbb Z$ 等势，故可数；可数个可数集之并仍可数。因此二进制有限小数全体可数。
+			\end{proof}
+			
+			\item 构造双射 $f:[0,1]\to(0,1)$。
+			\begin{proof}
+				令 $S=\{0,1\}\cup\{1/n:n\ge2\}$，$T=\{1/n:n\ge2\}$。定义 $f(0)=1/2$，$f(1)=1/3$，对 $n\ge2$ 定义 $f(1/n)=1/(n+2)$；对 $x\notin S$，定义 $f(x)=x$。映射 $f$ 把 $S$ 双射到 $T$，且 $T$ 中每个元素都有原像：$1/2$ 的原像是 $0$，$1/3$ 的原像是 $1$，$1/(n+2)$ 的原像是 $1/n$（$n\ge2$）。而 $[0,1]\setminus S$ 被恒等映射到 $(0,1)\setminus T$。故 $f$ 是 $[0,1]\to(0,1)$ 的双射。
+			\end{proof}
+			
+			\item 构造双射 $f:[0,1]\to(-\infty,\infty)$。
+			\begin{proof}
+				由第8题取双射 $g:[0,1]\to(0,1)$。再令 $h:(0,1)\to\mathbb R$ 为 $h(x)=\tan(\pi(x-1/2))$，它是双射。于是 $f=h\circ g$ 是双射 $[0,1]\to\mathbb R$，即 $[0,1]\to(-\infty,\infty)$ 的双射。
+			\end{proof}
+		\end{enumerate}
+		
+		\item \textbf{习题三}
+		\begin{enumerate}
+			\item 证明定理4中的集合 $A$ 是可数集。
+			\begin{proof}
+				按定理4证明中的记号，$A$ 为最终恒为 $a$（或最终恒为 $b$）的序列全体；两种情形相同，以下以最终恒为 $a$ 为例。对每个 $n\ge1$，令 $A_n$ 为从第 $n$ 项起恒为 $a$ 的序列全体。这样的序列前 $n-1$ 项每项只有 $a,b$ 两种选择，故 $|A_n|\le 2^{n-1}$，为有限集。于是 $A=\bigcup_{n\ge1}A_n$ 是可数个有限集之并，故可数。
+			\end{proof}
+			
+			\item 证明推论1：设 $A,B$ 为连续势集，则 $A\times B$ 为连续势集。
+			\begin{proof}
+				记 $D=\{a,b\}^{\mathbb N}$，由定理4，$D$ 具有连续势。因为 $A,B$ 均为连续势集，故 $A\sim D$，$B\sim D$，从而 $A\times B\sim D\times D$。定义映射 $F:D\times D\to D$ 为 $F((x_n),(y_n))=(x_1,y_1,x_2,y_2,\dots)$。给定 $D$ 中任一序列，拆取其奇数位和偶数位即可得到 $D\times D$ 中唯一元素，故 $F$ 是双射。因此 $D\times D\sim D$，于是 $A\times B\sim D$，即 $A\times B$ 为连续势集。
+			\end{proof}
+			
+			\item 证明 $\aleph\cdot\aleph_0=\aleph$，即 $|\mathbb N\times(0,1)|=\aleph$。
+			\begin{proof}
+				记连续势为 $\aleph$，则 $|(0,1)|=\aleph$。将 $\mathbb N$ 重排为 $1,2,3,\dots$，并把 $(0,1)$ 分割为 $I_1=(1/2,1)$，$I_n=(1/(n+1),1/n]$（$n\ge2$）。这些区间两两不交，且 $\bigcup_{n\ge1}I_n=(0,1)$。每个 $I_n$ 都是非退化区间，与 $(0,1)$ 等势，故存在双射 $\varphi_n:(0,1)\to I_n$。定义映射 $\Phi:\mathbb N\times(0,1)\to(0,1)$ 为 $\Phi(n,x)=\varphi_n(x)$（把 $\mathbb N$ 按重排后的 $n\ge1$ 理解）。由于各 $I_n$ 两两不交且并为 $(0,1)$，$\Phi$ 是双射。因此 $|\mathbb N\times(0,1)|=|(0,1)|=\aleph$，即 $\aleph\cdot\aleph_0=\aleph$。
+			\end{proof}
+		\end{enumerate}
+	\end{enumerate}
 \end{document}
