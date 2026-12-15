@@ -1,235 +1,40 @@
-\documentclass{article}
-\usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsmath,pgfornament,shapepar,hyperref,amsthm}
+﻿\documentclass{article}
+\usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsthm}
 \usepgfplotslibrary{polar,colormaps,colorbrewer}
 \pgfplotsset{compat=1.16}
 \newsavebox{\bbox}
 \usetikzlibrary{calc,decorations.markings,positioning,intersections,arrows,shapes.geometric,through,decorations.pathmorphing,arrows.meta,quotes,mindmap,shapes.symbols,shapes.arrows,automata,angles,3d,trees,shadows,automata,arrows,shapes.callouts,patterns,scopes,math}
 \usepackage[a4paper, left=25mm, right=25mm, top=30mm, bottom=30mm]{geometry}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\allowdisplaybreaks
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{2}
 
+\title{离散数学教程习题解答}
+\date{\today}
+\author{zyc}
 
 \begin{document}
-	\begin{enumerate}
-		\item
-		\begin{enumerate}
-			\item
-			\begin{proof}
-				等势定义为：$A\sim B$ 当且仅当存在双射 $f:A\to B$。自反性：恒等映射 $\mathrm{id}_A:A\to A$ 是双射，故 $A\sim A$。对称性：若 $f:A\to B$ 是双射，则 $f^{-1}:B\to A$ 是双射，故 $B\sim A$。传递性：若 $f:A\to B$ 与 $g:B\to C$ 均为双射，则复合映射 $g\circ f:A\to C$ 是双射，故 $A\sim C$。因此等势关系是等价关系。
-			\end{proof}
-			
-			\item
-			\begin{proof}
-				由 $|A|<|B|$ 与 $|B|<|C|$ 可知存在单射 $f:A\to B$ 和单射 $g:B\to C$，于是 $g\circ f:A\to C$ 是单射，故 $|A|\le |C|$。若 $A\sim C$，则存在双射 $h:C\to A$，于是 $h\circ g:B\to A$ 是单射；又有单射 $f:A\to B$，由 Cantor--Bernstein 定理得 $A\sim B$，这与 $|A|<|B|$ 矛盾。因此 $A\not\sim C$，从而 $|A|<|C|$。
-			\end{proof}
-			
-			\item
-			\begin{enumerate}
-				\item
-				\begin{proof}
-					取两两不交的代表集合 $A,B,D$，使得 $|A|=a$，$|B|=b$，$|D|=d$。由 $a\le b$ 知存在单射 $f:A\to B$。定义 $H:A\cup D\to B\cup D$ 为：当 $x\in A$ 时 $H(x)=f(x)$，当 $x\in D$ 时 $H(x)=x$。由于 $A,B,D$ 两两不交，$H$ 是单射，故 $|A\cup D|\le |B\cup D|$，即 $a+d\le b+d$。
-				\end{proof}
-				
-				\item
-				\begin{proof}
-					取 $a=0$，$b=1$，$d=\aleph_0$。显然 $0<1$。但 $0+\aleph_0=\aleph_0$，而 $1+\aleph_0=\aleph_0$，因为可数无限集加入一个元素仍为可数无限集。故 $a+d=b+d$，不能推出严格不等式 $a+d<b+d$。
-				\end{proof}
-			\end{enumerate}
-			
-			\item
-			\begin{proof}
-				定义 $a\cdot b=|A\times B|$，其中 $|A|=a$，$|B|=b$。若 $A\sim A'$，$B\sim B'$，且 $f:A\to A'$，$g:B\to B'$ 为双射，则映射 $(x,y)\mapsto(f(x),g(y))$ 是 $A\times B\to A'\times B'$ 的双射，故该定义与代表集合的选取无关。
-				
-				类似性质为：若 $a\le b$，则 $a\cdot d\le b\cdot d$。取 $|A|=a$，$|B|=b$，$|D|=d$，并取单射 $f:A\to B$。定义 $F:A\times D\to B\times D$ 为 $F(x,z)=(f(x),z)$，则 $F$ 是单射，故 $|A\times D|\le |B\times D|$，即 $a\cdot d\le b\cdot d$。
-				
-				但 $a<b$ 推不出 $a\cdot d<b\cdot d$。例如取 $a=1$，$b=2$，$d=\aleph_0$。有 $1<2$，但 $1\cdot\aleph_0=\aleph_0$，$2\cdot\aleph_0=\aleph_0$，故乘积相等。
-			\end{proof}
-		\end{enumerate}
-		
-		\item
-		\begin{enumerate}
-			\item
-			\begin{proof}
-				只需考虑 $D=B\setminus A$，则 $A\cup B=A\cup D$，且 $D$ 有限。若 $D=\varnothing$，结论显然。若 $D=\{d_1,\dots,d_k\}$，从无限集 $A$ 中取可数子集 $C=\{c_0,c_1,c_2,\dots\}$。定义 $h:A\cup D\to A$ 为 $h(d_i)=c_{i-1}$（$1\le i\le k$），$h(c_n)=c_{n+k}$（$n\ge0$），而对 $x\in A\setminus C$ 令 $h(x)=x$。该映射把 $D$ 与 $C$ 重新排列，且其余元素不动，容易验证 $h$ 是双射，故 $A\cup B\sim A$。
-			\end{proof}
-			
-			\item
-			\begin{proof}
-				设 $C$ 为可数无限集，$F$ 为有限集。删除情形：$C\setminus F$ 是 $C$ 的无限子集，而可数集的无限子集仍可数，故 $C\setminus F$ 可数。加入情形：$C\cup F=C\cup(F\setminus C)$，其中 $F\setminus C$ 有限；由习题二第1题，$C\cup(F\setminus C)\sim C$，故 $C\cup F$ 可数。若教材把有限集也归入可数集，则有限集加入或删除有限个元素后仍为有限集或可数无限集，结论同样成立。
-			\end{proof}
-			
-			\item
-			\begin{proof}
-				有理数集 $\mathbb Q$ 可数，而实数集 $\mathbb R$ 不可数。若无理数集 $\mathbb R\setminus\mathbb Q$ 可数，则 $\mathbb R=\mathbb Q\cup(\mathbb R\setminus\mathbb Q)$ 是可数集与可数集的并，仍可数，矛盾。故无理数集不是可数集。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				记有限子集全体为 $\mathrm{Fin}(\mathbb N)$。空集单独列出。对每个 $m\in\mathbb N$，令 $A_m$ 为最大元素等于 $m$ 的有限子集全体。每个 $S\in A_m$ 都包含 $m$，其余元素只能从 $\{0,1,\dots,m-1\}$ 中选取，故 $|A_m|\le 2^m$，为有限集。于是 $\mathrm{Fin}(\mathbb N)=\{\varnothing\}\cup\bigcup_{m\in\mathbb N}A_m$ 是可数个有限集之并，故可数。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				每个非空有限开区间都含有有理数。固定 $\mathbb Q$ 的一个枚举 $q_0,q_1,\dots$，对每个区间 $I$ 取 $I$ 中编号最小的有理数 $q_{n(I)}$。由于区间互不相交，不同区间对应的有理数必不同，故 $I\mapsto n(I)$ 是从该区间族到 $\mathbb N$ 的单射。因此该区间族至多可数；若该族为无限族，则为可数无限集。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				记空串为一个长度为 $0$ 的字符串。所有有限长字符串的集合为 $\Sigma^*=\bigcup_{n\ge0}\Sigma^n$。因为 $\Sigma$ 有限，所以每个 $\Sigma^n$ 都是有限集，且 $|\Sigma^n|=|\Sigma|^n$。可数个有限集之并仍可数，故 $\Sigma^*$ 可数。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				二进制有限小数都可写成 $m/2^k$ 的形式，其中 $m\in\mathbb Z$，$k\ge0$。于是该集合可表示为 $\bigcup_{k\ge0}\{m/2^k:m\in\mathbb Z\}$。对每个固定的 $k$，集合 $\{m/2^k:m\in\mathbb Z\}$ 与 $\mathbb Z$ 等势，故可数；可数个可数集之并仍可数。因此二进制有限小数全体可数。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				令 $S=\{0,1\}\cup\{1/n:n\ge2\}$，$T=\{1/n:n\ge2\}$。定义 $f(0)=1/2$，$f(1)=1/3$，对 $n\ge2$ 定义 $f(1/n)=1/(n+2)$；对 $x\notin S$，定义 $f(x)=x$。映射 $f$ 把 $S$ 双射到 $T$，且 $T$ 中每个元素都有原像：$1/2$ 的原像是 $0$，$1/3$ 的原像是 $1$，$1/(n+2)$ 的原像是 $1/n$（$n\ge2$）。而 $[0,1]\setminus S$ 被恒等映射到 $(0,1)\setminus T$。故 $f$ 是 $[0,1]\to(0,1)$ 的双射。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				由第8题取双射 $g:[0,1]\to(0,1)$。再令 $h:(0,1)\to\mathbb R$ 为 $h(x)=\tan(\pi(x-1/2))$，它是双射。于是 $f=h\circ g$ 是双射 $[0,1]\to\mathbb R$，即 $[0,1]\to(-\infty,\infty)$ 的双射。
-			\end{proof}
-		\end{enumerate}
-		
-		\item 
-		\begin{enumerate}
-			\item 
-			\begin{proof}
-				按定理4证明中的记号，$A$ 为最终恒为 $a$（或最终恒为 $b$）的序列全体；两种情形相同，以下以最终恒为 $a$ 为例。对每个 $n\ge1$，令 $A_n$ 为从第 $n$ 项起恒为 $a$ 的序列全体。这样的序列前 $n-1$ 项每项只有 $a,b$ 两种选择，故 $|A_n|\le 2^{n-1}$，为有限集。于是 $A=\bigcup_{n\ge1}A_n$ 是可数个有限集之并，故可数。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				记 $D=\{a,b\}^{\mathbb N}$，由定理4，$D$ 具有连续势。因为 $A,B$ 均为连续势集，故 $A\sim D$，$B\sim D$，从而 $A\times B\sim D\times D$。定义映射 $F:D\times D\to D$ 为 $F((x_n),(y_n))=(x_1,y_1,x_2,y_2,\dots)$。给定 $D$ 中任一序列，拆取其奇数位和偶数位即可得到 $D\times D$ 中唯一元素，故 $F$ 是双射。因此 $D\times D\sim D$，于是 $A\times B\sim D$，即 $A\times B$ 为连续势集。
-			\end{proof}
-			
-			\item 
-			\begin{proof}
-				记连续势为 $\aleph$，则 $|(0,1)|=\aleph$。将 $\mathbb N$ 重排为 $1,2,3,\dots$，并把 $(0,1)$ 分割为 $I_1=(1/2,1)$，$I_n=(1/(n+1),1/n]$（$n\ge2$）。这些区间两两不交，且 $\bigcup_{n\ge1}I_n=(0,1)$。每个 $I_n$ 都是非退化区间，与 $(0,1)$ 等势，故存在双射 $\varphi_n:(0,1)\to I_n$。定义映射 $\Phi:\mathbb N\times(0,1)\to(0,1)$ 为 $\Phi(n,x)=\varphi_n(x)$（把 $\mathbb N$ 按重排后的 $n\ge1$ 理解）。由于各 $I_n$ 两两不交且并为 $(0,1)$，$\Phi$ 是双射。因此 $|\mathbb N\times(0,1)|=|(0,1)|=\aleph$，即 $\aleph\cdot\aleph_0=\aleph$。
-			\end{proof}
-		\end{enumerate}
-	\end{enumerate}
-	\begin{enumerate}
-		\item
-		\begin{enumerate}
-			\item 实数集 $\mathbf R$ 上，$a*b=|a|\cdot b$，$+$ 为通常加法。封闭性均成立。$+$ 满足交换律、结合律、有单位元 $0$、每个元素有加法逆元、满足消去律，无零元，幂等律不普遍成立。$*$ 满足结合律：$(a*b)*c=||a|b|c=|a||b|c=a*(b*c)$；不满足交换律，例如 $1*(-1)=-1$，而 $(-1)*1=1$；有零元 $0$，因为 $a*0=0* a=0$；无单位元，若 $e$ 为单位元，由 $1*e=1$ 得 $e=1$，由 $(-1)*e=-1$ 得 $e=-1$，矛盾；因无单位元，故无逆元；幂等律不普遍成立；消去律不成立，例如 $0*1=0*2$ 但 $1\ne2$。分配律方面，$*$ 对 $+$ 的左分配成立：$a*(b+c)=a*b+a*c$；右分配不成立，例如 $(1+(-1))*1=0$，而 $1*1+(-1)*1=2$。$+$ 对 $*$ 不满足分配律。
-			\item 在 $A=\{1,2,3,4\}$ 上取 $a*b=\max\{a,b\}$。运算表为：
-			\begin{center}
-				\begin{tabular}{c|cccc}
-					$*$ & 1 & 2 & 3 & 4\\ \hline
-					1 & 1 & 2 & 3 & 4\\
-					2 & 2 & 2 & 3 & 4\\
-					3 & 3 & 3 & 3 & 4\\
-					4 & 4 & 4 & 4 & 4
-				\end{tabular}
-			\end{center}
-			该运算可交换。一般地，有限集上运算满足交换律时，运算表关于主对角线对称，即第 $i$ 行第 $j$ 列与第 $j$ 行第 $i$ 列相同。
-			\item $\mathbf Z_5=\{0,1,2,3,4\}$。加法表为：
-			\begin{center}
-				\begin{tabular}{c|ccccc}
-					$+_5$ & 0 & 1 & 2 & 3 & 4\\ \hline
-					0 & 0 & 1 & 2 & 3 & 4\\
-					1 & 1 & 2 & 3 & 4 & 0\\
-					2 & 2 & 3 & 4 & 0 & 1\\
-					3 & 3 & 4 & 0 & 1 & 2\\
-					4 & 4 & 0 & 1 & 2 & 3
-				\end{tabular}
-			\end{center}
-			乘法表为：
-			\begin{center}
-				\begin{tabular}{c|ccccc}
-					$\cdot_5$ & 0 & 1 & 2 & 3 & 4\\ \hline
-					0 & 0 & 0 & 0 & 0 & 0\\
-					1 & 0 & 1 & 2 & 3 & 4\\
-					2 & 0 & 2 & 4 & 1 & 3\\
-					3 & 0 & 3 & 1 & 4 & 2\\
-					4 & 0 & 4 & 3 & 2 & 1
-				\end{tabular}
-			\end{center}
-			\item 
-			\begin{proof}
-				交换律不成立：$1-2=-1$，$2-1=1$，二者不等。结合律不成立：$(1-2)-3=-4$，而 $1-(2-3)=2$，二者不等。
-			\end{proof}
-		\end{enumerate}
-		
-		\item 
-		\begin{enumerate}
-			\item 在 $A=\{1,2,3,4\}$ 上定义 $a*b=\max\{a,b\}$，则 $1$ 是单位元，因为 $a*1=1*a=a$ 对所有 $a\in A$ 成立。
-			\item $\langle\mathbf Q,+,\cdot\rangle$ 是有理数域：加法和乘法均交换、结合，乘法对加法分配，有加法单位元 $0$ 和乘法单位元 $1$，每个元素有加法逆元，每个非零元素有乘法逆元，无零因子，满足消去律。$\langle\mathbf Z,+,\cdot\rangle$ 是整环：除“每个非零元素有乘法逆元”外，上述性质基本成立，例如 $2$ 在 $\mathbf Z$ 中无乘法逆元。$\langle\mathbf N,+,\cdot\rangle$ 中加法和乘法交换、结合、有单位元 $0,1$，乘法对加法分配，无零因子；但非零元素一般无加法逆元，例如 $1$ 在 $\mathbf N$ 中无加法逆元，且非零元素一般无乘法逆元，例如 $2$ 无自然数乘法逆元。
-			\item $\langle E(A),\circ\rangle$ 中有单位元，即恒等函数 $\mathrm{id}_A$，因为 $f\circ\mathrm{id}_A=\mathrm{id}_A\circ f=f$。三个子代数可取：$\{\mathrm{id}_A\}$；$A$ 上所有常值函数构成的集合；$A$ 上所有双射构成的集合。它们均非空且对函数复合封闭。
-			\item 
-			\begin{proof}
-				设 $e_1,e_2$ 是两个不同的左单位元，即对任意 $a\in A$ 有 $e_1*a=a$，$e_2*a=a$。若存在右单位元 $r$，则对任意 $a\in A$ 有 $a*r=a$。由 $e_1$ 是左单位元，得 $e_1*r=r$；由 $r$ 是右单位元，得 $e_1*r=e_1$，故 $r=e_1$。同理，$e_2*r=r$ 且 $e_2*r=e_2$，故 $r=e_2$。于是 $e_1=e_2$，与 $e_1\ne e_2$ 矛盾。因此 $\langle A,*\rangle$ 中无右单位元。
-			\end{proof}
-			\item 
-			\begin{proof}
-				设 $e,e'$ 均为单位元，则 $e*e'=e'$（因 $e$ 是左单位元）且 $e*e'=e$（因 $e'$ 是右单位元），故 $e=e'$。
-			\end{proof}
-		\end{enumerate}
-		
-		\item 
-		\begin{enumerate}
-			\item 设 $\langle A,+,\cdot\rangle$ 和 $\langle B,\oplus,\odot\rangle$ 为两个代数系统。映射 $\varphi:A\to B$ 称为 $A$ 到 $B$ 的同态，如果对所有 $a,b\in A$ 有 $\varphi(a+b)=\varphi(a)\oplus\varphi(b)$，且 $\varphi(a\cdot b)=\varphi(a)\odot\varphi(b)$。若 $\varphi$ 为满射，称为满同态；若为双射，称为同构。
-			\item 
-			\begin{proof}
-				对任意 $m,n\in\mathbf Z$，有 $\operatorname{sgn}(mn)=\operatorname{sgn}(m)\operatorname{sgn}(n)$，故 $\operatorname{sgn}$ 是 $\langle\mathbf Z,\cdot\rangle$ 到 $\langle\{-1,0,1\},\cdot\rangle$ 的同态。又 $\operatorname{sgn}(-1)=-1$，$\operatorname{sgn}(0)=0$，$\operatorname{sgn}(1)=1$，故为满射。因此 $\langle\mathbf Z,\cdot\rangle\sim\langle\{-1,0,1\},\cdot\rangle$。
-			\end{proof}
-			\item 
-			\begin{proof}
-				对任意 $m,n\in\mathbf N$，若 $m,n$ 中至少一个为正，则 $m+n>0$，故 $\varphi(m+n)=1=\varphi(m)\vee\varphi(n)$；若 $m=n=0$，则 $\varphi(0+0)=0=0\vee0$。故 $\varphi$ 保运算。又 $\varphi(0)=0$，$\varphi(1)=1$，故为满射。因此 $\langle\mathbf N,+\rangle\sim\langle\{0,1\},\vee\rangle$。
-			\end{proof}
-			\item
-			\begin{proof}
-				自同构必保加法单位元 $0$，且由 $\varphi(1)$ 决定。因为 $1$ 是生成元，$\varphi(1)$ 也必须是生成元，故 $\varphi(1)=1$ 或 $2$。若 $\varphi(1)=1$，则 $\varphi(x)=x$；若 $\varphi(1)=2$，则 $\varphi(x)=2x\pmod3$。二者均为双射同态。
-			\end{proof}
-			\item 
-			\begin{proof}
-				$\mathbf R$ 不可数，而 $\mathbf Z$ 可数，二者势不同，故不存在双射，因而 $\langle\mathbf R,\cdot\rangle$ 与 $\langle\mathbf Z,\cdot\rangle$ 不同构。
-			\end{proof}
-			\item 
-			\begin{proof}
-				反设存在同构 $\varphi:\langle\mathbf R,+\rangle\to\langle\mathbf R,\cdot\rangle$。加法单位元 $0$ 必映为乘法单位元 $1$。加法中每个元素 $x$ 都有逆元 $-x$，故 $\varphi(x)$ 在乘法中应有逆元。由于 $\varphi$ 是满射，存在 $a\in\mathbf R$ 使 $\varphi(a)=0$。但 $a$ 在加法中有逆元，故 $0=\varphi(a)$ 在乘法中应有逆元，矛盾，因为 $0$ 在实数乘法中无逆元。因此二者不同构。
-			\end{proof}
-			\item 
-			\begin{proof}
-				定理 $4$：设 $\varphi:\langle A,*\rangle\to\langle B,\circ\rangle$ 为满同态，且 $*$ 满足交换律。任取 $b_1,b_2\in B$，由满射存在 $a_1,a_2\in A$ 使 $\varphi(a_i)=b_i$。则 $b_1\circ b_2=\varphi(a_1)\circ\varphi(a_2)=\varphi(a_1*a_2)=\varphi(a_2*a_1)=\varphi(a_2)\circ\varphi(a_1)=b_2\circ b_1$。故 $\circ$ 满足交换律。
-				
-				定理 $7$：设 $\varphi$ 是 $\langle A,*\rangle$ 到 $\langle B,\circ\rangle$ 的同态，$a\in A$ 是幂等元，即 $a*a=a$。则 $\varphi(a)\circ\varphi(a)=\varphi(a*a)=\varphi(a)$，故 $\varphi(a)$ 是 $B$ 中的幂等元。
-			\end{proof}
-		\end{enumerate}
-		
-		\item 
-		\begin{enumerate}
-			\item 
-			\begin{proof}
-				设 $E_1,E_2$ 均为 $\langle A,*\rangle$ 上的同余关系。交集 $E_1\cap E_2$ 仍为等价关系。若 $a(E_1\cap E_2)b$ 且 $c(E_1\cap E_2)d$，则 $aE_1b,cE_1d$，由 $E_1$ 相容得 $a*c\,E_1\,b*d$；同理 $a*c\,E_2\,b*d$。故 $a*c(E_1\cap E_2)b*d$，所以 $E_1\cap E_2$ 为同余关系。
-			\end{proof}
-			\item 
-			\begin{proof}
-				取 $A=\{1,2,3\}$，定义运算 $a*b=b$（右投影）。此时任意等价关系都是同余关系：若 $aEb$ 且 $cEd$，则 $a*c=c$，$b*d=d$，由 $cEd$ 得 $a*c\,E\,b*d$。令 $E_1$ 为合并 $\{1,2\}$ 的等价关系，$E_2$ 为合并 $\{2,3\}$ 的等价关系，则 $E_1,E_2$ 均为同余关系。但 $(1,3)\in E_1\circ E_2$，因为 $1E_1 2$ 且 $2E_2 3$；而 $(3,1)\notin E_1\circ E_2$，因为 $3E_1 c$ 只能取 $c=3$，但 $3E_2 1$ 不成立。故 $E_1\circ E_2$ 不对称，不是等价关系，从而不是同余关系。因此 $E_1\circ E_2$ 不一定是同余关系。
-			\end{proof}
-		\end{enumerate}
-	\end{enumerate}
-	\begin{enumerate}
-		\item 
-		\begin{proof}
-			设 $\triangle$ 为 $A\times B$ 上的直积运算，$\triangledown$ 为 $B\times A$ 上的直积运算，则对任意 $(a,b),(a',b')\in A\times B$，有 $(a,b)\triangle(a',b')=(a*a',b\circ b')$。定义 $\varphi:A\times B\to B\times A$ 为 $\varphi(a,b)=(b,a)$。则 $\varphi$ 是双射，且
-			$\varphi((a,b)\triangle(a',b'))=\varphi(a*a',b\circ b')=(b\circ b',a*a')=(b,a)\triangledown(b',a')=\varphi(a,b)\triangledown\varphi(a',b')$。
-			故 $\varphi$ 是同构，从而 $A\times B\cong B\times A$。
-		\end{proof}
-		
-		\item 直积 $\langle\mathbf Z_3,+_3\rangle\times\langle\mathbf Z_2,\times_2\rangle$ 的元素按顺序列为 $(0,0),(0,1),(1,0),(1,1),(2,0),(2,1)$，其运算表为：
-		\begin{center}
-			\begin{tabular}{c|cccccc}
-				$\triangle$ & $(0,0)$ & $(0,1)$ & $(1,0)$ & $(1,1)$ & $(2,0)$ & $(2,1)$\\ \hline
-				$(0,0)$ & $(0,0)$ & $(0,0)$ & $(1,0)$ & $(1,0)$ & $(2,0)$ & $(2,0)$\\
-				$(0,1)$ & $(0,0)$ & $(0,1)$ & $(1,0)$ & $(1,1)$ & $(2,0)$ & $(2,1)$\\
-				$(1,0)$ & $(1,0)$ & $(1,0)$ & $(2,0)$ & $(2,0)$ & $(0,0)$ & $(0,0)$\\
-				$(1,1)$ & $(1,0)$ & $(1,1)$ & $(2,0)$ & $(2,1)$ & $(0,0)$ & $(0,1)$\\
-				$(2,0)$ & $(2,0)$ & $(2,0)$ & $(0,0)$ & $(0,0)$ & $(1,0)$ & $(1,0)$\\
-				$(2,1)$ & $(2,0)$ & $(2,1)$ & $(0,0)$ & $(0,1)$ & $(1,0)$ & $(1,1)$
-			\end{tabular}
-		\end{center}
-	\end{enumerate}
+\maketitle
+\tableofcontents
+\newpage
+
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+\input{chapters/ch10}
+\input{chapters/ch11}
+\input{chapters/ch12}
+\input{chapters/ch13}
+\input{chapters/ch14}
+\input{chapters/ch15}
+\input{chapters/ch16}
+
 \end{document}
