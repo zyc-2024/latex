@@ -211,4 +211,25 @@
 			\end{proof}
 		\end{enumerate}
 	\end{enumerate}
+	\begin{enumerate}
+		\item 
+		\begin{proof}
+			设 $\triangle$ 为 $A\times B$ 上的直积运算，$\triangledown$ 为 $B\times A$ 上的直积运算，则对任意 $(a,b),(a',b')\in A\times B$，有 $(a,b)\triangle(a',b')=(a*a',b\circ b')$。定义 $\varphi:A\times B\to B\times A$ 为 $\varphi(a,b)=(b,a)$。则 $\varphi$ 是双射，且
+			$\varphi((a,b)\triangle(a',b'))=\varphi(a*a',b\circ b')=(b\circ b',a*a')=(b,a)\triangledown(b',a')=\varphi(a,b)\triangledown\varphi(a',b')$。
+			故 $\varphi$ 是同构，从而 $A\times B\cong B\times A$。
+		\end{proof}
+		
+		\item 直积 $\langle\mathbf Z_3,+_3\rangle\times\langle\mathbf Z_2,\times_2\rangle$ 的元素按顺序列为 $(0,0),(0,1),(1,0),(1,1),(2,0),(2,1)$，其运算表为：
+		\begin{center}
+			\begin{tabular}{c|cccccc}
+				$\triangle$ & $(0,0)$ & $(0,1)$ & $(1,0)$ & $(1,1)$ & $(2,0)$ & $(2,1)$\\ \hline
+				$(0,0)$ & $(0,0)$ & $(0,0)$ & $(1,0)$ & $(1,0)$ & $(2,0)$ & $(2,0)$\\
+				$(0,1)$ & $(0,0)$ & $(0,1)$ & $(1,0)$ & $(1,1)$ & $(2,0)$ & $(2,1)$\\
+				$(1,0)$ & $(1,0)$ & $(1,0)$ & $(2,0)$ & $(2,0)$ & $(0,0)$ & $(0,0)$\\
+				$(1,1)$ & $(1,0)$ & $(1,1)$ & $(2,0)$ & $(2,1)$ & $(0,0)$ & $(0,1)$\\
+				$(2,0)$ & $(2,0)$ & $(2,0)$ & $(0,0)$ & $(0,0)$ & $(1,0)$ & $(1,0)$\\
+				$(2,1)$ & $(2,0)$ & $(2,1)$ & $(0,0)$ & $(0,1)$ & $(1,0)$ & $(1,1)$
+			\end{tabular}
+		\end{center}
+	\end{enumerate}
 \end{document}
