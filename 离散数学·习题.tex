@@ -11,12 +11,202 @@
 \setcounter{secnumdepth}{-1}
 \setcounter{tocdepth}{2}
 
+\title{离散数学·习题}
+\date{\today}
+\author{Deepseek V4.1 Flash}
 
 \begin{document}
+\maketitle
+\newpage
+\tableofcontents
+\newpage
 
 % Generated completely by Deepseek V4.1 Fash 1215
 
 % ===== 第1部分 =====
+\section{第一章 \quad 基本概念}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 判断下列事物全体能否构成集合：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 不能。“聪明的人”没有确定的标准，不满足集合元素的确定性。
+		\item 能。“白兔子”是确定的对象全体。
+		\item 能。某教室里的桌椅是确定的对象全体。
+		\item 能。给定函数是否为 $(0,1)$ 上的连续函数可以判定。
+		\item 不能。若所有有限集构成集合 $\mathcal F$，则对任意集合 $X$，单元素集 $\{X\}$ 是有限集，从而 $\{X\}\in\mathcal F$，于是 $X\in\bigcup\mathcal F$。这说明 $\bigcup\mathcal F$ 包含所有集合，将导致全集不存在及罗素悖论。因此所有有限集的全体不是集合。
+	\end{enumerate}
+	
+	\item 将下列集合表达为另一形式：
+	\begin{enumerate}[label=(\arabic*)]
+		\item $A=\{0,1,2,\ldots,50\}$。
+		\item $A=\{2\}$。
+		\item $A=\{6,11,16,21,\ldots\}=\{5n+6\mid n\in\mathbb N\}$。
+		\item $A=\varnothing=\{x\mid x\ne x\}$。
+		\item $E=\{x\in\mathbb R\mid x\ge0\}=[0,+\infty)$。
+		\item $E=\{2n\mid n\in\mathbb N\}=\{0,2,4,6,\ldots\}$。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 判断正误：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 真。空集是任何集合的子集。
+		\item 真。$\{\varnothing\}$ 的唯一元素是 $\varnothing$。
+		\item 假。$b\notin\{\{a,b\},c\}$，故 $\{b,c\}\nsubseteq\{\{a,b\},c\}$。
+		\item 假。$b$ 不等于 $\{a\}$、$\{b\}$、$\{b,c\}$ 中的任何一个。
+	\end{enumerate}
+	
+	\item 判断下列命题正误，并证明：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 真。若 $A\in B$ 且 $B\subseteq C$，则 $B$ 的每个元素都是 $C$ 的元素，故 $A\in C$。
+		\item 假。取 $A=\{1\}$，$B=\{\{1\}\}$，$C=B$。则 $A\in B$，$B\subseteq C$，但 $A\not\subseteq C$。
+		\item 假。取 $A=\varnothing$，$B=\{1\}$，$C=\{\{1\}\}$。则 $A\subseteq B$，$B\in C$，但 $A\notin C$。
+		\item 假。取 $A=\{2\}$，$B=\{1,2\}$，$C=\{\{1,2\}\}$。则 $A\subseteq B$，$B\in C$，但 $2\notin C$，故 $A\not\subseteq C$。
+		\item 假。取 $A=\varnothing$，$B=\{\varnothing,\{\varnothing\}\}$，$C=\{\varnothing\}$。则 $A\in B$，$B\nsubseteq C$，但 $A\in C$。
+		\item 假。取 $A=B=\varnothing$，$C=\{\varnothing\}$。则 $A\subseteq B$，$B\in C$，且 $A\in C$。
+	\end{enumerate}
+	
+	\item $\mathcal P(\varnothing)=\{\varnothing\}$，故
+	\[
+		\mathcal P(\mathcal P(\varnothing))=\{\varnothing,\{\varnothing\}\},
+	\]
+	\[
+		\mathcal P(\mathcal P(\mathcal P(\varnothing)))
+		=\{\varnothing,\{\varnothing\},\{\{\varnothing\}\},\{\varnothing,\{\varnothing\}\}\}.
+	\]
+	
+	\item $A=\{a,\{a\}\}$，故
+	\[
+		\mathcal P(A)=\{\varnothing,\{a\},\{\{a\}\},\{a,\{a\}\}\}.
+	\]
+	\begin{enumerate}[label=(\arabic*)]
+		\item 真，因为 $\{a\}\subseteq A$。
+		\item 假，因为 $a\in\{a\}$ 但 $a\notin\mathcal P(A)$。
+		\item 真，因为 $\{a\}\in A$，即 $\{\{a\}\}\subseteq A$。
+		\item 真，因为 $\{a\}\in\mathcal P(A)$，即 $\{\{a\}\}\subseteq\mathcal P(A)$。
+	\end{enumerate}
+	
+	\item 能同时成立。例如取 $A=\varnothing$，$B=\{\varnothing\}$，则 $A\subseteq B$ 且 $A\in B$。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 因为
+	\[
+		B=(A\cap B)\cup(A^c\cap B),\qquad C=(A\cap C)\cup(A^c\cap C),
+	\]
+	由题设 $A\cap B=A\cap C$，$A^c\cap B=A^c\cap C$，故 $B=C$。
+	
+	\item $A=\{a,b,\{a,b\},\varnothing\}$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $A-\{a,b\}=\{\{a,b\},\varnothing\}$。
+		\item $A-\varnothing=A$。
+		\item $A-\{\varnothing\}=\{a,b,\{a,b\}\}$。
+		\item $\{\{a,b\}\}-A=\varnothing$。
+		\item $\varnothing-A=\varnothing$。
+		\item $\{\varnothing\}-A=\varnothing$。
+	\end{enumerate}
+	
+	\item 设 $A^c=U-A$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $(A-B)-C=(A\cap B^c)\cap C^c=A\cap(B\cup C)^c=A-(B\cup C)$。
+		\item $(A-B)-C=A\cap B^c\cap C^c=A\cap C^c\cap B^c=(A-C)-B$。
+		\item 左端为 $A\cap B^c\cap C^c$。右端为
+		\[
+			(A-C)-(B-C)=(A\cap C^c)\cap(B\cap C^c)^c
+			=A\cap C^c\cap(B^c\cup C)
+			=A\cap B^c\cap C^c,
+		\]
+		故两边相等。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 由 $A-B=B$ 知 $B=A-B$，故 $B\subseteq A$ 且 $B\cap(A-B)=\varnothing$。但 $A-B=B$，所以 $B\cap B=\varnothing$，即 $B=\varnothing$。再由 $A-\varnothing=A=B$ 得 $A=\varnothing$。故 $A=B=\varnothing$。
+		\item 若 $A-B=B-A$，记其为 $S$。由 $S\subseteq A$ 且 $S\subseteq B$，同时 $S=A-B$ 与 $B$ 不交，故 $S=S\cap B=\varnothing$。因此 $A-B=B-A=\varnothing$，即 $A\subseteq B$ 且 $B\subseteq A$，所以 $A=B$。
+	\end{enumerate}
+	
+	\item 由并集的定义直接验证：
+	\[
+		x\in\bigcup_{i=1}^{n}A_i
+		\iff \exists i\in\{1,\ldots,n\},\ x\in A_i
+		\iff x\in\Bigl(\bigcup_{i=1}^{n-1}A_i\Bigr)\cup A_n.
+	\]
+	故 $\displaystyle\bigcup_{i=1}^{n}A_i=\Bigl(\bigcup_{i=1}^{n-1}A_i\Bigr)\cup A_n$。
+	
+	\item 定理 3 为
+	\[
+		A\triangle B=(A\cap B^c)\cup(A^c\cap B)=(A\cup B)-(A\cap B).
+	\]
+	对任意 $x$，
+	\[
+		x\in(A\cap B^c)\cup(A^c\cap B)
+		\iff (x\in A,\ x\notin B)\ \text{或}\ (x\notin A,\ x\in B),
+	\]
+	即 $x$ 恰属于 $A,B$ 中的一个。而
+	\[
+		x\in(A\cup B)-(A\cap B)
+		\iff x\in A\cup B\ \text{且}\ x\notin A\cap B,
+	\]
+	同样表示 $x$ 恰属于 $A,B$ 中的一个。故两个表达式都等于 $A\triangle B$。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $A\subseteq B$，则对任意 $x$，$x\in A\cup B$ 当且仅当 $x\in B$（$A$ 的部分已包含于 $B$），故 $A\cup B=B$；同理 $A\cap B=A$。
+		\item 设 $x\in B^c$，即 $x\notin B$。若 $x\in A$，则由 $A\subseteq B$ 得 $x\in B$，矛盾，故 $x\notin A$，即 $x\in A^c$。因此 $B^c\subseteq A^c$。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item $A=\{0,1\}$，$B=\{1,2\}$，故
+	\[
+		A\times B=\{(0,1),(0,2),(1,1),(1,2)\},
+	\]
+	\[
+		B\times A=\{(1,0),(1,1),(2,0),(2,1)\},
+	\]
+	而 $\varnothing\times A=A\times\varnothing=\varnothing$。
+	
+	\item $\mathcal P(A)=\{\varnothing,\{a\},\{b\},\{a,b\}\}$，所以
+	\[
+		\mathcal P(A)\times A
+		=\{(\varnothing,a),(\varnothing,b),(\{a\},a),(\{a\},b),
+		(\{b\},a),(\{b\},b),(\{a,b\},a),(\{a,b\},b)\}.
+	\]
+	
+	\item 若 $A\ne\varnothing$ 且 $B\ne\varnothing$，取 $a\in A$，$b\in B$，则 $(a,b)\in A\times B$，与 $A\times B=\varnothing$ 矛盾。反之，若 $A=\varnothing$ 或 $B=\varnothing$，则不存在有序对 $(a,b)$ 同时满足 $a\in A$、$b\in B$，故 $A\times B=\varnothing$。
+	
+	\item 不一定。例如取 $A=\varnothing$，$B=\{1\}$，$C=\{1\}$，$D=\varnothing$，则
+	\[
+		A\times B=\varnothing=C\times D,
+	\]
+	但 $A\ne C$。若 $B,D$ 均非空，则等式 $A\times B=C\times D$ 可以推出 $A=C$ 且 $B=D$。
+\end{enumerate}
+
+\subsection{习题五}
+
+设 $A=\{\infty\cdot a,4\cdot b,c,2\cdot d\}$，$B=\{3\cdot a,2\cdot b,4\cdot c,d\}$。多重集的并、交按重数取最大值、最小值，差按重数作非负差，和按重数相加，于是
+\[
+	A\cup B=\{\infty\cdot a,4\cdot b,4\cdot c,2\cdot d\},
+\]
+\[
+	A\cap B=\{3\cdot a,2\cdot b,c,d\},
+\]
+\[
+	A-B=\{\infty\cdot a,2\cdot b,d\},
+\]
+\[
+	A+B=\{\infty\cdot a,6\cdot b,5\cdot c,3\cdot d\}.
+\]
+
+% ===== 第2部分 =====
 \section{第二章 \quad 关系}
 
 \subsection{习题一}
@@ -2536,7 +2726,697 @@
 \end{enumerate}
 
 % ===== 第12部分 =====
+\section{第十二章 \quad 网络、匹配与独立集}
 
+\subsection{习题二}
+
+\begin{enumerate}
+	\item 记 $f(S,T)=\sum_{u\in S,v\in T}f(u,v)$。对 $X\subseteq V$，有
+	\[
+		\sum_{v\in X}\bigl[f(v,V)-f(V,v)\bigr]
+		=\sum_{v\in X}\left(\sum_{u\in V}f(v,u)-\sum_{u\in V}f(u,v)\right).
+	\]
+	等式右端中，两个端点都在 $X$ 内的弧，其流出量在某一项中作正、在另一项中作负，相互抵消；只剩下一端在 $X$、另一端在 $V-X$ 的弧。于是
+	\[
+		\sum_{v\in X}\bigl[f(v,V)-f(V,v)\bigr]
+		=\sum_{\substack{u\in X\\w\in V-X}}f(u,w)-\sum_{\substack{u\in V-X\\w\in X}}f(u,w)
+		=f(X,V-X)-f(V-X,X).
+	\]
+	
+	\item 设网络中不存在有向 $x$-$y$ 路。令 $X$ 为从源点 $x$ 沿有向路可达的顶点集合，则 $y\notin X$。由 $X$ 的定义，不存在从 $X$ 指向 $V-X$ 的弧，否则该弧的终点也可从 $x$ 到达，应属于 $X$。故割 $(X,V-X)$ 的容量为
+	\[
+		c(X,V-X)=\sum_{\substack{u\in X\\v\in V-X}}c(u,v)=0.
+	\]
+	由最大流最小割定理，最大流的值等于最小割的容量，而任一割的容量非负，所以最大流的最小割容量均为 $0$，从而最大流的值也为 $0$。
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 假设树 $T$ 有两个不同的完美匹配 $M,N$，则对称差 $M\triangle N$ 非空，且其中每个顶点度数都是 $0$ 或 $2$，故 $M\triangle N$ 含有圈。但 $T$ 是树，不含圈，矛盾。因此树至多有一个完美匹配。
+	
+	\item 记 $o(T-v)$ 为 $T-v$ 的奇数阶连通分支数。
+	
+	先设 $T$ 有完美匹配 $M$。任取 $v\in V(T)$，$v$ 在 $M$ 中恰有一个匹配邻点 $u$。删去 $v$ 后，$T-v$ 中含 $u$ 的那个分支，除 $u$ 外的顶点都被 $M$ 匹配，故该分支是奇数阶的；其余分支都被 $M$ 完美匹配，故都是偶数阶的。因此 $o(T-v)=1$。
+	
+	反之，设对任意 $v\in V(T)$ 都有 $o(T-v)=1$。对 $|V(T)|$ 归纳。由于 $o(T-v)=1$ 为奇数，而 $T-v$ 的阶为 $|V(T)|-1$，故 $|V(T)|$ 为偶数。$|V(T)|=2$ 时结论显然。设 $|V(T)|\ge4$，取 $T$ 的一片树叶 $\ell$，设其邻点为 $u$。在 $T-u$ 中，分支 $\{\ell\}$ 是奇数阶的；由 $o(T-u)=1$ 知，$T-\{\ell,u\}$ 的其余每个连通分支 $C$ 都是偶数阶的。
+	
+	对每个这样的分支 $C$ 及任意 $w\in C$，在 $T-w$ 中，包含 $u$ 和 $\ell$ 的那个分支的阶为 $|V(T)|-|C|$，与 $|C|$ 同为偶数；因此除该分支外，$T-w$ 的奇分支恰为 $C-w$ 的奇分支。由 $o(T-w)=1$ 得 $o(C-w)=1$。由归纳假设，每个 $C$ 都有完美匹配。把这些完美匹配与边 $\ell u$ 合在一起，即得 $T$ 的完美匹配。
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item （1）设 $M$ 是匹配，$K$ 是顶点覆盖。对 $M$ 中每条边，$K$ 至少包含它的一个端点。由于 $M$ 中各边互不相交，这些被选出的端点互不相同，故 $|M|\le|K|$。
+	
+	（2）若 $|M|=|K|$，则对任意匹配 $M'$，由（1）有 $|M'|\le|K|=|M|$，故 $M$ 是最大匹配；对任意顶点覆盖 $K'$，由（1）有 $|K'|\ge|M|=|K|$，故 $K$ 是最小覆盖。
+\end{enumerate}
+
+% ===== 第13部分 =====
+\section{第十三章 \quad 组合分析的基本原理}
+
+\subsection{习题}
+
+\begin{enumerate}
+	\item $10!$ 中因子 $5$ 的个数为 $\lfloor 10/5\rfloor=2$，故末尾有 $2$ 个零。$1000!$ 中因子 $5$ 的个数为
+	\[
+		\left\lfloor\frac{1000}{5}\right\rfloor+
+		\left\lfloor\frac{1000}{25}\right\rfloor+
+		\left\lfloor\frac{1000}{125}\right\rfloor+
+		\left\lfloor\frac{1000}{625}\right\rfloor
+		=200+40+8+1=249,
+	\]
+	故末尾有 $249$ 个零。
+	
+	\item 由组合数公式，
+	\[
+		n\binom{n-1}{r}
+		=n\cdot\frac{(n-1)!}{r!(n-1-r)!}
+		=\frac{n!}{r!(n-r-1)!},
+	\]
+	而
+	\[
+		(r+1)\binom{n}{r+1}
+		=(r+1)\cdot\frac{n!}{(r+1)!(n-r-1)!}
+		=\frac{n!}{r!(n-r-1)!}.
+	\]
+	故等式成立。
+	
+	\item 将 $n$ 个整数按从小到大排列为 $a_1<a_2<\cdots<a_n$。设第一组中最小的数为 $a_i$，第二组中最大的数为 $a_j$，则必须有 $j<i$。固定 $j<i$ 时：
+	\begin{itemize}
+		\item $a_j$ 属于第二组，$a_i$ 属于第一组；
+		\item $a_{j+1},\ldots,a_{i-1}$ 既不能属于第一组（否则第一组最小数小于 $a_i$），也不能属于第二组（否则第二组最大数大于 $a_j$），故都不选；
+		\item $a_1,\ldots,a_{j-1}$ 可各自属于第二组或不选，共 $2^{j-1}$ 种；
+		\item $a_{i+1},\ldots,a_n$ 可各自属于第一组或不选，共 $2^{n-i}$ 种。
+	\end{itemize}
+	方案总数为
+	\[
+		\sum_{1\le j<i\le n}2^{j-1}2^{n-i}
+		=\sum_{d=1}^{n-1}(n-d)2^{d-1}
+		=(n-2)2^{n-1}+1.
+	\]
+	
+	\item 设指定的起始引擎在第一排。点火次序必须两排交错，因此第 $1,3,5$ 个位置放第一排引擎，第 $2,4,6$ 个位置放第二排引擎。除已指定的起始引擎外，第一排其余 $2$ 个引擎可排列 $2!$ 种，第二排 $3$ 个引擎可排列 $3!$ 种，故共有
+	\[
+		2!\cdot3!=12
+	\]
+	种方案。
+	
+	\item 按位数统计 $1$ 到 $999999$ 中数字 $0$ 的个数：
+	\[
+		\begin{array}{c|c}
+			\text{位数} & \text{零的个数}\\ \hline
+			2 & 9\\
+			3 & 9\cdot(2\cdot10^2/10)=180\\
+			4 & 9\cdot(3\cdot10^3/10)=2700\\
+			5 & 9\cdot(4\cdot10^4/10)=36000\\
+			6 & 9\cdot(5\cdot10^5/10)=450000
+		\end{array}
+	\]
+	合计 $9+180+2700+36000+450000=488889$。而 $1000000$ 中还有 $6$ 个零，故总数为
+	\[
+		488889+6=488895.
+	\]
+	
+	\item 排成一排时，男女相间有两种模式：男-女-男-女-$\cdots$ 或女-男-女-男-$\cdots$。每种模式中男女各可排列 $n!$ 种，故有
+	\[
+		2(n!)^2
+	\]
+	种。
+	
+	围成圆桌就坐时，先固定一个男士的位置，其余 $n-1$ 个男士有 $(n-1)!$ 种排法；$n$ 个女士填入男士之间的 $n$ 个空隙，有 $n!$ 种填法，故有
+	\[
+		(n-1)!\,n!
+	\]
+	种。
+	
+	\item 设各盒中球数为 $x_1,\ldots,x_r$，则 $x_i\ge1$ 且 $\sum x_i=n$。令 $y_i=x_i-1$，则 $y_i\ge0$ 且
+	\[
+		\sum_{i=1}^r y_i=n-r.
+	\]
+	非负整数解的个数为
+	\[
+		\binom{(n-r)+r-1}{r-1}=\binom{n-1}{r-1}.
+	\]
+	
+	\item 被 $3$ 和 $5$ 整除，即被 $15$ 整除的数有 $\lfloor500/15\rfloor=33$ 个。其中同时被 $7$ 整除的数为 $105$ 的倍数，有 $\lfloor500/105\rfloor=4$ 个。故所求个数为
+	\[
+		33-4=29.
+	\]
+	
+	\item 用容斥原理。设 $A,B,C$ 分别表示不含字母 $a,b,c$ 的长度为 $n$ 的字符串集合，则所求为
+	\[
+		\begin{aligned}
+			4^n-|A\cup B\cup C|
+			&=4^n-\bigl(3\cdot3^n-3\cdot2^n+1\bigr)\\
+			&=4^n-3\cdot3^n+3\cdot2^n-1.
+		\end{aligned}
+	\]
+	
+	\item 任取一个顶点 $v$，它连向其余 $5$ 个顶点。这 $5$ 条边中至少有 $3$ 条同色，不妨设 $v$ 与 $a,b,c$ 的三条边都是红色。若 $ab,bc,ca$ 中有红边，则它与 $v$ 构成红色三角形；若三条都不是红边，则它们都是蓝边，$abc$ 是蓝色三角形。
+	
+	\item 若存在三个相互认识的人，结论成立。否则，任取一人 $v$，与他相识的人之间必互不认识（否则与 $v$ 构成三人相互认识）。因此 $v$ 若有不少于 $4$ 个熟人，这 $4$ 人便相互不认识，结论成立。否则 $v$ 至多有 $3$ 个熟人，于是其余 $9$ 人中至少有 $6$ 人与 $v$ 互不认识。由第 10 题的结论（任取 $6$ 人，其中必有三人相互认识或三人相互不认识），这 $6$ 人中若有三人相互认识，则已存在三人相互认识；否则有三人相互不认识，再加上 $v$，便得到四人相互不认识。
+	
+	\item 若每个盒子中的球数都不同，因为球数为非负整数，$m$ 个互不相同的非负整数之和至少为
+	\[
+		0+1+\cdots+(m-1)=\frac{m(m-1)}{2},
+	\]
+	与 $n<\frac{m(m-1)}{2}$ 矛盾。故必有两个盒子球数相同。
+	
+	\item 只需考察前 $3$ 周，共 $21$ 天。设这些天里每天下的盘数依次为 $a_1,\ldots,a_{21}$，其中 $a_i\in\{1,2\}$。由于每周不超过 $12$ 盘，三周总数
+	\[
+		S=a_1+\cdots+a_{21}\le 36.
+	\]
+	令
+	\[
+		s_0=0,\qquad s_k=a_1+\cdots+a_k\quad(1\le k\le21).
+	\]
+	共有 $22$ 个整数 $s_0,s_1,\ldots,s_{21}$，按模 $21$ 的余数分类，至多有 $21$ 个余数类。由抽屉原理，必有 $i<j$ 使
+	\[
+		s_i\equiv s_j\pmod{21}.
+	\]
+	于是 $s_j-s_i$ 是 $21$ 的正倍数。又因每天至少下一盘，$s_j>s_i$；且
+	\[
+		s_j-s_i\le s_{21}=S\le36<42,
+	\]
+	故只能有 $s_j-s_i=21$。也就是说，从第 $i+1$ 天到第 $j$ 天这连续若干天里，该棋师恰好下了 $21$ 盘棋。
+\end{enumerate}
+
+% ===== 第14部分 =====
+\section{第十四章 \quad 母函数与递推关系}
+
+\subsection{习题}
+
+\begin{enumerate}
+	\item 设 $G(x)=\sum_{n\ge1}a_nx^n$。由 $a_{n+1}=2a_n+1$（$n\ge1$），两边乘以 $x^{n+1}$ 后对 $n\ge1$ 求和：
+	\[
+		\sum_{n\ge1}a_{n+1}x^{n+1}
+		=2\sum_{n\ge1}a_nx^{n+1}+\sum_{n\ge1}x^{n+1}.
+	\]
+	即
+	\[
+		G(x)-a_1x=2xG(x)+\frac{x^2}{1-x}.
+	\]
+	代入 $a_1=1$，整理得
+	\[
+		G(x)=\frac{x}{(1-x)(1-2x)}.
+	\]
+	部分分式分解：
+	\[
+		\frac{1}{(1-x)(1-2x)}=\frac{-1}{1-x}+\frac{2}{1-2x}.
+	\]
+	故
+	\[
+		G(x)=\frac{2x}{1-2x}-\frac{x}{1-x}
+		=\sum_{n\ge1}2^nx^n-\sum_{n\ge1}x^n.
+	\]
+	比较系数得
+	\[
+		a_n=2^n-1\qquad(n\ge1).
+	\]
+	
+	\item 设 $n$ 位二进制串中不含相邻两个 $0$ 的个数为 $a_n$。按最后一位分类：
+	\begin{itemize}
+		\item 最后一位为 $1$：前面 $n-1$ 位是任一个合格的 $n-1$ 位串，有 $a_{n-1}$ 个；
+		\item 最后一位为 $0$：倒数第二位必须为 $1$，故前 $n-2$ 位是任一个合格的 $n-2$ 位串，有 $a_{n-2}$ 个。
+	\end{itemize}
+	因此
+	\[
+		a_n=a_{n-1}+a_{n-2}\qquad(n\ge3),
+	\]
+	初值为 $a_1=2$（$0,1$），$a_2=3$（$01,10,11$）。若记 Fibonacci 数列满足 $F_1=F_2=1$，$F_{m}=F_{m-1}+F_{m-2}$，则
+	\[
+		a_n=F_{n+2}.
+	\]
+	特别地，$a_0=1$ 也符合 $F_2=1$。
+	
+	\item 设 $a_k$ 为长度为 $k$、不含连续三个相同字母的排列数，字母表大小为 $n$。显然
+	\[
+		a_1=n,\qquad a_2=n^2.
+	\]
+	对 $k\ge3$，按第 $k$ 位与前一位是否相同分类：
+	\begin{itemize}
+		\item 第 $k$ 位与前一位不同：前 $k-1$ 位是任一个合格串，第 $k$ 位有 $n-1$ 种选择，共 $(n-1)a_{k-1}$ 个；
+		\item 第 $k$ 位与前一位相同：此时前 $k-1$ 位的最后一段同字母段长度必须为 $1$（否则第 $k$ 位会形成三个连续相同的字母）。这样的 $k-1$ 位串可由一个合格的 $k-2$ 位串在末尾换一个不同于最后一位的字母得到，共有 $(n-1)a_{k-2}$ 个，而第 $k$ 位只有 $1$ 种选择。
+	\end{itemize}
+	故
+	\[
+		a_k=(n-1)(a_{k-1}+a_{k-2})\qquad(k\ge3),
+	\]
+	初值仍为 $a_1=n,a_2=n^2$。
+	
+	等价地，由递推式 $a_k=(n-1)a_{k-1}+(n-1)a_{k-2}$，其特征方程为
+	\[
+		r^2-(n-1)r-(n-1)=0,
+	\]
+	两根为
+	\[
+		\alpha,\beta=\frac{n-1\pm\sqrt{(n-1)(n+3)}}{2}.
+	\]
+	因此
+	\[
+		a_k=A\alpha^k+B\beta^k,
+	\]
+	其中常数 $A,B$ 由 $a_1=n,a_2=n^2$ 确定（当 $n=1$ 时需单独理解：$k=1,2$ 时 $a_k=1$，$k\ge3$ 时 $a_k=0$）。
+\end{enumerate}
+
+% ===== 第15部分 =====
+\section{第十五章 \quad 命题逻辑}
+
+\subsection{习题一}
+
+\begin{enumerate}
+	\item 判断如下：
+	\begin{enumerate}[label=(\arabic*)]
+		\item “12是素数”是命题，且为假命题。
+		\item “$x+y=2$”含有自由变元，真值随 $x,y$ 而定，不是命题。
+		\item “如果 $f(x)$ 是连续的，则 $f(x)$ 是可导的”中 $f$ 未指定，真值不确定，不是命题。
+		\item “结果对吗？”是疑问句，不是命题。
+		\item “我在说假话”是悖论，不能一致地赋予真值，不是命题。
+		\item “这盆茉莉花真香！”是感叹句，不是命题。
+		\item “存在外星人”是陈述句，有确定的真值（虽目前未知），是命题。
+	\end{enumerate}
+	故是命题的有 (1)、(7)。
+\end{enumerate}
+
+\subsection{习题二}
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 简单命题：$P$“这台机器很好”，$Q$“这台机器很贵”。联结词“但”表示合取，符号化为 $P\land Q$。
+		\item 简单命题：$P$“这座楼房高”，$Q$“这座楼房漂亮”。联结词“既……又……”表示合取，符号化为 $P\land Q$。
+		\item 简单命题：$P$“王平是三好学生”，$Q$“刘利是三好学生”。联结词“与……都”表示合取，符号化为 $P\land Q$。
+		\item 简单命题：$P$“你去”，$Q$“我去”。联结词为蕴涵，符号化为 $\neg P\to\neg Q$。
+		\item 简单命题：$P$“明天下雨”，$Q$“我来”。符号化为 $P\to\neg Q$。
+		\item 简单命题：$P$“我们同他一起干”，$Q$“我们成功”。“只有 $P$ 才 $Q$”表示 $Q\to P$，符号化为 $Q\to P$。
+	\end{enumerate}
+	
+	\item 设 $P$：这本书很有趣；$Q$：这些习题很难；$R$：这门课程使人喜欢。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $P\land Q$。
+		\item $(\neg P\land\neg Q)\to\neg R$。
+		\item $\neg P\land\neg Q\land\neg R$。
+		\item $P\leftrightarrow Q$。
+		\item $(P\lor Q)\land\neg(P\land Q)$。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题三}
+
+\begin{enumerate}
+	\item 指派为 $P=1,\ Q=1,\ R=0,\ S=0$，于是 $\neg R=1,\ \neg S=1$。
+	\begin{enumerate}[label=(\arabic*)]
+		\item $(P\land(Q\land R))\lor\neg((P\lor Q)\land(R\lor S))
+		=0\lor\neg(1\land0)=1$。
+		\item 第一项 $\neg(P\land Q)\lor\neg R=0\lor1=1$，故整个析取式为 $1$。
+		\item 同理，第一项 $\neg(P\land Q)\lor\neg R=1$，故整个公式为 $1$。
+		\item $P=1$，故左端 $P\lor(Q\to(R\land\neg P))=1$；$Q=1$，故右端 $Q\lor\neg S=1$。所以双蕴涵为 $1$。
+	\end{enumerate}
+	四个公式的真值均为 $1$。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 题面右端为 $\lor$ 时该式不是永真式。反例：$P=1,Q=0,R=0$。此时
+		\[
+			((P\lor Q)\to R)=0,\qquad
+			((P\to R)\lor(Q\to R))=0\lor1=1,
+		\]
+		两者不等价。此处应为印刷错误，右端的 $\lor$ 应为 $\land$。修正后
+		\[
+			\begin{aligned}
+				(P\lor Q)\to R
+				&\equiv\neg(P\lor Q)\lor R
+				\equiv(\neg P\land\neg Q)\lor R\\
+				&\equiv(\neg P\lor R)\land(\neg Q\lor R)
+				\equiv(P\to R)\land(Q\to R).
+			\end{aligned}
+		\]
+		故修正后的公式为永真式。
+		\item $P\to(Q\lor R)\equiv\neg P\lor Q\lor R$，而
+		\[
+			\neg R\to(P\to Q)\equiv R\lor\neg P\lor Q,
+		\]
+		二者等价，故原式为永真式。
+		\item 若 $P\to Q$ 与 $R\to Q$ 都成立，且 $P\lor R$ 成立，则由 $P\lor R$ 分情况：若 $P$ 成立，由 $P\to Q$ 得 $Q$；若 $R$ 成立，由 $R\to Q$ 得 $Q$。故 $(P\lor R)\to Q$ 成立。因此
+		\[
+			(P\to Q)\to\bigl((R\to Q)\to((P\lor R)\to Q)\bigr)
+		\]
+		为永真式。
+		\item 两端均等价于 $\neg P\lor\neg Q\lor R$，故为永真式。
+		\item 若 $P\to(Q\to R)$ 与 $P\to Q$ 成立，再设 $P$ 成立，则由 $P\to Q$ 得 $Q$，由 $P\to(Q\to R)$ 得 $Q\to R$，从而得 $R$，所以 $P\to R$。故整个公式为永真式。
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题四}
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 注意
+		\[
+			\neg P\land\neg Q\lor Q\lor P=1
+		\]
+		（若 $P=1$ 或 $Q=1$ 显然；若 $P=Q=0$，则 $\neg P\land\neg Q=1$）。于是原式左端
+		\[
+			\begin{aligned}
+				&\bigl[(\neg P\land\neg Q\land R)\lor(Q\land R)\lor(P\land R)\bigr]
+				\lor(P\land\neg R)\lor(\neg P\land\neg R)\\
+				&=R\land(\neg P\land\neg Q\lor Q\lor P)\lor\neg R\land(P\lor\neg P)\\
+				&=R\land1\lor\neg R=1.
+			\end{aligned}
+		\]
+		\item
+		\[
+			P\to(Q\to P)\equiv\neg P\lor\neg Q\lor P=1,
+		\]
+		\[
+			\neg P\to(P\to Q)\equiv P\lor\neg P\lor Q=1.
+		\]
+		两端都恒为 $1$，故等价。
+		\item
+		\[
+			P\to(Q\lor R)\equiv\neg P\lor Q\lor R
+			\equiv(\neg P\lor Q)\lor(\neg P\lor R)
+			\equiv(P\to Q)\lor(P\to R).
+		\]
+		\item
+		\[
+			(P\to Q)\land(R\to Q)
+			\equiv(\neg P\lor Q)\land(\neg R\lor Q)
+			\equiv Q\lor(\neg P\land\neg R)
+			\equiv Q\lor\neg(P\lor R)
+			\equiv(P\lor R)\to Q.
+		\]
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 吸收律：
+		\[
+			P\lor(P\land Q)\equiv(P\land1)\lor(P\land Q)\equiv P\land(1\lor Q)\equiv P,
+		\]
+		\[
+			P\land(P\lor Q)\equiv(P\lor0)\land(P\lor Q)\equiv P\lor(0\land Q)\equiv P.
+		\]
+		\item 公式 13：
+		\[
+			P\to(Q\to R)\equiv\neg P\lor(\neg Q\lor R)
+			\equiv\neg(P\land Q)\lor R
+			\equiv(P\land Q)\to R.
+		\]
+		\item 公式 14：
+		\[
+			P\to(Q\to R)\equiv\neg P\lor\neg Q\lor R
+			\equiv\neg Q\lor\neg P\lor R
+			\equiv Q\to(P\to R).
+		\]
+		\item 公式 17：
+		\[
+			\begin{aligned}
+				P\leftrightarrow Q
+				&\equiv(P\to Q)\land(Q\to P)\\
+				&\equiv(\neg P\lor Q)\land(\neg Q\lor P)\\
+				&\equiv(\neg P\land\neg Q)\lor(P\land Q).
+			\end{aligned}
+		\]
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{习题五}
+
+\begin{enumerate}
+	\item 把 $\land,\lor$ 互换，$0,1$ 互换，即得对偶式：
+	\begin{enumerate}[label=(\arabic*)]
+		\item $\neg(P\land Q)\lor(R\land1)$。
+		\item $(P\land R)\land\bigl((\neg P\lor Q)\lor(Q\lor\neg R)\lor1\bigr)$。
+		\item $(P\land Q)\lor(\neg1\land0)$。
+	\end{enumerate}
+	
+	\item 定理 1 为：对任意公式 $A$，
+	\[
+		\neg(A^*)\equiv(\neg A)^*,\qquad
+		\neg(A^-)\equiv(\neg A)^-,
+	\]
+	其中 $A^-$ 是把 $A$ 中每个命题变元 $P_i$ 换成 $\neg P_i$ 所得公式。
+	
+	对 $A$ 中联结词个数归纳。无联结词时，$A$ 是 $P_i$、$0$ 或 $1$。若 $A=P_i$，则 $A^*=P_i$，$(\neg A)^*=\neg P_i$，$\neg(A^*)=\neg P_i$；又 $A^-=\neg P_i$，$(\neg A)^-=\neg(\neg P_i)=P_i$，故 $\neg(A^-)=P_i=(\neg A)^-$。$A=0,1$ 时直接验证。
+	
+	设命题对联结词个数不超过 $k$ 的公式成立，考虑联结词个数为 $k+1$ 的 $A$。只需考察 $A=\neg A_1$、$A=A_1\land A_2$、$A=A_1\lor A_2$ 三种情形。
+	\begin{itemize}
+		\item 若 $A=\neg A_1$，则 $A^*=\neg(A_1^*)$，故
+		\[
+			\neg(A^*)=\neg(\neg(A_1^*))=A_1^*
+			=(\neg A)^*.
+		\]
+		同理，由 $A^-=\neg(A_1^-)$ 得
+		\[
+			\neg(A^-)=\neg(\neg(A_1^-))=A_1^-=(\neg A)^-.
+		\]
+		\item 若 $A=A_1\land A_2$，则 $A^*=A_1^*\lor A_2^*$，故
+		\[
+			\neg(A^*)=\neg(A_1^*\lor A_2^*)
+			=\neg(A_1^*)\land\neg(A_2^*)
+			=(\neg A_1)^*\land(\neg A_2)^*
+			=(\neg A_1\lor\neg A_2)^*
+			=(\neg A)^*.
+		\]
+		同理
+		\[
+			\neg(A^-)=\neg(A_1^-\land A_2^-)
+			=\neg(A_1^-)\lor\neg(A_2^-)
+			=(\neg A_1)^-\lor(\neg A_2)^-
+			=(\neg A_1\lor\neg A_2)^-
+			=(\neg A)^-.
+		\]
+		\item 若 $A=A_1\lor A_2$，则 $A^*=A_1^*\land A_2^*$，与上面对称地可得
+		\[
+			\neg(A^*)=(\neg A)^*,\qquad \neg(A^-)=(\neg A)^-.
+		\]
+	\end{itemize}
+	由归纳原理定理 1 成立。
+	
+	\item 先证：对任意公式 $C$ 和任意指派 $v$（这里把它看作各命题变元真值的赋值），若 $\bar v$ 表示把所有命题变元的真值取反所得的指派，则
+	\[
+		C^*(\bar v)=\neg C(v).
+	\]
+	这也可对 $C$ 的结构归纳证明：$C=P_i$ 时，$C^*=P_i$，$\bar v(P_i)=\neg v(P_i)$；$C=\neg C_1$ 时保持取反，结论由归纳假设直接得到；$C=C_1\land C_2$ 时 $C^*=C_1^*\lor C_2^*$，于是
+	\[
+		C^*(\bar v)=\neg C_1(v)\lor\neg C_2(v)=\neg(C_1(v)\land C_2(v))=\neg C(v),
+	\]
+	对 $\lor$ 同理。
+	
+	（1）对任意指派 $v$，
+	\[
+		(B^*\to A^*)(v)
+		=\neg B^*(v)\lor A^*(v)
+		=B(\bar v)\lor\neg A(\bar v)
+		=(A\to B)(\bar v).
+	\]
+	由于 $v\mapsto\bar v$ 是全体指派上的双射，$A\to B$ 永真当且仅当 $B^*\to A^*$ 永真；$A\to B$ 可满足当且仅当 $B^*\to A^*$ 可满足。
+	
+	（2）同样，
+	\[
+		(A^*\leftrightarrow B^*)(v)
+		=\bigl(\neg A(\bar v)\leftrightarrow\neg B(\bar v)\bigr)
+		=(A\leftrightarrow B)(\bar v).
+	\]
+	故 $A\leftrightarrow B$ 与 $A^*\leftrightarrow B^*$ 同永真、同可满足。
+\end{enumerate}
+
+\subsection{习题六}
+
+\begin{enumerate}
+	\item 记 $X=Q\land R$。原式为
+	\[
+		(P\lor Q)\land\neg(\neg P\land(\neg Q\lor\neg R))\lor(\neg P\land\neg Q)\lor(\neg P\land\neg R).
+	\]
+	由德摩根律及分配律，
+	\[
+		\neg(\neg P\land(\neg Q\lor\neg R))
+		\equiv P\lor(Q\land R)=P\lor X.
+	\]
+	于是第一项
+	\[
+		(P\lor Q)\land(P\lor X)
+		\equiv P\lor(Q\land X)
+		\equiv P\lor(Q\land R)=P\lor X.
+	\]
+	后两项为
+	\[
+		\neg P\land(\neg Q\lor\neg R)\equiv\neg P\land\neg(Q\land R)=\neg P\land\neg X.
+	\]
+	故原式等价于
+	\[
+		(P\lor X)\lor(\neg P\land\neg X)
+		\equiv (P\lor X)\lor\neg(P\lor X)\equiv1.
+	\]
+	所以它是永真公式。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			P\land(P\to Q)\equiv P\land(\neg P\lor Q)
+			\equiv(P\land\neg P)\lor(P\land Q)\equiv P\land Q.
+		\]
+		故析取范式和合取范式均可取为 $P\land Q$。
+		\item
+		\[
+			\neg(P\lor Q)\leftrightarrow(\neg P\land Q)
+			\equiv(\neg P\land\neg Q)\leftrightarrow(\neg P\land Q).
+		\]
+		令 $A=\neg P\land\neg Q$，$B=\neg P\land Q$，则 $A\land B=0$，故
+		\[
+			A\leftrightarrow B\equiv(A\land B)\lor(\neg A\land\neg B)
+			\equiv\neg(A\lor B)
+			\equiv\neg(\neg P)=\neg(\neg P)=P.
+		\]
+		故原式等价于 $P$，析取范式和合取范式均可取为 $P$。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 先化简：
+		\[
+			\neg(\neg Q\lor\neg P)\equiv Q\land P,
+		\]
+		\[
+			(P\to Q)\land(Q\land P)\equiv(\neg P\lor Q)\land P\land Q
+			\equiv P\land Q.
+		\]
+		因此
+		\[
+			P\to(P\land Q)\equiv\neg P\lor(P\land Q)\equiv\neg P\lor Q.
+		\]
+		其主析取范式为
+		\[
+			(\neg P\land\neg Q)\lor(\neg P\land Q)\lor(P\land Q),
+		\]
+		主合取范式为
+		\[
+			\neg P\lor Q.
+		\]
+		\item
+		\[
+			\neg Q\to R\equiv Q\lor R,\quad
+			Q\lor(\neg Q\to R)\equiv Q\lor R,
+		\]
+		\[
+			\neg P\to(Q\lor(\neg Q\to R))
+			\equiv P\lor Q\lor R.
+		\]
+		故原式等价于 $P\lor Q\lor R$。其主合取范式为
+		\[
+			P\lor Q\lor R
+		\]
+		（只有一个极大项 $M_{000}$），主析取范式为除 $m_{000}$ 以外的所有 $7$ 个极小项之析取：
+		\[
+			m_{001}\lor m_{010}\lor m_{011}\lor m_{100}\lor m_{101}\lor m_{110}\lor m_{111}.
+		\]
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item 公式为
+		\[
+			\bigl(P\to(Q\land R)\bigr)\land\bigl(\neg P\to(\neg Q\land\neg R)\bigr).
+		\]
+		取 $P=Q=R=1$ 时，$P\to(Q\land R)=1$，$\neg P\to(\neg Q\land\neg R)=0\to0=1$，故公式为真；取 $P=1,Q=1,R=0$ 时，$P\to(Q\land R)=0$，故公式为假。因此它可满足，但既不是永真式也不是永假式。
+		\item
+		\[
+			P\to\bigl(P\land(Q\to P)\bigr)
+			\equiv\neg P\lor\bigl(P\land(\neg Q\lor P)\bigr)
+			\equiv\neg P\lor P
+			\equiv1.
+		\]
+		故它是永真式，因而也是可满足的，不是永假式。
+	\end{enumerate}
+	
+	\item 设 $A$ 是关于变元 $P_1,\ldots,P_n$ 的公式，其主析取范式由若干极小项之析取组成。对任意指派 $\alpha\in\{0,1\}^n$，极小项 $m_\alpha$ 在该指派下为 $1$，而在其他指派下为 $0$。因此，$A$ 的主析取范式中出现 $m_\alpha$ 当且仅当 $A(\alpha)=1$。所以主析取范式所含的极小项集合完全由 $A$ 的真值表唯一确定，从而除极小项的排列次序外，主析取范式是唯一的。主合取范式的唯一性同理（极大项 $M_\alpha$ 出现当且仅当 $A(\alpha)=0$）。
+\end{enumerate}
+
+\subsection{习题七}
+
+\begin{enumerate}
+	\item 定理 1 中 (2) 为：若 $A\Rightarrow B$ 且 $B\Rightarrow A$，则 $A=B$。由蕴含的定义，$A\Rightarrow B$ 表示 $A\to B$ 永真，$B\Rightarrow A$ 表示 $B\to A$ 永真，故 $(A\to B)\land(B\to A)$ 永真，即 $A\leftrightarrow B$ 永真。由等价式定理，$A=B$。
+	
+	\item 设 $\Gamma=\{A_1,\ldots,A_n\}$。
+	
+	若 $\Gamma\vdash A$，则在 $\Gamma\cup\{\neg A\}$ 的演绎中可先依次引入 $\Gamma$ 中的公式，再按原演绎得到 $A$；又 $\neg A$ 是 $\Gamma\cup\{\neg A\}$ 的前提，故可引入 $\neg A$。由 $A$ 与 $\neg A$ 可推出 $A\land\neg A$，即推出 $R\land\neg R$（取 $R=A$）。
+	
+	反之，若 $\Gamma\cup\{\neg A\}\vdash R\land\neg R$，由附加条件规则（或演绎定理），有
+	\[
+		\Gamma\vdash\neg A\to(R\land\neg R).
+	\]
+	又 $(R\land\neg R)$ 为永假式，故
+	\[
+		\bigl(\neg A\to(R\land\neg R)\bigr)\to A
+	\]
+	是永真式。于是由分离规则，$\Gamma\vdash A$。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*)]
+		\item
+		\[
+			\begin{array}{lll}
+				1.&C\lor D&P\\
+				2.&(C\lor D)\to\neg H&P\\
+				3.&\neg H&MP(1,2)\\
+				4.&\neg H\to(A\land\neg B)&P\\
+				5.&A\land\neg B&MP(3,4)\\
+				6.&(A\land\neg B)\to(R\lor S)&P\\
+				7.&R\lor S&MP(5,6)
+			\end{array}
+		\]
+		\item
+		\[
+			\begin{array}{lll}
+				1.&P\lor Q&P\\
+				2.&P\to M&P\\
+				3.&\neg M&P\\
+				4.&\neg P&M T(2,3)\\
+				5.&Q&DS(1,4)\\
+				6.&Q\to R&P\\
+				7.&R&MP(5,6)\\
+				8.&R\land(P\lor Q)&\text{合取}(7,1)
+			\end{array}
+		\]
+		其中 MT 为否定后件式，DS 为析取三段论，均为可引用的逻辑结果。
+		\item 使用附加条件规则，先附加前提 $P$，证明 $S$：
+		\[
+			\begin{array}{lll}
+				1.&P&\text{附加前提}\\
+				2.&\neg P\lor Q&P\\
+				3.&Q&DS(1,2)\\
+				4.&\neg Q\lor R&P\\
+				5.&R&DS(3,4)\\
+				6.&R\to S&P\\
+				7.&S&MP(5,6)
+			\end{array}
+		\]
+		由附加条件规则，原集合可演绎出 $P\to S$。
+	\end{enumerate}
+	
+	\item 取两个简单命题：
+	\[
+		P:\text{你是天使},\qquad Q:\text{左边的路通天堂}.
+	\]
+	向其中任意一个问：
+	\[
+		\text{“$P$ 当且仅当 $Q$，对吗？”}
+	\]
+	即问公式 $P\leftrightarrow Q$ 是否为真。
+	
+	若被问者是天使，则 $P=1$，他如实回答，回答“对”当且仅当 $Q=1$，即左边的路通天堂。
+	
+	若被问者是魔鬼，则 $P=0$，此时 $P\leftrightarrow Q\equiv\neg Q$。魔鬼永远说假话：当 $Q=1$ 时 $P\leftrightarrow Q$ 为假，魔鬼答“对”；当 $Q=0$ 时 $P\leftrightarrow Q$ 为真，魔鬼答“错”。因此魔鬼回答“对”当且仅当 $Q=1$。
+	
+	无论被问者是谁，回答“对”等价于左边的路通天堂；回答“错”则走右边的路。
+\end{enumerate}
+
+% ===== 第16部分 =====
+\section{第十六章 \quad 谓词逻辑}
 
 \subsection{习题一}
 
