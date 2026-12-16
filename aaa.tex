@@ -21,10 +21,10 @@
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.7em,labelwidth=2.2em,labelsep=0.5em,align=left,itemsep=0.8em]
 
 \item 由
-\[
+$
 R=\{\langle0,1\rangle,\langle1,0\rangle,\langle1,2\rangle,\langle1,3\rangle,
 \langle2,1\rangle,\langle2,2\rangle,\langle2,3\rangle,\langle3,1\rangle,\langle3,2\rangle\}
-\]
+$
 可知，关系图中有有向边 \(x\to y\) 当且仅当 \(\langle x,y\rangle\in R\)。顶点 \(2\) 处有自环。
 
 \begin{center}
@@ -46,7 +46,7 @@ R=\{\langle0,1\rangle,\langle1,0\rangle,\langle1,2\rangle,\langle1,3\rangle,
 \end{center}
 
 按 \(0,1,2,3\) 的顺序，关系矩阵为
-\[
+$
 M_R=
 \begin{pmatrix}
 	0&1&0&0\\
@@ -54,14 +54,14 @@ M_R=
 	0&1&1&1\\
 	0&1&1&0
 \end{pmatrix}.
-\]
+$
 
 \medskip
 \item 由 \(2\le x+y\le4\)，逐对检验得
-\[
+$
 R=\{\langle1,1\rangle,\langle1,2\rangle,\langle1,3\rangle,
 \langle2,1\rangle,\langle2,2\rangle,\langle3,1\rangle\}.
-\]
+$
 关系图如下，左侧为 \(A\) 中元素，右侧为 \(B\) 中元素。
 
 \begin{center}
@@ -86,7 +86,7 @@ R=\{\langle1,1\rangle,\langle1,2\rangle,\langle1,3\rangle,
 \end{center}
 
 按行 \(1,2,3,4,5\)、列 \(1,2,3\) 的顺序，关系矩阵为
-\[
+$
 M_R=
 \begin{pmatrix}
 	1&1&1\\
@@ -95,23 +95,23 @@ M_R=
 	0&0&0\\
 	0&0&0
 \end{pmatrix}.
-\]
+$
 
 \medskip
 \item 按复合关系的定义
-\[
+$
 \langle x,z\rangle\in R\circ S
 \iff \exists y\in X,\ \langle x,y\rangle\in R\ \text{且}\ \langle y,z\rangle\in S.
-\]
+$
 由 \(R=\{\langle a,a\rangle,\langle a,b\rangle,\langle b,d\rangle\}\)，
 \(S=\{\langle a,b\rangle,\langle b,c\rangle,\langle b,d\rangle,\langle c,d\rangle\}\)，逐项复合得
-\[
+$
 R\circ S=\{\langle a,b\rangle,\langle a,c\rangle,\langle a,d\rangle\}.
-\]
+$
 其中 \(\langle a,b\rangle\) 来自 \(aRa\) 与 \(aSb\)，\(\langle a,c\rangle\) 来自 \(aRb\) 与 \(bSc\)，\(\langle a,d\rangle\) 来自 \(aRb\) 与 \(bSd\)；而 \(bRd\) 在 \(S\) 中没有以 \(d\) 为起点的后继。
 
 按 \(a,b,c,d\) 的顺序，有
-\[
+$
 M_R=
 \begin{pmatrix}
 	1&1&0&0\\
@@ -127,9 +127,9 @@ M_S=
 	0&0&0&1\\
 	0&0&0&0
 \end{pmatrix},
-\]
+$
 并且
-\[
+$
 M_{R\circ S}=M_RM_S=
 \begin{pmatrix}
 	0&1&1&1\\
@@ -137,7 +137,7 @@ M_{R\circ S}=M_RM_S=
 	0&0&0&0\\
 	0&0&0&0
 \end{pmatrix},
-\]
+$
 这里的矩阵乘法为布尔乘法。
 
 \medskip
@@ -148,9 +148,9 @@ M_{R\circ S}=M_RM_S=
 	\item 不对称性：若 \(\langle x,y\rangle\in R\)，则 \(x>y^2\ge y\)，故 \(x>y\)；因此不可能同时有 \(y>x^2\ge x\)。所以 \(R\) 不对称，从而也不可能是对称的。
 	\item 反对称性：若 \(\langle x,y\rangle\in R\) 且 \(\langle y,x\rangle\in R\)，则由上一条可得 \(x>y\) 且 \(y>x\)，矛盾。因此不存在互逆的非对角元素对，\(R\) 反对称。
 	\item 传递性：若 \(\langle x,y\rangle\in R\)、\(\langle y,z\rangle\in R\)，则
-	\[
+	$
 		x>y^2> (z^2)^2=z^4\ge z^2
-	\]
+	$
 	（因为 \(y>z^2\)，且 \(z\ge1\)），故 \(\langle x,z\rangle\in R\)。所以 \(R\) 传递。
 	\item 不自反：例如 \(1>1^2\) 不成立，故 \(\langle1,1\rangle\notin R\)。不对称：\(\langle2,1\rangle\in R\)，但 \(\langle1,2\rangle\notin R\)。
 \end{enumerate}
@@ -167,9 +167,9 @@ M_{R\circ S}=M_RM_S=
 
 \medskip
 \item \(A=\{1,2,3\}\times\{1,2,3,4\}\)。关系 \(R\) 定义为
-\[
+$
 (x,y)R(u,v)\iff |x-y|=|u-v|.
-\]
+$
 令 \(f(x,y)=|x-y|\)，则 \(R\) 正是“\(f\) 的值相等”的关系。
 
 自反性：对任意 \((x,y)\in A\)，\(|x-y|=|x-y|\)，故 \((x,y)R(x,y)\)。
@@ -177,50 +177,50 @@ M_{R\circ S}=M_RM_S=
 对称性：若 \((x,y)R(u,v)\)，则 \(|x-y|=|u-v|\)，即 \(|u-v|=|x-y|\)，故 \((u,v)R(x,y)\)。
 
 传递性：若 \((x,y)R(u,v)\) 且 \((u,v)R(p,q)\)，则
-\[
+$
 |x-y|=|u-v|,\qquad |u-v|=|p-q|,
-\]
+$
 从而 \(|x-y|=|p-q|\)，即 \((x,y)R(p,q)\)。
 
 因此 \(R\) 是 \(A\) 上的等价关系。按 \(d=|x-y|\) 的取值分类，\(d\in\{0,1,2,3\}\)，等价类为
-\[
+$
 \begin{aligned}
 \bigl[(1,1)\bigr]_R&=\{(1,1),(2,2),(3,3)\},\\
 \bigl[(1,2)\bigr]_R&=\{(1,2),(2,1),(2,3),(3,2),(3,4)\},\\
 \bigl[(1,3)\bigr]_R&=\{(1,3),(2,4),(3,1)\},\\
 \bigl[(1,4)\bigr]_R&=\{(1,4)\}.
 \end{aligned}
-\]
+$
 所以由 \(R\) 诱导的划分为
-\[
+$
 A/R=\Bigl\{
 \{(1,1),(2,2),(3,3)\},\
 \{(1,2),(2,1),(2,3),(3,2),(3,4)\},\
 \{(1,3),(2,4),(3,1)\},\
 \{(1,4)\}
 \Bigr\}.
-\]
+$
 
 \medskip
 \item 由划分产生的等价关系为该划分各块上的完全关系之并：
-\[
+$
 R=(A_1\times A_1)\cup(A_2\times A_2)\cup(A_3\times A_3).
-\]
+$
 代入 \(A_1=\{1,2,3\}\)、\(A_2=\{4,5\}\)、\(A_3=\{6\}\)，得
-\[
+$
 \begin{aligned}
 R={}&\{\langle1,1\rangle,\langle1,2\rangle,\langle1,3\rangle,
 \langle2,1\rangle,\langle2,2\rangle,\langle2,3\rangle,
 \langle3,1\rangle,\langle3,2\rangle,\langle3,3\rangle\}\\
 &\cup\{\langle4,4\rangle,\langle4,5\rangle,\langle5,4\rangle,\langle5,5\rangle,\langle6,6\rangle\}.
 \end{aligned}
-\]
+$
 
 \medskip
 \item \(A=\{3,5,9,15,24,45\}\)，按整除关系，覆盖关系为
-\[
+$
 3\prec9,\quad 3\prec15,\quad 3\prec24,\quad 5\prec15,\quad 9\prec45,\quad 15\prec45.
-\]
+$
 哈斯图如下。
 
 \begin{center}
@@ -249,15 +249,15 @@ R={}&\{\langle1,1\rangle,\langle1,2\rangle,\langle1,3\rangle,
 
 \medskip
 \item 由
-\[
+$
 R=\{\langle a,b\rangle,\langle a,c\rangle,\langle a,d\rangle,\langle a,e\rangle,
 \langle b,e\rangle,\langle c,e\rangle,\langle d,e\rangle\}\cup I_A
-\]
+$
 可得如下答案。
 
 \begin{enumerate}[label=(\arabic*),leftmargin=2.5em,itemsep=0pt,topsep=2pt]
 	\item 按 \(a,b,c,d,e\) 的顺序，关系矩阵为
-	\[
+	$
 	M_R=
 	\begin{pmatrix}
 		1&1&1&1&1\\
@@ -266,7 +266,7 @@ R=\{\langle a,b\rangle,\langle a,c\rangle,\langle a,d\rangle,\langle a,e\rangle,
 		0&0&0&1&1\\
 		0&0&0&0&1
 	\end{pmatrix}.
-	\]
+	$
 	关系图如下（每个顶点都有自环）：
 	\begin{center}
 	\begin{tikzpicture}[>=Stealth,->,every node/.style={circle,draw,minimum size=7mm,inner sep=1pt,font=\small}]
@@ -295,15 +295,15 @@ R=\{\langle a,b\rangle,\langle a,c\rangle,\langle a,d\rangle,\langle a,e\rangle,
 		\item 自反性：\(I_A\subseteq R\)，故对任意 \(x\in A\)，\(\langle x,x\rangle\in R\)。
 		\item 反对称性：令 \(f(a)=0\)，\(f(b)=f(c)=f(d)=1\)，\(f(e)=2\)。对任意 \(x\ne y\)，若 \(\langle x,y\rangle\in R\)，则 \(f(x)<f(y)\)。若同时有 \(\langle y,x\rangle\in R\)，则又有 \(f(y)<f(x)\)，矛盾。因此 \(\langle x,y\rangle,\langle y,x\rangle\in R\) 时必有 \(x=y\)，故 \(R\) 反对称。
 		\item 传递性：若 \(\langle x,y\rangle,\langle y,z\rangle\in R\) 中有一个是对角元，则显然 \(\langle x,z\rangle\in R\)。若二者都不是对角元，则唯一可能的复合链是
-		\[
+		$
 			a\to b\to e,\qquad a\to c\to e,\qquad a\to d\to e,
-		\]
+		$
 		而 \(\langle a,e\rangle\in R\)，故仍有 \(\langle x,z\rangle\in R\)。因此 \(R\) 传递。
 	\end{enumerate}
 	所以 \(R\) 是 \(A\) 上的偏序关系。其覆盖关系为
-	\[
+	$
 	a\prec b,\quad a\prec c,\quad a\prec d,\quad b\prec e,\quad c\prec e,\quad d\prec e,
-	\]
+	$
 	而 \(\langle a,e\rangle\) 是传递关系，不必在哈斯图中画出。哈斯图如下：
 	\begin{center}
 	\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,minimum size=7mm,inner sep=1pt,font=\small}]
