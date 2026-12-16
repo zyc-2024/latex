@@ -18,7 +18,7 @@
 
 \section*{关系}
 
-\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.7em,labelwidth=2.2em,labelsep=0.5em,align=left,itemsep=0.8em]
+\begin{enumerate}
 
 \item 由
 $
@@ -148,11 +148,11 @@ $
 \medskip
 \item 设 $R,S$ 都是非空集合 $A$ 上的自反关系，则对任意 $x\in A$，都有 $\langle x,x\rangle\in R$ 且 $\langle x,x\rangle\in S$。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em,itemsep=0pt,topsep=2pt]
-	\item 成立。对任意 $x\in A$，$\langle x,x\rangle\in R\subseteq R\cup S$，故 $R\cup S$ 自反。
-	\item 成立。对任意 $x\in A$，$\langle x,x\rangle\in R\cap S$，故 $R\cap S$ 自反。
-	\item 成立。对任意 $x\in A$，$\langle x,x\rangle$ 同时属于 $R$ 和 $S$，因此不属于对称差 $R\oplus S$。所以 $R\oplus S$ 中没有对角元，是反自反的。
-	\item 不成立。由于对任意 $x\in A$ 都有 $\langle x,x\rangle\in S$，故 $\langle x,x\rangle\notin R-S$，即 $R-S$ 实际上不含任何对角元，是反自反的，不是自反的。例如取 $A=\{1\}$，$R=S=\{\langle1,1\rangle\}$，则 $R-S=\varnothing$，不自反。
+\begin{enumerate}[label=(\arabic*)]
+	\item 成立
+	\item 成立
+	\item 成立
+	\item 不成立
 \end{enumerate}
 
 \medskip
