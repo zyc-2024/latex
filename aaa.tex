@@ -232,15 +232,10 @@ $
 \end{enumerate}
 
 \medskip
-\item 由
-$
-R=\{\langle a,b\rangle,\langle a,c\rangle,\langle a,d\rangle,\langle a,e\rangle,
-\langle b,e\rangle,\langle c,e\rangle,\langle d,e\rangle\}\cup I_A
-$
-可得如下答案。
+\item 
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em,itemsep=0pt,topsep=2pt]
-	\item 按 $a,b,c,d,e$ 的顺序，关系矩阵为
+\begin{enumerate}[label=(\arabic*)]
+	\item$ $\\
 	$
 	M_R=
 	\begin{pmatrix}
@@ -251,7 +246,7 @@ $
 		0&0&0&0&1
 	\end{pmatrix}.
 	$
-	关系图如下（每个顶点都有自环）：
+	
 	\begin{center}
 	\begin{tikzpicture}[>=Stealth,->,every node/.style={circle,draw,minimum size=7mm,inner sep=1pt,font=\small}]
 		\node (a) at (0,0) {$a$};
@@ -274,8 +269,8 @@ $
 	\end{tikzpicture}
 	\end{center}
 
-	\item 证明 $R$ 是偏序关系：
-	\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=0pt,topsep=2pt]
+	\item 
+	\begin{enumerate}
 		\item 自反性：$I_A\subseteq R$，故对任意 $x\in A$，$\langle x,x\rangle\in R$。
 		\item 反对称性：令 $f(a)=0$，$f(b)=f(c)=f(d)=1$，$f(e)=2$。对任意 $x\ne y$，若 $\langle x,y\rangle\in R$，则 $f(x)<f(y)$。若同时有 $\langle y,x\rangle\in R$，则又有 $f(y)<f(x)$，矛盾。因此 $\langle x,y\rangle,\langle y,x\rangle\in R$ 时必有 $x=y$，故 $R$ 反对称。
 		\item 传递性：若 $\langle x,y\rangle,\langle y,z\rangle\in R$ 中有一个是对角元，则显然 $\langle x,z\rangle\in R$。若二者都不是对角元，则唯一可能的复合链是
