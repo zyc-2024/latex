@@ -1,0 +1,325 @@
+\documentclass{article}
+\usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsthm}
+\usepgfplotslibrary{polar,colormaps,colorbrewer}
+\pgfplotsset{compat=1.16}
+\newsavebox{\bbox}
+\usetikzlibrary{calc,decorations.markings,positioning,intersections,arrows,shapes.geometric,through,decorations.pathmorphing,arrows.meta,quotes,mindmap,shapes.symbols,shapes.arrows,automata,angles,3d,trees,shadows,automata,arrows,shapes.callouts,patterns,scopes,math}
+\usepackage[a4paper, left=25mm, right=25mm, top=30mm, bottom=30mm]{geometry}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\allowdisplaybreaks
+
+\title{标题}
+\date{\today}
+\author{zyc}
+
+\begin{document}
+\maketitle
+
+\section*{关系}
+
+\noindent\textbf{7.}\quad 解：由
+\[
+R=\{\langle0,1\rangle,\langle1,0\rangle,\langle1,2\rangle,\langle1,3\rangle,
+\langle2,1\rangle,\langle2,2\rangle,\langle2,3\rangle,\langle3,1\rangle,\langle3,2\rangle\}
+\]
+可知，关系图中有有向边 \(x\to y\) 当且仅当 \(\langle x,y\rangle\in R\)。顶点 \(2\) 处有自环。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,->,every node/.style={circle,draw,minimum size=7mm,inner sep=1pt,font=\small}]
+	\node (n0) at (-2,1) {$0$};
+	\node (n1) at (0,2) {$1$};
+	\node (n2) at (2,1) {$2$};
+	\node (n3) at (0,0) {$3$};
+	\draw[->] (n0) edge[bend left=18] (n1);
+	\draw[->] (n1) edge[bend left=18] (n0);
+	\draw[->] (n1) edge[bend left=18] (n2);
+	\draw[->] (n2) edge[bend left=18] (n1);
+	\draw[->] (n1) edge[bend left=18] (n3);
+	\draw[->] (n3) edge[bend left=18] (n1);
+	\draw[->] (n2) edge[bend left=18] (n3);
+	\draw[->] (n3) edge[bend left=18] (n2);
+	\draw[->] (n2) edge[loop right] (n2);
+\end{tikzpicture}
+\end{center}
+
+按 \(0,1,2,3\) 的顺序，关系矩阵为
+\[
+M_R=
+\begin{pmatrix}
+	0&1&0&0\\
+	1&0&1&1\\
+	0&1&1&1\\
+	0&1&1&0
+\end{pmatrix}.
+\]
+
+\medskip
+\noindent\textbf{9.}\quad 解：由 \(2\le x+y\le4\)，逐对检验得
+\[
+R=\{\langle1,1\rangle,\langle1,2\rangle,\langle1,3\rangle,
+\langle2,1\rangle,\langle2,2\rangle,\langle3,1\rangle\}.
+\]
+关系图如下，左侧为 \(A\) 中元素，右侧为 \(B\) 中元素。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,->,every node/.style={circle,draw,minimum size=6mm,inner sep=1pt,font=\small}]
+	\node[draw=none,font=\small] at (-0.9,3.2) {$A$};
+	\node[draw=none,font=\small] at (4.9,3.2) {$B$};
+	\node (a1) at (0,2.6) {$1$};
+	\node (a2) at (0,1.4) {$2$};
+	\node (a3) at (0,0.2) {$3$};
+	\node (a4) at (0,-1.0) {$4$};
+	\node (a5) at (0,-2.2) {$5$};
+	\node (b1) at (4,1.8) {$1$};
+	\node (b2) at (4,0.7) {$2$};
+	\node (b3) at (4,-0.4) {$3$};
+	\draw[->] (a1) -- (b1);
+	\draw[->] (a1) -- (b2);
+	\draw[->] (a1) -- (b3);
+	\draw[->] (a2) -- (b1);
+	\draw[->] (a2) -- (b2);
+	\draw[->] (a3) -- (b1);
+\end{tikzpicture}
+\end{center}
+
+按行 \(1,2,3,4,5\)、列 \(1,2,3\) 的顺序，关系矩阵为
+\[
+M_R=
+\begin{pmatrix}
+	1&1&1\\
+	1&1&0\\
+	1&0&0\\
+	0&0&0\\
+	0&0&0
+\end{pmatrix}.
+\]
+
+\medskip
+\noindent\textbf{11.}\quad 解：按复合关系的定义
+\[
+\langle x,z\rangle\in R\circ S
+\iff \exists y\in X,\ \langle x,y\rangle\in R\ \text{且}\ \langle y,z\rangle\in S.
+\]
+由 \(R=\{\langle a,a\rangle,\langle a,b\rangle,\langle b,d\rangle\}\)，
+\(S=\{\langle a,b\rangle,\langle b,c\rangle,\langle b,d\rangle,\langle c,d\rangle\}\)，逐项复合得
+\[
+R\circ S=\{\langle a,b\rangle,\langle a,c\rangle,\langle a,d\rangle\}.
+\]
+其中 \(\langle a,b\rangle\) 来自 \(aRa\) 与 \(aSb\)，\(\langle a,c\rangle\) 来自 \(aRb\) 与 \(bSc\)，\(\langle a,d\rangle\) 来自 \(aRb\) 与 \(bSd\)；而 \(bRd\) 在 \(S\) 中没有以 \(d\) 为起点的后继。
+
+按 \(a,b,c,d\) 的顺序，有
+\[
+M_R=
+\begin{pmatrix}
+	1&1&0&0\\
+	0&0&0&1\\
+	0&0&0&0\\
+	0&0&0&0
+\end{pmatrix},
+\qquad
+M_S=
+\begin{pmatrix}
+	0&1&0&0\\
+	0&0&1&1\\
+	0&0&0&1\\
+	0&0&0&0
+\end{pmatrix},
+\]
+并且
+\[
+M_{R\circ S}=M_RM_S=
+\begin{pmatrix}
+	0&1&1&1\\
+	0&0&0&0\\
+	0&0&0&0\\
+	0&0&0&0
+\end{pmatrix},
+\]
+这里的矩阵乘法为布尔乘法。
+
+\medskip
+\noindent\textbf{17.}\quad 解：\(R\) 具有反自反性、反对称性和传递性；不具有自反性和对称性（实际上它是不对称的）。
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.5em,itemsep=0pt,topsep=2pt]
+	\item 反自反性：对任意 \(x\in S\)，因为 \(x\ge1\)，所以 \(x^2\ge x\)，从而 \(x>x^2\) 不成立，即 \(\langle x,x\rangle\notin R\)。
+	\item 不对称性：若 \(\langle x,y\rangle\in R\)，则 \(x>y^2\ge y\)，故 \(x>y\)；因此不可能同时有 \(y>x^2\ge x\)。所以 \(R\) 不对称，从而也不可能是对称的。
+	\item 反对称性：若 \(\langle x,y\rangle\in R\) 且 \(\langle y,x\rangle\in R\)，则由上一条可得 \(x>y\) 且 \(y>x\)，矛盾。因此不存在互逆的非对角元素对，\(R\) 反对称。
+	\item 传递性：若 \(\langle x,y\rangle\in R\)、\(\langle y,z\rangle\in R\)，则
+	\[
+		x>y^2> (z^2)^2=z^4\ge z^2
+	\]
+	（因为 \(y>z^2\)，且 \(z\ge1\)），故 \(\langle x,z\rangle\in R\)。所以 \(R\) 传递。
+	\item 不自反：例如 \(1>1^2\) 不成立，故 \(\langle1,1\rangle\notin R\)。不对称：\(\langle2,1\rangle\in R\)，但 \(\langle1,2\rangle\notin R\)。
+\end{enumerate}
+
+\medskip
+\noindent\textbf{20.}\quad 解：设 \(R,S\) 都是非空集合 \(A\) 上的自反关系，则对任意 \(x\in A\)，都有 \(\langle x,x\rangle\in R\) 且 \(\langle x,x\rangle\in S\)。
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.5em,itemsep=0pt,topsep=2pt]
+	\item 成立。对任意 \(x\in A\)，\(\langle x,x\rangle\in R\subseteq R\cup S\)，故 \(R\cup S\) 自反。
+	\item 成立。对任意 \(x\in A\)，\(\langle x,x\rangle\in R\cap S\)，故 \(R\cap S\) 自反。
+	\item 成立。对任意 \(x\in A\)，\(\langle x,x\rangle\) 同时属于 \(R\) 和 \(S\)，因此不属于对称差 \(R\oplus S\)。所以 \(R\oplus S\) 中没有对角元，是反自反的。
+	\item 不成立。由于对任意 \(x\in A\) 都有 \(\langle x,x\rangle\in S\)，故 \(\langle x,x\rangle\notin R-S\)，即 \(R-S\) 实际上不含任何对角元，是反自反的，不是自反的。例如取 \(A=\{1\}\)，\(R=S=\{\langle1,1\rangle\}\)，则 \(R-S=\varnothing\)，不自反。
+\end{enumerate}
+
+\medskip
+\noindent\textbf{37.}\quad 解：\(A=\{1,2,3\}\times\{1,2,3,4\}\)。关系 \(R\) 定义为
+\[
+(x,y)R(u,v)\iff |x-y|=|u-v|.
+\]
+令 \(f(x,y)=|x-y|\)，则 \(R\) 正是“\(f\) 的值相等”的关系。
+
+自反性：对任意 \((x,y)\in A\)，\(|x-y|=|x-y|\)，故 \((x,y)R(x,y)\)。
+
+对称性：若 \((x,y)R(u,v)\)，则 \(|x-y|=|u-v|\)，即 \(|u-v|=|x-y|\)，故 \((u,v)R(x,y)\)。
+
+传递性：若 \((x,y)R(u,v)\) 且 \((u,v)R(p,q)\)，则
+\[
+|x-y|=|u-v|,\qquad |u-v|=|p-q|,
+\]
+从而 \(|x-y|=|p-q|\)，即 \((x,y)R(p,q)\)。
+
+因此 \(R\) 是 \(A\) 上的等价关系。按 \(d=|x-y|\) 的取值分类，\(d\in\{0,1,2,3\}\)，等价类为
+\[
+\begin{aligned}
+\bigl[(1,1)\bigr]_R&=\{(1,1),(2,2),(3,3)\},\\
+\bigl[(1,2)\bigr]_R&=\{(1,2),(2,1),(2,3),(3,2),(3,4)\},\\
+\bigl[(1,3)\bigr]_R&=\{(1,3),(2,4),(3,1)\},\\
+\bigl[(1,4)\bigr]_R&=\{(1,4)\}.
+\end{aligned}
+\]
+所以由 \(R\) 诱导的划分为
+\[
+A/R=\Bigl\{
+\{(1,1),(2,2),(3,3)\},\
+\{(1,2),(2,1),(2,3),(3,2),(3,4)\},\
+\{(1,3),(2,4),(3,1)\},\
+\{(1,4)\}
+\Bigr\}.
+\]
+
+\medskip
+\noindent\textbf{38.}\quad 解：由划分产生的等价关系为该划分各块上的完全关系之并：
+\[
+R=(A_1\times A_1)\cup(A_2\times A_2)\cup(A_3\times A_3).
+\]
+代入 \(A_1=\{1,2,3\}\)、\(A_2=\{4,5\}\)、\(A_3=\{6\}\)，得
+\[
+\begin{aligned}
+R={}&\{\langle1,1\rangle,\langle1,2\rangle,\langle1,3\rangle,
+\langle2,1\rangle,\langle2,2\rangle,\langle2,3\rangle,
+\langle3,1\rangle,\langle3,2\rangle,\langle3,3\rangle\}\\
+&\cup\{\langle4,4\rangle,\langle4,5\rangle,\langle5,4\rangle,\langle5,5\rangle,\langle6,6\rangle\}.
+\end{aligned}
+\]
+
+\medskip
+\noindent\textbf{43.}\quad 解：\(A=\{3,5,9,15,24,45\}\)，按整除关系，覆盖关系为
+\[
+3\prec9,\quad 3\prec15,\quad 3\prec24,\quad 5\prec15,\quad 9\prec45,\quad 15\prec45.
+\]
+哈斯图如下。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,minimum size=7mm,inner sep=1pt,font=\small}]
+	\node (n3) at (0,0) {$3$};
+	\node (n5) at (2,0) {$5$};
+	\node (n24) at (-3.6,1.4) {$24$};
+	\node (n9) at (-2.1,1.5) {$9$};
+	\node (n15) at (0.9,1.5) {$15$};
+	\node (n45) at (-1.0,3.0) {$45$};
+	\draw (n3)--(n9);
+	\draw (n3)--(n24);
+	\draw (n3)--(n15);
+	\draw (n5)--(n15);
+	\draw (n9)--(n45);
+	\draw (n15)--(n45);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.5em,itemsep=0pt,topsep=2pt]
+	\item 极大元为 \(24,45\)；极小元为 \(3,5\)。
+	\item 不存在最大元，也不存在最小元。因为 \(24\) 与 \(45\) 不可比较，\(3\) 与 \(5\) 也不可比较。
+	\item \(\{3,5\}\) 的上界是同时被 \(3\) 和 \(5\) 整除的元素，即 \(15,45\)；其中最小上界为 \(15\)。
+	\item \(\{15,45\}\) 的下界是同时整除 \(15\) 和 \(45\) 的元素，即 \(3,5,15\)；其中最大下界为 \(15\)。
+\end{enumerate}
+
+\medskip
+\noindent\textbf{44.}\quad 解：由
+\[
+R=\{\langle a,b\rangle,\langle a,c\rangle,\langle a,d\rangle,\langle a,e\rangle,
+\langle b,e\rangle,\langle c,e\rangle,\langle d,e\rangle\}\cup I_A
+\]
+可得如下答案。
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.5em,itemsep=0pt,topsep=2pt]
+	\item 按 \(a,b,c,d,e\) 的顺序，关系矩阵为
+	\[
+	M_R=
+	\begin{pmatrix}
+		1&1&1&1&1\\
+		0&1&0&0&1\\
+		0&0&1&0&1\\
+		0&0&0&1&1\\
+		0&0&0&0&1
+	\end{pmatrix}.
+	\]
+	关系图如下（每个顶点都有自环）：
+	\begin{center}
+	\begin{tikzpicture}[>=Stealth,->,every node/.style={circle,draw,minimum size=7mm,inner sep=1pt,font=\small}]
+		\node (a) at (0,0) {$a$};
+		\node (b) at (-3,1.5) {$b$};
+		\node (c) at (-1,1.3) {$c$};
+		\node (d) at (1,1.7) {$d$};
+		\node (e) at (0,3) {$e$};
+		\draw[->] (a) -- (b);
+		\draw[->] (a) -- (c);
+		\draw[->] (a) -- (d);
+		\draw[->] (a) -- (e);
+		\draw[->] (b) -- (e);
+		\draw[->] (c) -- (e);
+		\draw[->] (d) -- (e);
+		\draw[->] (a) edge[loop below] (a);
+		\draw[->] (b) edge[loop left] (b);
+		\draw[->] (c) edge[loop left] (c);
+		\draw[->] (d) edge[loop right] (d);
+		\draw[->] (e) edge[loop above] (e);
+	\end{tikzpicture}
+	\end{center}
+
+	\item 证明 \(R\) 是偏序关系：
+	\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=0pt,topsep=2pt]
+		\item 自反性：\(I_A\subseteq R\)，故对任意 \(x\in A\)，\(\langle x,x\rangle\in R\)。
+		\item 反对称性：令 \(f(a)=0\)，\(f(b)=f(c)=f(d)=1\)，\(f(e)=2\)。对任意 \(x\ne y\)，若 \(\langle x,y\rangle\in R\)，则 \(f(x)<f(y)\)。若同时有 \(\langle y,x\rangle\in R\)，则又有 \(f(y)<f(x)\)，矛盾。因此 \(\langle x,y\rangle,\langle y,x\rangle\in R\) 时必有 \(x=y\)，故 \(R\) 反对称。
+		\item 传递性：若 \(\langle x,y\rangle,\langle y,z\rangle\in R\) 中有一个是对角元，则显然 \(\langle x,z\rangle\in R\)。若二者都不是对角元，则唯一可能的复合链是
+		\[
+			a\to b\to e,\qquad a\to c\to e,\qquad a\to d\to e,
+		\]
+		而 \(\langle a,e\rangle\in R\)，故仍有 \(\langle x,z\rangle\in R\)。因此 \(R\) 传递。
+	\end{enumerate}
+	所以 \(R\) 是 \(A\) 上的偏序关系。其覆盖关系为
+	\[
+	a\prec b,\quad a\prec c,\quad a\prec d,\quad b\prec e,\quad c\prec e,\quad d\prec e,
+	\]
+	而 \(\langle a,e\rangle\) 是传递关系，不必在哈斯图中画出。哈斯图如下：
+	\begin{center}
+	\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,minimum size=7mm,inner sep=1pt,font=\small}]
+		\node (a) at (0,0) {$a$};
+		\node (b) at (-2,1.4) {$b$};
+		\node (c) at (0,1.4) {$c$};
+		\node (d) at (2,1.4) {$d$};
+		\node (e) at (0,2.8) {$e$};
+		\draw (a)--(b);
+		\draw (a)--(c);
+		\draw (a)--(d);
+		\draw (b)--(e);
+		\draw (c)--(e);
+		\draw (d)--(e);
+	\end{tikzpicture}
+	\end{center}
+
+	\item \(A\) 的最大元为 \(e\)，最小元为 \(a\)；极大元为 \(e\)，极小元为 \(a\)；\(A\) 的最小上界为 \(e\)，最大下界为 \(a\)。
+\end{enumerate}
+
+\end{document}
