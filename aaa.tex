@@ -271,19 +271,15 @@ $
 
 	\item 
 	\begin{enumerate}
-		\item 自反性：$I_A\subseteq R$，故对任意 $x\in A$，$\langle x,x\rangle\in R$。
-		\item 反对称性：令 $f(a)=0$，$f(b)=f(c)=f(d)=1$，$f(e)=2$。对任意 $x\ne y$，若 $\langle x,y\rangle\in R$，则 $f(x)<f(y)$。若同时有 $\langle y,x\rangle\in R$，则又有 $f(y)<f(x)$，矛盾。因此 $\langle x,y\rangle,\langle y,x\rangle\in R$ 时必有 $x=y$，故 $R$ 反对称。
+		\item 自反性：$I_A\subseteq R$，故对任意 $x\in A$，$\langle x,x\rangle\in R$
+		\item 反对称性：令 $f(a)=0$，$f(b)=f(c)=f(d)=1$，$f(e)=2$。对任意 $x\ne y$，若 $\langle x,y\rangle\in R$，则 $f(x)<f(y)$。若同时有 $\langle y,x\rangle\in R$，则又有 $f(y)<f(x)$，矛盾。因此 $\langle x,y\rangle,\langle y,x\rangle\in R$ 时必有 $x=y$，故 $R$ 反对称
 		\item 传递性：若 $\langle x,y\rangle,\langle y,z\rangle\in R$ 中有一个是对角元，则显然 $\langle x,z\rangle\in R$。若二者都不是对角元，则唯一可能的复合链是
 		$
 			a\to b\to e,\qquad a\to c\to e,\qquad a\to d\to e,
 		$
-		而 $\langle a,e\rangle\in R$，故仍有 $\langle x,z\rangle\in R$。因此 $R$ 传递。
+		而 $\langle a,e\rangle\in R$，故仍有 $\langle x,z\rangle\in R$。因此 $R$ 传递
 	\end{enumerate}
-	所以 $R$ 是 $A$ 上的偏序关系。其覆盖关系为
-	$
-	a\prec b,\quad a\prec c,\quad a\prec d,\quad b\prec e,\quad c\prec e,\quad d\prec e,
-	$
-	而 $\langle a,e\rangle$ 是传递关系，不必在哈斯图中画出。哈斯图如下：
+	所以 $R$ 是 $A$ 上的偏序关系，哈斯图：
 	\begin{center}
 	\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,minimum size=7mm,inner sep=1pt,font=\small}]
 		\node (a) at (0,0) {$a$};
@@ -300,7 +296,9 @@ $
 	\end{tikzpicture}
 	\end{center}
 
-	\item $A$ 的最大元为 $e$，最小元为 $a$；极大元为 $e$，极小元为 $a$；$A$ 的最小上界为 $e$，最大下界为 $a$。
+	\item 最大元： $e$，最小元： $a$；\\
+	极大元： $e$，极小元： $a$；\\
+	最小上界： $e$，最大下界： $a$
 \end{enumerate}
 
 \end{enumerate}
