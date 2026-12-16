@@ -60,7 +60,7 @@ $
 \item 由
 $
 R=\{\langle1,1\rangle,\langle1,2\rangle,\langle1,3\rangle,
-\langle2,1\rangle,\langle2,2\rangle,\langle3,1\rangle\}.
+\langle2,1\rangle,\langle2,2\rangle,\langle3,1\rangle\}
 $，得
 
 \begin{center}
@@ -84,7 +84,7 @@ $，得
 \end{tikzpicture}
 \end{center}
 
-按行 \(1,2,3,4,5\)、列 \(1,2,3\) 的顺序，关系矩阵为
+
 $
 M_R=
 \begin{pmatrix}
@@ -97,19 +97,11 @@ M_R=
 $
 
 \medskip
-\item 按复合关系的定义
-$
-\langle x,z\rangle\in R\circ S
-\iff \exists y\in X,\ \langle x,y\rangle\in R\ \text{且}\ \langle y,z\rangle\in S.
-$
-由 \(R=\{\langle a,a\rangle,\langle a,b\rangle,\langle b,d\rangle\}\)，
-\(S=\{\langle a,b\rangle,\langle b,c\rangle,\langle b,d\rangle,\langle c,d\rangle\}\)，逐项复合得
+\item 由复合关系的定义得
 $
 R\circ S=\{\langle a,b\rangle,\langle a,c\rangle,\langle a,d\rangle\}.
 $
-其中 \(\langle a,b\rangle\) 来自 \(aRa\) 与 \(aSb\)，\(\langle a,c\rangle\) 来自 \(aRb\) 与 \(bSc\)，\(\langle a,d\rangle\) 来自 \(aRb\) 与 \(bSd\)；而 \(bRd\) 在 \(S\) 中没有以 \(d\) 为起点的后继。
-
-按 \(a,b,c,d\) 的顺序，有
+，有
 $
 M_R=
 \begin{pmatrix}
