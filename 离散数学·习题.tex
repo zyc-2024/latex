@@ -1,5 +1,9 @@
+% !TeX program = xelatex
 \documentclass{article}
 \usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsthm}
+% 使用 XeLaTeX 编译；STIX Two Math 提供完整的 Unicode 数学符号映射，保证文字可正常选中
+\usepackage{unicode-math}
+\setmathfont{STIX Two Math}
 \usepgfplotslibrary{polar,colormaps,colorbrewer}
 \pgfplotsset{compat=1.16}
 \newsavebox{\bbox}
