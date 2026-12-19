@@ -307,7 +307,7 @@
 		\item 不一定。反例：\(A=\varnothing\)，\(B=\{1\}\)，\(C=\varnothing\)，则 \(A\times B=\varnothing\subseteq A\times C=\varnothing\)，但 \(B\nsubseteq C\)。若 \(A\neq\varnothing\)，则由投影可得 \(B\subseteq C\)。
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item
 			\begin{proof}
 				\(\langle x,y\rangle\in(A\cap B)\times(C\cap D)\iff x\in A\cap B\land y\in C\cap D\iff (x\in A\land y\in C)\land(x\in B\land y\in D)\iff\langle x,y\rangle\in(A\times C)\cap(B\times D)\)。
@@ -316,7 +316,7 @@
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item 假；反例 \(A=\{1\},B=C=\varnothing\)。
 			\item 真；按元素验证分配律即可。
 			\item 真；取 \(A=\varnothing\)。
@@ -335,7 +335,7 @@
 		\item 设 \(A=\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\},\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}\}\)。包含关系为链：\(\varnothing\subseteq\{\varnothing\}\subseteq\{\varnothing,\{\varnothing\}\}\subseteq\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}\)，并包括各元素与自身的包含关系。
 	
 	\item \(A=\{1,2,4,6\}\)。
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item \(R=A\times A-\{\langle1,1\rangle\}\)。
 		\item \(R=\{\langle1,2\rangle,\langle2,1\rangle\}\)。
 		\item \(R=\{\langle1,1\rangle,\langle2,1\rangle,\langle4,1\rangle,\langle6,1\rangle,\langle2,2\rangle,\langle4,2\rangle,\langle4,4\rangle,\langle6,6\rangle\}\)。
@@ -343,7 +343,7 @@
 	\end{enumerate}
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item \(\langle2,6\rangle,\langle3,17\rangle\) 属于 \(R\cup S\)；\(\langle2,1\rangle,\langle0,0\rangle\) 不属于。
 		\item 只有 \(\langle2,12\rangle\) 属于 \(R\cap S\)。
 		\item 三个有序对均不属于 \(\sim R\)，因为 \(1\mid5,2\mid8,3\mid15\)。
@@ -368,7 +368,7 @@
 	\item 定理7.5原文未在题图中给出，无法逐条对应；按关系闭包定义证明即可。
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item
 		\begin{proof}
 			\(\langle x,y\rangle\in(R_1\cup R_2)^{-1}\iff\langle y,x\rangle\in R_1\cup R_2\iff\langle y,x\rangle\in R_1\lor\langle y,x\rangle\in R_2\iff\langle x,y\rangle\in R_1^{-1}\cup R_2^{-1}\)。
@@ -384,7 +384,7 @@
 	\item 边集：\(1\to3,1\to4,2\to3,2\to4,3\to4\)。性质：反自反、反对称、传递。
 	
 	\item 图7.11各关系矩阵（行列为 \(1,2,3\)）与主要性质如下：
-	\begin{enumerate}[label=(\alph*),leftmargin=*]
+	\begin{enumerate}[label=(\alph*)]
 		\item \(M=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}\)，自反、反对称、不传递。
 		\item \(M=\begin{pmatrix}1&1&1\\0&0&1\\0&0&0\end{pmatrix}\)，非自反、反对称、传递。
 		\item \(M=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\)，等价关系。
@@ -411,7 +411,7 @@
 	\end{proof}
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item
 		\begin{proof}
 			\(R\) 对称 \(\iff R^{-1}=R\iff R\cup R^{-1}=R\iff s(R)=R\)。
@@ -428,7 +428,7 @@
 	\end{proof}
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item
 		\begin{proof}
 			若 \(R\) 自反，则 \(I\subseteq R\subseteq s(R)\)，故 \(s(R)\) 自反；又 \(I\subseteq R\subseteq t(R)\)，故 \(t(R)\) 自反。
@@ -442,7 +442,7 @@
 	\item \(R=I_A\cup(\{2,3,4\}\times\{2,3,4\})\)；\(R\circ R^{-1}=R\circ R=R\)；\(R\) 的传递闭包为 \(R\)。
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item 不是；不自反。
 		\item 不是；不传递，反例 \(\langle1,3\rangle,\langle3,2\rangle\in R\)，但 \(\langle1,2\rangle\notin R\)。
 		\item 不是；偶数不自反。
@@ -453,7 +453,7 @@
 	\item 等价类为 \(\{a,b\}\)，\(\{c,d\}\)。关系图：\(a\leftrightarrow b\) 且各有自环，\(c\leftrightarrow d\) 且各有自环。
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item 是划分。
 		\item 是划分。
 	\end{enumerate}
@@ -461,7 +461,7 @@
 	\item 一般不构成划分。反例 \(A=\{1,2\}\)，\(P(A)-\{\varnothing\}=\{\{1\},\{2\},\{1,2\}\}\)，其中 \(\{1\}\) 与 \(\{1,2\}\) 相交，不满足两两不交。
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item
 		\begin{proof}
 			条件等价于 \(u-v=x-y\)。自反：\(u-v=u-v\)；对称：若 \(u-v=x-y\)，则 \(x-y=u-v\)；传递：若 \(u-v=x-y\) 且 \(x-y=p-q\)，则 \(u-v=p-q\)。
@@ -482,7 +482,7 @@
 	\end{proof}
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item
 		\begin{proof}
 			自反：\(b=b\)；对称：\(b=d\Rightarrow d=b\)；传递：\(b=d\land d=f\Rightarrow b=f\)。
@@ -491,7 +491,7 @@
 	\end{enumerate}
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item
 		\begin{proof}
 			自反：\(a+b=a+b\)；对称：\(a+b=c+d\Rightarrow c+d=a+b\)；传递：\(a+b=c+d\land c+d=e+f\Rightarrow a+b=e+f\)。
@@ -505,26 +505,26 @@
 	\end{proof}
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item 覆盖关系：\(1\prec2,1\prec3,2\prec4,2\prec6,3\prec6,4\prec8,4\prec12,6\prec12,8\prec24,12\prec24\)。
 		\item 覆盖关系：\(1\prec2,1\prec3,1\prec5,1\prec7,1\prec11,2\prec4,2\prec6,2\prec10,3\prec6,3\prec9,4\prec8,4\prec12,5\prec10,6\prec12\)。
 	\end{enumerate}
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item \(A=\{1,2,3,4,5\}\)，覆盖 \(1\prec3,2\prec4,3\prec5,4\prec5\)。
 		\item \(A=\{a,b,c,d,e,f\}\)，覆盖 \(a\prec b,c\prec d,e\prec f\)，三条链互不可比。
 		\item \(A=\{1,2,3,4,5\}\)，覆盖 \(1\prec2,1\prec3,2\prec4,3\prec4,4\prec5\)。
 	\end{enumerate}
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item \(A=\{a,b,c,d,e,f,g\}\)，覆盖 \(a\prec b,a\prec c,b\prec d,b\prec e,c\prec f,c\prec g\)；偏序为这些覆盖关系的自反传递闭包。
 		\item \(A=\{a,b,c,d,e,f,g\}\)，覆盖 \(a\prec b,a\prec c,a\prec d,a\prec e,d\prec f,e\prec f\)；\(g\) 为孤立点。
 	\end{enumerate}
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item 哈斯图：底 \(a\)，上一层 \(b,c,d\)，顶 \(e\)，\(f\) 孤立；覆盖 \(a\prec b,c,d\)，\(b,c,d\prec e\)。极大元 \(e,f\)，极小元 \(a,f\)，无最大元、无最小元。
 		\item 哈斯图：链 \(c\prec d\)，\(a,b,e\) 孤立。极大元 \(d,a,b,e\)，极小元 \(c,a,b,e\)，无最大元、无最小元。
 	\end{enumerate}
@@ -537,7 +537,7 @@
 	\end{proof}
 	
 	\item
-	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+	\begin{enumerate}[label=(\arabic*)]
 		\item
 		\begin{proof}
 			自反：\(xRx\Rightarrow xSx\)；反对称：\(xSy\land ySx\Rightarrow yRx\land xRy\Rightarrow x=y\)；传递：\(xSy\land ySz\Rightarrow yRx\land zRy\Rightarrow zRx\Rightarrow xSz\)。
@@ -560,7 +560,7 @@
 		\item \(B^A=\{\langle1,a\rangle,\langle2,a\rangle\}\)，\(\{\langle1,a\rangle,\langle2,b\rangle\}\)，\(\{\langle1,a\rangle,\langle2,c\rangle\}\)，\(\{\langle1,b\rangle,\langle2,a\rangle\}\)，\(\{\langle1,b\rangle,\langle2,b\rangle\}\)，\(\{\langle1,b\rangle,\langle2,c\rangle\}\)，\(\{\langle1,c\rangle,\langle2,a\rangle\}\)，\(\{\langle1,c\rangle,\langle2,b\rangle\}\)，\(\{\langle1,c\rangle,\langle2,c\rangle\}\)。
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item 双射，反函数为 \(f^{-1}(y)=y\)；\(f(A)=\{8\}\)，\(f^{-1}(B)=\{4\}\)。
 			\item 双射，反函数为 \(f^{-1}(y)=\log_2 y\)；\(f(A)=\{2\}\)，\(f^{-1}(B)=\{0,1\}\)。
 			\item 单射但不满射，不是双射；\(f(A)=\{\langle5,6\rangle\}\)，\(f^{-1}(B)=\{2\}\)。
@@ -572,7 +572,7 @@
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item 单射，不满射，非双射。
 			\item 不满射，不单射，非双射。
 			\item 不满射，不单射，非双射。
@@ -584,7 +584,7 @@
 		\item \((1)\) 真；\((2)\) 假；\((3)\) 假；\((4)\) 假。
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item 是函数；不单射，不满射，非双射。
 			\item 按 \(\mathbb N\) 含 \(0\)，\(x=0\) 无定义，不是函数；若约定 \(\mathbb N\) 为正整数，则单射不满射，非双射。
 			\item 是函数；不单射，满射，非双射。
@@ -597,7 +597,7 @@
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item 例如 \(f(a)=f(b)=0,f(c)=0,f(d)=1\)。
 			\item 例如 \(f(a)=0,f(b)=1,f(c)=2,f(d)=0\)。
 			\item 不能，因为 \(|A|>|B|\)，单射函数不存在。
@@ -609,14 +609,14 @@
 		\item 双射函数有 \(n!\) 个；单射函数有 \(n!\) 个。
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item 不单射，不满射，非双射。
 			\item \(A=\{\langle0,2\rangle,\langle1,1\rangle,\langle2,0\rangle\}\)。
 			\item \(B=\{3,5,7\}\)。
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item 是函数；不单射，不满射，非双射。
 			\item 不是从 \(\mathbb R\) 到 \(\mathbb R\) 的函数，因为 \(x<0\) 无定义。
 			\item 不是从 \(\mathbb R\) 到 \(\mathbb R\) 的函数，因为 \(x=0\) 无定义。
@@ -625,7 +625,7 @@
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item
 			\begin{proof}
 				若 \(y\in f(A\cap B)\)，则存在 \(x\in A\cap B\) 使 \(f(x)=y\)。于是 \(x\in A\) 且 \(x\in B\)，故 \(y\in f(A)\) 且 \(y\in f(B)\)，所以 \(y\in f(A)\cap f(B)\)。因此 \(f(A\cap B)\subseteq f(A)\cap f(B)\)。
@@ -635,7 +635,7 @@
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item \(g(2)=[2]_n=\{x\in\mathbb Z\mid x\equiv2\pmod n\}\)，\(g(0)=[0]_n=\{x\in\mathbb Z\mid x\equiv0\pmod n\}\)。
 			\item \(g\) 总是满射；一般不是单射。\(g\) 为单射当且仅当 \(R=I_A\)。
 			\item \(g\) 为双射当且仅当 \(R=I_A\)。
@@ -652,27 +652,27 @@
 		\item \(f\circ f:n\mapsto n+2\)，\(g\circ f:n\mapsto2n+2\)，\(f\circ g:n\mapsto2n+1\)，\(h\circ g:n\mapsto0\)，\(g\circ h\) 在 \(n\) 为偶数时为 \(0\)、在 \(n\) 为奇数时为 \(2\)，\(h\circ g\circ f:n\mapsto0\)。
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item \(g\circ f:x\mapsto x^2+2\)，\(f\circ g:x\mapsto x^2+8x+14\)。
 			\item 二者均不单射、不满射、非双射。
 			\item \(f\) 无反函数；\(g\) 有反函数 \(g^{-1}(y)=y-4\)；\(h\) 有反函数 \(h^{-1}(y)=\sqrt[3]{y+1}\)。
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item \(f\circ g\)：奇数 \(x\) 时值为 \(4\)；偶数时，\(x=0,2,4,6,8\) 分别对应 \(1,2,3,4,0\)，\(x\ge10\) 时值为 \(x/2\)。
 			\item 满射，不单射，非双射。
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item 单射，不满射。
 			\item 不存在从 \(\mathbb N\times\mathbb N\) 到 \(\mathbb N\) 的全局反函数；在 \(\operatorname{ran}f\) 上可取 \(f^{-1}(\langle x,x+1\rangle)=x\)。
 			\item \(\operatorname{ran}f=\{\langle x,x+1\rangle\mid x\in\mathbb N\}\)。
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item \(f(\mathbb Z)=\{0,1,\ldots,n-1\}\)。
 			\item \(\mathbb Z/R=\{[0]_n,[1]_n,\ldots,[n-1]_n\}\)，其中 \([k]_n=\{x\in\mathbb Z\mid x\equiv k\pmod n\}\)。
 		\end{enumerate}
@@ -680,7 +680,7 @@
 		\item \(R/E_1=\{\{x\in\mathbb R\mid x\ge0\},\{x\in\mathbb R\mid x<0\}\}\)；\(R/E_2=\{\{x\}\mid x\in\mathbb R\}\)；\(R/E_3=\{\mathbb Z,\mathbb R-\mathbb Z\}\)；\(R/E_4=\{\mathbb R\}\)。
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item \(f(1)=a,f(2)=b,f(3)=c\)。
 			\item \(f(x)=2x\)。
 			\item \(f(x)=-x-1\)。
@@ -693,7 +693,7 @@
 		\end{proof}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item
 			\begin{proof}
 				若 \(f(x_1)=f(x_2)\)，则 \(g(f(x_1))=g(f(x_2))\)。由 \(g\circ f\) 为单射得 \(x_1=x_2\)，故 \(f\) 是单射。
@@ -740,7 +740,7 @@
 		\item 例如取 \(A=\varnothing\)，\(B=\{0\}\)，\(C=\{0,1\}\)，它们都是 \(\mathbb N\) 的真子集，且基数均严格小于 \(\mathbb N\) 的基数。
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item \(3\cup6=6\)，\(2\cap5=2\)。
 			\item \(4-3=\{3\}\)，\(3\oplus1=\{1,2\}\)。
 			\item \(\bigcup4=3\)，\(\bigcap1=0\)。
@@ -748,7 +748,7 @@
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item \(|A|=3\)。
 			\item \(|B|=\aleph_0\)。
 			\item \(|C|=\aleph_0\)。
@@ -758,7 +758,7 @@
 		\end{enumerate}
 		
 		\item
-		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\begin{enumerate}[label=(\arabic*)]
 			\item
 			\begin{proof}
 				若 \(A,B\) 可数，可分别枚举为 \(A=\{a_1,a_2,\ldots\}\)、\(B=\{b_1,b_2,\ldots\}\)（有限时补空项）。则 \(A\cup B\) 可按 \(a_1,b_1,a_2,b_2,\ldots\) 枚举，故 \(A\cup B\) 可数。
