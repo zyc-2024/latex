@@ -297,4 +297,258 @@
 		\end{enumerate}
 		
 	\end{enumerate}
+	
+	\section{Chap 7}
+	
+	\begin{enumerate}[label=\arabic*.,leftmargin=*]
+		
+		\item \(A=\{\varnothing,\{\varnothing\}\}\)，\(P(A)=\{\varnothing,\{\varnothing\},\{\{\varnothing\}\},\{\varnothing,\{\varnothing\}\}\}\)。故 \(A\times P(A)=\{\langle\varnothing,\varnothing\rangle,\langle\varnothing,\{\varnothing\}\rangle,\langle\varnothing,\{\{\varnothing\}\}\rangle,\langle\varnothing,\{\varnothing,\{\varnothing\}\}\rangle,\langle\{\varnothing\},\varnothing\rangle,\langle\{\varnothing\},\{\varnothing\}\rangle,\langle\{\varnothing\},\{\{\varnothing\}\}\rangle,\langle\{\varnothing\},\{\varnothing,\{\varnothing\}\}\rangle\}\)。
+		
+		\item 不一定。反例：\(A=\varnothing\)，\(B=\{1\}\)，\(C=\varnothing\)，则 \(A\times B=\varnothing\subseteq A\times C=\varnothing\)，但 \(B\nsubseteq C\)。若 \(A\neq\varnothing\)，则由投影可得 \(B\subseteq C\)。
+		
+		\item
+		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+			\item
+			\begin{proof}
+				\(\langle x,y\rangle\in(A\cap B)\times(C\cap D)\iff x\in A\cap B\land y\in C\cap D\iff (x\in A\land y\in C)\land(x\in B\land y\in D)\iff\langle x,y\rangle\in(A\times C)\cap(B\times D)\)。
+			\end{proof}
+			\item \((A\cup B)\times(C\cup D)=(A\times C)\cup(B\times D)\) 不成立。反例：\(A=C=\{1\}\)，\(B=D=\{2\}\)，则 \(\langle1,2\rangle\in(A\cup B)\times(C\cup D)\)，但 \(\langle1,2\rangle\notin(A\times C)\cup(B\times D)\)。\((A-B)\times(C-D)=(A\times C)-(B\times D)\) 不成立。反例：\(A=\{1\},B=\{1\},C=\{1\},D=\varnothing\)，左边为 \(\varnothing\)，右边为 \(\{\langle1,1\rangle\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*),leftmargin=*]
+			\item 假；反例 \(A=\{1\},B=C=\varnothing\)。
+			\item 真；按元素验证分配律即可。
+			\item 真；取 \(A=\varnothing\)。
+			\item 假；反例 \(A=\{1\}\)，\(P(A)\times P(A)\) 的元素是二元有序对，而 \(P(A\times A)\) 的元素是 \(A\times A\) 的子集。
+		\end{enumerate}
+		
+		\item
+		\begin{proof}
+			若 \(A=\varnothing\)，则 \(B\times B=\varnothing\)，故 \(B=\varnothing\)。若 \(A\neq\varnothing\)，任取 \(a\in A\)，由 \(A\times A=B\times B\) 可知存在 \(b\in B\) 使 \(\langle a,a\rangle\in B\times B\)，故 \(a\in B\)，即 \(A\subseteq B\)；对称地 \(B\subseteq A\)，所以 \(A=B\)。
+		\end{proof}
+		
+		\item \(A\times B=\{\langle1,1\rangle,\langle2,1\rangle\}\)，其所有子集为：\(\varnothing\)，\(\{\langle1,1\rangle\}\)，\(\{\langle2,1\rangle\}\)，\(\{\langle1,1\rangle,\langle2,1\rangle\}\)。
+		
+		\item \(I_A=\{\langle2,2\rangle,\langle3,3\rangle,\langle4,4\rangle\}\)；\(E_A=A\times A\)；\(L_A=\{\langle2,3\rangle,\langle2,4\rangle,\langle3,4\rangle\}\)；\(D_A=\{\langle2,2\rangle,\langle2,4\rangle,\langle3,3\rangle,\langle4,4\rangle\}\)。
+		
+		\item 设 \(A=\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\},\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}\)}\)。包含关系为链：\(\varnothing\subseteq\{\varnothing\}\subseteq\{\varnothing,\{\varnothing\}\}\subseteq\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}\)，并包括各元素与自身的包含关系。
+	
+	\item \(A=\{1,2,4,6\}\)。
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item \(R=A\times A-\{\langle1,1\rangle\}\)。
+		\item \(R=\{\langle1,2\rangle,\langle2,1\rangle\}\)。
+		\item \(R=\{\langle1,1\rangle,\langle2,1\rangle,\langle4,1\rangle,\langle6,1\rangle,\langle2,2\rangle,\langle4,2\rangle,\langle4,4\rangle,\langle6,6\rangle\}\)。
+		\item \(R=\{\langle1,2\rangle,\langle2,2\rangle,\langle4,2\rangle,\langle6,2\rangle\}\)。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item \(\langle2,6\rangle,\langle3,17\rangle\) 属于 \(R\cup S\)；\(\langle2,1\rangle,\langle0,0\rangle\) 不属于。
+		\item 只有 \(\langle2,12\rangle\) 属于 \(R\cap S\)。
+		\item 三个有序对均不属于 \(\sim R\)，因为 \(1\mid5,2\mid8,3\mid15\)。
+	\end{enumerate}
+	
+	\item \(R_1(0)=\{1,2,3,4\}\)，\(R_1(1)=\{2,3,4\}\)，\(R_2(0)=\{-1,0\}\)，\(R_2(-1)=\{-2,-1\}\)，\(R_3(3)=\{-1,0,1\}\)。
+	
+	\item 关系矩阵（按 \(0,1,2,3\)）为 \(\begin{pmatrix}1&0&0&1\\0&0&0&0\\1&1&0&1\\0&0&1&0\end{pmatrix}\)。关系图：顶点 \(0,1,2,3\)，边 \(0\to0,0\to3,2\to0,2\to1,2\to3,3\to2\)。
+	
+	\item \(A\cup B=\{\langle1,2\rangle,\langle2,4\rangle,\langle3,3\rangle,\langle1,3\rangle,\langle4,2\rangle\}\)；\(A\cap B=\{\langle2,4\rangle\}\)；\(\operatorname{dom}A=\{1,2,3\}\)，\(\operatorname{dom}B=\{1,2,4\}\)，\(\operatorname{dom}(A\cup B)=\{1,2,3,4\}\)；\(\operatorname{ran}A=\{2,3,4\}\)，\(\operatorname{ran}B=\{2,3,4\}\)，\(\operatorname{ran}(A\cap B)=\{4\}\)；\(\operatorname{fld}(A-B)=\{1,2,3\}\)。
+	
+	\item \(R\circ R=\{\langle0,2\rangle,\langle0,3\rangle,\langle1,3\rangle\}\)；\(R^{-1}=\{\langle1,0\rangle,\langle2,0\rangle,\langle3,0\rangle,\langle2,1\rangle,\langle3,1\rangle,\langle3,2\rangle\}\)；\(R\uparrow\{0,1\}=\{\langle0,1\rangle,\langle0,2\rangle,\langle0,3\rangle,\langle1,2\rangle,\langle1,3\rangle\}\)；\(R[\{1,2\}]=\{2,3\}\)。
+	
+	\item 设 \(A=\{\langle\varnothing,\varnothing\rangle,\langle\varnothing,\{\varnothing\}\rangle,\langle\{\varnothing\},\varnothing\rangle\}\)。则 \(A^{-1}=A\)；\(A^2=\{\varnothing,\{\varnothing\}\}\times\{\varnothing,\{\varnothing\}\}\)；\(A^3=A^2\)；\(A\uparrow\varnothing=\varnothing\)；\(A[\varnothing]=\varnothing\)；\(A\uparrow\{\varnothing\}=\{\langle\{\varnothing\},\varnothing\rangle\}\)；\(A[\{\varnothing\}]=\{\varnothing\}\)。
+	
+	\item 按“先左后右”的复合约定：\(R_1\circ R_2=\{\langle a,c\rangle,\langle a,d\rangle\}\)；\(R_2\circ R_1=\{\langle c,d\rangle\}\)；\(R_1^2=\{\langle a,a\rangle,\langle a,b\rangle,\langle a,d\rangle\}\)；\(R_2^3=\{\langle b,c\rangle,\langle b,d\rangle,\langle c,b\rangle\}\)。
+	
+	\item 可取 \(R_1=I_A\)，\(R_2=E_A\)，二者不同且均满足 \(R_1^2=R_1\)，\(R_2^2=R_2\)。
+	
+	\item 定理7.4原文未在题图中给出，无法逐条对应；按关系逆与复合的定义用元素法证明即可。
+	
+	\item 定理7.5原文未在题图中给出，无法逐条对应；按关系闭包定义证明即可。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item
+		\begin{proof}
+			\(\langle x,y\rangle\in(R_1\cup R_2)^{-1}\iff\langle y,x\rangle\in R_1\cup R_2\iff\langle y,x\rangle\in R_1\lor\langle y,x\rangle\in R_2\iff\langle x,y\rangle\in R_1^{-1}\cup R_2^{-1}\)。
+		\end{proof}
+		\item
+		\begin{proof}
+			\(\langle x,y\rangle\in(R_1\cap R_2)^{-1}\iff\langle y,x\rangle\in R_1\cap R_2\iff\langle x,y\rangle\in R_1^{-1}\cap R_2^{-1}\)。
+		\end{proof}
+	\end{enumerate}
+	
+	\item \(R=\{\langle1,9\rangle,\langle2,8\rangle,\langle3,7\rangle,\langle4,6\rangle,\langle5,5\rangle,\langle6,4\rangle,\langle7,3\rangle,\langle8,2\rangle,\langle9,1\rangle\}\)。性质：对称；非自反；非反自反；非传递；非反对称。
+	
+	\item 边集：\(1\to3,1\to4,2\to3,2\to4,3\to4\)。性质：反自反、反对称、传递。
+	
+	\item 图7.11各关系矩阵（行列为 \(1,2,3\)）与主要性质如下：
+	\begin{enumerate}[label=(\alph*),leftmargin=*]
+		\item \(M=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}\)，自反、反对称、不传递。
+		\item \(M=\begin{pmatrix}1&1&1\\0&0&1\\0&0&0\end{pmatrix}\)，非自反、反对称、传递。
+		\item \(M=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\)，等价关系。
+		\item \(M=\begin{pmatrix}1&1&0\\0&1&1\\1&1&1\end{pmatrix}\)，自反、非对称、非反对称、不传递。
+		\item \(M=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix}\)，反自反、非对称、非反对称、不传递。
+		\item \(M=\begin{pmatrix}1&1&1\\1&0&0\\1&0&0\end{pmatrix}\)，非自反、对称、不传递。
+		\item \(M=\begin{pmatrix}1&1&1\\0&0&1\\1&0&0\end{pmatrix}\)，非自反、反对称、不传递。
+		\item \(M=\begin{pmatrix}1&1&0\\1&0&1\\0&1&0\end{pmatrix}\)，非自反、对称、不传递。
+		\item \(M=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}\)，反自反、对称、不传递。
+		\item \(M=\begin{pmatrix}1&1&0\\0&0&1\\1&0&0\end{pmatrix}\)，非自反、反对称、不传递。
+		\item \(M=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}\)，自反、反对称、不传递。
+		\item \(M=\begin{pmatrix}1&1&0\\0&0&1\\1&0&0\end{pmatrix}\)，非自反、反对称、不传递。
+	\end{enumerate}
+	
+	\item 表7.2未在题图中给出，无法判断“√”“×”各项；需补表后逐项证明或举反例。
+	
+	\item 图7.12的边集按图读取为 \(R=\{a\to b,b\to c,b\to e,c\to d,d\to c,e\to e\}\)。则 \(r(R)=R\cup I_{\{a,b,c,d,e\}}\)；\(s(R)=R\cup R^{-1}\)（补 \(b\to a,e\to b,c\to b,e\to a\)）；\(t(R)=\{a\to b,a\to c,a\to d,a\to e,b\to c,b\to d,b\to e,c\to c,c\to d,d\to c,d\to d,e\to e\}\)。
+	
+	\item 图7.13按图读取边集为 \(R=\{\langle5,1\rangle,\langle1,3\rangle,\langle5,2\rangle,\langle2,3\rangle,\langle5,4\rangle,\langle3,3\rangle\}\)。则 \(R^2=\{\langle5,3\rangle,\langle1,3\rangle,\langle2,3\rangle,\langle3,3\rangle\}\)，\(R^3=R^2\)；\(r(R)=R\cup I_{\{1,2,3,4,5,6\}}\)；\(s(R)=R\cup\{\langle1,5\rangle,\langle3,1\rangle,\langle2,5\rangle,\langle3,2\rangle,\langle4,5\rangle\}\)；\(t(R)=R\cup\{\langle5,3\rangle\}\)。
+	
+	\item
+	\begin{proof}
+		\(s(R)=R\cup R^{-1}\) 显然对称且包含 \(R\)。若 \(S\) 对称且 \(R\subseteq S\)，则 \(R^{-1}\subseteq S^{-1}=S\)，故 \(R\cup R^{-1}\subseteq S\)，所以 \(s(R)=R\cup R^{-1}\)。
+	\end{proof}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item
+		\begin{proof}
+			\(R\) 对称 \(\iff R^{-1}=R\iff R\cup R^{-1}=R\iff s(R)=R\)。
+		\end{proof}
+		\item
+		\begin{proof}
+			若 \(R\) 传递，则任意有限路径可由归纳合并为 \(R\) 中的边，故 \(t(R)\subseteq R\)，又 \(R\subseteq t(R)\)，所以 \(t(R)=R\)。反之，若 \(t(R)=R\)，因传递闭包 \(t(R)\) 传递，故 \(R\) 传递。
+		\end{proof}
+	\end{enumerate}
+	
+	\item
+	\begin{proof}
+		由 \(R_1\subseteq R_2\) 得 \(R_1\cup I\subseteq R_2\cup I\)，故 \(r(R_1)\subseteq r(R_2)\)；又 \(R_1^{-1}\subseteq R_2^{-1}\)，故 \(R_1\cup R_1^{-1}\subseteq R_2\cup R_2^{-1}\)，即 \(s(R_1)\subseteq s(R_2)\)；任意 \(R_1\)-路径也是 \(R_2\)-路径，故 \(t(R_1)\subseteq t(R_2)\)。
+	\end{proof}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item
+		\begin{proof}
+			若 \(R\) 自反，则 \(I\subseteq R\subseteq s(R)\)，故 \(s(R)\) 自反；又 \(I\subseteq R\subseteq t(R)\)，故 \(t(R)\) 自反。
+		\end{proof}
+		\item
+		\begin{proof}
+			若 \(R\) 传递，考察 \(r(R)=R\cup I\)。若 \(\langle x,y\rangle,\langle y,z\rangle\in R\cup I\)，去掉恒等边后仍落在 \(R\) 中，由 \(R\) 传递得 \(\langle x,z\rangle\in R\subseteq r(R)\)，故 \(r(R)\) 传递。
+		\end{proof}
+	\end{enumerate}
+	
+	\item \(R=I_A\cup(\{2,3,4\}\times\{2,3,4\})\)；\(R\circ R^{-1}=R\circ R=R\)；\(R\) 的传递闭包为 \(R\)。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item 不是；不自反。
+		\item 不是；不传递，反例 \(\langle1,3\rangle,\langle3,2\rangle\in R\)，但 \(\langle1,2\rangle\notin R\)。
+		\item 不是；偶数不自反。
+		\item 不是；不传递，反例 \(X=\{1,2,3\}\)，取 \(x=\{1\},y=\{1,2\},z=\{2\}\)。
+		\item 是；自反、对称、传递均成立。
+	\end{enumerate}
+	
+	\item 等价类为 \(\{a,b\}\)，\(\{c,d\}\)。关系图：\(a\leftrightarrow b\) 且各有自环，\(c\leftrightarrow d\) 且各有自环。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item 是划分。
+		\item 是划分。
+	\end{enumerate}
+	
+	\item 一般不构成划分。反例 \(A=\{1,2\}\)，\(P(A)-\{\varnothing\}=\{\{1\},\{2\},\{1,2\}\}\)，其中 \(\{1\}\) 与 \(\{1,2\}\) 相交，不满足两两不交。
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item
+		\begin{proof}
+			条件等价于 \(u-v=x-y\)。自反：\(u-v=u-v\)；对称：若 \(u-v=x-y\)，则 \(x-y=u-v\)；传递：若 \(u-v=x-y\) 且 \(x-y=p-q\)，则 \(u-v=p-q\)。
+		\end{proof}
+		\item 按差 \(u-v\) 分类：\(\{\langle1,1\rangle,\langle2,2\rangle,\langle3,3\rangle,\langle4,4\rangle\}\)；\(\{\langle2,1\rangle,\langle3,2\rangle,\langle4,3\rangle\}\)；\(\{\langle1,2\rangle,\langle2,3\rangle,\langle3,4\rangle\}\)；\(\{\langle3,1\rangle,\langle4,2\rangle\}\)；\(\{\langle1,3\rangle,\langle2,4\rangle\}\)；\(\{\langle4,1\rangle\}\)；\(\{\langle1,4\rangle\}\)。
+	\end{enumerate}
+	
+	\item 关系矩阵按 \(a,b,c,d,e,f\) 为块对角：\(\{a,b,c\}\) 块全为 \(1\)，\(d\) 处为 \(1\)，\(\{e,f\}\) 块全为 \(1\)，其余为 \(0\)。商集 \(A/R^*=\{\{a,b,c\},\{d\},\{e,f\}\}\)。
+	
+	\item
+	\begin{proof}
+		自反：由 \(R\) 自反，\(\langle x,x\rangle\in R\cap R^{-1}\)。对称：\((R\cap R^{-1})^{-1}=R^{-1}\cap R=R\cap R^{-1}\)。传递：若 \(\langle x,y\rangle,\langle y,z\rangle\in R\cap R^{-1}\)，则它们在 \(R\) 中，故 \(\langle x,z\rangle\in R\)；又 \(\langle y,x\rangle,\langle z,y\rangle\in R\)，故 \(\langle z,x\rangle\in R\)，即 \(\langle x,z\rangle\in R^{-1}\)。所以 \(\langle x,z\rangle\in R\cap R^{-1}\)。
+	\end{proof}
+	
+	\item
+	\begin{proof}
+		若 \(R\) 是等价关系，则由对称和传递，\(\langle a,b\rangle\in R\land\langle a,c\rangle\in R\Rightarrow\langle b,a\rangle\in R\land\langle a,c\rangle\in R\Rightarrow\langle b,c\rangle\in R\)。反之，若条件成立：由自反得 \(\langle a,a\rangle\in R\)，结合 \(\langle a,b\rangle\in R\) 得 \(\langle b,a\rangle\in R\)，故对称；若 \(\langle a,b\rangle,\langle b,c\rangle\in R\)，由对称得 \(\langle b,a\rangle\in R\)，再用条件（以 \(b\) 为中心）得 \(\langle a,c\rangle\in R\)，故传递。
+	\end{proof}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item
+		\begin{proof}
+			自反：\(b=b\)；对称：\(b=d\Rightarrow d=b\)；传递：\(b=d\land d=f\Rightarrow b=f\)。
+		\end{proof}
+		\item 商集为 \(\{\{\langle a,n\rangle\mid a\in\mathbb N\}\mid n\in\mathbb N\}\)。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item
+		\begin{proof}
+			自反：\(a+b=a+b\)；对称：\(a+b=c+d\Rightarrow c+d=a+b\)；传递：\(a+b=c+d\land c+d=e+f\Rightarrow a+b=e+f\)。
+		\end{proof}
+		\item 按和分类：和 \(2\) 到 \(8\) 的类分别为 \(\{\langle1,1\rangle\}\)；\(\{\langle1,2\rangle,\langle2,1\rangle\}\)；\(\{\langle1,3\rangle,\langle2,2\rangle,\langle3,1\rangle\}\)；\(\{\langle1,4\rangle,\langle2,3\rangle,\langle3,2\rangle,\langle4,1\rangle\}\)；\(\{\langle2,4\rangle,\langle3,3\rangle,\langle4,2\rangle\}\)；\(\{\langle3,4\rangle,\langle4,3\rangle\}\)；\(\{\langle4,4\rangle\}\)。
+	\end{enumerate}
+	
+	\item
+	\begin{proof}
+		\(T=R\cap R^{-1}\)。由 \(R\) 自反得 \(T\) 自反；\(T^{-1}=R^{-1}\cap R=T\)，故对称；若 \(\langle x,y\rangle,\langle y,z\rangle\in T\)，则四边均在 \(R\) 中，由 \(R\) 传递得 \(\langle x,z\rangle,\langle z,x\rangle\in R\)，故 \(\langle x,z\rangle\in T\)。所以 \(T\) 是等价关系。
+	\end{proof}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item 覆盖关系：\(1\prec2,1\prec3,2\prec4,2\prec6,3\prec6,4\prec8,4\prec12,6\prec12,8\prec24,12\prec24\)。
+		\item 覆盖关系：\(1\prec2,1\prec3,1\prec5,1\prec7,1\prec11,2\prec4,2\prec6,2\prec10,3\prec6,3\prec9,4\prec8,4\prec12,5\prec10,6\prec12\)。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item \(A=\{1,2,3,4,5\}\)，覆盖 \(1\prec3,2\prec4,3\prec5,4\prec5\)。
+		\item \(A=\{a,b,c,d,e,f\}\)，覆盖 \(a\prec b,c\prec d,e\prec f\)，三条链互不可比。
+		\item \(A=\{1,2,3,4,5\}\)，覆盖 \(1\prec2,1\prec3,2\prec4,3\prec4,4\prec5\)。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item \(A=\{a,b,c,d,e,f,g\}\)，覆盖 \(a\prec b,a\prec c,b\prec d,b\prec e,c\prec f,c\prec g\)；偏序为这些覆盖关系的自反传递闭包。
+		\item \(A=\{a,b,c,d,e,f,g\}\)，覆盖 \(a\prec b,a\prec c,a\prec d,a\prec e,d\prec f,e\prec f\)；\(g\) 为孤立点。
+	\end{enumerate}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item 哈斯图：底 \(a\)，上一层 \(b,c,d\)，顶 \(e\)，\(f\) 孤立；覆盖 \(a\prec b,c,d\)，\(b,c,d\prec e\)。极大元 \(e,f\)，极小元 \(a,f\)，无最大元、无最小元。
+		\item 哈斯图：链 \(c\prec d\)，\(a,b,e\) 孤立。极大元 \(d,a,b,e\)，极小元 \(c,a,b,e\)，无最大元、无最小元。
+	\end{enumerate}
+	
+	\item \(B=\{2,3,4\}\)。上界为 \(\{12\}\)，下界为 \(\{1\}\)；最小上界为 \(12\)，最大下界为 \(1\)。
+	
+	\item
+	\begin{proof}
+		自反：\(aRa\land bSb\)，故 \(\langle a,b\rangle T\langle a,b\rangle\)。反对称：若 \(\langle a_1,b_1\rangle T\langle a_2,b_2\rangle\) 且反向，则 \(a_1Ra_2,a_2Ra_1\)，故 \(a_1=a_2\)；同理 \(b_1=b_2\)。传递：若 \(\langle a_1,b_1\rangle T\langle a_2,b_2\rangle\) 且 \(\langle a_2,b_2\rangle T\langle a_3,b_3\rangle\)，由 \(R,S\) 传递得 \(a_1Ra_3,b_1Sb_3\)，故 \(\langle a_1,b_1\rangle T\langle a_3,b_3\rangle\)。
+	\end{proof}
+	
+	\item
+	\begin{enumerate}[label=(\arabic*),leftmargin=*]
+		\item
+		\begin{proof}
+			自反：\(xRx\Rightarrow xSx\)；反对称：\(xSy\land ySx\Rightarrow yRx\land xRy\Rightarrow x=y\)；传递：\(xSy\land ySz\Rightarrow yRx\land zRy\Rightarrow zRx\Rightarrow xSz\)。
+		\end{proof}
+		\item 若 \(R\) 为整数集上的 \(\le\)，则 \(S\) 为 \(\ge\)；若 \(R\) 为正整数集上的整除关系，则 \(S\) 为“被整除”关系。
+		\item 极大元与极小元互换，最大元与最小元互换。
+	\end{enumerate}
+	
+	\item 图7.16的一个拓扑排序为：\(b,a,c,d,e,f,g,i,h,k,j,l\)。
+	
+	\end{enumerate}
+	
+	
 \end{document}
