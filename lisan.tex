@@ -1,0 +1,298 @@
+\documentclass{article}
+\usepackage{enumitem,ctex,amsmath,xcolor,lscape,longtable,etex,tikz,times,pgfplots,amssymb,amsmath,pgfornament,shapepar,hyperref,amsthm}
+\usepgfplotslibrary{polar,colormaps,colorbrewer}
+\pgfplotsset{compat=1.16}
+\newsavebox{\bbox}
+\usetikzlibrary{calc,decorations.markings,positioning,intersections,arrows,shapes.geometric,through,decorations.pathmorphing,arrows.meta,quotes,mindmap,shapes.symbols,shapes.arrows,automata,angles,3d,trees,shadows,automata,arrows,shapes.callouts,patterns,scopes,math}
+\usepackage[a4paper, left=25mm, right=25mm, top=30mm, bottom=30mm]{geometry}
+
+\title{标题}
+\date{\today}
+\author{zyc}
+
+\begin{document}
+	\begin{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\{x\mid x\in\mathbb N\land x<5\}\)；
+			\item \(\{x\mid x=2k+1,\ k\in\mathbb Z\}\)；
+			\item \(\{x\mid x=10k,\ k\in\mathbb Z\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(S_1=\{0,1,2,3,4,5,6,7,8,9\}\)；
+			\item \(S_2=\{2,5\}\)；
+			\item \(S_3=\{4,5,6,7,8,9,10,11\}\)；
+			\item \(S_4=\varnothing\)；
+			\item \(S_5=\{\langle0,-1\rangle,\langle0,0\rangle,\langle1,-1\rangle,\langle1,0\rangle,\langle2,-1\rangle,\langle2,0\rangle\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\{4,6\}\)；
+			\item \(\{1,2,3\}\)；
+			\item \(\{3,4,5,\ldots\}\)（若约定 \(0\in\mathbb N\)，则再加 \(0\)）。
+		\end{enumerate}
+		
+		\item
+		\((1)\)③；\((2)\)④；\((3)\)⑤；\((4)\)⑦；\((5)\)⑧。
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item 真；\item 假；\item 真；\item 真；\item 真；\item 真；\item 真；\item 真。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item 假；\item 真；\item 假；\item 真。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(X=S_2\)；
+			\item \(X=S_5\)；
+			\item 不唯一，可为 \(S_1,S_2,S_4\)；
+			\item 不唯一，可为 \(S_3\) 或 \(S_5\)；
+			\item 无。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(P(\{a,b,c\})=\{\varnothing,\{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}\}\)；
+			\item \(P(\{1,\{2,3\}\})=\{\varnothing,\{1\},\{\{2,3\}\},\{1,\{2,3\}\}\}\)；
+			\item \(P(\{\varnothing\})=\{\varnothing,\{\varnothing\}\}\)；
+			\item \(P(\{\varnothing,\{\varnothing\}\})=\{\varnothing,\{\varnothing\},\{\{\varnothing\}\},\{\varnothing,\{\varnothing\}\}\}\)；
+			\item 原集合去重后为 \(\{\{1,2\}\}\)，故 \(P=\{\varnothing,\{\{1,2\}\}\}\)；
+			\item \(P(\{\{\varnothing,2\},\{2\}\})=\{\varnothing,\{\{\varnothing,2\}\},\{\{2\}\},\{\{\varnothing,2\},\{2\}\}\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\{4\}\)；\item \(\{1,3,5,6\}\)；\item \(\{2,3,4,5,6\}\)；
+			\item \(\{\varnothing,\{1\}\}\)；\item \(\{\{4\},\{1,4\}\}\)。
+		\end{enumerate}
+		
+		\item
+		\(A=\{1,2,7,8\}\)，\(B=\{-7,-6,\ldots,7\}\)，\(C=\{0,3,6,9,12,15,18,21,24,27,30\}\)，\(D=\{1,2,4,8,16,32,64\}\)。
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(A\cup B\cup C\cup D=\{-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,12,15,16,18,21,24,27,30,32,64\}\)；
+			\item \(\varnothing\)；
+			\item \(\{-7,-6,-5,-4,-3,-2,-1,4,5\}\)；
+			\item \(\{-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,8,16,32,64\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\varnothing\)；\item \(\{1,4,5\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\{\varnothing\}\)；
+			\item \(\{1,2,3,4,5,6,10,17\}\)；
+			\item \(\{\{a,\{a\}\},\{a\}\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\sim B\)；
+			\item \(B\cap C\)；
+			\item \(A\cap B\)；
+			\item \((\sim B)\cap(\sim C)\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\varnothing\)；\item \(A\)；\item \(B\)。
+		\end{enumerate}
+		
+		\item 文氏图阴影区域分别为：\((1)\) \(A,B\) 外部；\((2)\) \(A\) 与 \(B\cup C\) 的对称差；\((3)\) \(A\cap(\sim B\cup C)\)。
+		
+		\item 按图意：\((a)\) \(A\cap B\cap C\)；\((b)\) \(\sim(A\cup B\cup C)\)。
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\{3,4,\{4\}\}\)；\item \(\{\varnothing\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\{1,2,3,\varnothing\}\)；\item \(\varnothing\)；\item \(\varnothing\)；\item \(\varnothing\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item 真；\item 假；\item 假；\item 假；\item 假；\item 假；\item 假；\item 真；\item 假；\item 假。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(3\)；\item 只读《每周新闻》\(8\) 人，只读《时代》\(10\) 人，只读《财富》\(12\) 人。
+		\end{enumerate}
+		
+		\item \(5\) 人。
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(2\)；\item \(138\)；\item \(68\)；\item \(120\)；\item \(124\)。
+		\end{enumerate}
+		
+		\item 不超过 \(120\) 的素数个数为 \(30\)（用容斥筛选得）。
+		
+		\item \(5334\)。
+		
+		\item \(9883\)。
+		
+		\item \(23160\)。
+		
+		\item
+		\begin{proof}
+			错位排列满足 \(D_n=nD_{n-1}+(-1)^n\)。模 \(2\) 有 \(D_n\equiv nD_{n-1}+1\pmod 2\)。若 \(n\) 为偶数，则 \(D_n\equiv1\pmod2\)，故 \(D_n\) 为奇数；若 \(n\) 为奇数，则 \(n-1\) 为偶数，由归纳假设 \(D_{n-1}\) 为奇数，故 \(D_n\equiv1+1\equiv0\pmod2\)。因此 \(n\) 为偶数当且仅当 \(D_n\) 为奇数。
+		\end{proof}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(A\)；\item \(A-B\)；\item \(A\)；\item \(C\cap(A\cup B)\)。
+		\end{enumerate}
+		
+		\item \((1)\) 真，因为 \(P-Q=P\iff P\cap Q=\varnothing\)；\((2)\) 假；\((3)\) 假；\((4)\) 假。
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item 真；\item 假，反例 \(A=C=\{1\},B=\{2\}\)；\item 假，反例 \(A=1,B=\{1,2\},C=\{1\}\)；\item 假，反例 \(A=\{1\},B=\{2\},C=\varnothing\)；\item 假，反例 \(A=\{1\},B=\{2\}\)；\item 假，反例 \(A=\{1\},B=\{1,2\}\)；\item 真；\item 假，反例 \(A=\{1\},B=\{2\},C=\{1,2\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{proof}
+			\(x\in(A-B)\cup(B-A)\) 当且仅当 \(x\) 恰属于 \(A,B\) 之一；而 \(x\in(A\cup B)-(A\cap B)\) 也表示 \(x\) 属于 \(A\cup B\) 但不属于 \(A\cap B\)。两者等价。
+		\end{proof}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item
+			\begin{proof}
+				\((A-B)-C=A\cap\sim B\cap\sim C=A\cap\sim(B\cup C)=A-(B\cup C)\)。
+			\end{proof}
+			\item
+			\begin{proof}
+				\((A-B)-C=A\cap\sim B\cap\sim C\)，而 \((A-C)-(B-C)=A\cap\sim C\cap(\sim B\cup C)=A\cap\sim C\cap\sim B\)，两者相等。
+			\end{proof}
+			\item
+			\begin{proof}
+				\((A-B)-C=A\cap\sim B\cap\sim C=(A-C)-B\)。
+			\end{proof}
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item
+			\begin{proof}
+				\(A\cap(B\cup\sim A)=(A\cap B)\cup(A\cap\sim A)=A\cap B=B\cap A\)。
+			\end{proof}
+			\item
+			\begin{proof}
+				\((\sim A\cup\sim B)\cap\sim A=\sim A\)，故其补集为 \(A\)。
+			\end{proof}
+		\end{enumerate}
+		
+		\item
+		\begin{proof}
+			\((A-B)\cup(B-A)\) 为对称差。若它等于 \(A\cup B\)，则 \(A\cup B\) 中没有同时属于 \(A,B\) 的元素，故 \(A\cap B=\varnothing\)；反之若 \(A\cap B=\varnothing\)，则 \(A-B=A,B-A=B\)，对称差等于 \(A\cup B\)。
+		\end{proof}
+		
+		\item
+		\begin{proof}
+			\(A\subseteq B\iff\) 任意 \(x\in A\) 有 \(x\in B\iff\) 任意 \(x\notin B\) 有 \(x\notin A\iff\sim B\subseteq\sim A\)。又 \(A\subseteq B\iff A\cap\sim B=\varnothing\iff\sim A\cup B=E\)。最后 \(A-B\subseteq B\iff A\cap\sim B\subseteq B\iff A\cap\sim B=\varnothing\iff A\subseteq B\)。
+		\end{proof}
+		
+		\item
+		\begin{proof}
+			由 \(A\subseteq A\) 得 \(A\in P(A)\)。若 \(P(A)\subseteq P(B)\)，则 \(A\in P(B)\)，故 \(A\subseteq B\)。
+		\end{proof}
+		
+		\item
+		\begin{proof}
+			若 \(C\subseteq A\) 且 \(C\subseteq B\)，则 \(C\subseteq A\cap B\)。反之若 \(C\subseteq A\cap B\)，显然 \(C\subseteq A\) 且 \(C\subseteq B\)。
+		\end{proof}
+		
+		\item
+		\begin{proof}
+			若 \(P\subseteq Q\)，则 \(P-Q=\varnothing\subseteq\sim P\)。反之若 \(P-Q\subseteq\sim P\)，取 \(x\in P\)，若 \(x\notin Q\)，则 \(x\in P-Q\subseteq\sim P\)，矛盾，故 \(x\in Q\)，即 \(P\subseteq Q\)。
+		\end{proof}
+		
+		\item
+		\begin{proof}
+			取 \(X=\varnothing\)，由 \(\varnothing\cup Y=\varnothing\) 得 \(Y=\varnothing\)。
+		\end{proof}
+		
+		\item
+		\begin{proof}
+			任取 \(x\)。若 \(x\in A\)，由 \(A\subseteq B\) 得 \(x\in B\)；若 \(x\notin A\)，则 \(x\in\sim A\)。故总有 \(x\in B\cup\sim A\)，即 \(B\cup\sim A=E\)。
+		\end{proof}
+		
+		\item
+		\begin{proof}
+			任取 \(x\in A\)。若 \(x\in C\)，由 \(A\cap C\subseteq B\cap C\) 得 \(x\in B\)；若 \(x\notin C\)，则 \(x\in A-C\subseteq B-C\)，仍有 \(x\in B\)。故 \(A\subseteq B\)。
+		\end{proof}
+		
+		\item
+		\begin{proof}
+			任取 \(x\in B\)。若 \(x\notin A\)，则 \(x\in A\cup B=A\cup C\) 且 \(x\notin A\)，故 \(x\in C\)；若 \(x\in A\)，则由 \(A\cap B=A\cap C\) 得 \(x\in C\)。故 \(B\subseteq C\)；对称地 \(C\subseteq B\)，故 \(B=C\)。
+		\end{proof}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item 真；\item 假，反例 \(A=\{1\},B=\{1,2\},C=\{2\},D=\{1,2\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{proof}
+			任取 \(S\in P(A)\)，则 \(S\subseteq A\subseteq B\)，故 \(S\in P(B)\)，所以 \(P(A)\subseteq P(B)\)。
+		\end{proof}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item
+			\begin{proof}
+				\(S\in P(A)\cap P(B)\iff S\subseteq A\) 且 \(S\subseteq B\iff S\subseteq A\cap B\iff S\in P(A\cap B)\)。
+			\end{proof}
+			\item
+			\begin{proof}
+				若 \(S\in P(A)\cup P(B)\)，则 \(S\subseteq A\) 或 \(S\subseteq B\)，故 \(S\subseteq A\cup B\)，即 \(S\in P(A\cup B)\)。
+			\end{proof}
+			\item 取 \(A=\{1\},B=\{2\}\)，则 \(\{1,2\}\in P(A\cup B)\)，但 \(\{1,2\}\notin P(A)\cup P(B)\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(B\subseteq A\)；\item \(A\cap B=\varnothing\)；\item \(A=B=\varnothing\)；\item \(A=B\)；\item \(B=\varnothing\)；\item \(A=B\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(A\cap B\cap C=\varnothing\)；\item \(A\subseteq B\cap C\)；\item \(A\subseteq B\cup C\)；\item \(A\cap(B\cup C)=\varnothing\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\sim A\) 对应 \(01001101\)；
+			\item \(a_k=i_k\lor j_k\)，\(b_k=i_k\land j_k\)，\(c_k=i_k\land\neg j_k\)，\(d_k=i_k\oplus j_k\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(\bigcup A=(-1,1)\)，\(\bigcap A=\{0\}\)；
+			\item \(\bigcup A=[-1,1]\)，\(\bigcap A=\{0\}\)。
+		\end{enumerate}
+		
+		\item
+		\begin{enumerate}[label=(\arabic*)]
+			\item \(P(A)=\{\varnothing,\{\{\varnothing\}\},\{\{\{\varnothing\}\}\},\{\{\varnothing\},\{\{\varnothing\}\}\}\}\)；
+			\item \(P(\bigcup A)=\{\varnothing,\{\varnothing\},\{\{\varnothing\}\},\{\varnothing,\{\varnothing\}\}\}\)；
+			\item \(\bigcup P(A)=A=\{\{\varnothing\},\{\{\varnothing\}\}\}\)。
+		\end{enumerate}
+		
+	\end{enumerate}
+\end{document}
