@@ -11,7 +11,282 @@
 \author{zyc}
 
 \begin{document}
+	\maketitle
+	
 	\begin{enumerate}
 		\item 
+		
+		令
+		\[
+		\int_0^x f(t)\,dt=x f(\theta x),\qquad 0<\theta<1.
+		\]
+		
+		(1) \(f(t)=t^n\;(n>-1)\)。
+		\[
+		\int_0^x t^n\,dt=\frac{x^{n+1}}{n+1}
+		=x(\theta x)^n=\theta^n x^{n+1}.
+		\]
+		当 \(n\ne0\) 时，
+		\[
+		\theta^n=\frac1{n+1},\qquad
+		\theta=\left(\frac1{n+1}\right)^{1/n}.
+		\]
+		当 \(n=0\) 时，\(f(t)=1\)，等式恒成立，\(\theta\) 不唯一。
+		
+		(2) \(f(t)=\ln t\)。广义积分
+		\[
+		\int_0^x \ln t\,dt=x\ln x-x.
+		\]
+		由
+		\[
+		x\ln x-x=x\ln(\theta x)
+		\]
+		得
+		\[
+		\ln(\theta x)=\ln x-1,\qquad \theta=\frac1e.
+		\]
+		
+		(3) \(f(t)=e^t\)。
+		\[
+		\int_0^x e^t\,dt=e^x-1=xe^{\theta x},
+		\]
+		故
+		\[
+		\theta=\frac1x\ln\frac{e^x-1}{x}.
+		\]
+		当 \(x\to0^+\) 时，
+		\[
+		\frac{e^x-1}{x}=1+\frac x2+\frac{x^2}{6}+\cdots,
+		\]
+		所以
+		\[
+		\theta=\frac12+O(x)\to\frac12.
+		\]
+		当 \(x\to+\infty\) 时，
+		\[
+		\theta=\frac{x+\ln(1-e^{-x})-\ln x}{x}\to1.
+		\]
+		因此
+		\[
+		\lim_{x\to0^+}\theta=\frac12,\qquad
+		\lim_{x\to+\infty}\theta=1.
+		\]
+		
+		\item 
+		
+		(1)
+		\[
+		\int_0^{2\pi}x\sin x\,dx
+		=\left[-x\cos x+\sin x\right]_0^{2\pi}
+		=-2\pi<0.
+		\]
+		符号为负。
+		
+		(2) 记
+		\[
+		I=\int_0^{2\pi}\frac{\sin x}{x}\,dx=A-B,
+		\]
+		其中
+		\[
+		A=\int_0^\pi\frac{\sin x}{x}\,dx,\qquad
+		B=\int_\pi^{2\pi}\frac{-\sin x}{x}\,dx.
+		\]
+		在 \([0,\pi]\) 上 \(1/x\ge1/\pi\)，故
+		\[
+		A\ge \frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi.
+		\]
+		在 \([\pi,2\pi]\) 上 \(1/x<1/\pi\)，故
+		\[
+		B<\frac1\pi\int_\pi^{2\pi}(-\sin x)\,dx=\frac2\pi.
+		\]
+		因此 \(A>B\)，即 \(I>0\)。符号为正。
+		
+		(3)
+		\[
+		\int_{-2}^{2}x^3 2^x\,dx
+		=\int_0^2\left[x^3 2^x+(-x)^3 2^{-x}\right]dx
+		=\int_0^2 x^3(2^x-2^{-x})\,dx.
+		\]
+		当 \(x>0\) 时 \(2^x>2^{-x}\)，故被积函数为正，积分符号为正。
+		
+		(4) 在 \([1/2,1]\) 上 \(\ln x<0\)，\(x^2>0\)，故
+		\[
+		\int_{1/2}^{1}x^2\ln x\,dx<0.
+		\]
+		符号为负。
+		
+		\item 
+		
+		估计
+		\[
+		I=\int_0^{100}\frac{e^{-x}}{x+100}\,dx.
+		\]
+		因为
+		\[
+		\frac1{200}\le \frac1{x+100}\le \frac1{100}
+		\qquad(0\le x\le100),
+		\]
+		且 \(e^{-x}\) 不变号，由推广的积分第一中值定理，存在
+		\[
+		\frac1{200}\le \mu\le \frac1{100}
+		\]
+		使
+		\[
+		I=\mu\int_0^{100}e^{-x}\,dx
+		=\mu(1-e^{-100}).
+		\]
+		因此
+		\[
+		\boxed{\frac{1-e^{-100}}{200}\le
+			\int_0^{100}\frac{e^{-x}}{x+100}\,dx
+			\le \frac{1-e^{-100}}{100}.}
+		\]
+		
+		\item 
+		
+		(1)
+		\[
+		0\le \int_0^1\frac{x^n}{1+x}\,dx
+		\le \int_0^1x^n\,dx=\frac1{n+1}\to0.
+		\]
+		由夹逼定理，
+		\[
+		\lim_{n\to\infty}\int_0^1\frac{x^n}{1+x}\,dx=0.
+		\]
+		
+		(2) 任取 \(\delta\in(0,\pi/2)\)。则
+		\[
+		0\le \int_0^{\pi/2}\sin^n x\,dx
+		\le \int_0^{\pi/2-\delta}\sin^n x\,dx+\int_{\pi/2-\delta}^{\pi/2}1\,dx.
+		\]
+		在 \([0,\pi/2-\delta]\) 上，
+		\[
+		\sin x\le \cos\delta<1,
+		\]
+		故
+		\[
+		\int_0^{\pi/2-\delta}\sin^n x\,dx
+		\le \frac{\pi}{2}\cos^n\delta\to0.
+		\]
+		而第二段积分不超过 \(\delta\)。因此
+		\[
+		\limsup_{n\to\infty}\int_0^{\pi/2}\sin^n x\,dx\le\delta.
+		\]
+		令 \(\delta\to0^+\)，得
+		\[
+		\lim_{n\to\infty}\int_0^{\pi/2}\sin^n x\,dx=0.
+		\]
+		
+		\item 
+		
+		设
+		\[
+		F(x)=\int_a^x f(t)\,dt.
+		\]
+		则 \(F(a)=0,\ F'(x)=f(x)\)。分部积分得
+		\[
+		\int_a^b f(x)\varphi(x)\,dx
+		=F(b)\varphi(b)-\int_a^b F(x)\varphi'(x)\,dx.
+		\]
+		因为 \(\varphi'(x)\ge0\)，对连续函数 \(F(x)\) 与非负函数 \(\varphi'(x)\) 应用推广的积分第一中值定理，存在 \(\xi\in[a,b]\)，使
+		\[
+		\int_a^b F(x)\varphi'(x)\,dx
+		=F(\xi)\int_a^b\varphi'(x)\,dx
+		=F(\xi)\bigl[\varphi(b)-\varphi(a)\bigr].
+		\]
+		于是
+		\[
+		\begin{aligned}
+			\int_a^b f(x)\varphi(x)\,dx
+			&=\varphi(b)F(b)-F(\xi)[\varphi(b)-\varphi(a)]\\
+			&=\varphi(a)F(\xi)+\varphi(b)[F(b)-F(\xi)]\\
+			&=\varphi(a)\int_a^\xi f(x)\,dx
+			+\varphi(b)\int_\xi^b f(x)\,dx.
+		\end{aligned}
+		\]
+		这正是积分第二中值定理的推论形式。证毕。
+		
+		\item 
+		
+		对任意实数 \(\lambda\)，有
+		\[
+		\int_a^b[\varphi(x)+\lambda\psi(x)]^2\,dx\ge0.
+		\]
+		展开得
+		\[
+		\lambda^2\int_a^b\psi^2\,dx
+		+2\lambda\int_a^b\varphi\psi\,dx
+		+\int_a^b\varphi^2\,dx\ge0.
+		\]
+		记
+		\[
+		A=\int_a^b\psi^2\,dx,\quad
+		B=\int_a^b\varphi\psi\,dx,\quad
+		C=\int_a^b\varphi^2\,dx.
+		\]
+		若 \(A>0\)，上述关于 \(\lambda\) 的二次三项式恒非负，故判别式不大于零：
+		\[
+		(2B)^2-4AC\le0,
+		\]
+		即
+		\[
+		B^2\le AC.
+		\]
+		若 \(A=0\)，则 \(\psi=0\) 几乎处处，从而 \(B=0\)，不等式仍成立。因此
+		\[
+		\boxed{\left[\int_a^b\varphi(x)\psi(x)\,dx\right]^2
+			\le \int_a^b\varphi^2(x)\,dx\int_a^b\psi^2(x)\,dx.}
+		\]
+		
+		\item 
+		
+		由 \(f(a)=0\)，对 \(x\in[a,b]\)，
+		\[
+		f(x)=\int_a^x f'(t)\,dt.
+		\]
+		由柯西--施瓦茨不等式，
+		\[
+		|f(x)|
+		\le \int_a^x|f'(t)|\,dt
+		\le \sqrt{x-a}\sqrt{\int_a^x f'^2(t)\,dt}
+		\le \sqrt{b-a}\sqrt{\int_a^b f'^2(t)\,dt}.
+		\]
+		因此
+		\[
+		|f(x)|^2\le (b-a)\int_a^b f'^2(t)\,dt.
+		\]
+		对 \(x\in[a,b]\) 取上确界，得
+		\[
+		\boxed{M^2\le (b-a)\int_a^b f'^2(x)\,dx,}
+		\]
+		其中
+		\[
+		M=\sup_{a\le x\le b}|f(x)|.
+		\]
+		
+		\item \textbf{2333}
+		
+		设 \(p>0\) 固定。取
+		\[
+		f(x)=\sin x,\qquad \varphi(x)=\frac1x.
+		\]
+		在 \([n,n+p]\) 上，\(\varphi(x)\) 单调减少且为正，满足积分第二中值定理条件。因此存在 \(\xi\in[n,n+p]\)，使
+		\[
+		\int_n^{n+p}\frac{\sin x}{x}\,dx
+		=\frac1n\int_n^\xi\sin x\,dx
+		=\frac{\cos n-\cos\xi}{n}.
+		\]
+		于是
+		\[
+		\left|\int_n^{n+p}\frac{\sin x}{x}\,dx\right|
+		\le \frac{|\cos n|+|\cos\xi|}{n}
+		\le \frac2n\to0.
+		\]
+		故
+		\[
+		\boxed{\lim_{n\to\infty}\int_n^{n+p}\frac{\sin x}{x}\,dx=0.}
+		\]
+		
 	\end{enumerate}
+	
 \end{document}
