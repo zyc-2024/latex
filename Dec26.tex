@@ -15,7 +15,6 @@
 	
 	\begin{enumerate}
 		\item 
-		
 		令
 		\(
 		\int_0^x f(t)\,dt=x f(\theta x),\qquad 0<\theta<1.
@@ -73,7 +72,6 @@
 		\)
 		
 		\item 
-		
 		(1)
 		\(
 		\int_0^{2\pi}x\sin x\,dx
@@ -116,7 +114,6 @@
 		符号为负。
 		
 		\item 
-		
 		估计
 		\(
 		I=\int_0^{100}\dfrac{e^{-x}}{x+100}\,dx.
@@ -136,13 +133,13 @@
 		=\mu(1-e^{-100}).
 		\)
 		因此
-		\(\dfrac{1-e^{-100}}{200}\le
-			\int_0^{100}\dfrac{e^{-x}}{x+100}\,dx
-			\le \dfrac{1-e^{-100}}{100}.
+		\(
+		\dfrac{1-e^{-100}}{200}\le
+		\int_0^{100}\dfrac{e^{-x}}{x+100}\,dx
+		\le \dfrac{1-e^{-100}}{100}.
 		\)
 		
 		\item 
-		
 		(1)
 		\(
 		0\le \int_0^1\dfrac{x^n}{1+x}\,dx
@@ -177,7 +174,6 @@
 		\)
 		
 		\item 
-		
 		设
 		\(
 		F(x)=\int_a^x f(t)\,dt.
@@ -206,7 +202,6 @@
 		这正是积分第二中值定理的推论形式。证毕。
 		
 		\item 
-		
 		对任意实数 \(\lambda\)，有
 		\(
 		\int_a^b[\varphi(x)+\lambda\psi(x)]^2\,dx\ge0.
@@ -234,11 +229,10 @@
 		若 \(A=0\)，则 \(\psi=0\) 几乎处处，从而 \(B=0\)，不等式仍成立。因此
 		\(
 		\left[\int_a^b\varphi(x)\psi(x)\,dx\right]^2
-			\le \int_a^b\varphi^2(x)\,dx\int_a^b\psi^2(x)\,dx.
+		\le \int_a^b\varphi^2(x)\,dx\int_a^b\psi^2(x)\,dx.
 		\)
 		
 		\item  
-		
 		由 \(f(a)=0\)，对 \(x\in[a,b]\)，
 		\(
 		f(x)=\int_a^x f'(t)\,dt.
@@ -255,7 +249,8 @@
 		|f(x)|^2\le (b-a)\int_a^b f'^2(t)\,dt.
 		\)
 		对 \(x\in[a,b]\) 取上确界，得
-		\(M^2\le (b-a)\int_a^b f'^2(x)\,dx,
+		\(
+		M^2\le (b-a)\int_a^b f'^2(x)\,dx,
 		\)
 		其中
 		\(
@@ -263,7 +258,6 @@
 		\)
 		
 		\item
-		
 		设 \(p>0\) 固定。取
 		\(
 		f(x)=\sin x,\qquad \varphi(x)=\dfrac1x.
@@ -282,124 +276,167 @@
 		\)
 		故
 		\(
-	\lim_{n\to\infty}\int_n^{n+p}\dfrac{\sin x}{x}\,dx=0.
-		\)
-		\item 
-		\(
-		\int \dfrac{dx}{x\sqrt{x^2+1}}
-		=-\ln\dfrac{1+\sqrt{1+x^2}}{|x|}+C
-		=\ln\dfrac{|x|}{1+\sqrt{1+x^2}}+C.
+		\lim_{n\to\infty}\int_n^{n+p}\dfrac{\sin x}{x}\,dx=0.
 		\)
 		
-		\item  定义域 \(x>0\) 或 \(x<-1\)。
-		\(
-		\int \dfrac{dx}{\sqrt{x(1+x)}}
-		=\ln\left|x+\dfrac12+\sqrt{x^2+x}\right|+C
-		=\ln\left|2x+1+2\sqrt{x^2+x}\right|+C_1.
-		\)
+		\item $ $\\
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{x\sqrt{x^2+1}}
+			&=-\ln\dfrac{1+\sqrt{1+x^2}}{|x|}+C\\
+			&=\ln\dfrac{|x|}{1+\sqrt{1+x^2}}+C.
+		\end{aligned}
+		$
 		
-		\item  令 \(u=\ln x\)，再令 \(v=\ln u\)。
-		\(
-		\int \dfrac{dx}{x\ln x\ln\ln x}
-		=\ln|\ln(\ln x)|+C.
-		\)
+		\item $ $\\
+		定义域 \(x>0\) 或 \(x<-1\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{\sqrt{x(1+x)}}
+			&=\ln\left|x+\dfrac12+\sqrt{x^2+x}\right|+C\\
+			&=\ln\left|2x+1+2\sqrt{x^2+x}\right|+C_1.
+		\end{aligned}
+		$
 		
-		\item 令 \(u=a^2\sin^2x+b^2\cos^2x\)。
-		若 \(a^2\ne b^2\)，
-		\(
-		\int \dfrac{\sin x\cos x}{\sqrt{a^2\sin^2x+b^2\cos^2x}}\,dx
-		=\dfrac{\sqrt{a^2\sin^2x+b^2\cos^2x}}{a^2-b^2}+C.
-		\)
-		若 \(a^2=b^2\ne0\)，
-		\(
-		\int \dfrac{\sin x\cos x}{\sqrt{a^2\sin^2x+b^2\cos^2x}}\,dx
-		=\dfrac{\sin^2x}{2|a|}+C.
-		\)
+		\item $ $\\
+		令 \(u=\ln x\)，再令 \(v=\ln u\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{x\ln x\ln\ln x}
+			&=\ln|\ln(\ln x)|+C.
+		\end{aligned}
+		$
 		
-		\item  同除 \(x^2\)，令 \(u=x-\dfrac1x\)。
-		\(
-		\int \dfrac{x^2+1}{x^4+1}\,dx
-		=\dfrac1{\sqrt2}\arctan\dfrac{x-\dfrac1x}{\sqrt2}+C.
-		\)
+		\item $ $\\
+		令 \(u=a^2\sin^2x+b^2\cos^2x\)。若 \(a^2\ne b^2\)，则
+		$
+		\begin{aligned}
+			\int \dfrac{\sin x\cos x}{\sqrt{a^2\sin^2x+b^2\cos^2x}}\,dx
+			&=\dfrac{\sqrt{a^2\sin^2x+b^2\cos^2x}}{a^2-b^2}+C.
+		\end{aligned}
+		$
+		若 \(a^2=b^2\ne0\)，则
+		$
+		\begin{aligned}
+			\int \dfrac{\sin x\cos x}{\sqrt{a^2\sin^2x+b^2\cos^2x}}\,dx
+			&=\dfrac{\sin^2x}{2|a|}+C.
+		\end{aligned}
+		$
 		
-		\item  同除 \(x^2\)，令 \(v=x+\dfrac1x\)。
-		\(
-		\int \dfrac{x^2-1}{x^4+1}\,dx
-		=\dfrac1{2\sqrt2}\ln\left|
-		\dfrac{x+\dfrac1x-\sqrt2}{x+\dfrac1x+\sqrt2}
-		\right|+C.
-		\)
+		\item $ $\\
+		同除 \(x^2\)，令 \(u=x-\dfrac1x\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{x^2+1}{x^4+1}\,dx
+			&=\dfrac1{\sqrt2}\arctan\dfrac{x-\dfrac1x}{\sqrt2}+C.
+		\end{aligned}
+		$
 		
-		\item 令 \(u=1+x^{-5}\)。
-		\(
-		\int \dfrac{x^{14}}{(x^5+1)^4}\,dx
-		=\dfrac{x^{15}}{15(x^5+1)^3}+C.
-		\)
+		\item $ $\\
+		同除 \(x^2\)，令 \(v=x+\dfrac1x\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{x^2-1}{x^4+1}\,dx
+			&=\dfrac1{2\sqrt2}\ln\left|
+			\dfrac{x+\dfrac1x-\sqrt2}{x+\dfrac1x+\sqrt2}
+			\right|+C.
+		\end{aligned}
+		$
 		
-		\item 
-		若 \(n\ne-2\)，
-		\(
-		\int \dfrac{x^{n/2}}{\sqrt{1+x^{n+2}}}\,dx
-		=\dfrac{2}{n+2}\ln\left|
-		x^{(n+2)/2}+\sqrt{1+x^{n+2}}
-		\right|+C.
-		\)
-		若 \(n=-2\)，
-		\(
-		\int \dfrac{x^{-1}}{\sqrt{1+x^0}}\,dx
-		=\dfrac1{\sqrt2}\ln|x|+C.
-		\)
+		\item $ $\\
+		令 \(u=1+x^{-5}\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{x^{14}}{(x^5+1)^4}\,dx
+			&=\dfrac{x^{15}}{15(x^5+1)^3}+C.
+		\end{aligned}
+		$
 		
-		\item  令 \(u=\left(\dfrac32\right)^x\)。
-		\(
-		\int \dfrac{2^x3^x}{9^x-4^x}\,dx
-		=\dfrac1{2\ln\dfrac32}
-		\ln\left|
-		\dfrac{\left(\dfrac32\right)^x-1}
-		{\left(\dfrac32\right)^x+1}
-		\right|+C.
-		\)
+		\item $ $\\
+		若 \(n\ne-2\)，则
+		$
+		\begin{aligned}
+			\int \dfrac{x^{n/2}}{\sqrt{1+x^{n+2}}}\,dx
+			&=\dfrac{2}{n+2}\ln\left|
+			x^{(n+2)/2}+\sqrt{1+x^{n+2}}
+			\right|+C.
+		\end{aligned}
+		$
+		若 \(n=-2\)，则
+		$
+		\begin{aligned}
+			\int \dfrac{x^{-1}}{\sqrt{1+x^0}}\,dx
+			&=\dfrac1{\sqrt2}\ln|x|+C.
+		\end{aligned}
+		$
 		
-		\item   令 \(t=1-x\)。
-		\(
-		\int \dfrac{x^2}{(1-x)^{100}}\,dx
-		=\dfrac{1}{99(1-x)^{99}}
-		-\dfrac{1}{49(1-x)^{98}}
-		+\dfrac{1}{97(1-x)^{97}}+C.
-		\)
+		\item $ $\\
+		令 \(u=\left(\dfrac32\right)^x\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{2^x3^x}{9^x-4^x}\,dx
+			&=\dfrac1{2\ln\dfrac32}
+			\ln\left|
+			\dfrac{\left(\dfrac32\right)^x-1}
+			{\left(\dfrac32\right)^x+1}
+			\right|+C.
+		\end{aligned}
+		$
 		
-		\item  \(a\ne b\)，记 \(d=b-a\)。
-		\(
-		\int \dfrac{dx}{(x+a)^2(x+b)^2}
-		=\dfrac{2}{d^3}\ln\left|\dfrac{x+b}{x+a}\right|
-		-\dfrac1{d^2}\left(\dfrac1{x+a}+\dfrac1{x+b}\right)+C.
-		\)
+		\item $ $\\
+		令 \(t=1-x\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{x^2}{(1-x)^{100}}\,dx
+			&=\dfrac{1}{99(1-x)^{99}}
+			-\dfrac{1}{49(1-x)^{98}}
+			+\dfrac{1}{97(1-x)^{97}}+C.
+		\end{aligned}
+		$
 		
-		\item  \(|a|\ne|b|\)。
-		\(
-		\int \dfrac{dx}{(x^2+a^2)(x^2+b^2)}
-		=\dfrac1{b^2-a^2}\left[
-		\dfrac1a\arctan\dfrac xa-\dfrac1b\arctan\dfrac xb
-		\right]+C.
-		\)
-		若 \(a=0,\ b\ne0\)，
-		\(
-		\int \dfrac{dx}{x^2(x^2+b^2)}
-		=\dfrac1{b^2}\left(-\dfrac1x-\dfrac1b\arctan\dfrac xb\right)+C.
-		\)
+		\item $ $\\
+		设 \(a\ne b\)，记 \(d=b-a\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{(x+a)^2(x+b)^2}
+			&=\dfrac{2}{d^3}\ln\left|\dfrac{x+b}{x+a}\right|
+			-\dfrac1{d^2}\left(\dfrac1{x+a}+\dfrac1{x+b}\right)+C.
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		若 \(|a|\ne|b|\)，则
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{(x^2+a^2)(x^2+b^2)}
+			&=\dfrac1{b^2-a^2}\left[
+			\dfrac1a\arctan\dfrac xa-\dfrac1b\arctan\dfrac xb
+			\right]+C.
+		\end{aligned}
+		$
+		若 \(a=0,\ b\ne0\)，则
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{x^2(x^2+b^2)}
+			&=\dfrac1{b^2}\left(-\dfrac1x-\dfrac1b\arctan\dfrac xb\right)+C.
+		\end{aligned}
+		$
 		若 \(b=0,\ a\ne0\)，对称可得
-		\(
-		\int \dfrac{dx}{x^2(x^2+a^2)}
-		=\dfrac1{a^2}\left(-\dfrac1x-\dfrac1a\arctan\dfrac xa\right)+C.
-		\)
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{x^2(x^2+a^2)}
+			&=\dfrac1{a^2}\left(-\dfrac1x-\dfrac1a\arctan\dfrac xa\right)+C.
+		\end{aligned}
+		$
 		
-		\item  利用
+		\item $ $\\
+		利用
 		\(
 		\sin^2 3x=\dfrac{1-\cos6x}{2},\qquad
 		\sin^3 2x=\dfrac{3\sin2x-\sin6x}{4}.
 		\)
 		展开并积化和差，得
-		\(
+		$
 		\begin{aligned}
 			\int \sin^2 3x\sin^3 2x\,dx
 			={}&-\dfrac{3}{16}\cos2x-\dfrac{3}{64}\cos4x
@@ -407,176 +444,229 @@
 			&+\dfrac{3}{128}\cos8x
 			-\dfrac{1}{192}\cos12x+C.
 		\end{aligned}
-		\)
+		$
 		
-		\item 
+		\item $ $\\
+		因为
 		\(
-		\dfrac1{\sin^2x\cos x}=\sec x+\dfrac{\cos x}{\sin^2x}.
+		\dfrac1{\sin^2x\cos x}=\sec x+\dfrac{\cos x}{\sin^2x},
 		\)
 		故
-		\(
-		\int \dfrac{dx}{\sin^2x\cos x}
-		=\ln|\sec x+\tan x|-\dfrac1{\sin x}+C.
-		\)
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{\sin^2x\cos x}
+			&=\ln|\sec x+\tan x|-\dfrac1{\sin x}+C.
+		\end{aligned}
+		$
 		
-		\item 
+		\item $ $\\
+		因为
 		\(
 		\dfrac1{\sin x\cos^3x}
-		=\dfrac{\sin x}{\cos^3x}+\dfrac1{\sin x\cos x}.
+		=\dfrac{\sin x}{\cos^3x}+\dfrac1{\sin x\cos x},
 		\)
 		故
-		\(
-		\int \dfrac{dx}{\sin x\cos^3x}
-		=\dfrac1{2\cos^2x}+\ln|\tan x|+C.
-		\)
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{\sin x\cos^3x}
+			&=\dfrac1{2\cos^2x}+\ln|\tan x|+C.
+		\end{aligned}
+		$
 		
-		\item 令 \(t=\tan x\)。
-		\(
-		\int \dfrac{\sin^2x}{\cos^6x}\,dx
-		=\dfrac13\tan^3x+\dfrac15\tan^5x+C.
-		\)
+		\item $ $\\
+		令 \(t=\tan x\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{\sin^2x}{\cos^6x}\,dx
+			&=\dfrac13\tan^3x+\dfrac15\tan^5x+C.
+		\end{aligned}
+		$
 		
-		\item  令 \(t=\sqrt{1+e^x}\)。
-		\(
-		\int \dfrac{dx}{\sqrt{1+e^x}}
-		=\ln\left|
-		\dfrac{\sqrt{1+e^x}-1}{\sqrt{1+e^x}+1}
-		\right|+C.
-		\)
+		\item $ $\\
+		令 \(t=\sqrt{1+e^x}\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{\sqrt{1+e^x}}
+			&=\ln\left|
+			\dfrac{\sqrt{1+e^x}-1}{\sqrt{1+e^x}+1}
+			\right|+C.
+		\end{aligned}
+		$
 		
-		\item \(|x|>\sqrt2\)。
-		\(
-		\int \dfrac{x^2}{\sqrt{x^2-2}}\,dx
-		=\dfrac12x\sqrt{x^2-2}
-		+\ln\left|x+\sqrt{x^2-2}\right|+C.
-		\)
+		\item $ $\\
+		当 \(|x|>\sqrt2\) 时，
+		$
+		\begin{aligned}
+			\int \dfrac{x^2}{\sqrt{x^2-2}}\,dx
+			&=\dfrac12x\sqrt{x^2-2}
+			+\ln\left|x+\sqrt{x^2-2}\right|+C.
+		\end{aligned}
+		$
 		分段时 \(x>\sqrt2\) 与 \(x<-\sqrt2\) 均用绝对值统一表示。
 		
-		\item 令 \(x=2a\sin^2t\)（通常 \(a>0\)）。
-		\(
-		\int x\sqrt{\dfrac{x}{2a-x}}\,dx
-		=3a^2\arcsin\sqrt{\dfrac{x}{2a}}
-		-\dfrac{3a+x}{2}\sqrt{x(2a-x)}+C.
-		\)
+		\item $ $\\
+		令 \(x=2a\sin^2t\)（通常 \(a>0\)）。则
+		$
+		\begin{aligned}
+			\int x\sqrt{\dfrac{x}{2a-x}}\,dx
+			&=3a^2\arcsin\sqrt{\dfrac{x}{2a}}
+			-\dfrac{3a+x}{2}\sqrt{x(2a-x)}+C.
+		\end{aligned}
+		$
 		
-		\item  设 \(a<b\)，需分段。
-		当 \(a\le x\le b\) 时，
-		\(
-		\int\sqrt{|x-a|(b-x)}\,dx
-		=\dfrac{(b-a)^2}{4}\arcsin\sqrt{\dfrac{x-a}{b-a}}
-		+\dfrac{2x-a-b}{4}\sqrt{(x-a)(b-x)}+C.
-		\)
+		\item $ $\\
+		设 \(a<b\)，需分段。当 \(a\le x\le b\) 时，
+		$
+		\begin{aligned}
+			\int\sqrt{|x-a|(b-x)}\,dx
+			&=\dfrac{(b-a)^2}{4}\arcsin\sqrt{\dfrac{x-a}{b-a}}
+			+\dfrac{2x-a-b}{4}\sqrt{(x-a)(b-x)}+C.
+		\end{aligned}
+		$
 		当 \(x<a\) 时，\(|x-a|=a-x\)，
-		\(
+		$
 		\begin{aligned}
 			\int\sqrt{|x-a|(b-x)}\,dx
 			={}&\dfrac{2x-a-b}{4}\sqrt{(a-x)(b-x)}\\
 			&-\dfrac{(b-a)^2}{8}
 			\ln\left|x-\dfrac{a+b}{2}+\sqrt{(a-x)(b-x)}\right|+C.
 		\end{aligned}
-		\)
+		$
 		
-		\item 设 \(a>0\)。定义域 \(x>a\) 或 \(x<-a\)。
-		当 \(x>a\) 时，
-		\(
-		\int\sqrt{\dfrac{x-a}{x+a}}\,dx
-		=\sqrt{x^2-a^2}
-		-a\ln\left|x+\sqrt{x^2-a^2}\right|+C.
-		\)
+		\item $ $\\
+		设 \(a>0\)。定义域 \(x>a\) 或 \(x<-a\)。当 \(x>a\) 时，
+		$
+		\begin{aligned}
+			\int\sqrt{\dfrac{x-a}{x+a}}\,dx
+			&=\sqrt{x^2-a^2}
+			-a\ln\left|x+\sqrt{x^2-a^2}\right|+C.
+		\end{aligned}
+		$
 		当 \(x<-a\) 时，
-		\(
-		\int\sqrt{\dfrac{x-a}{x+a}}\,dx
-		=-\sqrt{x^2-a^2}
-		-a\ln\left|-x+\sqrt{x^2-a^2}\right|+C.
-		\)
+		$
+		\begin{aligned}
+			\int\sqrt{\dfrac{x-a}{x+a}}\,dx
+			&=-\sqrt{x^2-a^2}
+			-a\ln\left|-x+\sqrt{x^2-a^2}\right|+C.
+		\end{aligned}
+		$
 		
-		\item  令
+		\item $ $\\
+		令
 		\(
-		y=x+\dfrac{a+b}{2},\qquad d=\dfrac{|a-b|}{2}.
+		y=x+\dfrac{a+b}{2},\qquad d=\dfrac{|a-b|}{2},
 		\)
 		则
 		\(
 		(x+a)(x+b)=y^2-d^2.
 		\)
 		故当 \(a\ne b\) 时，
-		\(
-		\int\sqrt{(x+a)(x+b)}\,dx
-		=\dfrac12\left[
-		y\sqrt{(x+a)(x+b)}
-		-d^2\ln\left|y+\sqrt{(x+a)(x+b)}\right|
-		\right]+C.
-		\)
+		$
+		\begin{aligned}
+			\int\sqrt{(x+a)(x+b)}\,dx
+			&=\dfrac12\left[
+			y\sqrt{(x+a)(x+b)}
+			-d^2\ln\left|y+\sqrt{(x+a)(x+b)}\right|
+			\right]+C.
+		\end{aligned}
+		$
 		当 \(a=b\) 时，
-		\(
-		\int |x+a|\,dx=\dfrac{(x+a)|x+a|}{2}+C.
-		\)
+		$
+		\begin{aligned}
+			\int |x+a|\,dx
+			&=\dfrac{(x+a)|x+a|}{2}+C.
+		\end{aligned}
+		$
 		
-		\item
-		\(
-		\int x^3\operatorname{ch}3x\,dx
-		=\dfrac{x^3\operatorname{sh}3x}{3}
-		-\dfrac{x^2\operatorname{ch}3x}{3}
-		+\dfrac{2x\operatorname{sh}3x}{9}
-		-\dfrac{2\operatorname{ch}3x}{27}+C.
-		\)
+		\item $ $\\
+		$
+		\begin{aligned}
+			\int x^3\operatorname{ch}3x\,dx
+			&=\dfrac{x^3\operatorname{sh}3x}{3}
+			-\dfrac{x^2\operatorname{ch}3x}{3}
+			+\dfrac{2x\operatorname{sh}3x}{9}\\
+			&\quad-\dfrac{2\operatorname{ch}3x}{27}+C.
+		\end{aligned}
+		$
 		
-		\item  分部积分并计算 \(\int x^3/\sqrt{1-x^2}\,dx\)。
-		\(
-		\int x^2\arccos x\,dx
-		=\dfrac{x^3}{3}\arccos x
-		-\dfrac{x^2+2}{9}\sqrt{1-x^2}+C.
-		\)
+		\item $ $\\
+		分部积分并计算 \(\int x^3/\sqrt{1-x^2}\,dx\)。则
+		$
+		\begin{aligned}
+			\int x^2\arccos x\,dx
+			&=\dfrac{x^3}{3}\arccos x
+			-\dfrac{x^2+2}{9}\sqrt{1-x^2}+C.
+		\end{aligned}
+		$
 		
-		\item
-		\(
-		\int x\ln\dfrac{1+x}{1-x}\,dx
-		=x+\dfrac{x^2-1}{2}\ln\left|\dfrac{1+x}{1-x}\right|+C.
-		\)
+		\item $ $\\
+		$
+		\begin{aligned}
+			\int x\ln\dfrac{1+x}{1-x}\,dx
+			&=x+\dfrac{x^2-1}{2}\ln\left|\dfrac{1+x}{1-x}\right|+C.
+		\end{aligned}
+		$
 		
-		\item 
-		\(
-		\int(\arcsin x)^2\,dx
-		=x(\arcsin x)^2
-		+2\sqrt{1-x^2}\arcsin x-2x+C.
-		\)
+		\item $ $\\
+		$
+		\begin{aligned}
+			\int(\arcsin x)^2\,dx
+			&=x(\arcsin x)^2
+			+2\sqrt{1-x^2}\arcsin x-2x+C.
+		\end{aligned}
+		$
 		
-		\item 因 \(|\arctan x|^2=(\arctan x)^2\)，令 \(A=\arctan x\)。
-		\(
-		\int x|\arctan x|^2\,dx
-		=\dfrac{x^2+1}{2}(\arctan x)^2
-		-x\arctan x+\dfrac12\ln(1+x^2)+C.
-		\)
+		\item $ $\\
+		因 \(|\arctan x|^2=(\arctan x)^2\)，令 \(A=\arctan x\)。则
+		$
+		\begin{aligned}
+			\int x|\arctan x|^2\,dx
+			&=\dfrac{x^2+1}{2}(\arctan x)^2
+			-x\arctan x+\dfrac12\ln(1+x^2)+C.
+		\end{aligned}
+		$
 		
-		\item 
-		\(
-		\int x^2\ln\dfrac{1-x}{1+x}\,dx
-		=\dfrac{x^3}{3}\ln\left|\dfrac{1-x}{1+x}\right|
-		-\dfrac13\ln|1-x^2|+\dfrac{1-x^2}{3}+C.
-		\)
+		\item $ $\\
+		$
+		\begin{aligned}
+			\int x^2\ln\dfrac{1-x}{1+x}\,dx
+			&=\dfrac{x^3}{3}\ln\left|\dfrac{1-x}{1+x}\right|
+			-\dfrac13\ln|1-x^2|+\dfrac{1-x^2}{3}+C.
+		\end{aligned}
+		$
 		
-		\item \(a>0\) 时，
-		\(
-		\int \dfrac{dx}{(a^2+x^2)^2}
-		=\dfrac{x}{2a^2(a^2+x^2)}
-		+\dfrac1{2a^3}\arctan\dfrac xa+C.
-		\)
+		\item $ $\\
+		当 \(a>0\) 时，
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{(a^2+x^2)^2}
+			&=\dfrac{x}{2a^2(a^2+x^2)}
+			+\dfrac1{2a^3}\arctan\dfrac xa+C.
+		\end{aligned}
+		$
 		
-		\item \(a>0\) 时，
-		\(
-		\int\sqrt{a^2-x^2}\,dx
-		=\dfrac x2\sqrt{a^2-x^2}
-		+\dfrac{a^2}{2}\arcsin\dfrac xa+C.
-		\)
+		\item $ $\\
+		当 \(a>0\) 时，
+		$
+		\begin{aligned}
+			\int\sqrt{a^2-x^2}\,dx
+			&=\dfrac x2\sqrt{a^2-x^2}
+			+\dfrac{a^2}{2}\arcsin\dfrac xa+C.
+		\end{aligned}
+		$
 		
-		\item 
-		\(
-		\int x^2\sqrt{a^2+x^2}\,dx
-		=\dfrac{x(2x^2+a^2)}{8}\sqrt{a^2+x^2}
-		-\dfrac{a^4}{8}\ln\left|x+\sqrt{a^2+x^2}\right|+C.
-		\)
+		\item $ $\\
+		$
+		\begin{aligned}
+			\int x^2\sqrt{a^2+x^2}\,dx
+			&=\dfrac{x(2x^2+a^2)}{8}\sqrt{a^2+x^2}\\
+			&\quad-\dfrac{a^4}{8}\ln\left|x+\sqrt{a^2+x^2}\right|+C.
+		\end{aligned}
+		$
 		
-		\item  令 \(t=\sqrt x\)，则 \(x=t^2,\ dx=2t\,dt\)。
-		\(
+		\item $ $\\
+		令 \(t=\sqrt x\)，则 \(x=t^2,\ dx=2t\,dt\)。于是
+		$
 		\begin{aligned}
 			\int x\sin\sqrt x\,dx
 			={}&-2x^{3/2}\cos\sqrt x
@@ -584,76 +674,102 @@
 			&+12\sqrt x\cos\sqrt x
 			-12\sin\sqrt x+C.
 		\end{aligned}
-		\)
+		$
 		
-		\item \(a^2+b^2\ne0\)。
-		\(
-		\int e^{ax}\cos bx\,dx
-		=\dfrac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C.
-		\)
+		\item $ $\\
+		当 \(a^2+b^2\ne0\) 时，
+		$
+		\begin{aligned}
+			\int e^{ax}\cos bx\,dx
+			&=\dfrac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C.
+		\end{aligned}
+		$
 		
-		\item 
-		\(
-		\int e^{ax}\sin bx\,dx
-		=\dfrac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.
-		\)
+		\item $ $\\
+		$
+		\begin{aligned}
+			\int e^{ax}\sin bx\,dx
+			&=\dfrac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.
+		\end{aligned}
+		$
 		
-		\item 令 \(t=\arctan x\)。
-		\(
-		\int \dfrac{x e^{\arctan x}}{(1+x^2)^{3/2}}\,dx
-		=\int e^t\sin t\,dt
-		=\dfrac{e^t(\sin t-\cos t)}2+C.
-		\)
+		\item $ $\\
+		令 \(t=\arctan x\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{x e^{\arctan x}}{(1+x^2)^{3/2}}\,dx
+			&=\int e^t\sin t\,dt\\
+			&=\dfrac{e^t(\sin t-\cos t)}2+C.
+		\end{aligned}
+		$
 		回代得
-		\(
-		\int \dfrac{x e^{\arctan x}}{(1+x^2)^{3/2}}\,dx
-		=\dfrac{(x-1)e^{\arctan x}}{2\sqrt{1+x^2}}+C.
-		\)
+		$
+		\begin{aligned}
+			\int \dfrac{x e^{\arctan x}}{(1+x^2)^{3/2}}\,dx
+			&=\dfrac{(x-1)e^{\arctan x}}{2\sqrt{1+x^2}}+C.
+		\end{aligned}
+		$
 		
-		\item 展开：
+		\item $ $\\
+		展开：
 		\(
 		(e^x-\cos x)^2=e^{2x}-2e^x\cos x+\cos^2x.
 		\)
 		故
-		\(
-		\int(e^x-\cos x)^2\,dx
-		=\dfrac12e^{2x}
-		-e^x(\cos x+\sin x)
-		+\dfrac x2+\dfrac{\sin2x}{4}+C.
-		\)
+		$
+		\begin{aligned}
+			\int(e^x-\cos x)^2\,dx
+			&=\dfrac12e^{2x}
+			-e^x(\cos x+\sin x)\\
+			&\quad+\dfrac x2+\dfrac{\sin2x}{4}+C.
+		\end{aligned}
+		$
 		
-		\item   若 \(\sin\alpha\ne0\)，
-		\(
-		\int \dfrac{x\,dx}{x^2-2x\cos\alpha+1}
-		=\dfrac12\ln(x^2-2x\cos\alpha+1)
-		+\cot\alpha\arctan\dfrac{x-\cos\alpha}{\sin\alpha}+C.
-		\)
-		若 \(\cos\alpha=1\)，
-		\(
-		\int \dfrac{x\,dx}{(x-1)^2}
-		=\ln|x-1|-\dfrac1{x-1}+C.
-		\)
-		若 \(\cos\alpha=-1\)，
-		\(
-		\int \dfrac{x\,dx}{(x+1)^2}
-		=\ln|x+1|+\dfrac1{x+1}+C.
-		\)
+		\item $ $\\
+		若 \(\sin\alpha\ne0\)，则
+		$
+		\begin{aligned}
+			\int \dfrac{x\,dx}{x^2-2x\cos\alpha+1}
+			&=\dfrac12\ln(x^2-2x\cos\alpha+1)\\
+			&\quad+\cot\alpha\arctan\dfrac{x-\cos\alpha}{\sin\alpha}+C.
+		\end{aligned}
+		$
+		若 \(\cos\alpha=1\)，则
+		$
+		\begin{aligned}
+			\int \dfrac{x\,dx}{(x-1)^2}
+			&=\ln|x-1|-\dfrac1{x-1}+C.
+		\end{aligned}
+		$
+		若 \(\cos\alpha=-1\)，则
+		$
+		\begin{aligned}
+			\int \dfrac{x\,dx}{(x+1)^2}
+			&=\ln|x+1|+\dfrac1{x+1}+C.
+		\end{aligned}
+		$
 		
-		\item   令 \(t=x^3\)。
-		\(
-		\int \dfrac{x^5\,dx}{x^6-x^3-2}
-		=\dfrac13\int\dfrac{t\,dt}{t^2-t-2}
-		=\dfrac29\ln|x^3-2|
-		+\dfrac19\ln|x^3+1|+C.
-		\)
+		\item $ $\\
+		令 \(t=x^3\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{x^5\,dx}{x^6-x^3-2}
+			&=\dfrac13\int\dfrac{t\,dt}{t^2-t-2}\\
+			&=\dfrac29\ln|x^3-2|
+			+\dfrac19\ln|x^3+1|+C.
+		\end{aligned}
+		$
 		
-		\item   令 \(t=\tan\dfrac x2\)。
-		\(
-		\int \dfrac{dx}{\sin x+2\cos x+3}
-		=\arctan\dfrac{\tan\dfrac x2+1}{2}+C.
-		\)
+		\item $ $\\
+		令 \(t=\tan\dfrac x2\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{\sin x+2\cos x+3}
+			&=\arctan\dfrac{\tan\dfrac x2+1}{2}+C.
+		\end{aligned}
+		$
 		
-		\item   证明公式。
+		\item 证明公式。
 		
 		设 \(y=ax^2+bx+c\)，\(a\ne0\)，\(y'=2ax+b\)。
 		
@@ -719,44 +835,62 @@
 		\arcsin\dfrac{-y'}{\sqrt{b^2-4ac}}+C.
 		\)
 		
-		\item  令 \(t=1/x\)，需按 \(x>0\) 与 \(x<0\) 分段。
-		\(
-		\int \dfrac{dx}{x\sqrt{x^2+x+1}}
-		=-\operatorname{sgn}(x)\ln\left|
-		\dfrac1x+\dfrac12+\sqrt{\dfrac1{x^2}+\dfrac1x+1}
-		\right|+C.
-		\)
+		\item $ $\\
+		令 \(t=1/x\)，需按 \(x>0\) 与 \(x<0\) 分段。则
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{x\sqrt{x^2+x+1}}
+			&=-\operatorname{sgn}(x)\ln\left|
+			\dfrac1x+\dfrac12+\sqrt{\dfrac1{x^2}+\dfrac1x+1}
+			\right|+C.
+		\end{aligned}
+		$
 		即
-		\(
-		x>0:\quad
-		-\ln\left|\dfrac1x+\dfrac12+\sqrt{\dfrac1{x^2}+\dfrac1x+1}\right|+C;
-		\)
-		\(
-		x<0:\quad
-		\ln\left|\dfrac1x+\dfrac12+\sqrt{\dfrac1{x^2}+\dfrac1x+1}\right|+C.
-		\)
+		$
+		\begin{aligned}
+			x>0:\quad
+			\int \dfrac{dx}{x\sqrt{x^2+x+1}}
+			&=-\ln\left|
+			\dfrac1x+\dfrac12+\sqrt{\dfrac1{x^2}+\dfrac1x+1}
+			\right|+C;
+		\end{aligned}
+		$
+		$
+		\begin{aligned}
+			x<0:\quad
+			\int \dfrac{dx}{x\sqrt{x^2+x+1}}
+			&=\ln\left|
+			\dfrac1x+\dfrac12+\sqrt{\dfrac1{x^2}+\dfrac1x+1}
+			\right|+C.
+		\end{aligned}
+		$
 		
-		\item 令 \(t=\dfrac1{x+1}\)，需按 \(x>-1\) 与 \(x<-1\) 分段。
-		记
+		\item $ $\\
+		令 \(t=\dfrac1{x+1}\)，需按 \(x>-1\) 与 \(x<-1\) 分段。记
 		\(
 		\Phi(x)=\dfrac1{x+1}-\dfrac12+
 		\sqrt{\dfrac1{(x+1)^2}-\dfrac1{x+1}+\dfrac12}.
 		\)
 		则
-		\(
-		\int \dfrac{dx}{(x+1)\sqrt{x^2+1}}
-		=-\operatorname{sgn}(x+1)\dfrac1{\sqrt2}\ln|\Phi(x)|+C.
-		\)
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{(x+1)\sqrt{x^2+1}}
+			&=-\operatorname{sgn}(x+1)\dfrac1{\sqrt2}\ln|\Phi(x)|+C.
+		\end{aligned}
+		$
 		
-		\item  令 \(t=\dfrac1{x+2}\)。
-		定义域为 \(x\ge -1+\sqrt6\) 或 \(x\le -1-\sqrt6\)，恰好有 \(x>-2\) 或 \(x<-2\)。
-		\(
-		\int \dfrac{dx}{(x+2)^2\sqrt{x^2+2x-5}}
-		=-\dfrac{\operatorname{sgn}(x+2)}{\sqrt5}
-		\arcsin\dfrac{\dfrac5{x+2}+1}{\sqrt6}+C.
-		\)
+		\item $ $\\
+		令 \(t=\dfrac1{x+2}\)。定义域为 \(x\ge -1+\sqrt6\) 或 \(x\le -1-\sqrt6\)，恰好有 \(x>-2\) 或 \(x<-2\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{(x+2)^2\sqrt{x^2+2x-5}}
+			&=-\dfrac{\operatorname{sgn}(x+2)}{\sqrt5}
+			\arcsin\dfrac{\dfrac5{x+2}+1}{\sqrt6}+C.
+		\end{aligned}
+		$
 		
-		\item  拆成三个积分：
+		\item $ $\\
+		拆成三个积分：
 		\(
 		\dfrac{1-x+x^2}{x\sqrt{1+x-x^2}}
 		=\dfrac1{x\sqrt{1+x-x^2}}
@@ -764,24 +898,30 @@
 		+\dfrac{x}{\sqrt{1+x-x^2}}.
 		\)
 		分别计算得
-		\(
-		\int \dfrac{x}{\sqrt{1+x-x^2}}\,dx
-		=-\sqrt{1+x-x^2}
-		+\dfrac12\arcsin\dfrac{2x-1}{\sqrt5}+C,
-		\)
-		\(
-		\int \dfrac{dx}{\sqrt{1+x-x^2}}
-		=\arcsin\dfrac{2x-1}{\sqrt5}+C,
-		\)
+		$
+		\begin{aligned}
+			\int \dfrac{x}{\sqrt{1+x-x^2}}\,dx
+			&=-\sqrt{1+x-x^2}
+			+\dfrac12\arcsin\dfrac{2x-1}{\sqrt5}+C,
+		\end{aligned}
+		$
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{\sqrt{1+x-x^2}}
+			&=\arcsin\dfrac{2x-1}{\sqrt5}+C,
+		\end{aligned}
+		$
 		以及
-		\(
-		\int \dfrac{dx}{x\sqrt{1+x-x^2}}
-		=-\operatorname{sgn}(x)\ln\left|
-		\dfrac1x+\dfrac12+\sqrt{\dfrac1{x^2}+\dfrac1x-1}
-		\right|+C.
-		\)\\
+		$
+		\begin{aligned}
+			\int \dfrac{dx}{x\sqrt{1+x-x^2}}
+			&=-\operatorname{sgn}(x)\ln\left|
+			\dfrac1x+\dfrac12+\sqrt{\dfrac1{x^2}+\dfrac1x-1}
+			\right|+C.
+		\end{aligned}
+		$
 		合并得
-		\(
+		$
 		\begin{aligned}
 			\int \dfrac{1-x+x^2}{x\sqrt{1+x-x^2}}\,dx
 			={}&-\operatorname{sgn}(x)\ln\left|
@@ -790,24 +930,33 @@
 			&-\sqrt{1+x-x^2}
 			-\dfrac12\arcsin\dfrac{2x-1}{\sqrt5}+C.
 		\end{aligned}
-		\)
+		$
 		
-		\item 同除 \(x^2\)，令 \(u=x-\dfrac1x\)。
-		\(
-		\int \dfrac{x^2+1}{x\sqrt{x^4+1}}\,dx
-		=\operatorname{sgn}(x)\ln\left|
-		x-\dfrac1x+\sqrt{x^2+\dfrac1{x^2}}
-		\right|+C.
-		\)
+		\item $ $\\
+		同除 \(x^2\)，令 \(u=x-\dfrac1x\)。则
+		$
+		\begin{aligned}
+			\int \dfrac{x^2+1}{x\sqrt{x^4+1}}\,dx
+			&=\operatorname{sgn}(x)\ln\left|
+			x-\dfrac1x+\sqrt{x^2+\dfrac1{x^2}}
+			\right|+C.
+		\end{aligned}
+		$
 		即
-		\(
-		x>0:\quad
-		\ln\left|x-\dfrac1x+\sqrt{x^2+\dfrac1{x^2}}\right|+C;
-		\)
-		\(
-		x<0:\quad
-		-\ln\left|x-\dfrac1x+\sqrt{x^2+\dfrac1{x^2}}\right|+C.
-		\)
+		$
+		\begin{aligned}
+			x>0:\quad
+			\int \dfrac{x^2+1}{x\sqrt{x^4+1}}\,dx
+			&=\ln\left|x-\dfrac1x+\sqrt{x^2+\dfrac1{x^2}}\right|+C;
+		\end{aligned}
+		$
+		$
+		\begin{aligned}
+			x<0:\quad
+			\int \dfrac{x^2+1}{x\sqrt{x^4+1}}\,dx
+			&=-\ln\left|x-\dfrac1x+\sqrt{x^2+\dfrac1{x^2}}\right|+C.
+		\end{aligned}
+		$
 		
 	\end{enumerate}
 	
