@@ -23,13 +23,13 @@
 		
 		(1) \(f(t)=t^n\;(n>-1)\)。
 		\(
-		\int_0^x t^n\,dt=\frac{x^{n+1}}{n+1}
+		\int_0^x t^n\,dt=\dfrac{x^{n+1}}{n+1}
 		=x(\theta x)^n=\theta^n x^{n+1}.
 		\)
 		当 \(n\ne0\) 时，
 		\(
-		\theta^n=\frac1{n+1},\qquad
-		\theta=\left(\frac1{n+1}\right)^{1/n}.
+		\theta^n=\dfrac1{n+1},\qquad
+		\theta=\left(\dfrac1{n+1}\right)^{1/n}.
 		\)
 		当 \(n=0\) 时，\(f(t)=1\)，等式恒成立，\(\theta\) 不唯一。
 		
@@ -43,7 +43,7 @@
 		\)
 		得
 		\(
-		\ln(\theta x)=\ln x-1,\qquad \theta=\frac1e.
+		\ln(\theta x)=\ln x-1,\qquad \theta=\dfrac1e.
 		\)
 		
 		(3) \(f(t)=e^t\)。
@@ -52,23 +52,23 @@
 		\)
 		故
 		\(
-		\theta=\frac1x\ln\frac{e^x-1}{x}.
+		\theta=\dfrac1x\ln\dfrac{e^x-1}{x}.
 		\)
 		当 \(x\to0^+\) 时，
 		\(
-		\frac{e^x-1}{x}=1+\frac x2+\frac{x^2}{6}+\cdots,
+		\dfrac{e^x-1}{x}=1+\dfrac x2+\dfrac{x^2}{6}+\cdots,
 		\)
 		所以
 		\(
-		\theta=\frac12+O(x)\to\frac12.
+		\theta=\dfrac12+O(x)\to\dfrac12.
 		\)
 		当 \(x\to+\infty\) 时，
 		\(
-		\theta=\frac{x+\ln(1-e^{-x})-\ln x}{x}\to1.
+		\theta=\dfrac{x+\ln(1-e^{-x})-\ln x}{x}\to1.
 		\)
 		因此
 		\(
-		\lim_{x\to0^+}\theta=\frac12,\qquad
+		\lim_{x\to0^+}\theta=\dfrac12,\qquad
 		\lim_{x\to+\infty}\theta=1.
 		\)
 		
@@ -84,20 +84,20 @@
 		
 		(2) 记
 		\(
-		I=\int_0^{2\pi}\frac{\sin x}{x}\,dx=A-B,
+		I=\int_0^{2\pi}\dfrac{\sin x}{x}\,dx=A-B,
 		\)
 		其中
 		\(
-		A=\int_0^\pi\frac{\sin x}{x}\,dx,\qquad
-		B=\int_\pi^{2\pi}\frac{-\sin x}{x}\,dx.
+		A=\int_0^\pi\dfrac{\sin x}{x}\,dx,\qquad
+		B=\int_\pi^{2\pi}\dfrac{-\sin x}{x}\,dx.
 		\)
 		在 \([0,\pi]\) 上 \(1/x\ge1/\pi\)，故
 		\(
-		A\ge \frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi.
+		A\ge \dfrac1\pi\int_0^\pi\sin x\,dx=\dfrac2\pi.
 		\)
 		在 \([\pi,2\pi]\) 上 \(1/x<1/\pi\)，故
 		\(
-		B<\frac1\pi\int_\pi^{2\pi}(-\sin x)\,dx=\frac2\pi.
+		B<\dfrac1\pi\int_\pi^{2\pi}(-\sin x)\,dx=\dfrac2\pi.
 		\)
 		因此 \(A>B\)，即 \(I>0\)。符号为正。
 		
@@ -119,16 +119,16 @@
 		
 		估计
 		\(
-		I=\int_0^{100}\frac{e^{-x}}{x+100}\,dx.
+		I=\int_0^{100}\dfrac{e^{-x}}{x+100}\,dx.
 		\)
 		因为
 		\(
-		\frac1{200}\le \frac1{x+100}\le \frac1{100}
+		\dfrac1{200}\le \dfrac1{x+100}\le \dfrac1{100}
 		\qquad(0\le x\le100),
 		\)
 		且 \(e^{-x}\) 不变号，由推广的积分第一中值定理，存在
 		\(
-		\frac1{200}\le \mu\le \frac1{100}
+		\dfrac1{200}\le \mu\le \dfrac1{100}
 		\)
 		使
 		\(
@@ -137,21 +137,21 @@
 		\)
 		因此
 		\(
-		\boxed{\frac{1-e^{-100}}{200}\le
-			\int_0^{100}\frac{e^{-x}}{x+100}\,dx
-			\le \frac{1-e^{-100}}{100}.}
+		\boxed{\dfrac{1-e^{-100}}{200}\le
+			\int_0^{100}\dfrac{e^{-x}}{x+100}\,dx
+			\le \dfrac{1-e^{-100}}{100}.}
 		\)
 		
 		\item 
 		
 		(1)
 		\(
-		0\le \int_0^1\frac{x^n}{1+x}\,dx
-		\le \int_0^1x^n\,dx=\frac1{n+1}\to0.
+		0\le \int_0^1\dfrac{x^n}{1+x}\,dx
+		\le \int_0^1x^n\,dx=\dfrac1{n+1}\to0.
 		\)
 		由夹逼定理，
 		\(
-		\lim_{n\to\infty}\int_0^1\frac{x^n}{1+x}\,dx=0.
+		\lim_{n\to\infty}\int_0^1\dfrac{x^n}{1+x}\,dx=0.
 		\)
 		
 		(2) 任取 \(\delta\in(0,\pi/2)\)。则
@@ -166,7 +166,7 @@
 		故
 		\(
 		\int_0^{\pi/2-\delta}\sin^n x\,dx
-		\le \frac{\pi}{2}\cos^n\delta\to0.
+		\le \dfrac{\pi}{2}\cos^n\delta\to0.
 		\)
 		而第二段积分不超过 \(\delta\)。因此
 		\(
@@ -268,23 +268,23 @@
 		
 		设 \(p>0\) 固定。取
 		\(
-		f(x)=\sin x,\qquad \varphi(x)=\frac1x.
+		f(x)=\sin x,\qquad \varphi(x)=\dfrac1x.
 		\)
 		在 \([n,n+p]\) 上，\(\varphi(x)\) 单调减少且为正，满足积分第二中值定理条件。因此存在 \(\xi\in[n,n+p]\)，使
 		\(
-		\int_n^{n+p}\frac{\sin x}{x}\,dx
-		=\frac1n\int_n^\xi\sin x\,dx
-		=\frac{\cos n-\cos\xi}{n}.
+		\int_n^{n+p}\dfrac{\sin x}{x}\,dx
+		=\dfrac1n\int_n^\xi\sin x\,dx
+		=\dfrac{\cos n-\cos\xi}{n}.
 		\)
 		于是
 		\(
-		\left|\int_n^{n+p}\frac{\sin x}{x}\,dx\right|
-		\le \frac{|\cos n|+|\cos\xi|}{n}
-		\le \frac2n\to0.
+		\left|\int_n^{n+p}\dfrac{\sin x}{x}\,dx\right|
+		\le \dfrac{|\cos n|+|\cos\xi|}{n}
+		\le \dfrac2n\to0.
 		\)
 		故
 		\(
-		\boxed{\lim_{n\to\infty}\int_n^{n+p}\frac{\sin x}{x}\,dx=0.}
+		\boxed{\lim_{n\to\infty}\int_n^{n+p}\dfrac{\sin x}{x}\,dx=0.}
 		\)
 		
 	\end{enumerate}
