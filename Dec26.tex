@@ -35,8 +35,9 @@
 		=\left[-x\cos x+\sin x\right]_0^{2\pi}
 		=-2\pi<0.$符号为负。
 		
-		(2) 记$I=\int_0^{2\pi}\dfrac{\sin x}{x}\,dx=A-B,$其中$A=\int_0^\pi\dfrac{\sin x}{x}\,dx,\qquad
-		B=\int_\pi^{2\pi}\dfrac{-\sin x}{x}\,dx.$在 $[0,\pi]$ 上 $1/x\ge1/\pi$，故$A\ge \dfrac1\pi\int_0^\pi\sin x\,dx=\dfrac2\pi.$在 $[\pi,2\pi]$ 上 $1/x<1/\pi$，故$B<\dfrac1\pi\int_\pi^{2\pi}(-\sin x)\,dx=\dfrac2\pi.$因此 $A>B$，即 $I>0$。符号为正。
+		(2) 记$I=\int_0^{2\pi}\dfrac{\sin x}{x}\,dx=A-B,$其中$A=\int_0^\pi\dfrac{\sin x}{x}\,dx,\quad
+		B=\int_\pi^{2\pi}\dfrac{-\sin x}{x}\,dx.$\\
+		在 $[0,\pi]$ 上 $1/x\ge1/\pi$，故$A\ge \dfrac1\pi\int_0^\pi\sin x\,dx=\dfrac2\pi.$在 $[\pi,2\pi]$ 上\\ $1/x<1/\pi$，故$B<\dfrac1\pi\int_\pi^{2\pi}(-\sin x)\,dx=\dfrac2\pi.$因此 $A>B$，即 $I>0$。符号为正。
 		
 		(3)$\int_{-2}^{2}x^3 2^x\,dx
 		=\int_0^2\left[x^3 2^x+(-x)^3 2^{-x}\right]dx
@@ -60,13 +61,16 @@
 		设$F(x)=\int_a^x f(t)\,dt.$则 $F(a)=0,\ F'(x)=f(x)$。分部积分得$\int_a^b f(x)\varphi(x)\,dx
 		=F(b)\varphi(b)-\int_a^b F(x)\varphi'(x)\,dx.$因为 $\varphi'(x)\ge0$，对连续函数 $F(x)$ 与非负函数 $\varphi'(x)$ 应用推广的积分第一中值定理，存在 $\xi\in[a,b]$，使$\int_a^b F(x)\varphi'(x)\,dx
 		=F(\xi)\int_a^b\varphi'(x)\,dx
-		=F(\xi)\bigl[\varphi(b)-\varphi(a)\bigr].$于是$\begin{aligned}
+		=F(\xi)\bigl[\varphi(b)-\varphi(a)\bigr].$\\
+		于是\\
+		$\begin{aligned}
 			\int_a^b f(x)\varphi(x)\,dx
 			&=\varphi(b)F(b)-F(\xi)[\varphi(b)-\varphi(a)]\\
 			&=\varphi(a)F(\xi)+\varphi(b)[F(b)-F(\xi)]\\
 			&=\varphi(a)\int_a^\xi f(x)\,dx
 			+\varphi(b)\int_\xi^b f(x)\,dx.
-		\end{aligned}$这正是积分第二中值定理的推论形式。证毕。
+		\end{aligned}$\\
+		这正是积分第二中值定理的推论形式。证毕。
 		
 		\item 
 		对任意实数 $\lambda$，有$\int_a^b[\varphi(x)+\lambda\psi(x)]^2\,dx\ge0.$展开得$\lambda^2\int_a^b\psi^2\,dx
