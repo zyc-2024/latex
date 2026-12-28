@@ -17,12 +17,591 @@
 		\item $ $\\
 		$
 		\begin{aligned}
-			\int\dfrac{dx}{\sin^3x}&=\int\dfrac{d(-\cot x)}{\sin x}\\
-			&=-\dfrac{1}{\tan x\sin x}+\int\cot x(-\csc x\cot x)dx\\
-			&=\dfrac{1}{2}\left(-\dfrac{1}{\tan x\sin x}+\int\csc xdx\right)\\
-			&=\dfrac{1}{2}\left(-\dfrac{1}{\tan x\sin x}+\ln\left|\tan\dfrac{x}{2}\right|\right)+C\\
+			\int\dfrac{dx}{\sin^3x}
+			&=\int\csc xd(-\cot x)\\
+			&=-\csc x\cot x+\int\cot x(-\csc x\cot x)dx\\
+			&=-\csc x\cot x+\int\csc x(\csc^2x-1)dx\\
+			2\int\csc^3xdx&=-\csc x\cot x+\int\csc xdx\\
+			\int\dfrac{dx}{\sin^3x}
+			&=-\dfrac12\csc x\cot x+\dfrac12\ln\left|\tan\dfrac{x}{2}\right|+C
 		\end{aligned}
 		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			\int\sec^3xdx
+			&=\dfrac12\sec x\tan x+\dfrac12\int\sec xdx\\
+			\int\dfrac{dx}{\cos^3x}
+			&=\dfrac12\sec x\tan x+\dfrac12\ln|\sec x+\tan x|+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			t&=\tan x,\quad
+			\sin x=\dfrac{t}{\sqrt{1+t^2}},\quad
+			\cos x=\dfrac1{\sqrt{1+t^2}},\quad
+			dx=\dfrac{dt}{1+t^2}\\
+			\int\dfrac{dx}{\sin^3x\cos^5x}
+			&=\int\dfrac{(1+t^2)^3}{t^3}dt
+			=\int\left(t^{-3}+3t^{-1}+3t+t^3\right)dt\\
+			&=-\dfrac1{2t^2}+3\ln|t|+\dfrac32t^2+\dfrac14t^4+C\\
+			&=-\dfrac1{2\tan^2x}+3\ln|\tan x|
+			+\dfrac32\tan^2x+\dfrac14\tan^4x+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			u&=\dfrac{\cos\dfrac{x+a}{2}}{\sin\dfrac{x-a}{2}}
+			=\cos a\cot\dfrac{x-a}{2}-\sin a\\
+			du&=-\dfrac{\cos a}{2}\csc^2\dfrac{x-a}{2}dx\\
+			\int\dfrac{\cos^{n-1}\dfrac{x+a}{2}}{\sin^{n+1}\dfrac{x-a}{2}}dx
+			&=-\dfrac{2}{\cos a}\int u^{n-1}du
+			=-\dfrac{2}{n\cos a}u^n+C\\
+			&=-\dfrac{2}{n\cos a}
+			\left(\dfrac{\cos\dfrac{x+a}{2}}{\sin\dfrac{x-a}{2}}\right)^n+C
+			\quad(\cos a\ne0)
+		\end{aligned}
+		$
+		若 \(\cos a=0\)，比值化为常数 \(\pm1\)，直接归入 \(\csc^2\) 型积分。
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			t&=\sqrt[3]{\sin x},\quad \sin x=t^3,\quad \cos xdx=3t^2dt\\
+			\int\dfrac{dx}{\cos x\sqrt[3]{\sin^2x}}
+			&=3\int\dfrac{dt}{1-t^6}\\
+			\dfrac1{1-t^6}
+			&=\dfrac1{3(1-t^2)}+\dfrac{t^2+2}{3(t^4+t^2+1)}\\
+			\dfrac{t^2+2}{t^4+t^2+1}
+			&=\dfrac{\dfrac12t+1}{t^2+t+1}
+			+\dfrac{-\dfrac12t+1}{t^2-t+1}\\
+			\int\dfrac{dx}{\cos x\sqrt[3]{\sin^2x}}
+			&=\dfrac12\ln\left|\dfrac{1+t}{1-t}\right|
+			+\dfrac14\ln\dfrac{t^2+t+1}{t^2-t+1}\\
+			&\quad+\dfrac{\sqrt3}{2}\left[
+			\arctan\dfrac{2t+1}{\sqrt3}
+			+\arctan\dfrac{2t-1}{\sqrt3}
+			\right]+C,\quad t=\sqrt[3]{\sin x}
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			t&=\sqrt{\tan x},\quad \tan x=t^2,\quad
+			dx=\dfrac{2tdt}{1+t^4}\\
+			\int\dfrac{dx}{\sqrt{\tan x}}
+			&=2\int\dfrac{dt}{1+t^4}\\
+			\int\dfrac{dt}{1+t^4}
+			&=\dfrac1{4\sqrt2}\ln\left|
+			\dfrac{t^2+\sqrt2t+1}{t^2-\sqrt2t+1}
+			\right|
+			+\dfrac1{2\sqrt2}\left[
+			\arctan(\sqrt2t+1)+\arctan(\sqrt2t-1)
+			\right]\\
+			\int\dfrac{dx}{\sqrt{\tan x}}
+			&=\dfrac1{2\sqrt2}\ln\left|
+			\dfrac{t^2+\sqrt2t+1}{t^2-\sqrt2t+1}
+			\right|\\
+			&\quad+\dfrac1{\sqrt2}\left[
+			\arctan(\sqrt2t+1)+\arctan(\sqrt2t-1)
+			\right]+C,\quad t=\sqrt{\tan x}
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			\dfrac{\sin^2x}{\cos^2x\sqrt{\tan x}}
+			&=(\tan x)^{3/2}\\
+			t&=\sqrt{\tan x},\quad dx=\dfrac{2tdt}{1+t^4}\\
+			\int(\tan x)^{3/2}dx
+			&=2\int\dfrac{t^4}{1+t^4}dt
+			=2\int\left(1-\dfrac1{1+t^4}\right)dt\\
+			&=2\sqrt{\tan x}
+			-2\int\dfrac{dt}{1+t^4}\Big|_{t=\sqrt{\tan x}}+C
+		\end{aligned}
+		$
+		最后一个积分用【2010】公式。
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			y&=\sin x-\cos x,\quad
+			y^2=1-\sin2x,\quad
+			2+\sin2x=3-y^2\\
+			z&=\sin x+\cos x=\sqrt{2-y^2},\quad
+			dy=zdx,\quad
+			\sin x=\dfrac{y+z}{2}\\
+			\int\dfrac{\sin xdx}{\sqrt{2+\sin2x}}
+			&=\dfrac12\int\dfrac{ydy}{\sqrt{2-y^2}\sqrt{3-y^2}}
+			+\dfrac12\int\dfrac{dy}{\sqrt{3-y^2}}\\
+			&=-\dfrac12\ln\left(
+			\sqrt{3-y^2}+\sqrt{2-y^2}
+			\right)
+			+\dfrac12\arcsin\dfrac{y}{\sqrt3}+C,\quad
+			y=\sin x-\cos x
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			I_n&=\int\sin^nxdx
+			=-\dfrac{\sin^{n-1}x\cos x}{n}
+			+\dfrac{n-1}{n}I_{n-2}\\
+			K_n&=\int\cos^nxdx
+			=\dfrac{\sin x\cos^{n-1}x}{n}
+			+\dfrac{n-1}{n}K_{n-2}\\
+			\int\sin^6xdx
+			&=-\dfrac16\sin^5x\cos x
+			-\dfrac5{24}\sin^3x\cos x
+			-\dfrac5{16}\sin x\cos x
+			+\dfrac5{16}x+C\\
+			\int\cos^8xdx
+			&=\dfrac18\sin x\cos^7x
+			+\dfrac7{48}\sin x\cos^5x
+			+\dfrac{35}{192}\sin x\cos^3x\\
+			&\quad+\dfrac{35}{128}\sin x\cos x
+			+\dfrac{35}{128}x+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			\int\csc^n xdx
+			&=-\dfrac{\csc^{n-2}x\cot x}{n-1}
+			+\dfrac{n-2}{n-1}\int\csc^{n-2}xdx,\quad n>2\\
+			\int\sec^n xdx
+			&=\dfrac{\sec^{n-2}x\tan x}{n-1}
+			+\dfrac{n-2}{n-1}\int\sec^{n-2}xdx,\quad n>2\\
+			\int\dfrac{dx}{\sin^5x}
+			&=-\dfrac14\csc^3x\cot x
+			-\dfrac38\csc x\cot x
+			+\dfrac38\ln\left|\tan\dfrac{x}{2}\right|+C\\
+			\int\dfrac{dx}{\cos^7x}
+			&=\dfrac16\sec^5x\tan x
+			+\dfrac5{24}\sec^3x\tan x
+			+\dfrac5{16}\sec x\tan x\\
+			&\quad+\dfrac5{16}\ln|\sec x+\tan x|+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			r&=\dfrac{\sin\dfrac{x-a}{2}}{\sin\dfrac{x+a}{2}}
+			=\cos a-\sin a\cot\dfrac{x+a}{2}\\
+			r'&=\dfrac{1+r^2-2r\cos a}{2\sin a},\quad
+			dx=\dfrac{2\sin adr}{r^2-2r\cos a+1}\\
+			I_n&=2\sin a\int\dfrac{r^n}{r^2-2r\cos a+1}dr\\
+			I_n&=2\cos aI_{n-1}-I_{n-2}
+			+\dfrac{2\sin a}{n-1}
+			\left(\dfrac{\sin\dfrac{x-a}{2}}{\sin\dfrac{x+a}{2}}\right)^{n-1}+C,\quad n\ge2\\
+			I_0&=x+C,\quad
+			I_1=x\cos a-2\sin a\ln\left|\sin\dfrac{x+a}{2}\right|+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			\sin(x+a)\sin(x+b)
+			&=\dfrac12\left[\cos(a-b)-\cos(2x+a+b)\right]\\
+			\sin x\sin(x+a)\sin(x+b)
+			&=\dfrac12\cos(a-b)\sin x
+			-\dfrac14\sin(3x+a+b)
+			+\dfrac14\sin(x+a+b)\\
+			\int\sin x\sin(x+a)\sin(x+b)dx
+			&=-\dfrac12\cos(a-b)\cos x\\
+			&\quad+\dfrac1{12}\cos(3x+a+b)
+			-\dfrac14\cos(x+a+b)+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			\sin^3 2x&=\dfrac{3\sin2x-\sin6x}{4},\quad
+			\cos^2 3x=\dfrac{1+\cos6x}{2}\\
+			\sin^3 2x\cos^2 3x
+			&=\dfrac18\left[
+			3\sin2x-\sin6x
+			+\dfrac32\sin8x-\dfrac32\sin4x
+			-\dfrac12\sin12x
+			\right]\\
+			\int\sin^3 2x\cos^2 3xdx
+			&=-\dfrac3{16}\cos2x+\dfrac1{48}\cos6x
+			-\dfrac3{128}\cos8x\\
+			&\quad+\dfrac3{64}\cos4x+\dfrac1{192}\cos12x+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			\dfrac1{\sin(x+a)\sin(x+b)}
+			&=\dfrac{\cot(x+b)-\cot(x+a)}{\sin(a-b)}\\
+			\int\dfrac{dx}{\sin(x+a)\sin(x+b)}
+			&=\dfrac1{\sin(a-b)}
+			\ln\left|\dfrac{\sin(x+b)}{\sin(x+a)}\right|+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			\sin x-\sin a
+			&=2\cos\dfrac{x+a}{2}\sin\dfrac{x-a}{2},\quad
+			y=\dfrac{x-a}{2}\\
+			\int\dfrac{dx}{\sin x-\sin a}
+			&=\dfrac1{\cos a}
+			\ln\left|
+			\dfrac{\sin\dfrac{x-a}{2}}{\cos\dfrac{x+a}{2}}
+			\right|+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			\cos x+\cos a
+			&=2\cos\dfrac{x+a}{2}\cos\dfrac{x-a}{2}\\
+			\int\dfrac{dx}{\cos x+\cos a}
+			&=\dfrac1{\sin a}
+			\ln\left|
+			\dfrac{\cos\dfrac{x-a}{2}}{\cos\dfrac{x+a}{2}}
+			\right|+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			\tan x\tan(x+a)
+			&=\cot a[\tan(x+a)-\tan x]-1\\
+			\int\tan x\tan(x+a)dx
+			&=\cot a\ln\left|\dfrac{\cos x}{\cos(x+a)}\right|-x+C\\
+			a=0:\quad
+			\int\tan^2xdx&=\tan x-x+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			t&=\tan\dfrac{x}{2},\quad
+			\sin x=\dfrac{2t}{1+t^2},\quad
+			\cos x=\dfrac{1-t^2}{1+t^2},\quad
+			dx=\dfrac{2dt}{1+t^2}\\
+			\dfrac{\sin^2x}{\sin x+2\cos x}dx
+			&=\dfrac{4t^2dt}{(1+t^2)^2(1+t-t^2)}\\
+			\dfrac{4t^2}{(1+t^2)^2(1+t-t^2)}
+			&=\dfrac45\left[
+			\dfrac1{1+t^2}+\dfrac{t-2}{(1+t^2)^2}
+			+\dfrac1{1+t-t^2}
+			\right]\\
+			\int\dfrac{\sin^2x}{\sin x+2\cos x}dx
+			&=-\dfrac{4t+2}{5(1+t^2)}
+			+\dfrac{8}{5\sqrt5}\operatorname{artanh}
+			\dfrac{2t-1}{\sqrt5}+C,\quad
+			t=\tan\dfrac{x}{2}
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			t&=\tan\dfrac{x}{2},\quad
+			\int\dfrac{dx}{1+\varepsilon\cos x}
+			=\int\dfrac{2dt}{(1+\varepsilon)+(1-\varepsilon)t^2}\\
+			0<\varepsilon<1:\quad
+			\int\dfrac{dx}{1+\varepsilon\cos x}
+			&=\dfrac2{\sqrt{1-\varepsilon^2}}
+			\arctan\left(
+			\sqrt{\dfrac{1-\varepsilon}{1+\varepsilon}}\tan\dfrac{x}{2}
+			\right)+C\\
+			\varepsilon>1:\quad
+			\int\dfrac{dx}{1+\varepsilon\cos x}
+			&=\dfrac1{\sqrt{\varepsilon^2-1}}
+			\ln\left|
+			\dfrac{\sqrt{1+\varepsilon}+\sqrt{\varepsilon-1}\tan\dfrac{x}{2}}
+			{\sqrt{1+\varepsilon}-\sqrt{\varepsilon-1}\tan\dfrac{x}{2}}
+			\right|+C\\
+			\varepsilon=1:\quad
+			\int\dfrac{dx}{1+\cos x}&=\tan\dfrac{x}{2}+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			t&=\tan x,\quad dx=\dfrac{dt}{1+t^2},\quad
+			a^2\sin^2x+b^2\cos^2x
+			=\dfrac{a^2t^2+b^2}{1+t^2}\\
+			\int\dfrac{dx}{a^2\sin^2x+b^2\cos^2x}
+			&=\int\dfrac{dt}{a^2t^2+b^2}\\
+			&=\dfrac1{|ab|}
+			\arctan\left(\dfrac{|a|}{|b|}\tan x\right)+C,\quad ab\ne0
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			t&=\tan x,\quad
+			\sin x=\dfrac{t}{\sqrt{1+t^2}},\quad
+			\cos x=\dfrac1{\sqrt{1+t^2}},\quad
+			dx=\dfrac{dt}{1+t^2}\\
+			\int\dfrac{\sin xdx}{\sin^3x+\cos^3x}
+			&=\int\dfrac{tdt}{t^3+1}\\
+			\dfrac{t}{t^3+1}
+			&=-\dfrac1{3(t+1)}+\dfrac{t+1}{3(t^2-t+1)}\\
+			\int\dfrac{\sin xdx}{\sin^3x+\cos^3x}
+			&=-\dfrac13\ln|\tan x+1|
+			+\dfrac16\ln(\tan^2x-\tan x+1)\\
+			&\quad+\dfrac1{\sqrt3}\arctan\dfrac{2\tan x-1}{\sqrt3}+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			\sin^4x+\cos^4x
+			&=\dfrac12(1+\cos^22x),\quad
+			t=\tan2x,\quad
+			dx=\dfrac{dt}{2(1+t^2)}\\
+			\int\dfrac{dx}{\sin^4x+\cos^4x}
+			&=\int\dfrac{dt}{t^2+2}
+			=\dfrac1{\sqrt2}\arctan\dfrac{\tan2x}{\sqrt2}+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			s&=\sin2x,\quad
+			\sin^2x\cos^2x=\dfrac14s^2,\quad
+			\sin^8x+\cos^8x=1-s^2+\dfrac18s^4\\
+			u&=\tan2x,\quad
+			dx=\dfrac{du}{2(1+u^2)},\quad
+			s^2=\dfrac{u^2}{1+u^2}\\
+			\int\dfrac{\sin^2x\cos^2x}{\sin^8x+\cos^8x}dx
+			&=\int\dfrac{u^2}{u^4+8u^2+8}du\\
+			u^4+8u^2+8&=(u^2+\alpha)(u^2+\beta),\quad
+			\alpha=4-2\sqrt2,\quad \beta=4+2\sqrt2\\
+			\int\dfrac{\sin^2x\cos^2x}{\sin^8x+\cos^8x}dx
+			&=\dfrac{1-\sqrt2}{2\sqrt{4-2\sqrt2}}
+			\arctan\dfrac{\tan2x}{\sqrt{4-2\sqrt2}}\\
+			&\quad+\dfrac{1+\sqrt2}{2\sqrt{4+2\sqrt2}}
+			\arctan\dfrac{\tan2x}{\sqrt{4+2\sqrt2}}+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			t&=\tan x,\quad dx=\dfrac{dt}{1+t^2},\quad
+			\sin^2x+2\cos^2x=\dfrac{t^2+2}{1+t^2}\\
+			\int\dfrac{dx}{(\sin^2x+2\cos^2x)^2}
+			&=\int\dfrac{1+t^2}{(t^2+2)^2}dt
+			=\int\left(\dfrac1{t^2+2}-\dfrac1{(t^2+2)^2}\right)dt\\
+			&=\dfrac{3}{4\sqrt2}\arctan\dfrac{\tan x}{\sqrt2}
+			-\dfrac{\tan x}{4(\tan^2x+2)}+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			D&=a\sin x+b\cos x,\quad D'=a\cos x-b\sin x\\
+			a_1\sin x+b_1\cos x&=A D+B D'\\
+			A&=\dfrac{aa_1+bb_1}{a^2+b^2},\quad
+			B=\dfrac{ab_1-ba_1}{a^2+b^2}\\
+			\int\dfrac{a_1\sin x+b_1\cos x}{a\sin x+b\cos x}dx
+			&=Ax+B\ln|a\sin x+b\cos x|+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			D&=a\sin x+b\cos x,\quad
+			a_1\sin x+b_1\cos x=A D+B D'\\
+			\int\dfrac{a_1\sin x+b_1\cos x}{D^2}dx
+			&=A\int\dfrac{dx}{a\sin x+b\cos x}
+			-\dfrac{B}{a\sin x+b\cos x}+C\\
+			\int\dfrac{dx}{a\sin x+b\cos x}
+			&=\dfrac1{\sqrt{a^2+b^2}}
+			\ln\left|\tan\dfrac{x+\varphi}{2}\right|+C\\
+			\cos\varphi&=\dfrac a{\sqrt{a^2+b^2}},\quad
+			\sin\varphi=\dfrac b{\sqrt{a^2+b^2}}
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			D&=a\sin x+b\cos x+c,\quad D'=a\cos x-b\sin x\\
+			a_1\sin x+b_1\cos x+c_1&=A D+B D'+C\\
+			A&=\dfrac{aa_1+bb_1}{a^2+b^2},\quad
+			B=\dfrac{ab_1-ba_1}{a^2+b^2},\quad
+			C=c_1-cA\\
+			\int\dfrac{a_1\sin x+b_1\cos x+c_1}{D}dx
+			&=Ax+B\ln|D|+C\int\dfrac{dx}{D}
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			a&=1,\ b=-2,\ c=3,\quad
+			a_1=1,\ b_1=2,\ c_1=-3\\
+			A&=-\dfrac35,\quad B=\dfrac45,\quad C=-\dfrac65\\
+			t&=\tan\dfrac{x}{2},\quad
+			\sin x-2\cos x+3=\dfrac{5t^2+2t+1}{1+t^2}\\
+			\int\dfrac{dx}{\sin x-2\cos x+3}
+			&=\int\dfrac{2dt}{5t^2+2t+1}
+			=\arctan\dfrac{5t+1}{2}+C\\
+			\int\dfrac{\sin x+2\cos x-3}{\sin x-2\cos x+3}dx
+			&=-\dfrac35x+\dfrac45\ln|\sin x-2\cos x+3|\\
+			&\quad-\dfrac65\arctan\dfrac{5\tan\dfrac{x}{2}+1}{2}+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			&a_1\sin^2x+2b_1\sin x\cos x+c_1\cos^2x\\
+			&\quad=(A\sin x+B\cos x)(a\sin x+b\cos x)
+			+C(\sin^2x+\cos^2x)\\
+			&\begin{cases}
+				aA+C=a_1,\\
+				Ab+Ba=2b_1,\\
+				bB+C=c_1
+			\end{cases}\\
+			\int\dfrac{a_1\sin^2x+2b_1\sin x\cos x+c_1\cos^2x}
+			{a\sin x+b\cos x}dx
+			&=-A\cos x+B\sin x
+			+C\int\dfrac{dx}{a\sin x+b\cos x}
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			&(a-\lambda)(c-\lambda)-b^2=0,\quad
+			u_i=(a-\lambda_i)\sin x+b\cos x,\quad
+			k_i=\dfrac1{a-\lambda_i}\\
+			&k_i u_i^2+\lambda_i
+			=a\sin^2x+2b\sin x\cos x+c\cos^2x=:Q\\
+			&\int\dfrac{a_1\sin x+b_1\cos x}{Q}dx
+			=A\int\dfrac{du_1}{k_1u_1^2+\lambda_1}
+			+B\int\dfrac{du_2}{k_2u_2^2+\lambda_2}\\
+			&A u_1'+B u_2'=a_1\sin x+b_1\cos x,\quad
+			u_i'=(a-\lambda_i)\cos x-b\sin x
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			a&=2,\ b=-2,\ c=5,\quad
+			(2-\lambda)(5-\lambda)-4=0
+			\Rightarrow \lambda_1=1,\ \lambda_2=6\\
+			u_1&=\sin x-2\cos x,\quad k_1=1,\\
+			u_2&=-4\sin x-2\cos x,\quad k_2=-\dfrac14\\
+			u_1'&=\cos x+2\sin x,\quad
+			u_2'=-4\cos x+2\sin x\\
+			A&=\dfrac35,\quad B=-\dfrac1{10}\\
+			\int\dfrac{\sin x+\cos x}{2\sin^2x-4\sin x\cos x+5\cos^2x}dx
+			&=\dfrac35\arctan(\sin x-2\cos x)\\
+			&\quad+\dfrac{\sqrt6}{30}\operatorname{artanh}
+			\dfrac{2\sin x+\cos x}{\sqrt6}+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			1+4\sin x\cos x&=\sin^2x+4\sin x\cos x+\cos^2x,\quad
+			a=1,\ b=2,\ c=1\\
+			(1-\lambda)^2-4&=0
+			\Rightarrow \lambda_1=3,\ \lambda_2=-1\\
+			u_1&=2(\cos x-\sin x),\quad k_1=-\dfrac12,\\
+			u_2&=2(\sin x+\cos x),\quad k_2=\dfrac12\\
+			u_1'&=-2(\sin x+\cos x),\quad
+			u_2'=2(\cos x-\sin x)\\
+			A&=\dfrac14,\quad B=-\dfrac34\\
+			\int\dfrac{\sin x-2\cos x}{1+4\sin x\cos x}dx
+			&=\dfrac{\sqrt6}{12}\operatorname{artanh}
+			\dfrac{2(\cos x-\sin x)}{\sqrt6}\\
+			&\quad-\dfrac{3}{4\sqrt2}
+			\ln\left|
+			\dfrac{2(\sin x+\cos x)-\sqrt2}
+			{2(\sin x+\cos x)+\sqrt2}
+			\right|+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			D&=a\sin x+b\cos x,\quad R^2=a^2+b^2,\quad
+			D=R\sin(x+\varphi)\\
+			\int\dfrac{dx}{D^n}
+			&=R^{-n}\int\csc^n udu,\quad u=x+\varphi\\
+			\int\csc^n udu
+			&=-\dfrac{\csc^{n-2}u\cot u}{n-1}
+			+\dfrac{n-2}{n-1}\int\csc^{n-2}udu\\
+			\int\dfrac{dx}{(a\sin x+b\cos x)^n}
+			&=\dfrac{b\sin x-a\cos x}
+			{(n-1)(a^2+b^2)(a\sin x+b\cos x)^{n-1}}\\
+			&\quad+\dfrac{n-2}{(n-1)(a^2+b^2)}
+			\int\dfrac{dx}{(a\sin x+b\cos x)^{n-2}}+C
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			D&=a+b\cos x\\
+			\int\dfrac{dx}{(a+b\cos x)^n}
+			&=-\dfrac{b\sin x}
+			{(n-1)(a^2-b^2)(a+b\cos x)^{n-1}}\\
+			&\quad+\dfrac{(2n-3)a}{(n-1)(a^2-b^2)}
+			\int\dfrac{dx}{(a+b\cos x)^{n-1}}\\
+			&\quad-\dfrac{n-2}{(n-1)(a^2-b^2)}
+			\int\dfrac{dx}{(a+b\cos x)^{n-2}}+C\\
+			A&=-\dfrac{b}{(n-1)(a^2-b^2)},\quad
+			B=\dfrac{(2n-3)a}{(n-1)(a^2-b^2)},\quad
+			C=-\dfrac{n-2}{(n-1)(a^2-b^2)}
+		\end{aligned}
+		$
+		
+		\item $ $\\
+		$
+		\begin{aligned}
+			&\int\dfrac{dx}{(1+\varepsilon\cos x)^2},\quad 0<\varepsilon<1\\
+			&\quad=-\dfrac{\varepsilon\sin x}
+			{(1-\varepsilon^2)(1+\varepsilon\cos x)}
+			+\dfrac1{1-\varepsilon^2}
+			\int\dfrac{dx}{1+\varepsilon\cos x}\\
+			&\quad=-\dfrac{\varepsilon\sin x}
+			{(1-\varepsilon^2)(1+\varepsilon\cos x)}\\
+			&\qquad+\dfrac{2}{(1-\varepsilon^2)^{3/2}}
+			\arctan\left(
+			\sqrt{\dfrac{1-\varepsilon}{1+\varepsilon}}\tan\dfrac{x}{2}
+			\right)+C
+		\end{aligned}
+		$
+		
 	\end{enumerate}
 	\iffalse
 	\item $ $\\
