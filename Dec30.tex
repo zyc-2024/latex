@@ -6,15 +6,291 @@
 \usetikzlibrary{calc,decorations.markings,positioning,intersections,arrows,shapes.geometric,through,decorations.pathmorphing,arrows.meta,quotes,mindmap,shapes.symbols,shapes.arrows,automata,angles,3d,trees,shadows,automata,arrows,shapes.callouts,patterns,scopes,math}
 \usepackage[a4paper, left=25mm, right=25mm, top=30mm, bottom=30mm]{geometry}
 
-\title{标题}
+\title{吉米多维奇第6--7节重点难点题解答}
 \date{\today}
 \author{zyc}
 
 \begin{document}
+	\maketitle
+	
+	
 	\begin{enumerate}
-		%对的就不写答案了~
-		\item 1,2,1,3,3,3
-		\item $o(f),o(f),o(f),O(f),O(f),O(fg)$
+		
+		\item
+		设 $x\to0^+$，以 $x$ 为一阶无穷小。则$AB=2R\sin\dfrac x2\sim Rx,$故 $AB$ 为一阶。$CD=R-R\cos\dfrac x2=2R\sin^2\dfrac x4\sim \dfrac{R}{8}x^2,$故 $CD$ 为二阶。$S_{\triangle AOB}=\dfrac12R^2\sin x,\qquad
+		S_{\text{扇}}=\dfrac12R^2x,$故扇形面积为一阶。$S_{\triangle ABC}=\dfrac12\cdot AB\cdot CD
+		=2R^2\sin\dfrac x2\sin^2\dfrac x4\sim \dfrac{R^2}{16}x^3,$故为三阶。
+		过 $C$ 的切线与过 $A,B$ 的切线构成梯形。可算得$A_1B_1=2R\tan\dfrac x4,\qquad
+		h=CD\sim \dfrac{R}{8}x^2,$$S_{ABB_1A_1}=\dfrac{AB+A_1B_1}{2}\,h
+		\sim \dfrac{3R^2}{32}x^3,$故为三阶。
+		弓形面积$S_{\text{弓}}=\dfrac12R^2(x-\sin x)\sim \dfrac{R^2}{12}x^3,$故为三阶。
+		
+		\item
+		记 $u=o(f)$，$v=O(f)$，则$\dfrac{u}{f}\to0,\qquad \left|\dfrac{v}{f}\right|\le M.$(1) 若 $g=o(u)$，则$\dfrac{g}{f}=\dfrac{g}{u}\cdot\dfrac{u}{f}\to0,$故 $o[o(f)]=o(f)$。
+		
+		(2) 若 $g=O(u)$，则$\left|\dfrac{g}{f}\right|
+		\le M\left|\dfrac{u}{f}\right|\to0,$故 $O[o(f)]=o(f)$。
+		
+		(3) 若 $g=o(v)$，则$\left|\dfrac{g}{f}\right|
+		=\left|\dfrac{g}{v}\right|\left|\dfrac{v}{f}\right|\to0,$故 $o[O(f)]=o(f)$。
+		
+		(4) 若 $g=O(v)$，则$\left|\dfrac{g}{f}\right|
+		\le M_1\left|\dfrac{v}{f}\right|\le M_1M,$故 $O[O(f)]=O(f)$。
+		
+		(5) 若 $g=O(f)$，$h=o(f)$，则$\left|\dfrac{g+h}{f}\right|
+		\le \left|\dfrac{g}{f}\right|+\left|\dfrac{h}{f}\right|
+		\le M+o(1),$故 $O(f)+o(f)=O(f)$。
+		
+		(6) 若 $g=O(f)$，$h=O(g_1)$，则$\left|\dfrac{gh}{fg_1}\right|
+		=\left|\dfrac{g}{f}\right|\left|\dfrac{h}{g_1}\right|
+		\le M_1M_2,$故 $O(f)O(g_1)=O(fg_1)$。
+		
+		\item
+		(1)$\dfrac{2x-x^2}{x}=2-x\to2\ne0,$故 $2x-x^2=O^*(x)$。
+		
+		(2)$\dfrac{x\sin\sqrt{x}}{x^{3/2}}
+		=\dfrac{\sin\sqrt{x}}{\sqrt{x}}\to1,$故 $x\sin\sqrt{x}=O^*(x^{3/2})$。
+		
+		(3)$\left|\dfrac{x\sin(1/x)}{|x|}\right|
+		=\left|\sin\dfrac1x\right|\le1,$故 $x\sin(1/x)=O(|x|)$。
+		
+		(4)$\dfrac{\ln x}{1/x^\varepsilon}=x^\varepsilon\ln x\to0
+		\quad(x\to0^+),$故 $\ln x=o(1/x^\varepsilon)$。
+		
+		(5) 当 $x\to0^+$ 时$\sqrt{x+\sqrt{x+\sqrt{x}}}\sim x^{1/8}.$因为最内层 $\sqrt{x}=x^{1/2}$，逐层提取主因子即可得比值趋于 $1$。
+		
+		(6) $|\arctan(1/x)|\le\pi/2$，故 $\arctan(1/x)=O(1)$。
+		
+		(7) 由二项式展开$(1+x)^n=1+nx+\dfrac{n(n-1)}2x^2+\cdots
+		=1+nx+o(x).$
+		\item
+		把不等式化为比值极限。
+		(1)$\dfrac{x^2+10x+100}{x^3}\to0,$故当 $x$ 充分大时该比值小于 $0.001$，即$x^2+10x+100<0.001x^3.$
+		(2) 令 $y=\ln x$，则$\dfrac{\ln^{1000}x}{\sqrt{x}}
+		=\dfrac{y^{1000}}{e^{y/2}}\to0.$故 $x$ 充分大时 $\ln^{1000}x<\sqrt{x}$。
+		
+		(3)$\dfrac{x^{10}e^x}{e^{2x}}=\dfrac{x^{10}}{e^x}\to0,$故 $x$ 充分大时 $x^{10}e^x<e^{2x}$。
+		
+		\item
+		(1) $f(x)=1/\ln x$。对任意 $n>0$，$\dfrac{f(x)}{x^n}=\dfrac1{x^n\ln x}\to-\infty
+		\quad(x\to0^+),$因为 $x^n\ln x\to0^-$。故极限不可能为非零有限数。
+		
+		(2) $f(x)=e^{-1/x^2}$。令 $y=1/x\to+\infty$，则$\dfrac{f(x)}{x^n}=y^n e^{-y^2}\to0.$故对任意 $n>0$，该比值极限为 $0$，不可能为非零有限数。
+		
+		\item
+		(1)$2x-3x^3+x^5\sim2x,$主部 $2x$，一阶。
+		
+		(2)$\sqrt{1+x}-\sqrt{1-x}
+		=\dfrac{2x}{\sqrt{1+x}+\sqrt{1-x}}\sim x,$主部 $x$，一阶。
+		
+		(3)$\sqrt{1-2x}=1-x-\dfrac12x^2+o(x^2),$$\sqrt[3]{1-3x}=1-x-x^2+o(x^2),$故$\sqrt{1-2x}-\sqrt[3]{1-3x}
+		\sim\dfrac12x^2.$主部 $\dfrac12x^2$，二阶。
+		
+		(4)$\tan x-\sin x
+		=\sin x\left(\dfrac1{\cos x}-1\right)
+		=\dfrac{\sin x(1-\cos x)}{\cos x}
+		\sim \dfrac{x^3}{2}.$主部 $\dfrac12x^3$，三阶。
+		
+		\item
+		令 $t=x-1\to0$。
+		(1)$x^3-3x+2=(1+t)^3-3(1+t)+2
+		=3t^2+t^3\sim3t^2.$主部 $3(x-1)^2$，二阶。
+		
+		(2)$1-\sqrt{x}=1-\sqrt{1+t}
+		=-\dfrac t2+O(t^2)\sim-\dfrac t2,$故$\sqrt[3]{1-\sqrt{x}}\sim -2^{-1/3}t^{1/3}.$主部 $-2^{-1/3}(x-1)^{1/3}$，阶 $1/3$。
+		
+		(3)$\ln x=\ln(1+t)\sim t=x-1.$主部 $x-1$，一阶。
+		
+		(4)$e^x-e=e(e^t-1)\sim et=e(x-1).$主部 $e(x-1)$，一阶。
+		
+		(5)$x^x-1=e^{x\ln x}-1\sim x\ln x\sim t=x-1.$主部 $x-1$，一阶。
+		
+		\item
+		(1)$x^2+100x+10000\sim x^2.$主部 $x^2$，阶 $2$。
+		
+		(2)$\dfrac{2x^5}{x^3-3x+1}\sim2x^2.$主部 $2x^2$，阶 $2$。
+		
+		(3)$\sqrt[3]{x^2-x}+\sqrt{x}
+		\sim x^{2/3},$因为 $x^{2/3}$ 高于 $x^{1/2}$。主部 $x^{2/3}$，阶 $2/3$。
+		
+		(4)$\sqrt{1+\sqrt{1+\sqrt{x}}}\sim x^{1/8}.$主部 $x^{1/8}$，阶 $1/8$。
+		
+		\item
+		以 $1/x$ 为无穷小。
+		(1)$\dfrac{x+1}{x^4+1}\sim\dfrac1{x^3}.$主部 $(1/x)^3$，阶 $3$。
+		
+		(2)$\sqrt{x+1}-\sqrt{x}
+		=\dfrac1{\sqrt{x+1}+\sqrt{x}}
+		\sim\dfrac1{2\sqrt{x}}.$主部 $\dfrac12(1/x)^{1/2}$，阶 $1/2$。
+		
+		(3)$\sqrt{x+2}-2\sqrt{x+1}+\sqrt{x}
+		\sim-\dfrac14x^{-3/2}.$主部 $-\dfrac14(1/x)^{3/2}$，阶 $3/2$。
+		
+		(4)$\dfrac1x\sin\dfrac1x\sim\left(\dfrac1x\right)^2.$主部 $(1/x)^2$，阶 $2$。
+		
+		\item
+		令 $t=x-1\to0$。
+		(1)$\dfrac{x^2}{x^2-1}
+		=\dfrac{x^2}{(x-1)(x+1)}
+		\sim\dfrac1{2(x-1)}.$主部 $\dfrac12\dfrac1{x-1}$，阶 $1$。
+		
+		(2)$\sqrt{\dfrac{1+x}{1-x}}
+		=\sqrt{\dfrac{2+t}{-t}}
+		\sim \sqrt{\dfrac{-2}{t}}.$主部 $\sqrt2(1-x)^{-1/2}$，阶 $1/2$。
+		
+		(3)$\dfrac{x}{\sqrt[3]{1-x^3}},
+		\qquad 1-x^3=(1-x)(1+x+x^2)\sim3(1-x),$故$\dfrac{x}{\sqrt[3]{1-x^3}}
+		\sim \dfrac1{\sqrt[3]{3(1-x)}}.$阶 $1/3$。
+		
+		(4)$\sin\pi x=\sin\pi(1+t)=-\sin\pi t\sim-\pi t,$故$\dfrac1{\sin\pi x}\sim-\dfrac1{\pi(x-1)}.$主部 $-\dfrac1\pi\dfrac1{x-1}$，阶 $1$。
+		
+		(5)$\ln x\sim x-1,\qquad (1-x)^2=(x-1)^2,$故$\dfrac{\ln x}{(1-x)^2}\sim\dfrac1{x-1}.$主部 $\dfrac1{x-1}$，阶 $1$。
+		
+		\item
+		对 $x\ge x_0+1$，令 $k=[x]$，定义$f(x)=k\left(1+\sum_{i=1}^{k}|f_i(x)|\right).$任取固定的 $n$。当 $x\to+\infty$ 时 $k\to+\infty$，且当 $k\ge n$ 时$0\le \dfrac{|f_n(x)|}{f(x)}
+		\le \dfrac{|f_n(x)|}{k|f_n(x)|}\le\dfrac1k\to0.$若 $f_n(x)=0$，比值显然为 $0$。故$\dfrac{f_n(x)}{f(x)}\to0$对每个固定的 $n$ 成立，即 $f$ 比每一个 $f_n$ 增长得都快。
+		
+		
+		\item
+		要求$|x^2-100|<\varepsilon.$因边长 $x>0$，故$\sqrt{100-\varepsilon}<x<\sqrt{100+\varepsilon}.$于是：$\begin{array}{c|c}
+			\varepsilon & x\text{ 的范围}\\ \hline
+			1 & \sqrt{99}<x<\sqrt{101}\\
+			0.1 & \sqrt{99.9}<x<\sqrt{100.1}\\
+			0.01 & \sqrt{99.99}<x<\sqrt{100.01}\\
+			\varepsilon & \sqrt{100-\varepsilon}<x<\sqrt{100+\varepsilon}
+		\end{array}$相应 $\delta$ 约随 $\varepsilon$ 缩小，且$\delta=\min\{10-\sqrt{100-\varepsilon},\ \sqrt{100+\varepsilon}-10\}
+		\sim\dfrac{\varepsilon}{20}.$
+		\item
+		先限制 $|x-5|<1$，则 $4<x<6$，从而$|x+5|\le |x-5|+10<11.$于是$|x^2-25|=|x-5||x+5|<11|x-5|.$取$\delta=\min\left\{1,\dfrac{\varepsilon}{11}\right\},$则当 $|x-5|<\delta$ 时$|x^2-25|<11\delta\le\varepsilon.$故 $x^2$ 在 $x=5$ 连续。填表：$\begin{array}{c|cccc}
+			\varepsilon & 1 & 0.1 & 0.01 & 0.001\\ \hline
+			\delta & \dfrac1{11} & \dfrac1{110} & \dfrac1{1100} & \dfrac1{11000}
+		\end{array}$
+		\item
+		对 $f(x)=1/x$，有$\left|\dfrac1x-\dfrac1{x_0}\right|
+		=\dfrac{|x-x_0|}{|x|x_0}.$当 $\varepsilon x_0<1$ 时，最大对称邻域半径由左边界决定：$\delta_{\max}
+		=\dfrac{\varepsilon x_0^2}{1+\varepsilon x_0}.$取 $\varepsilon=0.001$：$x_0=0.1:\quad \delta_{\max}\approx 9.999\times10^{-6},$$x_0=0.01:\quad \delta_{\max}\approx 9.9999\times10^{-8},$$x_0=0.001:\quad \delta_{\max}\approx 9.99999\times10^{-10}.$不能选出与 $x_0$ 无关的 $\delta>0$ 使它对一切 $x_0\in(0,1)$ 适用。因为$\delta_{\max}\sim \varepsilon x_0^2\to0\qquad(x_0\to0^+).$任给 $\delta>0$，取充分小的 $x_0$，便有 $\delta_{\max}<\delta$，条件失效。
+		
+		\item
+		(1) 不能断定连续。若 $\varepsilon$ 只取有限个正数，则其中存在最小正数 $\varepsilon_0$。只能控制误差小于这些离散值，不能保证任意小误差。反例：$f(x)=
+		\begin{cases}
+			0,&x\le0,\\
+			\dfrac12,&x>0,
+		\end{cases}$在 $x_0=0$ 不连续；但取有限集合 $\{\varepsilon\}=\{1\}$ 时，任意 $\delta$ 都可满足 $|f(x)-f(0)|<1$。
+		
+		(2) 可以断定连续。因为对任意 $\varepsilon>0$，存在 $n$ 使$\dfrac1{2^n}<\varepsilon.$对应对 $\dfrac1{2^n}$ 找到 $\delta_n>0$，则$|x-x_0|<\delta_n
+		\Longrightarrow
+		|f(x)-f(x_0)|<\dfrac1{2^n}<\varepsilon.$故 $f$ 在 $x_0$ 连续。
+		
+		\item$f(x)=x+0.001[x]$。若 $x\notin\mathbb Z$，取 $\delta$ 小于 $x$ 到最近整数的距离，则在该邻域内 $[x']=[x]$，于是$|f(x')-f(x)|=|x'-x|,$任给 $\varepsilon>0$ 都可取 $\delta=\varepsilon$。
+		
+		若 $x=k\in\mathbb Z$，从左侧趋近 $k$ 时$f(x')\to k+0.001(k-1),$而$f(k)=k+0.001k,$左右极限差为 $0.001$。故当 $\varepsilon>0.001$ 时可取适当 $\delta$；当 $0<\varepsilon\le0.001$ 时，在整数点不能选出这样的 $\delta$。连续性破坏的点为全部整数点，且均为跳跃间断。
+		
+		\item
+		不能推出连续。该条件的方向是$|f(x)-f(x_0)|<\varepsilon\Longrightarrow |x-x_0|<\delta,$即“函数值接近”推出“自变量接近”，不是连续性的“自变量接近推出函数值接近”。
+		
+		它描述的是：在 $x_0$ 之外，函数值不能任意接近 $f(x_0)$；换言之，$f(x_0)$ 与远处的函数值保持分离。反例：定义域取 $[0,+\infty)$，令$f(0)=0,\qquad f(x)=x+1\quad(x>0).$在 $x_0=0$ 处该条件成立：若 $\varepsilon<1$，满足 $|f(x)|<\varepsilon$ 的只有 $x=0$；若 $\varepsilon\ge1$，满足者都在 $x<\varepsilon$ 内，可取 $\delta=\varepsilon+1$。但 $f$ 在 $0$ 处不连续。
+		
+		\item
+		利用 $\varepsilon-\delta$ 语言：
+		(1) $|(ax+b)-(ax_0+b)|=|a||x-x_0|$，取 $\delta=\varepsilon/(|a|+1)$。
+		
+		(2) 限制 $|x-x_0|<1$，则$|x^2-x_0^2|\le(2|x_0|+1)|x-x_0|,$取 $\delta=\min\{1,\varepsilon/(2|x_0|+1)\}$。
+		
+		(3) 限制 $|x-x_0|<1$，则$|x^3-x_0^3|
+		\le (|x|^2+|x||x_0|+x_0^2)|x-x_0|
+		\le 3(|x_0|+1)^2|x-x_0|.$
+		(4) 当 $x_0>0$ 时，$|\sqrt x-\sqrt{x_0}|
+		=\dfrac{|x-x_0|}{\sqrt x+\sqrt{x_0}}
+		\le\dfrac{|x-x_0|}{\sqrt{x_0}}.$当 $x_0=0$ 时，取 $\delta=\varepsilon^2$。
+		
+		(5) 当 $x_0\ne0$ 时用$a^3-b^3=(a-b)(a^2+ab+b^2)$并限制邻域；当 $x_0=0$ 时取 $\delta=\varepsilon^3$。
+		
+		(6) $|\sin x-\sin x_0|\le |x-x_0|$，取 $\delta=\varepsilon$。
+		
+		(7) $|\cos x-\cos x_0|\le |x-x_0|$，取 $\delta=\varepsilon$。
+		
+		(8) $\arctan x$ 的导数为 $1/(1+x^2)\le1$，故$|\arctan x-\arctan x_0|\le |x-x_0|,$取 $\delta=\varepsilon$。
+		
+		\item$f(x)=
+		\begin{cases}
+			\sin\dfrac1x,&x\ne0,\\
+			\text{任意值},&x=0.
+		\end{cases}$当 $x\ne0$ 时由复合函数连续性知连续。在 $x=0$ 处取$x_n=\dfrac1{2n\pi},\qquad
+		y_n=\dfrac1{2n\pi+\pi/2},$则$f(x_n)=0,\qquad f(y_n)=1,$而 $x_n,y_n\to0$。故 $x=0$ 处极限不存在，为第二类振荡间断。
+		
+		\item$f(x)=
+		\begin{cases}
+			x\sin\dfrac1x,&x\ne0,\\
+			0,&x=0.
+		\end{cases}$当 $x\ne0$ 时连续。在 $x=0$ 处$|f(x)-f(0)|=\left|x\sin\dfrac1x\right|\le |x|\to0,$故在 $x=0$ 连续。因此 $f$ 在 $\mathbb R$ 上处处连续。
+		
+		\item$f(x)=
+		\begin{cases}
+			\dfrac1{1+e^{1/(x-1)}},&x\ne1,\\
+			\text{任意值},&x=1.
+		\end{cases}$当 $x\ne1$ 时连续。在 $x=1$ 处：$x\to1^-:\quad \dfrac1{x-1}\to-\infty,\quad e^{1/(x-1)}\to0,$故$f(x)\to\dfrac1{1+0}=1.$$x\to1^+:\quad \dfrac1{x-1}\to+\infty,\quad e^{1/(x-1)}\to+\infty,$故$f(x)\to0.$左右极限存在但不相等，故 $x=1$ 为第一类跳跃间断点。
+		
+		\item$f(x)=\sqrt x-[\sqrt x]$，定义域 $x\ge0$。当$k^2\le x<(k+1)^2$时，$[\sqrt x]=k$，故$f(x)=\sqrt x-k,$在每段内部连续。分界点 $x=k^2$（$k=1,2,\ldots$）处：$\lim_{x\to k^2^-}f(x)=k-(k-1)=1,\qquad
+		f(k^2)=k-k=0.$故 $x=k^2$ 为跳跃间断点。$x=0$ 处右连续。
+		
+		\item$y=\dfrac{\dfrac1x-\dfrac1{x+1}}
+		{\dfrac1{x-1}-\dfrac1x}.$化简：$\dfrac1x-\dfrac1{x+1}=\dfrac1{x(x+1)},$$\dfrac1{x-1}-\dfrac1x=\dfrac1{x(x-1)}.$故$y=\dfrac{x-1}{x+1}.$原式定义域排除 $x=-1,0,1$。于是：$x=0$ 为可去间断点，极限为 $-1$；$x=1$ 为可去间断点，极限为 $0$；$x=-1$ 为无穷间断点。
+		
+		\item$y=\cos^2(1/x)$。当 $x\ne0$ 时连续。在 $x=0$ 处取$x_n=\dfrac1{n\pi},\qquad
+		y_n=\dfrac1{n\pi+\pi/2},$则$\cos^2\dfrac1{x_n}=1,\qquad
+		\cos^2\dfrac1{y_n}=0.$故 $x=0$ 处极限不存在，为第二类振荡间断点。
+		
+		\item$y=\operatorname{sgn}\left(\sin\dfrac{\pi}{x}\right).$当 $x=1/k$（$k\in\mathbb Z\setminus\{0\}$）时，$\sin\dfrac{\pi}{x}=\sin(k\pi)=0.$在 $x=1/k$ 两侧，$\sin(\pi/x)$ 变号，故函数值从 $1$ 跳到 $-1$ 或反之，均为第一类跳跃间断点。在 $x=0$ 处函数无限振荡，为第二类间断点。
+		
+		\item$y=\dfrac1{1-e^{x/(1-x)}}.$可疑点为 $x=0,1$。
+		
+		当 $x\to0$ 时，$e^{x/(1-x)}\sim1+x,$故$y\sim-\dfrac1x.$于是$x\to0^+:\ y\to-\infty,\qquad
+		x\to0^-:\ y\to+\infty.$故 $x=0$ 为无穷间断点。
+		
+		当 $x\to1^-$ 时，$x/(1-x)\to+\infty$，故 $e^{x/(1-x)}\to+\infty$，从而 $y\to0$。
+		
+		当 $x\to1^+$ 时，$x/(1-x)\to-\infty$，故 $e^{x/(1-x)}\to0$，从而 $y\to1$。
+		
+		故 $x=1$ 为跳跃间断点。
+		
+		\item$y=x[1/x]$，定义域 $x\ne0$。由取整不等式：
+		当 $x>0$ 时，$1-x<x[1/x]\le1;$当 $x<0$ 时，$1\le x[1/x]<1-x.$故$\lim_{x\to0}x[1/x]=1.$所以 $x=0$ 为可去间断点（补充定义 $y(0)=1$ 后连续）。
+		
+		对 $x=1/k$（$k\in\mathbb Z\setminus\{0\}$），有$\lim_{x\to(1/k)^-}x[1/x]=1,\qquad
+		\lim_{x\to(1/k)^+}x[1/x]=1-\dfrac1k.$左右极限不等，故 $x=1/k$ 均为第一类跳跃间断点。
+		
+		\item$y=\left[\dfrac1{x^2}\right]\operatorname{sgn}\left(\sin\dfrac{\pi}{x}\right).$在 $x=0$ 处，$[1/x^2]\to+\infty$，同时符号函数振荡，故为第二类无界振荡间断。
+		
+		取整因子 $[1/x^2]$ 的跳变点满足$\dfrac1{x^2}=m\quad(m\in\mathbb N),$即$x=\pm\dfrac1{\sqrt m}.$符号因子的跳变点满足$\sin\dfrac{\pi}{x}=0,\qquad \dfrac1x=k\in\mathbb Z\setminus\{0\},$即$x=\dfrac1k.$除 $x=0$ 外，以上各点均为第一类跳跃间断点；两类点重合时仍为跳跃间断。其余点连续。
+		
+		\item$y=\arctan\left(\dfrac1x+\dfrac1{x-1}+\dfrac1{x-2}\right).$可疑点为 $x=0,1,2$。各极点附近括号内主项分别为 $1/x,1/(x-1),1/(x-2)$。
+		
+		在 $x=0$：$x\to0^+:\ y\to\dfrac\pi2,\qquad
+		x\to0^-:\ y\to-\dfrac\pi2.$
+		在 $x=1$：$x\to1^-:\ y\to-\dfrac\pi2,\qquad
+		x\to1^+:\ y\to\dfrac\pi2.$
+		在 $x=2$：$x\to2^-:\ y\to-\dfrac\pi2,\qquad
+		x\to2^+:\ y\to\dfrac\pi2.$故 $x=0,1,2$ 均为第一类跳跃间断点，其余点连续。
+		
+		\item$y=\lim_{n\to\infty}\dfrac{x}{1+(2\sin x)^{2n}}.$按 $|2\sin x|$ 分类：$y=
+		\begin{cases}
+			x,& |\sin x|<\dfrac12,
+			0,& |\sin x|>\dfrac12,
+			\dfrac{x}{2},& |\sin x|=\dfrac12.
+		\end{cases}$在 $|\sin x|=\dfrac12$ 的各点，左右两侧分别取“$x$”与“$0$”两支，而该点函数值为 $x/2$，故左右极限不相等，均为第一类跳跃间断点。其余点连续。
+		
+		\item$y=\lim_{n\to\infty}x\arctan(n\cot x).$按 $\cot x$ 的符号分类：$y=
+		\begin{cases}
+			\dfrac{\pi x}{2},&\cot x>0,
+			0,&\cot x=0,
+			-\dfrac{\pi x}{2},&\cot x<0.
+		\end{cases}$在 $\cot x=0$ 即$x=\dfrac\pi2+k\pi$处，左右两侧分别趋于 $\pm \pi x/2$，而函数值为 $0$，故为第一类跳跃间断点。
+		
+		在 $\cot x$ 无定义的点 $x=k\pi$，原极限函数未定义，左右极限分别为$-\dfrac{\pi x}{2},\qquad \dfrac{\pi x}{2},$不相等，也构成跳跃型间断。其余点连续。
+		
 	\end{enumerate}
+	
+	\section*{待补题号}
+	所给 PDF 文本未包含下列题目的题干：$726,\ 731,\ 733,\ 735,\ 736,\ 738,\ 741,\ 742,\ 743,\ 745,\ 746,\ 749,\ 750,\ 752,\ 753,\ 755,\ 756,\ 757,\ 758.$补入这些题干后可沿用本稿格式继续完成。
 	
 \end{document}
