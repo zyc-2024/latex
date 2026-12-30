@@ -227,13 +227,14 @@
 			0,&x=0.
 		\end{cases}$当 $x\ne0$ 时连续。在 $x=0$ 处$|f(x)-f(0)|=\left|x\sin\dfrac1x\right|\le |x|\to0,$故在 $x=0$ 连续。因此 $f$ 在 $\mathbb R$ 上处处连续。
 		
-		\item$f(x)=
+		\item
+		$f(x)=
 		\begin{cases}
 			\dfrac1{1+e^{1/(x-1)}},&x\ne1,\\
 			\text{任意值},&x=1.
 		\end{cases}$当 $x\ne1$ 时连续。在 $x=1$ 处：$x\to1^-:\quad \dfrac1{x-1}\to-\infty,\quad e^{1/(x-1)}\to0,$故$f(x)\to\dfrac1{1+0}=1.$$x\to1^+:\quad \dfrac1{x-1}\to+\infty,\quad e^{1/(x-1)}\to+\infty,$故$f(x)\to0.$左右极限存在但不相等，故 $x=1$ 为第一类跳跃间断点。
 		
-		\item$f(x)=\sqrt x-[\sqrt x]$，定义域 $x\ge0$。当$k^2\le x<(k+1)^2$时，$[\sqrt x]=k$，故$f(x)=\sqrt x-k,$在每段内部连续。分界点 $x=k^2$（$k=1,2,\ldots$）处：$\lim_{x\to k^2^-}f(x)=k-(k-1)=1,\qquad
+		\item$f(x)=\sqrt x-[\sqrt x]$，定义域 $x\ge0$。当$k^2\le x<(k+1)^2$时，$[\sqrt x]=k$，故$f(x)=\sqrt x-k,$在每段内部连续。分界点 $x=k^2$（$k=1,2,\ldots$）处：$\lim_{x\to k^{2^-}}f(x)=k-(k-1)=1,\qquad
 		f(k^2)=k-k=0.$故 $x=k^2$ 为跳跃间断点。$x=0$ 处右连续。
 		
 		\item$y=\dfrac{\dfrac1x-\dfrac1{x+1}}
