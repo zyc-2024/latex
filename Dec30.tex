@@ -6,18 +6,11 @@
 \usetikzlibrary{calc,decorations.markings,positioning,intersections,arrows,shapes.geometric,through,decorations.pathmorphing,arrows.meta,quotes,mindmap,shapes.symbols,shapes.arrows,automata,angles,3d,trees,shadows,automata,arrows,shapes.callouts,patterns,scopes,math}
 \usepackage[a4paper, left=25mm, right=25mm, top=30mm, bottom=30mm]{geometry}
 
-\title{吉米多维奇 函数的极限 重点练习卷（教师版·完整解答）}
+\title{标题}
 \date{\today}
 \author{zyc}
 
 \begin{document}
-	\maketitle
-	
-	\section*{说明}
-	本文件给出原练习卷各题的解答。部分题目按通常的 \(x\to+\infty\) 理解；若题面为双向 \(x\to\infty\)，则已在相应题中说明。
-	
-	\section*{一、幂指函数与底—指数搭配}
-	
 	\begin{enumerate}[leftmargin=*]
 		\item[\textbf{484}] 因为
 		\[
@@ -32,11 +25,6 @@
 		\qquad \tan 2x\to-\infty,
 		\]
 		故原式 \(=0\)。
-	\end{enumerate}
-	
-	\section*{二、单侧极限与分段（取整、符号）函数}
-	
-	\begin{enumerate}[leftmargin=*]
 		\item[\textbf{491}] 
 		(1) \(x\to0^-\) 时 \(1/x\to-\infty\)，\(e^{1/x}\to0\)，故
 		\[
@@ -68,11 +56,6 @@
 		\[
 		f(n)=0,\quad f(n-0)=(-1)^{n+1},\quad f(n+0)=(-1)^n.
 		\]
-	\end{enumerate}
-	
-	\section*{三、根式有理化、倒代换与高阶差分}
-	
-	\begin{enumerate}[leftmargin=*]
 		\item[\textbf{501}] 令 \(t=1/x\to0^+\)。展开
 		\[
 		\sqrt{x^2+2x}=x\left(1+t-\frac12t^2+O(t^3)\right),
@@ -118,11 +101,6 @@
 		\lim_{x\to\infty}\left[\sqrt[n]{(x+\alpha_1)\cdots(x+\alpha_n)}-x\right]
 		=\frac1n\sum_{k=1}^n\alpha_k.
 		\]
-	\end{enumerate}
-	
-	\section*{四、三角函数重要极限与二阶差分}
-	
-	\begin{enumerate}[leftmargin=*]
 		\item[\textbf{518}] 当 \(x\to0\) 时，
 		\[
 		1+\sin x-\cos x=x+\frac{x^2}{2}+o(x^2),
@@ -211,11 +189,6 @@
 		\[
 		=\lim_{x\to0}\frac{3x^2+o(x^2)}{x^2}=3.
 		\]
-	\end{enumerate}
-	
-	\section*{五、对数、指数等价与 \(a^x-1\) 型}
-	
-	\begin{enumerate}[leftmargin=*]
 		\item[\textbf{543}] 令 \(f(t)=t\ln t\)。原式为
 		\[
 		f(x+2)-2f(x+1)+f(x).
@@ -316,11 +289,6 @@
 		\[
 		=\lim_{x\to0}\frac{2x+O(x^3)}{x+O(x^3)}=2.
 		\]
-	\end{enumerate}
-	
-	\section*{六、\(1^\infty\) 型与 \(e\) 极限综合}
-	
-	\begin{enumerate}[leftmargin=*]
 		\item[\textbf{548}] 按 \(x\to+\infty\) 理解。记 \(r=a_1/a_2\)。\\
 		若 \(a_1>a_2\)，则底趋于 \(r>1\)，指数 \(x\to+\infty\)，故极限为 \(+\infty\)。\\
 		若 \(a_1<a_2\)，则底趋于 \(r<1\)，故极限为 \(0\)。\\
@@ -499,11 +467,6 @@
 		\[
 		=e^{2/\pi}.
 		\]
-	\end{enumerate}
-	
-	\section*{七、\(n\) 项和/积、Cauchy 与函数型 Stolz}
-	
-	\begin{enumerate}[leftmargin=*]
 		\item[\textbf{605}] 记
 		\[
 		P_n=\prod_{k=1}^n\cos\frac{x}{2^k}.
@@ -654,11 +617,6 @@
 		\lim_{n\to\infty}\prod_{k=1}^n\cos\frac{ka}{n\sqrt n}
 		=e^{-a^2/6}.
 		\]
-	\end{enumerate}
-	
-	\section*{八、极限存在准则、递推与归结原则}
-	
-	\begin{enumerate}[leftmargin=*]
 		\item[\textbf{619}] 设 \(a_0=x\)，\(a_n=\sin a_{n-1}\)。由于 \(|\sin t|\le|t|\)，故 \(|a_n|\) 单调不增且有下界 \(0\)，从而收敛。设极限为 \(A\)，则
 		\[
 		A=\sin A.
@@ -742,11 +700,6 @@
 		f(x_n)=\sin(\theta+2n\pi)=\sin\theta=\alpha.
 		\]
 		故存在趋于 \(0\) 的数列 \(\{x_n\}\)，使 \(f(x_n)\to\alpha\)。
-	\end{enumerate}
-	
-	\section*{九、极限函数、渐近线与上下极限}
-	
-	\begin{enumerate}[leftmargin=*]
 		\item[\textbf{631}] 对 \(x\ge0\)，
 		\[
 		y=\lim_{n\to\infty}\sqrt[n]{1+x^n+\left(\frac{x^2}{2}\right)^n}
@@ -894,21 +847,5 @@
 		\limsup_{x\to+\infty}f(x)=+\infty.
 		\]
 	\end{enumerate}
-	
-	\section*{优先精做 10 题答案汇总}
-	\[
-	\begin{array}{c|c}
-		504&-\dfrac14\\[2mm]
-		535&\tan^4a-1\\[2mm]
-		544&2\ln a\\[2mm]
-		573&\dfrac1{\sqrt{ab}}\\[2mm]
-		577&\dfrac{e^x}{x^2+1}\\[2mm]
-		581&a^a(\ln a+1)\\[2mm]
-		599&\dfrac{\alpha+\beta}{\sqrt{\alpha\beta}}\\[2mm]
-		608&\displaystyle \lim_{x\to+\infty}\frac{f(x)}{x^{n+1}}=\frac{l}{n+1}\\[2mm]
-		622&\sqrt{1+x}-1\\[2mm]
-		624&\text{压缩映射，收敛到 }x=m+\varepsilon\sin x\text{ 的唯一根}
-	\end{array}
-	\]
 	
 \end{document}
