@@ -152,13 +152,16 @@
 		
 		
 		\item
-		要求$|x^2-100|<\varepsilon.$因边长 $x>0$，故$\sqrt{100-\varepsilon}<x<\sqrt{100+\varepsilon}.$于是：$\begin{array}{c|c}
+		要求$|x^2-100|<\varepsilon.$因边长 $x>0$，故$\sqrt{100-\varepsilon}<x<\sqrt{100+\varepsilon}.$\\
+		于是：\\
+		$\begin{array}{c|c}
 			\varepsilon & x\text{ 的范围}\\ \hline
 			1 & \sqrt{99}<x<\sqrt{101}\\
 			0.1 & \sqrt{99.9}<x<\sqrt{100.1}\\
 			0.01 & \sqrt{99.99}<x<\sqrt{100.01}\\
 			\varepsilon & \sqrt{100-\varepsilon}<x<\sqrt{100+\varepsilon}
-		\end{array}$相应 $\delta$ 约随 $\varepsilon$ 缩小，且$\delta=\min\{10-\sqrt{100-\varepsilon},\ \sqrt{100+\varepsilon}-10\}
+		\end{array}$\\
+		相应 $\delta$ 约随 $\varepsilon$ 缩小，且$\delta=\min\{10-\sqrt{100-\varepsilon},\ \sqrt{100+\varepsilon}-10\}
 		\sim\dfrac{\varepsilon}{20}.$
 		\item
 		先限制 $|x-5|<1$，则 $4<x<6$，从而$|x+5|\le |x-5|+10<11.$于是$|x^2-25|=|x-5||x+5|<11|x-5|.$取$\delta=\min\left\{1,\dfrac{\varepsilon}{11}\right\},$则当 $|x-5|<\delta$ 时$|x^2-25|<11\delta\le\varepsilon.$故 $x^2$ 在 $x=5$ 连续。填表：$\begin{array}{c|cccc}
