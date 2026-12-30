@@ -11,7 +11,7 @@
 \author{zyc}
 
 \begin{document}
-	\begin{enumerate}[leftmargin=*]
+	\begin{enumerate}
 		\item 因为$\dfrac{3x^2-x+1}{2x^2+x+1}\to \dfrac32>1,\qquad
 		\dfrac{x^3}{1-x}\sim -x^2\to-\infty,$故原式 $=0$。
 		
@@ -30,7 +30,8 @@
 		
 		\item 设 $A=\sum_{k=1}^n\alpha_k$。则$\sqrt[n]{\prod_{k=1}^n(x+\alpha_k)}
 		=x\left(\prod_{k=1}^n\left(1+\dfrac{\alpha_k}{x}\right)\right)^{1/n}
-		=x+\dfrac{A}{n}+O(x^{-1}).$故$\lim_{x\to\infty}\left[\sqrt[n]{(x+\alpha_1)\cdots(x+\alpha_n)}-x\right]
+		=x+\dfrac{A}{n}+O(x^{-1}).$\\
+		故$\lim_{x\to\infty}\left[\sqrt[n]{(x+\alpha_1)\cdots(x+\alpha_n)}-x\right]
 		=\dfrac1n\sum_{k=1}^n\alpha_k.$\item 当 $x\to0$ 时，$1+\sin x-\cos x=x+\dfrac{x^2}{2}+o(x^2),$$1+\sin px-\cos px=px+\dfrac{p^2x^2}{2}+o(x^2).$故原式$=\lim_{x\to0}\dfrac{x+\dfrac12x^2+o(x^2)}{px+\dfrac{p^2}{2}x^2+o(x^2)}
 		=\dfrac1p.$
 		\item 令 $F(t)=\tan t$。则原式为前向二阶差分：$\lim_{x\to0}\dfrac{F(a+2x)-2F(a+x)+F(a)}{x^2}=F''(a).$而$F'(t)=\sec^2t,\qquad F''(t)=2\sec^2t\tan t.$故原式$=2\sec^2a\tan a=\dfrac{2\sin a}{\cos^3a}.$
@@ -44,7 +45,8 @@
 		=\dfrac{\tan x-\sin x}{\sqrt{1+\tan x}+\sqrt{1+\sin x}}.$而$\tan x-\sin x
 		=\sin x\left(\dfrac1{\cos x}-1\right)
 		\sim x\cdot\dfrac{x^2}{2}=\dfrac{x^3}{2}.$分母趋于 $2$，故原式$=\lim_{x\to0}\dfrac{x^3/2}{2x^3}=\dfrac14.$
-		\item 展开：$\cos x=1-\dfrac{x^2}{2}+o(x^2),$$\sqrt{\cos2x}=1-x^2+o(x^2),$$\sqrt[3]{\cos3x}=1-\dfrac32x^2+o(x^2).$故$\cos x\sqrt{\cos2x}\sqrt[3]{\cos3x}
+		\item 展开：$\cos x=1-\dfrac{x^2}{2}+o(x^2),$$\sqrt{\cos2x}=1-x^2+o(x^2),$$\sqrt[3]{\cos3x}=1-\dfrac32x^2+o(x^2).$\\
+		故$\cos x\sqrt{\cos2x}\sqrt[3]{\cos3x}
 		=1-\left(\dfrac12+1+\dfrac32\right)x^2+o(x^2)
 		=1-3x^2+o(x^2).$因此原式$=\lim_{x\to0}\dfrac{3x^2+o(x^2)}{x^2}=3.$\item 令 $f(t)=t\ln t$。原式为$f(x+2)-2f(x+1)+f(x).$由二阶差分渐近式，$f(x+2)-2f(x+1)+f(x)\sim f''(x)=\dfrac1x\to0.$故原式 $=0$。
 		
@@ -74,7 +76,8 @@
 		若 $a_1<a_2$，则底趋于 $r<1$，故极限为 $0$。\\
 		若 $a_1=a_2=a>0$，则$\dfrac{ax+b_1}{ax+b_2}
 		=1+\dfrac{b_1-b_2}{ax+b_2}.$于是$\lim_{x\to+\infty}\left(\dfrac{ax+b_1}{ax+b_2}\right)^x
-		=\exp\left(\dfrac{b_1-b_2}{a}\right).$即$\begin{cases}
+		=\exp\left(\dfrac{b_1-b_2}{a}\right).$\\
+		即$\begin{cases}
 			+\infty,&a_1>a_2,\\
 			0,&a_1<a_2,\\
 			\exp\left(\dfrac{b_1-b_2}{a_1}\right),&a_1=a_2.
@@ -129,11 +132,24 @@
 		=\sum \psi(\alpha_{mn})
 		+o\left(\sum \psi(\alpha_{mn})\right).$所以在相应和式（或级数）极限存在的条件下，两组和的极限相等。等价替换在一致无穷小条件下合法。
 		
-		\item 取对数：$\ln P_n=\sum_{k=1}^n\ln\cos\dfrac{ka}{n\sqrt n}.$利用$\ln\cos t=-\dfrac{t^2}{2}+O(t^4)\qquad(t\to0),$得$\ln P_n
-		=-\dfrac{a^2}{2n^3}\sum_{k=1}^n k^2
-		+O\left(\dfrac{a^4}{n^6}\sum_{k=1}^n k^4\right).$而$\sum_{k=1}^n k^2=\dfrac{n^3}{3}+O(n^2),\qquad
-		\sum_{k=1}^n k^4=O(n^5).$故$\ln P_n\to-\dfrac{a^2}{6}.$因此$\lim_{n\to\infty}\prod_{k=1}^n\cos\dfrac{ka}{n\sqrt n}
-		=e^{-a^2/6}.$\item 设 $a_0=x$，$a_n=\sin a_{n-1}$。由于 $|\sin t|\le|t|$，故 $|a_n|$ 单调不增且有下界 $0$，从而收敛。设极限为 $A$，则$A=\sin A.$方程 $\sin A=A$ 的唯一实根为 $A=0$。故$\lim_{n\to\infty}\underbrace{\sin\sin\cdots\sin}_{n\text{ 个}}x=0.$
+		\item 取对数：$\ln P_n=\sum_{k=1}^n\ln\cos\dfrac{ka}{n\sqrt n}.$利用$\ln\cos t=-\dfrac{t^2}{2}+O(t^4)\qquad(t\to0),$得
+		\[
+		\begin{aligned}
+			\ln P_n
+			&=-\dfrac{a^2}{2n^3}\sum_{k=1}^n k^2
+			+O\left(\dfrac{a^4}{n^6}\sum_{k=1}^n k^4\right).
+		\end{aligned}
+		\]
+		而
+		\[
+		\sum_{k=1}^n k^2=\dfrac{n^3}{3}+O(n^2),\qquad
+		\sum_{k=1}^n k^4=O(n^5).
+		\]
+		故$\ln P_n\to-\dfrac{a^2}{6}.$因此
+		\[
+		\lim_{n\to\infty}\prod_{k=1}^n\cos\dfrac{ka}{n\sqrt n}=e^{-a^2/6}.
+		\]
+		\item 设 $a_0=x$，$a_n=\sin a_{n-1}$。由于 $|\sin t|\le|t|$，故 $|a_n|$ 单调不增且有下界 $0$，从而收敛。设极限为 $A$，则$A=\sin A.$方程 $\sin A=A$ 的唯一实根为 $A=0$。故$\lim_{n\to\infty}\underbrace{\sin\sin\cdots\sin}_{n\text{ 个}}x=0.$
 		\item 不能推出。反例：$\varphi(x)\equiv0,\qquad
 		\psi(y)=
 		\begin{cases}
@@ -149,7 +165,8 @@
 		
 		\item 对任意 $\alpha\in[-1,1]$，取 $\theta\in[-\pi/2,\pi/2]$ 使 $\sin\theta=\alpha$。令$x_n=\dfrac1{\theta+2n\pi}\to0.$则$f(x_n)=\sin(\theta+2n\pi)=\sin\theta=\alpha.$故存在趋于 $0$ 的数列 $\{x_n\}$，使 $f(x_n)\to\alpha$。
 		\item 对 $x\ge0$，$y=\lim_{n\to\infty}\sqrt[n]{1+x^n+\left(\dfrac{x^2}{2}\right)^n}
-		=\max\left\{1,x,\dfrac{x^2}{2}\right\}.$因此分段为$y=
+		=\max\left\{1,x,\dfrac{x^2}{2}\right\}.$\\
+		因此分段为$y=
 		\begin{cases}
 			1,&0\le x\le1,\\
 			x,&1\le x\le2,\\
@@ -182,7 +199,7 @@
 		=x\left(\dfrac{x}{1+x}\right)^x
 		=x\left(1+\dfrac1x\right)^{-x}.$当 $x\to+\infty$ 时，$\left(1+\dfrac1x\right)^{-x}
 		=\exp\left[-x\ln\left(1+\dfrac1x\right)\right]
-		=\exp\left[-1+\dfrac1{2x}+O(x^{-2})\right]
+		\\=\exp\left[-1+\dfrac1{2x}+O(x^{-2})\right]
 		=e^{-1}\left(1+\dfrac1{2x}+O(x^{-2})\right).$所以$y=\dfrac{x}{e}+\dfrac1{2e}+O(x^{-1}).$斜渐近线为$y=\dfrac{x}{e}+\dfrac1{2e}.$
 		\item 对$f(x)=\dfrac{x}{1+x^2\sin^2x},\qquad x\ge0,$考察 $x\to+\infty$。取 $x=k\pi$，则 $\sin x=0$，$f(k\pi)=k\pi\to+\infty,$故上极限$L=+\infty.$取 $x=k\pi+\dfrac{\pi}{2}$，则 $|\sin x|=1$，$f\left(k\pi+\dfrac\pi2\right)
 		=\dfrac{k\pi+\pi/2}{1+(k\pi+\pi/2)^2}\to0,$故下极限$l=0.$因此$\liminf_{x\to+\infty}f(x)=0,\qquad
